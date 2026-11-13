@@ -1,0 +1,39 @@
+name: mtech-qwen-agent
+services:
+  canvas:
+    image: ghcr.io/openhands/agent-canvas:1.40.0@sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1
+    container_name: mtech-qwen-agent-canvas
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:18330:8000"
+    restart: "no"
+    environment:
+      AGENT_CANVAS_ALLOW_LAN_SESSION_KEY: "true"
+      LLM_MODEL: "openai/mtech-local"
+      LLM_BASE_URL: "http://host.docker.internal:1234/v1"
+      LLM_API_KEY: "local-llm"
+      NO_PROXY: "localhost,127.0.0.1,host.docker.internal"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: "safe.directory"
+      GIT_CONFIG_VALUE_0: "/projects/MTerm-CLI"
+    volumes:
+      - agent_state:/home/openhands/.openhands
+      - type: bind
+        source: ${MTECH_QWEN_PROJECTS_PATH}
+        target: /projects
+        read_only: false
+    mem_limit: 4g
+    cpus: 2.0
+    pids_limit: 256
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  agent_state:
+    name: mtech-qwen-agent-state

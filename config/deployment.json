@@ -4,7 +4,7 @@
   "identifier": "mtech-local",
   "host": "127.0.0.1",
   "port": 1234,
-  "context_length": 8192,
+  "context_length": 24576,
   "gpu": "max",
   "parallel": 1,
   "ttl_seconds": null,

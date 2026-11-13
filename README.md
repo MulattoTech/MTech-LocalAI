@@ -1,5 +1,14 @@
 # M-TechLabs Local AI
 
+## Qwen coding agent (November 13, 2026)
+
+An isolated OpenHands Agent Canvas installation now lives under [agent-canvas/](agent-canvas/README.md). Its image, Compose settings, launcher, verification scripts and bounded prompts are versioned. The working copy of MTerm-CLI in the agent's Docker mount is **separate** from the developer's existing production/dirty checkout. The agent is configured with local-only `openai/mtech-local` through LM Studio; no hosted API billing key is supplied. Default agent runs have 12 iterations and ask for confirmation.
+
+The managed model context was raised from 8,192 to **24,576** tokens after a successful memory estimate, load, and a live 4+4 inference check. The tested older 8,192-token measurements below remain historical. If VRAM pressure becomes disruptive, unload the model via **Local AI - Release GPU** and reduce context deliberately. This context increase does not establish correctness for large autonomous tasks.
+
+Start the agent with the **Start Qwen Engineering Agent** desktop shortcut, use http://127.0.0.1:18330/canvas, and stop its container separately with **Stop Qwen Engineering Agent**. Nothing starts at boot. Model weights are still local and outside Git.
+
+
 ## Current verified setup - November 13, 2026
 
 Use **M-TechLabs Local AI** on the desktop to start, and **Local AI - Release GPU** before gaming. Keep the **M-TechLabs - Balanced (Recommended)** preset. The model stays local; it is not GPT-5.6 and no cloud fallback is configured.
