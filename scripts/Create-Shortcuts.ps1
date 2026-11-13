@@ -9,7 +9,7 @@ $desktop = [Environment]::GetFolderPath('Desktop')
 $icon = Join-Path $env:LOCALAPPDATA 'Programs\LM Studio\LM Studio.exe'
 $shell = New-Object -ComObject WScript.Shell
 foreach ($item in @(
-    @{Name='M-TechLabs Local AI'; Action='start'; Description='Start the verified local Qwen model in LM Studio. Localhost only; idle unload after five minutes.'},
+    @{Name='M-TechLabs Local AI'; Action='start'; Description='Start the verified local Qwen model in LM Studio. Localhost only; idle unload after 30 minutes.'},
     @{Name='Local AI - Release GPU'; Action='stop'; Description='Unload the managed local model before gaming; leave cloud coding tools untouched.'}
 )) {
     $path = Join-Path $desktop ($item.Name + '.lnk')

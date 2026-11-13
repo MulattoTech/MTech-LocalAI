@@ -25,3 +25,7 @@ After migration is verified, update the desktop entry point to the private servi
 ## Latest Windows memory findings
 
 Review `revalidation-2026-11-13.md` before migration. Explicitly disabling memory locking and mmap reduced observed resident host RAM on this Windows/Vulkan host. Do not assume the same tradeoff on Linux, ROCm, CUDA, or a different driver. Retest model integrity, memory headroom, correctness, latency, and GPU release on the destination. The launcher safety tests are Windows-specific.
+
+## November 13 GUI usability fix
+
+The original five-minute idle eviction caused the model to disappear from the Chat view after the desktop launcher had successfully loaded it. The managed launcher and LM Studio JIT defaults now use 30 minutes (1,800 seconds), while retaining manual GPU release before gaming. The desktop shortcut opens LM Studio and loads the model; the user still creates or selects a chat and chooses the loaded model. The GUI can remain open after an idle eviction.

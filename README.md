@@ -17,7 +17,7 @@ On-demand local inference for the gaming PC now, with versioned configuration fo
 
 Double-click **M-TechLabs Local AI** on the desktop. It opens LM Studio and loads the managed model. Select the loaded **mtech-local / Qwen3.8 27B** model in Chat if it is not already selected. **M-TechLabs - Balanced (Recommended)** is the everyday preset; the same settings are installed as per-model defaults. Start a new conversation when switching modes.
 
-Before gaming, double-click **Local AI - Release GPU**. It unloads only this deployment's model and stops the local API if no other models remain. It does not close coding tools, stop Docker, or touch tunnels. Closing the LM Studio window alone is not a reliable way to unload a model. The managed model also has a five-minute idle TTL.
+Before gaming, double-click **Local AI - Release GPU**. It unloads only this deployment's model and stops the local API if no other models remain. It does not close coding tools, stop Docker, or touch tunnels. Closing the LM Studio window alone is not a reliable way to unload a model. The managed model also has a 30-minute idle TTL.
 
 **Balanced** enables thinking with a 1,024-token thinking budget and a 3,072-token overall output cap. **M-TechLabs - Quick (No Thinking)** is an optional faster mode with a 2,048-token output cap. Quick mode passed one smoke run but failed a decimal comparison on a repeat run, so it was rejected as the default. For numerical and logical work, use Balanced and verify important results. Neither profile guarantees correctness or GPT-5.6 parity.
 

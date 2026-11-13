@@ -15,7 +15,7 @@ New-Item -ItemType Directory -Path (Split-Path $backup) -Force | Out-Null
 Copy-Item -LiteralPath $settings -Destination $backup
 $cfg = Get-Content -LiteralPath $settings -Raw | ConvertFrom-Json
 $cfg.developer.jitModelTTL.enabled = $true
-$cfg.developer.jitModelTTL.ttlSeconds = 300
+$cfg.developer.jitModelTTL.ttlSeconds = 1800
 $cfg.developer.showResourceConsumptionWidget = $true
 $cfg.developer.allowDevelopmentPlugins = $false
 $cfg.developer.autoUpdateExtensionPacks = $false
