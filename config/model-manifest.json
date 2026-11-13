@@ -1,0 +1,16 @@
+{
+  "repository": "lmstudio-community/Qwen3.8-27B-GGUF",
+  "revision": "5a7da681f60570ab5b439a587e912d2e5eddb582",
+  "files": [
+    {
+      "rfilename": "Qwen3.8-27B-Q4_K_M.gguf",
+      "blobId": "9d18594302c795620949fac9fe03b68faef925d9",
+      "size": 16810714336,
+      "lfs": {
+        "sha256": "e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520",
+        "size": 16810714336,
+        "pointerSize": 136
+      }
+    }
+  ]
+}

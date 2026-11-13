@@ -1,0 +1,58 @@
+{
+  "name": "M-TechLabs - Quick (No Thinking)",
+  "operation": {
+    "fields": [
+      {
+        "key": "llm.prediction.temperature",
+        "value": 0.7
+      },
+      {
+        "key": "llm.prediction.topKSampling",
+        "value": 20
+      },
+      {
+        "key": "llm.prediction.topPSampling",
+        "value": {
+          "checked": true,
+          "value": 0.8
+        }
+      },
+      {
+        "key": "llm.prediction.minPSampling",
+        "value": {
+          "checked": true,
+          "value": 0.0
+        }
+      },
+      {
+        "key": "llm.prediction.repeatPenalty",
+        "value": {
+          "checked": true,
+          "value": 1.0
+        }
+      },
+      {
+        "key": "llm.prediction.llama.presencePenalty",
+        "value": {
+          "checked": true,
+          "value": 1.5
+        }
+      },
+      {
+        "key": "llm.prediction.maxPredictedTokens",
+        "value": {
+          "checked": true,
+          "value": 2048
+        }
+      },
+      {
+        "key": "llm.prediction.reasoning.enableThinking",
+        "value": false
+      },
+      {
+        "key": "llm.prediction.systemPrompt",
+        "value": "You are a helpful local assistant. Answer simple questions directly. Be precise, acknowledge uncertainty, and never claim you executed code or accessed files without a tool result. For coding, provide testable solutions."
+      }
+    ]
+  }
+}

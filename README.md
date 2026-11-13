@@ -1,0 +1,73 @@
+# M-TechLabs Local AI
+
+On-demand local inference for the gaming PC now, with versioned configuration for a future homelab host. This is a local chat/model-serving deployment, not a replacement for Codex, AGY, Antigravity, or an autonomous agent fleet.
+
+## Daily use
+
+Double-click **M-TechLabs Local AI** on the desktop. It opens LM Studio and loads the managed model. Select the loaded **mtech-local / Qwen3.8 27B** model in Chat if it is not already selected. **M-TechLabs - Balanced (Recommended)** is the everyday preset; the same settings are installed as per-model defaults. Start a new conversation when switching modes.
+
+Before gaming, double-click **Local AI - Release GPU**. It unloads only this deployment's model and stops the local API if no other models remain. It does not close coding tools, stop Docker, or touch tunnels. Closing the LM Studio window alone is not a reliable way to unload a model. The managed model also has a five-minute idle TTL.
+
+**Balanced** enables thinking with a 1,024-token thinking budget and a 3,072-token overall output cap. **M-TechLabs - Quick (No Thinking)** is an optional faster mode with a 2,048-token output cap. Quick mode passed one smoke run but failed a decimal comparison on a repeat run, so it was rejected as the default. For numerical and logical work, use Balanced and verify important results. Neither profile guarantees correctness or GPT-5.6 parity.
+
+## Installed baseline
+
+| Component | Configuration |
+|---|---|
+| Application | LM Studio 0.4.28 build 2; official signed Windows installer |
+| Model | Qwen3.8-27B, LM Studio Community Q4_K_M GGUF |
+| Weight file | 16,810,714,336 bytes; revision and SHA-256 in `config/model-manifest.json` |
+| Runtime | llama.cpp Vulkan, Windows x86-64 AVX2, tested 2.73.0 |
+| Hardware | Radeon RX 7900 XTX 24 GB; 64 GB system RAM |
+| Load | Maximum GPU offload, GPU KV cache, 8,192-token context, one parallel slot |
+| Ordinary responses | Bounded thinking on; thinking budget 1,024, output cap 3,072 tokens |
+| Flash Attention | Explicitly off: this tested Vulkan/model combination reported an unsupported operation |
+| Network | `127.0.0.1:1234` only; no CORS option, public listener, tunnel, MCP, or cloud fallback |
+| Startup | On demand; no startup service or scheduled task |
+
+Inference stays on this machine. The application can still contact its vendor for update/catalog operations, and model installation requires downloading weights. Text chat is configured; vision files were not installed. No cloud API key is needed.
+
+## Files and reproduction
+
+Configuration is tracked; weights, logs, local inventories, backup settings, and conversations are not. Model files live under `%USERPROFILE%\.lmstudio\models`, outside this repository. The installer-created **LM Studio** shortcut remains available for the unwrapped application.
+
+Prerequisites for another Windows host: PowerShell 7, Python 3.12 or newer, `curl.exe`, and supported GPU drivers. No global Python packages are installed by this repository.
+
+```powershell
+winget install --id ElementLabs.LMStudio --exact --version '0.4.28+2' --source winget --scope user --silent --accept-source-agreements --accept-package-agreements --disable-interactivity
+# Launch LM Studio once, then quit it before applying configuration.
+& "$env:USERPROFILE\.lmstudio\bin\lms.exe" bootstrap -y
+.\scripts\Download-Model.ps1
+.\scripts\Apply-Configuration.ps1
+.\scripts\Create-Shortcuts.ps1
+python .\scripts\local_ai.py start --console
+python .\scripts\smoke_test.py
+python .\scripts\local_ai.py stop --console
+```
+
+The selected Vulkan engine must be installed in LM Studio; validate the engine version on a new host. Runtime auto-updates are disabled after applying configuration so an untested engine is not silently substituted. Update deliberately, rerun tests, and record the new version. Installer availability and runtime compatibility can change.
+
+The download script uses an immutable model revision, checks byte count and SHA-256, supports resuming a partial file, and refuses to overwrite a different complete file. It does not delete old models. `Apply-Configuration.ps1` refuses to edit settings while LM Studio is running and backs up settings locally under ignored `.state`.
+
+## Verification and troubleshooting
+
+See `docs/validation-2026-11-12.md` for measured results. Repeat the smoke suite after changing models, quantization, runtime, drivers, or context size. The suite covers elementary arithmetic, decimal comparison, logic, JSON, Python comprehension, and a tightly validated arithmetic-only generated function. It is not a comprehensive reasoning benchmark.
+
+Launcher errors appear in a dialog; diagnostic output is in `.state/launcher.log`. If another LLM is loaded, the launcher refuses to pile this model into VRAM. Unload the other model in LM Studio first. Long chats and games competing for VRAM can increase latency; release the model before gaming. Native model prompt templates are preserved.
+
+Do not add agents, automatic retries, external tools, public access, or background workloads until the workload and resource limits have been explicitly reviewed. No CI workflow or recurring job is included.
+
+## Migration
+
+See [homelab migration](docs/homelab-migration.md), [cleanup scope](docs/cleanup-2026-11-12.md), and [security boundaries](SECURITY.md).
+
+## Primary references
+
+- https://lmstudio.ai/docs/cli/local-models/load
+- https://lmstudio.ai/docs/app/presets
+- https://lmstudio.ai/docs/app/advanced/per-model
+- https://lmstudio.ai/docs/developer/rest/chat
+- https://huggingface.co/Qwen/Qwen3.8-27B
+- https://huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF
+
+Third-party model/runtime/application licenses remain their respective owners' licenses. Model weights and application binaries are not redistributed here.

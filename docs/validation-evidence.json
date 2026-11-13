@@ -1,0 +1,487 @@
+{
+  "date": "2026-11-12",
+  "hardware": {
+    "gpu": "AMD Radeon RX 7900 XTX 24 GB",
+    "system_ram_gb": 64
+  },
+  "application": "LM Studio 0.4.28 build 2",
+  "runtime": "llama.cpp-win-x86_64-vulkan-avx2@2.73.0",
+  "balanced_runs": [
+    {
+      "model": "qwen3.8-27b",
+      "reasoning": "on",
+      "context_length": 8192,
+      "tests": [
+        {
+          "name": "addition-1",
+          "answer": "8",
+          "stats": {
+            "input_tokens": 106,
+            "total_output_tokens": 39,
+            "reasoning_output_tokens": 34,
+            "tokens_per_second": 41.23102830184585,
+            "time_to_first_token_seconds": 0.289558
+          },
+          "wall_seconds": 1.231,
+          "passed": true
+        },
+        {
+          "name": "addition-2",
+          "answer": "8",
+          "stats": {
+            "input_tokens": 104,
+            "total_output_tokens": 41,
+            "reasoning_output_tokens": 36,
+            "tokens_per_second": 41.14460167396811,
+            "time_to_first_token_seconds": 0.292164
+          },
+          "wall_seconds": 1.279,
+          "passed": true
+        },
+        {
+          "name": "multiplication",
+          "answer": "391",
+          "stats": {
+            "input_tokens": 108,
+            "total_output_tokens": 32,
+            "reasoning_output_tokens": 25,
+            "tokens_per_second": 42.09074220913939,
+            "time_to_first_token_seconds": 0.29175999999999996
+          },
+          "wall_seconds": 1.053,
+          "passed": true
+        },
+        {
+          "name": "decimal-comparison",
+          "answer": "9.9",
+          "stats": {
+            "input_tokens": 116,
+            "total_output_tokens": 43,
+            "reasoning_output_tokens": 36,
+            "tokens_per_second": 42.53018123932948,
+            "time_to_first_token_seconds": 0.305745
+          },
+          "wall_seconds": 1.318,
+          "passed": true
+        },
+        {
+          "name": "logic",
+          "answer": "No",
+          "stats": {
+            "input_tokens": 121,
+            "total_output_tokens": 56,
+            "reasoning_output_tokens": 51,
+            "tokens_per_second": 41.55895969612089,
+            "time_to_first_token_seconds": 0.287537
+          },
+          "wall_seconds": 1.642,
+          "passed": true
+        },
+        {
+          "name": "json",
+          "answer": "{\"answer\":8,\"verified\":true}",
+          "stats": {
+            "input_tokens": 121,
+            "total_output_tokens": 72,
+            "reasoning_output_tokens": 59,
+            "tokens_per_second": 42.35778968701173,
+            "time_to_first_token_seconds": 0.279718
+          },
+          "wall_seconds": 3.163,
+          "passed": true
+        },
+        {
+          "name": "code-reading",
+          "answer": "[1, 2, 3]",
+          "stats": {
+            "input_tokens": 120,
+            "total_output_tokens": 137,
+            "reasoning_output_tokens": 124,
+            "tokens_per_second": 41.973689286678756,
+            "time_to_first_token_seconds": 0.298056
+          },
+          "wall_seconds": 4.735,
+          "passed": true
+        },
+        {
+          "name": "code-generation",
+          "answer": "def clamp(value, low, high):\n    return max(low, min(high, value))",
+          "stats": {
+            "input_tokens": 142,
+            "total_output_tokens": 194,
+            "reasoning_output_tokens": 168,
+            "tokens_per_second": 42.24690492169876,
+            "time_to_first_token_seconds": 0.315565
+          },
+          "wall_seconds": 6.124,
+          "passed": true
+        }
+      ],
+      "scope": "Small smoke suite, not a frontier-model quality benchmark.",
+      "warmup": {
+        "answer": "OK",
+        "stats": {
+          "input_tokens": 98,
+          "total_output_tokens": 22,
+          "reasoning_output_tokens": 17,
+          "tokens_per_second": 41.48803761582077,
+          "time_to_first_token_seconds": 0.46663099999999996
+        },
+        "wall_seconds": 8.821
+      },
+      "passed": 8,
+      "total": 8,
+      "recorded_local_time": "2026-11-12T22:47:00"
+    },
+    {
+      "model": "qwen3.8-27b",
+      "reasoning": "on",
+      "context_length": 8192,
+      "tests": [
+        {
+          "name": "addition-1",
+          "answer": "8",
+          "stats": {
+            "input_tokens": 106,
+            "total_output_tokens": 35,
+            "reasoning_output_tokens": 30,
+            "tokens_per_second": 42.15553657178778,
+            "time_to_first_token_seconds": 0.33776999999999996
+          },
+          "wall_seconds": 1.158,
+          "passed": true
+        },
+        {
+          "name": "addition-2",
+          "answer": "8",
+          "stats": {
+            "input_tokens": 104,
+            "total_output_tokens": 32,
+            "reasoning_output_tokens": 27,
+            "tokens_per_second": 42.629204305274605,
+            "time_to_first_token_seconds": 0.323337
+          },
+          "wall_seconds": 1.074,
+          "passed": true
+        },
+        {
+          "name": "multiplication",
+          "answer": "391",
+          "stats": {
+            "input_tokens": 108,
+            "total_output_tokens": 48,
+            "reasoning_output_tokens": 41,
+            "tokens_per_second": 41.51646392793449,
+            "time_to_first_token_seconds": 0.319227
+          },
+          "wall_seconds": 1.463,
+          "passed": true
+        },
+        {
+          "name": "decimal-comparison",
+          "answer": "9.9",
+          "stats": {
+            "input_tokens": 116,
+            "total_output_tokens": 59,
+            "reasoning_output_tokens": 52,
+            "tokens_per_second": 42.427341349174824,
+            "time_to_first_token_seconds": 0.318653
+          },
+          "wall_seconds": 1.701,
+          "passed": true
+        },
+        {
+          "name": "logic",
+          "answer": "no",
+          "stats": {
+            "input_tokens": 121,
+            "total_output_tokens": 73,
+            "reasoning_output_tokens": 68,
+            "tokens_per_second": 41.837892114022196,
+            "time_to_first_token_seconds": 0.107204
+          },
+          "wall_seconds": 3.025,
+          "passed": true
+        },
+        {
+          "name": "json",
+          "answer": "{\"answer\":8,\"verified\":true}",
+          "stats": {
+            "input_tokens": 121,
+            "total_output_tokens": 84,
+            "reasoning_output_tokens": 71,
+            "tokens_per_second": 41.83280084713942,
+            "time_to_first_token_seconds": 0.105725
+          },
+          "wall_seconds": 3.385,
+          "passed": true
+        },
+        {
+          "name": "code-reading",
+          "answer": "[1, 2, 3]",
+          "stats": {
+            "input_tokens": 120,
+            "total_output_tokens": 72,
+            "reasoning_output_tokens": 59,
+            "tokens_per_second": 41.77362578009304,
+            "time_to_first_token_seconds": 0.10570099999999999
+          },
+          "wall_seconds": 3.09,
+          "passed": true
+        },
+        {
+          "name": "code-generation",
+          "answer": "def clamp(value, low, high):\n    return max(low, min(high, value))",
+          "stats": {
+            "input_tokens": 142,
+            "total_output_tokens": 139,
+            "reasoning_output_tokens": 113,
+            "tokens_per_second": 42.3358725653422,
+            "time_to_first_token_seconds": 0.305776
+          },
+          "wall_seconds": 4.789,
+          "passed": true
+        }
+      ],
+      "scope": "Small smoke suite, not a frontier-model quality benchmark.",
+      "warmup": {
+        "answer": "OK",
+        "stats": {
+          "input_tokens": 98,
+          "total_output_tokens": 14,
+          "reasoning_output_tokens": 9,
+          "tokens_per_second": 40.675590265392586,
+          "time_to_first_token_seconds": 0.33193900000000004
+        },
+        "wall_seconds": 1.966
+      },
+      "passed": 8,
+      "total": 8,
+      "recorded_local_time": "2026-11-12T22:47:21"
+    }
+  ],
+  "quick_mode_rejected_run": {
+    "model": "qwen3.8-27b",
+    "reasoning": "off",
+    "context_length": 8192,
+    "tests": [
+      {
+        "name": "addition-1",
+        "answer": "8",
+        "stats": {
+          "input_tokens": 70,
+          "total_output_tokens": 2,
+          "reasoning_output_tokens": 0,
+          "tokens_per_second": 33.198326804329064,
+          "time_to_first_token_seconds": 0.30053199999999997
+        },
+        "wall_seconds": 0.343,
+        "passed": true
+      },
+      {
+        "name": "addition-2",
+        "answer": "8",
+        "stats": {
+          "input_tokens": 68,
+          "total_output_tokens": 2,
+          "reasoning_output_tokens": 0,
+          "tokens_per_second": 32.91855948383699,
+          "time_to_first_token_seconds": 0.301721
+        },
+        "wall_seconds": 0.351,
+        "passed": true
+      },
+      {
+        "name": "multiplication",
+        "answer": "391",
+        "stats": {
+          "input_tokens": 72,
+          "total_output_tokens": 4,
+          "reasoning_output_tokens": 0,
+          "tokens_per_second": 38.55099654326064,
+          "time_to_first_token_seconds": 0.31209
+        },
+        "wall_seconds": 0.402,
+        "passed": true
+      },
+      {
+        "name": "decimal-comparison",
+        "answer": "9.11",
+        "stats": {
+          "input_tokens": 80,
+          "total_output_tokens": 5,
+          "reasoning_output_tokens": 0,
+          "tokens_per_second": 39.26303287297427,
+          "time_to_first_token_seconds": 0.313981
+        },
+        "wall_seconds": 0.44,
+        "passed": false
+      },
+      {
+        "name": "logic",
+        "answer": "no",
+        "stats": {
+          "input_tokens": 85,
+          "total_output_tokens": 2,
+          "reasoning_output_tokens": 0,
+          "tokens_per_second": 34.27709604442312,
+          "time_to_first_token_seconds": 0.296753
+        },
+        "wall_seconds": 0.344,
+        "passed": true
+      },
+      {
+        "name": "json",
+        "answer": "{\"answer\":8,\"verified\":true}",
+        "stats": {
+          "input_tokens": 85,
+          "total_output_tokens": 10,
+          "reasoning_output_tokens": 0,
+          "tokens_per_second": 40.77675181456545,
+          "time_to_first_token_seconds": 0.289845
+        },
+        "wall_seconds": 0.53,
+        "passed": true
+      },
+      {
+        "name": "code-reading",
+        "answer": "[1, 2, 3]",
+        "stats": {
+          "input_tokens": 84,
+          "total_output_tokens": 10,
+          "reasoning_output_tokens": 0,
+          "tokens_per_second": 41.16788721828586,
+          "time_to_first_token_seconds": 0.293057
+        },
+        "wall_seconds": 0.543,
+        "passed": true
+      },
+      {
+        "name": "code-generation",
+        "answer": "def clamp(value, low, high):\n    return max(low, min(high, value))",
+        "stats": {
+          "input_tokens": 106,
+          "total_output_tokens": 20,
+          "reasoning_output_tokens": 0,
+          "tokens_per_second": 39.66588796265561,
+          "time_to_first_token_seconds": 0.29701
+        },
+        "wall_seconds": 0.81,
+        "passed": true
+      }
+    ],
+    "scope": "Small smoke suite, not a frontier-model quality benchmark.",
+    "warmup": {
+      "answer": "OK",
+      "stats": {
+        "input_tokens": 62,
+        "total_output_tokens": 2,
+        "reasoning_output_tokens": 0,
+        "tokens_per_second": 33.46944239908963,
+        "time_to_first_token_seconds": 0.32905399999999996
+      },
+      "wall_seconds": 1.708
+    },
+    "passed": 7,
+    "total": 8
+  },
+  "additional_numeric_probes": [
+    {
+      "name": "addition",
+      "answer": "8",
+      "expected": "8",
+      "passed": true,
+      "wall_seconds": 1.363,
+      "stats": {
+        "input_tokens": 106,
+        "total_output_tokens": 35,
+        "reasoning_output_tokens": 30,
+        "tokens_per_second": 40.2670892342384,
+        "time_to_first_token_seconds": 0.46632999999999997
+      }
+    },
+    {
+      "name": "decimal-original",
+      "answer": "9.9",
+      "expected": "9.9",
+      "passed": true,
+      "wall_seconds": 2.448,
+      "stats": {
+        "input_tokens": 116,
+        "total_output_tokens": 89,
+        "reasoning_output_tokens": 82,
+        "tokens_per_second": 41.34551459896025,
+        "time_to_first_token_seconds": 0.305736
+      }
+    },
+    {
+      "name": "decimal-novel",
+      "answer": "4.1",
+      "expected": "4.1",
+      "passed": true,
+      "wall_seconds": 2.94,
+      "stats": {
+        "input_tokens": 116,
+        "total_output_tokens": 53,
+        "reasoning_output_tokens": 46,
+        "tokens_per_second": 40.65501483517127,
+        "time_to_first_token_seconds": 0.320635
+      }
+    },
+    {
+      "name": "negative-comparison",
+      "answer": "-2",
+      "expected": "-2",
+      "passed": true,
+      "wall_seconds": 1.371,
+      "stats": {
+        "input_tokens": 112,
+        "total_output_tokens": 44,
+        "reasoning_output_tokens": 38,
+        "tokens_per_second": 41.10875081022479,
+        "time_to_first_token_seconds": 0.31383999999999995
+      }
+    },
+    {
+      "name": "multiplication-novel",
+      "answer": "221",
+      "expected": "221",
+      "passed": true,
+      "wall_seconds": 1.104,
+      "stats": {
+        "input_tokens": 109,
+        "total_output_tokens": 32,
+        "reasoning_output_tokens": 25,
+        "tokens_per_second": 39.80206816681945,
+        "time_to_first_token_seconds": 0.30994299999999997
+      }
+    }
+  ],
+  "default_without_reasoning_override": {
+    "answer": "8",
+    "wall_seconds": 2.3018724,
+    "stats": {
+      "input_tokens": 106,
+      "total_output_tokens": 23,
+      "reasoning_output_tokens": 18,
+      "tokens_per_second": 41.36411324742132,
+      "time_to_first_token_seconds": 0.309622
+    },
+    "explicit_reasoning_override": false
+  },
+  "sampled_gpu_process_memory": [
+    {
+      "process": "llama-server",
+      "counter": "dedicated usage",
+      "MiB": 16433.9
+    },
+    {
+      "process": "llama-server",
+      "counter": "shared usage",
+      "MiB": 72.4
+    }
+  ],
+  "cold_desktop_shortcut": "passed",
+  "manual_release_action": "passed",
+  "limitations": "Small synthetic tests; no guarantee of general correctness or GPT-5.6 parity. Sampling and reasoning settings both changed between profiles."
+}

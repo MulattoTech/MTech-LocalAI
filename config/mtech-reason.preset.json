@@ -1,0 +1,65 @@
+{
+  "name": "M-TechLabs - Balanced (Recommended)",
+  "operation": {
+    "fields": [
+      {
+        "key": "llm.prediction.temperature",
+        "value": 1.0
+      },
+      {
+        "key": "llm.prediction.topKSampling",
+        "value": 20
+      },
+      {
+        "key": "llm.prediction.topPSampling",
+        "value": {
+          "checked": true,
+          "value": 0.95
+        }
+      },
+      {
+        "key": "llm.prediction.minPSampling",
+        "value": {
+          "checked": true,
+          "value": 0.0
+        }
+      },
+      {
+        "key": "llm.prediction.repeatPenalty",
+        "value": {
+          "checked": true,
+          "value": 1.0
+        }
+      },
+      {
+        "key": "llm.prediction.llama.presencePenalty",
+        "value": {
+          "checked": true,
+          "value": 0.0
+        }
+      },
+      {
+        "key": "llm.prediction.maxPredictedTokens",
+        "value": {
+          "checked": true,
+          "value": 3072
+        }
+      },
+      {
+        "key": "llm.prediction.reasoning.enableThinking",
+        "value": true
+      },
+      {
+        "key": "llm.prediction.systemPrompt",
+        "value": "You are a helpful local assistant. Answer simple questions directly. Be precise, acknowledge uncertainty, and never claim you executed code or accessed files without a tool result. For coding, provide testable solutions."
+      },
+      {
+        "key": "llm.prediction.reasoning.budgetTokens",
+        "value": {
+          "checked": true,
+          "value": 1024
+        }
+      }
+    ]
+  }
+}

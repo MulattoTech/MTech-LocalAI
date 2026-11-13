@@ -1,0 +1,11 @@
+.state/
+.env*
+!.env.example
+*.gguf
+*.safetensors
+*.bin
+*.log
+__pycache__/
+.venv/
+models/
+backups/
