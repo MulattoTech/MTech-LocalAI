@@ -7,6 +7,11 @@ import local_ai
 
 
 class LauncherSafetyTests(unittest.TestCase):
+
+    def test_indefinite_load_config(self):
+        self.assertIsNone(local_ai.CONFIG['ttl_seconds'])
+        self.assertEqual(local_ai.CONFIG['identifier'], 'mtech-local')
+
     def test_low_ram_blocks_load(self):
         with mock.patch.object(local_ai, 'available_ram_gib', return_value=float(local_ai.CONFIG['minimum_available_ram_gib'])-0.1):
             with self.assertRaisesRegex(RuntimeError, 'No running applications were stopped'):

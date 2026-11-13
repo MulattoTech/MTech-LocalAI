@@ -29,3 +29,7 @@ Review `revalidation-2026-11-13.md` before migration. Explicitly disabling memor
 ## November 13 GUI usability fix
 
 The original five-minute idle eviction caused the model to disappear from the Chat view after the desktop launcher had successfully loaded it. The managed launcher and LM Studio JIT defaults now use 30 minutes (1,800 seconds), while retaining manual GPU release before gaming. The desktop shortcut opens LM Studio and loads the model; the user still creates or selects a chat and chooses the loaded model. The GUI can remain open after an idle eviction.
+
+## November 13: indefinite manual model lifetime
+
+The user explicitly chose manual unloading. The managed CLI load omits `--ttl`, and the LM Studio JIT idle timer is disabled. Models loaded by the managed desktop launcher stay resident until manually unloaded or the serving process is stopped. Closing the chat window alone is not a guaranteed unload. Use `Local AI - Release GPU` before gaming. The previous 30-minute setting is historical.

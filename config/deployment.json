@@ -7,7 +7,7 @@
   "context_length": 8192,
   "gpu": "max",
   "parallel": 1,
-  "ttl_seconds": 1800,
+  "ttl_seconds": null,
   "runtime": "llama.cpp-win-x86_64-vulkan-avx2",
   "tested_runtime_version": "2.73.0",
   "lm_studio_version": "0.4.28+2",

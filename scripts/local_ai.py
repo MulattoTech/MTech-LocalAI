@@ -92,9 +92,14 @@ def start() -> None:
     if instances:
         raise RuntimeError('Another LLM is already loaded. Unload it in LM Studio before starting this model; no existing model was stopped.')
     ensure_memory_headroom()
-    run_cli('load', CONFIG['model_key'], '--gpu', 'max', '--context-length', str(CONFIG['context_length']),
-            '--parallel', '1', '--ttl', str(CONFIG['ttl_seconds']),
-            '--identifier', CONFIG['identifier'], '-y', timeout=240)
+    load_args = ['load', CONFIG['model_key'], '--gpu', 'max', '--context-length',
+                 str(CONFIG['context_length']), '--parallel', '1',
+                 '--identifier', CONFIG['identifier'], '-y']
+    # The CLI only applies an idle eviction timer when --ttl is passed.
+    # A null TTL keeps the model resident until explicitly unloaded.
+    if CONFIG.get('ttl_seconds') is not None:
+        load_args.extend(['--ttl', str(CONFIG['ttl_seconds'])])
+    run_cli(*load_args, timeout=240)
 
 
 def stop() -> None:
