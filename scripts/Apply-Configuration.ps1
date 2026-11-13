@@ -1,3 +1,4 @@
+#requires -Version 7.0
 [CmdletBinding()]
 param()
 $ErrorActionPreference = 'Stop'
@@ -30,4 +31,20 @@ Copy-Item (Join-Path $root 'config\model-defaults.json') $destination -Force
 $presets = Join-Path $homeDir 'config-presets'
 New-Item -ItemType Directory -Path $presets -Force | Out-Null
 Copy-Item (Join-Path $root 'config\mtech-quick.preset.json'),(Join-Path $root 'config\mtech-reason.preset.json') $presets -Force
+# Server settings are versioned separately from private application state.
+$serverPath = Join-Path $homeDir '.internal\http-server-config.json'
+$server = @{}
+if (Test-Path -LiteralPath $serverPath) {
+    $server = Get-Content -LiteralPath $serverPath -Raw | ConvertFrom-Json -AsHashtable
+    $serverBackup = Join-Path $root ('.state\server-backup-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '.json')
+    Copy-Item -LiteralPath $serverPath -Destination $serverBackup
+}
+$server.autoStartOnLaunch = $false
+$server.networkInterface = '127.0.0.1'
+$server.port = [int]$deployment.port
+$server.cors = $false
+$server.logSensitiveData = $false
+$server.logIncomingTokens = $false
+$server.verbose = $false
+$server | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $serverPath -Encoding utf8
 Write-Output 'Configuration applied. No startup task, firewall rule, credentials, or cloud integration was added.'

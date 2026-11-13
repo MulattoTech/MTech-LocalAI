@@ -38,6 +38,31 @@ def models() -> list[dict]:
         return json.load(response).get('models', [])
 
 
+class MemoryStatus(ctypes.Structure):
+    _fields_ = [('length', ctypes.c_ulong), ('load', ctypes.c_ulong),
+                ('total_physical', ctypes.c_ulonglong), ('available_physical', ctypes.c_ulonglong),
+                ('total_pagefile', ctypes.c_ulonglong), ('available_pagefile', ctypes.c_ulonglong),
+                ('total_virtual', ctypes.c_ulonglong), ('available_virtual', ctypes.c_ulonglong),
+                ('available_extended_virtual', ctypes.c_ulonglong)]
+
+
+def available_ram_gib() -> float:
+    status = MemoryStatus()
+    status.length = ctypes.sizeof(status)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        raise RuntimeError('Cannot verify available system memory; the model was not loaded.')
+    return status.available_physical / (1024 ** 3)
+
+
+def ensure_memory_headroom() -> None:
+    available = available_ram_gib()
+    required = float(CONFIG['minimum_available_ram_gib'])
+    if available < required:
+        raise RuntimeError(f'Only {available:.1f} GiB of system RAM is available. This local model requires '
+                           f'at least {required:.0f} GiB free before loading. Close unneeded applications '
+                           'and try again. No running applications were stopped.')
+
+
 def start() -> None:
     manifest = json.loads((ROOT / 'config/model-manifest.json').read_text(encoding='utf-8-sig'))
     target = Path.home() / '.lmstudio/models' / manifest['repository'] / manifest['files'][0]['rfilename']
@@ -66,6 +91,7 @@ def start() -> None:
         return
     if instances:
         raise RuntimeError('Another LLM is already loaded. Unload it in LM Studio before starting this model; no existing model was stopped.')
+    ensure_memory_headroom()
     run_cli('load', CONFIG['model_key'], '--gpu', 'max', '--context-length', str(CONFIG['context_length']),
             '--parallel', '1', '--ttl', str(CONFIG['ttl_seconds']),
             '--identifier', CONFIG['identifier'], '-y', timeout=240)
@@ -81,7 +107,7 @@ def stop() -> None:
     if any(m.get('path') == CONFIG['model_path'] for m in remaining):
         raise RuntimeError('The managed model is still loaded; GPU release was not confirmed.')
     if not remaining:
-        run_cli('server', 'stop', timeout=30, required=False)
+        run_cli('server', 'stop', timeout=30)
     if not args.console:
         message = 'The managed local model is unloaded. LM Studio may remain open without a model.'
         if remaining:

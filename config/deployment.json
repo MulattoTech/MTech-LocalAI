@@ -20,5 +20,8 @@
   "preserve_native_chat_template": true,
   "model_path": "lmstudio-community/Qwen3.8-27B-GGUF/Qwen3.8-27B-Q4_K_M.gguf",
   "top_p": 0.95,
-  "reasoning_budget_tokens": 1024
+  "reasoning_budget_tokens": 1024,
+  "minimum_available_ram_gib": 8,
+  "keep_model_in_system_ram": false,
+  "memory_mapping": false
 }

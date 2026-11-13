@@ -21,3 +21,7 @@ MJobs can later consume a configurable OpenAI-compatible endpoint. Start with bo
 Track configuration and scripts in Git. Keep conversations, authentication material, runtime logs and local inventories outside Git. Back up selected private application data locally, then use an encrypted off-machine backup with an explicit retention policy. Model binaries can be downloaded again from the pinned revision; optionally cache them on a NAS with a verified checksum.
 
 After migration is verified, update the desktop entry point to the private service and unload the gaming-PC model. Retain rollback instructions until the destination passes real coding tasks, not only the elementary smoke suite. No backup or sync automation has been created by this repository.
+
+## Latest Windows memory findings
+
+Review `revalidation-2026-11-13.md` before migration. Explicitly disabling memory locking and mmap reduced observed resident host RAM on this Windows/Vulkan host. Do not assume the same tradeoff on Linux, ROCm, CUDA, or a different driver. Retest model integrity, memory headroom, correctness, latency, and GPU release on the destination. The launcher safety tests are Windows-specific.

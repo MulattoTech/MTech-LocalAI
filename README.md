@@ -1,5 +1,16 @@
 # M-TechLabs Local AI
 
+## Current verified setup - November 13, 2026
+
+Use **M-TechLabs Local AI** on the desktop to start, and **Local AI - Release GPU** before gaming. Keep the **M-TechLabs - Balanced (Recommended)** preset. The model stays local; it is not GPT-5.6 and no cloud fallback is configured.
+
+The latest revalidation kept LM Studio and the existing 27B model, verified old-download cleanup, corrected excessive resident system-memory use, and passed 16/16 final-profile inference checks plus six launcher safety tests. The launcher requires at least 8 GiB available physical RAM before loading. Model-memory locking and mmap are explicitly disabled for this tested Windows/Vulkan configuration. These are not universal settings for other hosts.
+
+[Read the current validation and cleanup report](docs/revalidation-2026-11-13.md). The older November 12 measurements below are historical. API sensitive-data and verbose logging are now disabled. The model and API are left unloaded/stopped after validation, so nothing starts consuming GPU memory at boot.
+
+For a read-only repeat inventory: `python scripts/inventory_models.py --summary`. Reports are timestamped under ignored `.state`. For launcher safety tests without loading a model: `python scripts/test_launcher.py`. Configuration scripts require PowerShell 7 (`pwsh`).
+
+
 On-demand local inference for the gaming PC now, with versioned configuration for a future homelab host. This is a local chat/model-serving deployment, not a replacement for Codex, AGY, Antigravity, or an autonomous agent fleet.
 
 ## Daily use

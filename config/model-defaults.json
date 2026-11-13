@@ -99,6 +99,14 @@
       {
         "key": "llm.load.speculativeDecoding.draftSimple",
         "value": false
+      },
+      {
+        "key": "llm.load.llama.keepModelInMemory",
+        "value": false
+      },
+      {
+        "key": "llm.load.llama.tryMmap",
+        "value": false
       }
     ]
   }
