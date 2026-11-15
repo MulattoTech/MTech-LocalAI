@@ -51,7 +51,70 @@
       "total": 1582,
       "passed": 1570,
       "failed": 0,
-      "skipped": 12
+      "skipped": 12,
+      "skipped_tests": [
+        {
+          "name": "automation PowerShell scripts parse without executing",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "one-command setup preview is read-only and permission-conservative",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "one-command setup refuses a whole-drive root",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "top-level MTerm CLI launcher parses as PowerShell without execution",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "top-level Plan and Install preview do not modify the selected workspace",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "top-level Verify reports explicit local versus remote readiness without mutation",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "top-level launcher refuses unsafe root and unapproved execution paths",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "Windows short filenames cannot expose existing compatibility policy storage",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "Windows short file aliases return canonical identities and cannot evade the request guard",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "Windows short file aliases cannot conceal a private canonical filename",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "Windows missing leaves retain their canonical parent and final request guard",
+          "status": "SKIP",
+          "reported_reason": null
+        },
+        {
+          "name": "Windows missing leaves cannot be created below an aliased private directory",
+          "status": "SKIP",
+          "reported_reason": null
+        }
+      ],
+      "full_check_log_sha256": "edfa4c0cc4f6e5edf534e770e3c08b4dbe8d505741b05d2c8dca461c57f363d4"
     },
     "controller": {
       "passed": 55,
@@ -78,5 +141,11 @@
   },
   "ready_for_unattended_coding": false,
   "host_attestor_live": "PASS",
-  "legacy_canvas_still_running": true
+  "legacy_canvas_still_running": true,
+  "delivery": {
+    "implementation_commit": "8fe3a36c0c83a8872f1f3e28c0224586a90d57a0",
+    "branch": "satelligence/recovery-20261114",
+    "draft_pr": "https://github.com/MulattoTech/MTech-LocalAI/pull/1",
+    "main_unchanged": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463"
+  }
 }
