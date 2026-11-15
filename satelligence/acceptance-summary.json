@@ -1,0 +1,82 @@
+{
+  "as_of": "2026-11-15T01:52:22.978852+00:00",
+  "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
+  "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
+  "pilot": {
+    "id": "npm12-bootstrap-v1",
+    "status": "blocked_agent_error",
+    "attempts": 3,
+    "conversation": "25fada13-34fd-48ba-944e-bc6bd04746e2",
+    "branch": "satelligence/npm12-bootstrap-v1",
+    "actual_tool_observations": 10,
+    "all_tool_exit_codes": [
+      0
+    ],
+    "llm_usage": {
+      "requests": 8,
+      "tokens": 65622
+    },
+    "condenser_calls": 2,
+    "stopping_cause": {
+      "code": "agent_error",
+      "detail": "MaxIterationsReached: Agent reached maximum iterations limit (8)."
+    },
+    "source_changes": 0,
+    "local_commit": null,
+    "normal_final_handoff": false,
+    "fourth_attempt_started": false,
+    "worker_stopped_after_qualification": true
+  },
+  "controller_restart": {
+    "conversation_id": "25fada13-34fd-48ba-944e-bc6bd04746e2",
+    "same_uuid": true,
+    "same_attempts": true,
+    "same_deadline": true,
+    "observed_status": "running"
+  },
+  "boundary_checks": {
+    "model_command_isolation": true,
+    "network_restricted": true,
+    "no_docker_socket": true,
+    "no_host_secrets": true,
+    "production_unreachable": true,
+    "relay_allowlist": true,
+    "resource_limits": true,
+    "state_outside_worker": true,
+    "unprivileged": true,
+    "workspace_scope": true
+  },
+  "tests": {
+    "phase01": {
+      "total": 1582,
+      "passed": 1570,
+      "failed": 0,
+      "skipped": 12
+    },
+    "controller": {
+      "passed": 55,
+      "failed": 0
+    },
+    "relay": {
+      "passed": 22,
+      "failed": 0
+    },
+    "worker_boundary": {
+      "passed": 9,
+      "failed": 0
+    },
+    "host_attestor": {
+      "passed": 7,
+      "failed": 0
+    }
+  },
+  "limits": {
+    "windows_reboot_tested": false,
+    "automatic_host_startup_installed": false,
+    "hard_disk_quota": false,
+    "live_quiesced_commit_path_exercised": false
+  },
+  "ready_for_unattended_coding": false,
+  "host_attestor_live": "PASS",
+  "legacy_canvas_still_running": true
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_BLOCKED_DO_NOT_ENQUEUE",
+  "purpose": "A smaller future MTerm-CLI coding task. This draft does not authorize another attempt of the exhausted first pilot.",
+  "release_policy": {
+    "enforcement": "External controller/operator gate; prerequisite prose is not an execution boundary.",
+    "all_prerequisites_required": true,
+    "requirements": [
+      {
+        "id": "external_milestone_guard",
+        "status": "NOT_VERIFIED",
+        "acceptance": "A tested host-owned guard persists completed milestones, source revision, next allowed action, tool/test evidence and retry accounting outside the LLM conversation. It refuses repeated completed policy/source investigation, detects no-progress rereading, and stops safely without treating an unsupported claim as completion. Model-authored text cannot mark a milestone verified."
+      },
+      {
+        "id": "one_condensation_progress_acceptance",
+        "status": "NOT_VERIFIED",
+        "acceptance": "Before this coding task is enqueued, a separate bounded acceptance conversation crosses one actual OpenHands condensation. Recorded before/after events prove the external checkpoint survives, the next authorized milestone advances, and completed investigation is not replayed. Require genuine tool observations and a normal final handoff. Record the exact SDK/configuration, conversation UUID, event IDs and results; a synthetic unit test or prompt claim alone is insufficient."
+      },
+      {
+        "id": "reviewed_starting_checkpoint",
+        "status": "NOT_VERIFIED",
+        "acceptance": "Revalidate the isolated clone's current HEAD, clean state, protected main refs, dependencies, worker/verifier image and runtime boundaries. Provide a root-reviewed receipt of already completed policy reads plus bounded excerpts of the two task files. The earlier pilot made no code changes; do not infer a new source baseline or erase its evidence."
+      },
+      {
+        "id": "red_green_milestone_handoff",
+        "status": "NOT_VERIFIED",
+        "acceptance": "The external guard can separately verify the test-only RED checkpoint, authorize the minimal helper edit, then verify GREEN on the exact candidate. Persist each result outside conversation memory. The current finish-only validator loop does not by itself establish this intermediate gate."
+      },
+      {
+        "id": "explicit_future_task_release",
+        "status": "NOT_RELEASED",
+        "acceptance": "After all prerequisite evidence is reviewed, record a separate explicit release of this new task and its finite budget. Preserve the original pilot's blocked state, three attempts, failed conversations, original deadline and counters. Never relabel this draft as a fourth retry or silently reset the earlier task."
+      }
+    ]
+  },
+  "controller_task": {
+    "id": "npm-metadata-helper-v1",
+    "objective": "Implement only a pure npm metadata helper in scripts/orchestration/npm-entry.mjs and focused coverage in tests/npm-runtime.test.mjs. Add exported npmMajorFromMetadata(metadata), which accepts a metadata object named npm with a complete stable major.minor.patch version and returns the numeric major. Reject missing or ambiguous metadata, nonstring versions, malformed components, leading-zero components, whitespace/trailing text and unsafe numeric components using a clear bounded error that does not echo arbitrary metadata. The initial helper may explicitly reject prerelease/build suffixes; document that narrow contract. Cover real stable examples 11.19.0 and 12.2.2 plus representative invalid cases. Preserve resolveNpmEntry and its existing tests. Do not wire the helper into post-create.mjs, compute install flags, execute npm to detect versions, install dependencies, access the network or change package/lock/vendor files. Follow the released external milestone checkpoint: use the reviewed policy/source receipt, read only the two bounded task files once, add the failing tests, obtain externally recorded RED, implement the helper, obtain externally recorded GREEN, finish the mandatory metadata and produce a complete handoff. Do not repeat completed research after condensation. Create docs/ai/changes/2026-11-15-satelligence-npm-metadata-helper.json with actual provider/model or unknown, UTC, base SHA, files, decisions, actual RED/GREEN commands/results, limitations and roadmap_updates. Review CLI-149/175/291/292/297/300 with stage_change=false. Prepend a short section to docs/HANDOFF.md preserving existing content. Keep progress.json, all stages/weights, capability registers and both lockfiles unchanged. The explicit source-review sequence is node scripts/roadmap.mjs --review --change 2026-11-15-satelligence-npm-metadata-helper, then --render and --check; unchanged catalog rendering must not introduce unrelated changes. Host verification owns final deterministic acceptance and any local commit. No push, merge, production change or self-awarded acceptance. If a prerequisite, milestone receipt or exact source state is missing, stop and give a truthful blocked final handoff.",
+    "allowed_paths": [
+      "scripts/orchestration/npm-entry.mjs",
+      "tests/npm-runtime.test.mjs",
+      "docs/ai/changes/2026-11-15-satelligence-npm-metadata-helper.json",
+      "docs/HANDOFF.md",
+      "docs/roadmap/review.json"
+    ],
+    "validators": [
+      "orchestration",
+      "typecheck",
+      "roadmap_check",
+      "build"
+    ],
+    "strategies": [
+      {
+        "name": "pure_metadata_helper_only",
+        "approach": "Use the external milestone guard and reviewed starting receipt. Make a small test-only addition importing the orchestration helper alongside the existing npm resolver tests, preserve all original assertions, and obtain actual RED evidence before implementation. Add one pure exported helper with no filesystem, process, environment, network or package-manager effects. Accept the two known stable npm version examples, reject ambiguous input, and leave resolver behavior unchanged. Obtain externally recorded GREEN, complete truthful metadata with no stage increases, and give a normal final handoff. Stop if the external guard indicates a repeated completed investigation or a missing prerequisite; do not reread large policy documents or start another strategy."
+      }
+    ],
+    "max_iterations": 8,
+    "max_seconds": 900,
+    "max_requests": 16,
+    "max_tokens": 262144,
+    "relay_run_id": "satelligence-npm-metadata-helper-draft"
+  },
+  "review_notes": {
+    "prior_pilot_outcome": "The final original pilot reached MaxIterationsReached after eight agent iterations and ten successful read-tool observations. It made zero code changes and produced no normal final handoff. Repeated policy/source research after condensation is a progress-control failure, not an MTerm implementation patch.",
+    "publication": "No MTerm-CLI PR is warranted by that pilot. Keep infrastructure delivery and the failed coding acceptance separate.",
+    "draft_boundary": "This wrapper is intentionally not accepted as a task by the current controller schema. Do not extract or enqueue controller_task until the external release gate is actually verified.",
+    "next_after_this_task": "Only after the helper task is independently accepted, consider a separate tiny task wiring its result into the existing post-create npm ci arguments. No installation-policy behavior changes are included here."
+  }
+}

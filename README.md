@@ -91,3 +91,9 @@ See [homelab migration](docs/homelab-migration.md), [cleanup scope](docs/cleanup
 - https://huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF
 
 Third-party model/runtime/application licenses remain their respective owners' licenses. Model weights and application binaries are not redistributed here.
+
+## Satelligence recovery and bounded controller
+
+The explicitly authorized Satelligence recovery is documented in [the November 15 recovery record](satelligence/RECOVERY-2026-11-15.md), [operations and recovery](satelligence/README.md), and [machine-readable acceptance](satelligence/acceptance-summary.json). Phase 01 installation and the complete repository check passed (1,570 tests passed, 12 skipped). The isolated controller, relay and runtime boundary checks are implemented and tested.
+
+The first autonomous coding pilot remains **blocked**: it repeated completed inspection after condensation and reached its bounded iteration limit without a source change. Its task history and conversation are preserved, and its dedicated worker is stopped. The next MTerm task is a gated draft. No production deployment, automatic merge, unrestricted host execution or Windows startup task was added.
