@@ -1,6 +1,6 @@
 # Satelligence operations
 
-This deployment keeps local Qwen inference, the model worker, the management endpoint and the host controller separate. Read [the recovery evidence](RECOVERY-2026-11-15.md), [the controller contract](controller/README.md) and [the isolation contract](isolation/README.md) before changing its limits.
+This deployment keeps local Qwen inference, the model worker, the management endpoint and the host controller separate. Read [the current progress recovery evidence](PROGRESS-RECOVERY-2026-11-15.md), [historical recovery](RECOVERY-2026-11-15.md), [the controller contract](controller/README.md) and [the isolation contract](isolation/README.md) before changing its limits. **Status: NOT READY for unattended coding.** Both coding tasks are blocked; leave the worker stopped while inspecting their saved status.
 
 ## Current deployment
 
@@ -21,7 +21,7 @@ The isolated port intentionally does not expose a browser UI, WebSocket terminal
 
 ## Startup
 
-Docker Desktop and the already configured local LM Studio model must be available. No cloud API fallback is configured.
+Use startup only for an authorized new task or recovery of an eligible nonterminal task. Reading saved status does not require a running worker. Docker Desktop and the already configured local LM Studio model must be available. No cloud API fallback is configured.
 
 ```powershell
 $SatelligenceRoot = 'C:\Tools\Dev\MTech-LocalAI-Satelligence-20261114'
@@ -31,7 +31,22 @@ $SatelligenceEnv = Join-Path $SatelligenceEvidence 'isolated.env'
 docker compose --env-file $SatelligenceEnv -f $SatelligenceCompose up -d
 ```
 
-Wait for `http://127.0.0.1:18331/health` to return `{"status":"ok"}` before applying a profile or creating a conversation. A container being listed as running is insufficient.
+Wait for `http://127.0.0.1:18331/health` to return `{"status":"ok"}` before applying a profile or creating a conversation. A container being listed as running is insufficient; an observed startup race returned HTTP 502 before the API was ready.
+
+```powershell
+$SatelligenceReady = $false
+$SatelligenceWait = [Diagnostics.Stopwatch]::StartNew()
+while ($SatelligenceWait.Elapsed.TotalSeconds -lt 60) {
+    try {
+        $SatelligenceHealth = Invoke-RestMethod 'http://127.0.0.1:18331/health' -TimeoutSec 2
+        if ($SatelligenceHealth.status -eq 'ok') { $SatelligenceReady = $true; break }
+    } catch { }
+    Start-Sleep -Milliseconds 500
+}
+if (-not $SatelligenceReady) { throw 'Isolated Canvas API did not become ready; inspect its logs before proceeding.' }
+```
+
+Establish the verified profile during initial setup or an explicitly reviewed configuration correction. Do not overwrite settings simply to resume a saved conversation:
 
 ```powershell
 python "$SatelligenceRoot\satelligence\apply_profile.py" isolated --evidence $SatelligenceEvidence
@@ -54,27 +69,29 @@ python $SatelligenceController --state $SatelligenceState status
 
 The controller uses a single-worker OS lock; a second controller must not run concurrently against the same state directory.
 
-For a supervised task, omit `--unattended`. For the already authorized isolated pilot, a fresh trusted sandbox attestation and its host-only signing key are required:
+For a supervised task, omit `--unattended`. Automatic routine approval also requires an explicit supported progress plan, a fresh trusted sandbox attestation and its host-only signing key. `AlwaysConfirm` remains enabled; the host reviews each exact action batch against the next milestone. The following is a placeholder invocation for an already reviewed nonterminal task, not either blocked coding task:
 
 ```powershell
-python $SatelligenceController --state $SatelligenceState run npm12-bootstrap-v1 --unattended --attestation "$SatelligenceEvidence\controller\sandbox-attestation.json" --attestation-key "$SatelligenceEvidence\controller\attestation.key" --relay-state "$SatelligenceEvidence\relay\satelligence-npm12-bootstrap-v1.json"
+python $SatelligenceController --state $SatelligenceState run '<reviewed-nonterminal-task-id>' --unattended --attestation "$SatelligenceEvidence\controller\sandbox-attestation.json" --attestation-key "$SatelligenceEvidence\controller\attestation.key" --relay-state '<existing-relay-record-from-that-task>'
 ```
 
 An expired or mismatched attestation is a stop condition. Run actual probes again and use the trusted external attestation procedure; do not edit timestamps, set passing booleans, or disable the gate.
 
 After a controller process interruption, the same command reattaches to the saved conversation. It does not create a duplicate conversation or reset the task deadline. A paused conversation can resume through the supported Canvas endpoint when the task state allows it. Uncertain verification, failed mutations, exhausted budgets and completed attempts remain explicit blocked states for reconciliation.
 
-The live pilot tested controller termination and reattachment with the same UUID, three already-counted attempts and the same deadline. The legacy Canvas restart test required one supervised checkpoint message after blocking a duplicate tool proposal. Neither test proves automatic Windows reboot recovery or exactly-once execution of every model tool.
+The live progress qualification killed and restarted the controller after a durable inspection receipt. The resumed process retained the same UUID, attempt 2, original deadline and receipt prefix. Four inspection receipts also survived two actual condensations and later milestones advanced. Recorded configuration/controller corrections were required before the final FINISHED handoff. This is not automatic Windows reboot qualification or a guarantee of exactly-once execution of every arbitrary tool.
 
 ## Task ownership and budgets
 
-Queue a reviewed JSON task with an exact file allowlist, fixed validators and at most three materially different strategies:
+Queue only a separately released JSON task with an exact file allowlist, supported progress plan, reviewed base/file hashes, fixed validators and at most three materially different strategies:
 
 ```powershell
-python $SatelligenceController --state $SatelligenceState queue "$SatelligenceRoot\satelligence\controller\first-task.example.json"
+python $SatelligenceController --state $SatelligenceState queue '<new-reviewed-task-specification.json>'
 ```
 
 Do not queue the same ID twice. A new relay run ID is for a genuinely new approved task, not a way to extend an expired or failed task. Preserve the old JSON budget and SQLite history.
+
+`first-task.example.json` and `next-task.draft.json` now describe already attempted scopes. They are historical records and must not be re-enqueued. The smaller helper's repeat breaker remains binding even though it used only two of the maximum three permitted attempts.
 
 The first task's original limits are eight agent iterations per attempt, sixteen relay requests, 4,096 maximum output tokens per request, 262,144 observed total tokens, and a 900-second task deadline. Infrastructure fixes consumed counted attempts and did not reset those limits.
 
@@ -98,10 +115,10 @@ No Windows startup task is installed. Startup after a reboot currently requires 
 
 ```powershell
 Push-Location "$SatelligenceRoot\satelligence\controller"
-python -m unittest test_controller.py
+python -m unittest test_controller.py test_progress_actions.py test_progress.py test_qualify_progress.py
 Pop-Location
 Push-Location "$SatelligenceRoot\satelligence\isolation"
-python -m unittest test_relay.py test_boundaries.py
+python -m unittest test_relay.py test_boundaries.py test_attestation.py
 Pop-Location
 ```
 
@@ -109,7 +126,7 @@ These deterministic tests exercise safety and compatibility behavior. They compl
 
 ## Current acceptance and trusted attestation
 
-The qualification task `npm12-bootstrap-v1` is blocked after its third and final counted attempt. It executed ten real read-only tools but made no source changes and reached the eight-iteration limit. Do not rerun it, extend its deadline or issue a replacement relay run ID to evade those limits. The dedicated model worker has been stopped; its state and the blocked ledger remain preserved.
+`npm12-bootstrap-v1` is blocked after its third and final counted attempt; its exact stored task and relay hashes remain unchanged. `progress-condensation-v1` is COMPLETE/FINISHED after the documented supervised repairs, with four real inspections and two condensations. `npm-metadata-helper-v1` is `blocked_progress_repeated` after two attempts: failed GREEN on inconsistent new tests, followed by a repeated completed-inspection proposal. Both coding tasks retain their original deadlines, counters, conversations and private evidence. Do not rerun them, extend their deadlines or issue replacement relay IDs to evade those limits. The exact dedicated model worker is stopped.
 
 Before an authorized future task, run the trusted host attestor while the controller is idle and all three isolated services are running:
 
@@ -119,7 +136,9 @@ python "$SatelligenceRoot\satelligence\isolation\attest_boundaries.py" --state-r
 
 This performs real negative-access probes, validates both gateways and exact network membership, checks the reviewed source manifest, and writes a fresh short-lived proof. It neither starts a task nor disables confirmation settings. Modified gateway code/configuration requires restarting only the affected owned gateway before reattestation. Review source changes before updating `reviewed-code.json`; a hash mismatch is not fixed by blindly regenerating the manifest.
 
-The current coding release gate remains closed. The next infrastructure task is to preserve completed inspection milestones through actual model condensation and stop semantically repeated inspection before exhausting the task. The follow-up MTerm helper task is prepared as a gated draft, not queued.
+The coding release gate remains closed. The retained helper scope is still the next small MTerm change: a pure `npmMajorFromMetadata({name: 'npm', version})` helper and focused tests, with no installer wiring or dependency changes. Before another separately authorized coding release, establish that the new tests consistently implement that flat contract and qualify the revised retry checkpoint without repeated inspection. The delivered prompt/history corrections have deterministic coverage; no further live coding acceptance was attempted after the repeat stop.
+
+For controller rollback, keep the worker stopped, preserve the SQLite database, conversation volume, relay records and failed-patch archives, and revert only reviewed code through the infrastructure development branch. Never point the older controller at a progress-gated task: it lacks the admission/receipt contract. Do not downgrade by clearing progress fields or restoring an older database. An ambiguous approval or commit needs evidence reconciliation rather than replay.
 
 ## Restore the legacy profile if rollback is required
 

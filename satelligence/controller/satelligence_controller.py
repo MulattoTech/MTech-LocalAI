@@ -27,6 +27,9 @@ import urllib.parse
 import urllib.request
 import uuid
 
+from progress import ProgressError, ProgressGuard, progress_prompt, validate_progress
+from progress_actions import unmatched_actions
+
 WORKER = "satelligence-worker"
 WORKSPACE = "/projects/MTerm-CLI"
 ENDPOINT = "http://127.0.0.1:18331"
@@ -55,9 +58,24 @@ VALIDATORS = {
     "typecheck": ["npm", "run", "typecheck"],
     "orchestration": ["node", "--test", "--test-concurrency=1", "tests/orchestration.test.mjs", "tests/npm-runtime.test.mjs"],
     "roadmap_check": ["node", "scripts/roadmap.mjs", "--check"],
+    "npm_metadata_contract": ["node", "--input-type=module", "-e", r'''
+import assert from 'node:assert/strict';
+import { npmMajorFromMetadata as parse } from './scripts/orchestration/npm-entry.mjs';
+for (const [version, major] of [['11.19.0',11],['12.2.2',12],['0.0.0',0],['9007199254740991.0.0',9007199254740991]]) {
+  assert.equal(parse({name:'npm',version}), major);
+}
+const invalid=[undefined,null,[],true,12,'npm',{}, {name:'other',version:'12.2.2'},
+ {version:'12.2.2'}, {name:'npm',version:12}, Object.create({name:'npm',version:'12.2.2'}),
+ ...['12','12.2','12.2.2.1','01.2.3','12.02.3','12.2.03',' 12.2.2','12.2.2 ',
+ '12.2.2\n','12.2.2-junk','12.2.2+build','12.2.2junk','12.-1.0','1e2.0.0',
+ '9007199254740992.0.0','12.9007199254740992.0','12.0.9007199254740992']
+ .map(version=>({name:'npm',version}))];
+for (const value of invalid) assert.throws(()=>parse(value), e=>e instanceof Error && e.message.length<=200 && !e.message.includes('9007199254740992'));
+console.log(JSON.stringify({oracle:'npm_metadata_contract',valid:4,invalid:invalid.length,passed:true}));
+'''],
 }
 VALIDATOR_TIMEOUTS = {"diff_check": 30, "build": 360, "typecheck": 180,
-                      "orchestration": 90, "roadmap_check": 60}
+                      "orchestration": 90, "roadmap_check": 60, "npm_metadata_contract": 30}
 VERIFIER_LABEL = "com.mtechlabs.satelligence.verifier-owner"
 VERIFIER_SLEEP = "import sys,time; time.sleep(int(sys.argv[1]))"
 GIT_CONFIGURATION_AUDIT = r'''
@@ -127,7 +145,7 @@ def validate_task(raw):
     if not isinstance(raw, dict):
         raise ValueError("Task must be a JSON object")
     required = {"id", "objective", "allowed_paths", "validators", "strategies"}
-    optional = {"max_seconds", "max_requests", "max_tokens", "max_iterations", "relay_run_id"}
+    optional = {"max_seconds", "max_requests", "max_tokens", "max_iterations", "relay_run_id", "progress"}
     if set(raw) - required - optional or not required <= set(raw):
         raise ValueError("Unknown or missing task fields")
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,39}", str(raw["id"])):
@@ -135,7 +153,8 @@ def validate_task(raw):
     if not isinstance(raw["objective"], str) or not 10 <= len(raw["objective"]) <= 6000:
         raise ValueError("Objective must be 10..6000 characters")
     paths = raw["allowed_paths"]
-    if not isinstance(paths, list) or not 1 <= len(paths) <= 12 or len(set(paths)) != len(paths):
+    min_paths = 0 if isinstance(raw.get("progress"), dict) and raw["progress"].get("kind") == "inspection_probe" else 1
+    if not isinstance(paths, list) or not min_paths <= len(paths) <= 12 or len(set(paths)) != len(paths):
         raise ValueError("Declare 1..12 exact, unique file paths")
     for path in paths:
         if not isinstance(path, str) or not path or "\\" in path or any(c in path for c in "\0\n\r*?["):
@@ -172,6 +191,8 @@ def validate_task(raw):
         task[key] = value
     if "relay_run_id" in task and not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", task["relay_run_id"]):
         raise ValueError("Invalid relay run id")
+    if "progress" in task:
+        validate_progress(task["progress"], task)
     return task
 
 
@@ -235,6 +256,25 @@ class Store:
                                               "sha256": sha(detail)}
                 self.db.execute("INSERT OR IGNORE INTO events VALUES (?,?,?)", (conversation, key, canonical(safe)))
         return [json.loads(r[0]) for r in self.db.execute("SELECT value FROM events WHERE conversation=? ORDER BY rowid", (conversation,))]
+
+    def progress_events(self, task, batch, guard):
+        # Events can be re-fetched after a crash. Receipt advancement and its
+        # durable action/observation linkage commit together, and are idempotent.
+        events = self.events(task["conversation_id"], batch)
+        before = json.loads(canonical(task.get("progress_state")))
+        try:
+            with self.db:
+                guard.reconcile(events)
+                task["updated_at"] = utc_now()
+                self.db.execute("UPDATE tasks SET value=? WHERE id=?", (canonical(task), task["spec"]["id"]))
+                self.db.execute("INSERT INTO journal(task,at,kind,value) VALUES (?,?,?,?)",
+                    (task["spec"]["id"], utc_now(), "progress_observed", canonical({
+                        "conversation": task["conversation_id"], "receipt_count": len(task["progress_state"]["receipts"]),
+                        "phase": task["progress_state"]["phase"], "next": task["progress_state"]["next"]})))
+        except Exception:
+            task["progress_state"] = before
+            raise
+        return events
 
 
 @contextlib.contextmanager
@@ -538,7 +578,18 @@ class Canvas:
         except urllib.error.HTTPError as exc:
             if missing_ok and exc.code == 404:
                 return None
-            raise Stop("api", f"Canvas {method} returned HTTP {exc.code}") from exc
+            detail = ""
+            try:
+                document = json.loads(exc.read(16384))
+                errors = document.get("detail")
+                if isinstance(errors, list):
+                    # Pydantic errors can contain full input objects, including
+                    # credentials. Preserve only bounded location/type/message.
+                    detail = "; ".join(safe_error_text({"location": e.get("loc"), "type": e.get("type"), "message": e.get("msg") }.__str__(), 350)
+                                       for e in errors[:3] if isinstance(e, dict))
+            except (ValueError, OSError, TypeError, AttributeError):
+                pass
+            raise Stop("api", f"Canvas {method} returned HTTP {exc.code}" + (": " + detail if detail else "")) from exc
         except (urllib.error.URLError, OSError, TimeoutError, ValueError) as exc:
             raise Stop("api_uncertain" if method == "POST" else "api", f"Canvas {method} failed; no side-effecting retry was made") from exc
 
@@ -556,6 +607,14 @@ class Canvas:
 
     def pause(self, cid):
         return self.request("POST", f"/api/conversations/{uuid.UUID(cid)}/pause", {})
+
+    def message(self, cid, text):
+        return self.request("POST", f"/api/conversations/{uuid.UUID(cid)}/events",
+            {"role": "user", "content": [{"type": "text", "text": text}], "run": False})
+
+    def confirm(self, cid, accept, reason):
+        return self.request("POST", f"/api/conversations/{uuid.UUID(cid)}/events/respond_to_confirmation",
+            {"accept": accept, "reason": reason})
 
     def events(self, cid):
         items, page, pages = [], None, set()
@@ -832,6 +891,8 @@ class Controller:
         self.git_for(task, ["switch", "-c", branch])
         task["status"] = "ready"
         self.checkpoint(task, "owned_branch_created", {"branch": branch, "head": head})
+        if task["spec"].get("progress"):
+            ProgressGuard(self, task).initialize()
 
     def budget(self, task, info=None):
         if self.workspace_source:
@@ -874,6 +935,8 @@ class Controller:
             raise Stop("budget", "Relay budget counter went backwards")
 
     def create_attempt(self, task):
+        if self.unattended and not task["spec"].get("progress"):
+            raise Stop("progress_plan", "Unattended execution requires an explicit reviewed progress plan")
         self.check_head(task)
         self.changed(task)
         index = len(task["attempts"])
@@ -906,6 +969,17 @@ class Controller:
         settings["tools"] = [{"name": "terminal"}, {"name": "file_editor"}]
         settings["tool_concurrency_limit"] = 1
         settings["enable_classify_and_switch_llm_tool"] = False
+        progress = task["spec"].get("progress")
+        if progress and progress["kind"] == "inspection_probe":
+            # Supported per-conversation threshold; no global profile mutation
+            # or unsafe manual /condense call while actions await confirmation.
+            require_condenser = settings.get("condenser")
+            if not isinstance(require_condenser, dict):
+                raise Stop("configuration", "Qualification requires the installed summarizing condenser")
+            # Canvas CondenserSettings imposes ge=20 even though the lower-level
+            # SDK condenser itself accepts eight. Trigger the controlled test
+            # through its supported token threshold instead of invalid JSON.
+            settings["condenser"].update(max_size=20, keep_first=2, max_tokens=7000)
         strategy = task["spec"]["strategies"][index]
         prompt = ("Satelligence bounded task. Work only in /projects/MTerm-CLI on the existing owned branch. "
             "Read repository instructions before edits. Do not switch branch, commit, push, install dependencies, "
@@ -916,11 +990,14 @@ class Controller:
             f"Objective: {task['spec']['objective']}\n"
             f"Host-reviewed approach ({strategy['name']}): {strategy['approach']}\n"
             f"Previous failure: {task.get('last_error', 'none')}\n")
+        if progress:
+            prompt = prompt.replace("Read repository instructions before edits. ", "Use the host-reviewed repository instructions below. ")
+            prompt += progress_prompt(progress, task.get("progress_state"))
         cid = str(uuid.uuid4())
         payload = {"conversation_id": cid, "workspace": {"kind": "LocalWorkspace", "working_dir": WORKSPACE},
             "agent_settings": settings, "max_iterations": task["spec"]["max_iterations"],
             "stuck_detection": True, "autotitle": False,
-            "confirmation_policy": {"kind": "NeverConfirm" if self.unattended else "AlwaysConfirm"},
+            "confirmation_policy": {"kind": "AlwaysConfirm"},
             "initial_message": {"role": "user", "content": [{"type": "text", "text": prompt}], "run": True},
             "tags": {"project": "satelligence", "task": task["spec"]["id"]}}
         task.update(conversation_id=cid, status="creating")
@@ -928,7 +1005,8 @@ class Controller:
         self.store.save(task)  # UUID is durable before the network mutation.
         try:
             response = self.api.create(payload)
-        except Stop:
+        except Stop as creation_error:
+            self.store.record(task["spec"]["id"], "conversation_create_error", {"code": creation_error.code, "detail": creation_error.detail, "conversation_id": cid})
             # Only read back the id; never repeat an ambiguous POST.
             response = self.api.get(cid)
             if response is None:
@@ -1017,8 +1095,25 @@ class Controller:
             raise Stop("acceptance", "FINISHED lacked actual tool observations or a normal final handoff")
         if usage(info) is None:
             raise Stop("acceptance", "Finished conversation lacks auditable usage metrics")
+        if task["spec"].get("progress"):
+            guard = ProgressGuard(self, task)
+            guard.verify_complete(events)
+            if task["spec"]["progress"]["kind"] == "inspection_probe":
+                self.check_head(task)
+                if self.changed(task):
+                    raise Stop("scope", "Read-only qualification changed the workspace")
+                self.stop_owned_worker(task, "completed_progress_qualification")
+                if not task.get("worker_stopped") or task.get("stop_unconfirmed"):
+                    raise Stop("stop_uncertain", "Qualification worker stop was not observed")
+                task.update(status="complete", qualification_only=True, commit=None)
+                self.checkpoint(task, "progress_qualification_finished", {"conversation_id": task["conversation_id"], "observations": evidence["observations"], "receipts": len(guard.state["receipts"]), "condensations": len(guard.state["condensations"])})
+                return
         try:
             self.prepare_verifier(task)
+            if task["spec"].get("progress"):
+                # Bind RED/GREEN to the quiesced bytes as well as to the earlier
+                # API observations. Background children cannot race this gate.
+                ProgressGuard(self, task).verify_complete(events)
             self.check_head(task)
             files = self.changed(task)
             if not files:
@@ -1065,7 +1160,7 @@ class Controller:
 
     def fail(self, task, error):
         self.pause_known(task)
-        if error.code in {"command_uncertain", "resource", "budget"}:
+        if error.code in {"command_uncertain", "resource", "budget"} or error.code.startswith("progress_") or task["spec"].get("progress"):
             # A FINISHED/paused conversation can still have independent docker
             # exec validators or child processes. Stop the owned container too.
             self.stop_owned_worker(task, error.code)
@@ -1100,12 +1195,16 @@ class Controller:
             return task
         if task["status"] == "complete":
             return task  # Completed milestones never re-enter the worker.
+        if task["status"].startswith("blocked_") and task["status"] not in {"blocked_approval", "blocked_api", "blocked_creation_uncertain", "blocked_paused"}:
+            return task  # Preserve exhausted/uncertain tasks even if the worker is stopped.
         try:
             worker = self.boundary()
             if task.get("worker_id") and task["worker_id"] != worker.get("Id"):
                 raise Stop("isolation", "Worker identity changed; reconcile and re-attest before resuming")
             task["worker_id"] = worker["Id"]
             self.store.save(task)
+            if self.unattended and not task["spec"].get("progress"):
+                raise Stop("progress_plan", "Unattended execution requires an explicit reviewed progress plan")
             if task["status"] == "committing":
                 self.reconcile_commit(task)
                 return task
@@ -1114,6 +1213,11 @@ class Controller:
                 task["status"] = "ready"
             if task["status"] == "queued":
                 self.begin(task)
+            progress = ProgressGuard(self, task) if task["spec"].get("progress") else None
+            if progress:
+                progress.initialize()
+                task.setdefault("controller_sessions", []).append({"id": str(uuid.uuid4()), "pid": os.getpid(), "started_at": utc_now(), "conversation_id": task.get("conversation_id"), "receipts_at_start": len(progress.state["receipts"]), "deadline": task["deadline"], "attempts": len(task["attempts"])})
+                self.store.save(task)
             # Persistent, exhausted or uncertain states require explicit human
             # reconciliation; rerunning the executable is not a budget reset.
             if task["status"].startswith("blocked_") and task["status"] not in {"blocked_approval", "blocked_api", "blocked_creation_uncertain", "blocked_paused"}:
@@ -1127,7 +1231,7 @@ class Controller:
             info = self.api.get(task["conversation_id"])
             if info is None:
                 raise Stop("creation_uncertain", "Saved conversation UUID does not exist; no duplicate was created")
-            if info.get("execution_status") in {"paused", "idle"}:
+            if not progress and info.get("execution_status") in {"paused", "idle"}:
                 self.api.run(task["conversation_id"])
             while True:
                 try:
@@ -1135,7 +1239,8 @@ class Controller:
                     info = self.api.get(task["conversation_id"])
                     if info is None:
                         raise Stop("protocol", "Active conversation disappeared")
-                    events = self.store.events(task["conversation_id"], self.api.events(task["conversation_id"]))
+                    batch = self.api.events(task["conversation_id"])
+                    events = self.store.progress_events(task, batch, progress) if progress else self.store.events(task["conversation_id"], batch)
                     self.budget(task, info)
                     analyze_events(events)
                     status = info.get("execution_status")
@@ -1144,6 +1249,26 @@ class Controller:
                     if status == "finished":
                         self.finish(task, events, info)
                         return task
+                    if progress and self.unattended:
+                        pending = unmatched_actions(events)
+                        if pending or progress.state["active_decision"]:
+                            if status in {"waiting_for_confirmation", "paused", "idle", "running"}:
+                                if status != "running" or progress.state["active_decision"]:
+                                    progress.handle_pending(pending, events, status)
+                                self.sleeper(0.5)
+                                continue
+                        elif status in {"idle", "paused"}:
+                            # Generic /run also approves unmatched actions. Read
+                            # the full history first; never use it to bypass the gate.
+                            fresh = self.api.events(task["conversation_id"])
+                            if unmatched_actions(fresh):
+                                raise ProgressError("progress_approval_uncertain", "Pending action appeared before resume")
+                            if progress.generation_count() >= task["spec"]["max_iterations"]:
+                                raise ProgressError("progress_budget", "Durable model-generation cap prevents another run")
+                            self.budget(task)
+                            self.api.run(task["conversation_id"])
+                            self.sleeper(0.5)
+                            continue
                     if status == "waiting_for_confirmation":
                         task["status"] = "blocked_approval"
                         task["last_error"] = {"code": "approval", "detail": "Review the exact pending action in Canvas; supervisor does not approve it"}
@@ -1156,14 +1281,18 @@ class Controller:
                     if status == "paused":
                         raise Stop("paused", "Conversation was paused externally; preserve state for review")
                     self.sleeper(min(2, max(0.1, task["deadline"] - self.clock())))
-                except Stop as exc:
+                except (Stop, ProgressError) as exc:
+                    if isinstance(exc, ProgressError):
+                        exc = Stop(exc.code, exc.detail)
                     if not self.fail(task, exc):
                         return task
                     task["status"] = "retry_ready"
                     self.store.save(task)
                     self.budget(task)
                     self.create_attempt(task)
-        except Stop as exc:
+        except (Stop, ProgressError) as exc:
+            if isinstance(exc, ProgressError):
+                exc = Stop(exc.code, exc.detail)
             self.fail(task, exc)
             return task
         except (OSError, ValueError, KeyError, TypeError) as exc:

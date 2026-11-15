@@ -1,37 +1,39 @@
 {
   "schema_version": 1,
-  "status": "DRAFT_BLOCKED_DO_NOT_ENQUEUE",
-  "purpose": "A smaller future MTerm-CLI coding task. This draft does not authorize another attempt of the exhausted first pilot.",
+  "status": "EXECUTED_BLOCKED_DO_NOT_REENQUEUE",
+  "purpose": "Historical pre-release draft of the genuinely smaller helper task, now executed and blocked. Preserve both coding tasks and their evidence. This wrapper is not an executable queue specification.",
   "release_policy": {
     "enforcement": "External controller/operator gate; prerequisite prose is not an execution boundary.",
     "all_prerequisites_required": true,
     "requirements": [
       {
         "id": "external_milestone_guard",
-        "status": "NOT_VERIFIED",
+        "status": "PASS_IMPLEMENTED",
         "acceptance": "A tested host-owned guard persists completed milestones, source revision, next allowed action, tool/test evidence and retry accounting outside the LLM conversation. It refuses repeated completed policy/source investigation, detects no-progress rereading, and stops safely without treating an unsupported claim as completion. Model-authored text cannot mark a milestone verified."
       },
       {
         "id": "one_condensation_progress_acceptance",
-        "status": "NOT_VERIFIED",
+        "status": "PASS_AFTER_RECORDED_REPAIRS",
         "acceptance": "Before this coding task is enqueued, a separate bounded acceptance conversation crosses one actual OpenHands condensation. Recorded before/after events prove the external checkpoint survives, the next authorized milestone advances, and completed investigation is not replayed. Require genuine tool observations and a normal final handoff. Record the exact SDK/configuration, conversation UUID, event IDs and results; a synthetic unit test or prompt claim alone is insufficient."
       },
       {
         "id": "reviewed_starting_checkpoint",
-        "status": "NOT_VERIFIED",
+        "status": "PASS_AT_RELEASE",
         "acceptance": "Revalidate the isolated clone's current HEAD, clean state, protected main refs, dependencies, worker/verifier image and runtime boundaries. Provide a root-reviewed receipt of already completed policy reads plus bounded excerpts of the two task files. The earlier pilot made no code changes; do not infer a new source baseline or erase its evidence."
       },
       {
         "id": "red_green_milestone_handoff",
-        "status": "NOT_VERIFIED",
+        "status": "PASS_DETERMINISTIC_GUARD_LIVE_GREEN_FAILED",
         "acceptance": "The external guard can separately verify the test-only RED checkpoint, authorize the minimal helper edit, then verify GREEN on the exact candidate. Persist each result outside conversation memory. The current finish-only validator loop does not by itself establish this intermediate gate."
       },
       {
         "id": "explicit_future_task_release",
-        "status": "NOT_RELEASED",
+        "status": "RELEASED_THEN_BLOCKED",
         "acceptance": "After all prerequisite evidence is reviewed, record a separate explicit release of this new task and its finite budget. Preserve the original pilot's blocked state, three attempts, failed conversations, original deadline and counters. Never relabel this draft as a fourth retry or silently reset the earlier task."
       }
-    ]
+    ],
+    "historical_release": true,
+    "requeue_permitted": false
   },
   "controller_task": {
     "id": "npm-metadata-helper-v1",
@@ -63,8 +65,27 @@
   },
   "review_notes": {
     "prior_pilot_outcome": "The final original pilot reached MaxIterationsReached after eight agent iterations and ten successful read-tool observations. It made zero code changes and produced no normal final handoff. Repeated policy/source research after condensation is a progress-control failure, not an MTerm implementation patch.",
-    "publication": "No MTerm-CLI PR is warranted by that pilot. Keep infrastructure delivery and the failed coding acceptance separate.",
-    "draft_boundary": "This wrapper is intentionally not accepted as a task by the current controller schema. Do not extract or enqueue controller_task until the external release gate is actually verified.",
-    "next_after_this_task": "Only after the helper task is independently accepted, consider a separate tiny task wiring its result into the existing post-create npm ci arguments. No installation-policy behavior changes are included here."
+    "publication": "Neither coding acceptance passed. No MTerm commit or PR is warranted; only validated infrastructure is delivered.",
+    "draft_boundary": "controller_task below is retained as the original pre-release draft, including its placeholder relay ID. Do not extract or enqueue it. Exact released/amended specifications, source receipts and all history are in the private SQLite/evidence checkpoint.",
+    "next_after_this_task": "Only after the helper task is independently accepted, consider a separate tiny task wiring its result into the existing post-create npm ci arguments. No installation-policy behavior changes are included here.",
+    "contract_clarification": "The required input is a flat own-property metadata object {name:'npm',version:'12.2.2'}. The failed first tests used a nested shape and contradictory duplicate-key cases. RED alone did not establish fixture consistency.",
+    "next_required_gate": "Independently validate a consistent flat-contract fixture and qualify the revised retry checkpoint before any separately authorized future coding release. Do not reset the repeated-action stop or create a third helper attempt.",
+    "current_readiness": "NOT_READY"
+  },
+  "execution_record": {
+    "task_id": "npm-metadata-helper-v1",
+    "relay_run_id": "satelligence-npm-metadata-helper-v1",
+    "status": "blocked_progress_repeated",
+    "attempts": 2,
+    "deadline_epoch": 1794713157.215336,
+    "conversations": [
+      "46006bd0-a272-423b-b117-8ef32437cb1e",
+      "9608892d-d158-4e19-a571-44d76b44aed9"
+    ],
+    "progress_prerequisite": "progress-condensation-v1",
+    "report": "satelligence/PROGRESS-RECOVERY-2026-11-15.md",
+    "normal_finished": false,
+    "local_commit": null,
+    "pull_request": null
   }
 }

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-15T01:52:22.978852+00:00",
+  "as_of": "2026-11-15T03:31:24Z",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -117,8 +117,22 @@
       "full_check_log_sha256": "edfa4c0cc4f6e5edf534e770e3c08b4dbe8d505741b05d2c8dca461c57f363d4"
     },
     "controller": {
-      "passed": 55,
-      "failed": 0
+      "passed": 122,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "platforms": [
+        "Windows 11 / Python 3.12",
+        "Linux / Python 3.12"
+      ],
+      "groups": {
+        "existing_controller": 55,
+        "action_parser": 26,
+        "progress": 34,
+        "qualification_harness": 7
+      },
+      "windows_log_sha256": "650de1ad0d7b234fc06e177a8c50b00792dd302cf590c93ced1694951ecf348b",
+      "python_compilation": "PASS"
     },
     "relay": {
       "passed": 22,
@@ -131,13 +145,26 @@
     "host_attestor": {
       "passed": 7,
       "failed": 0
+    },
+    "controller_baseline": {
+      "passed": 55,
+      "failed": 0
+    },
+    "controller_initial_windows_run": {
+      "total": 120,
+      "failed": 0,
+      "errors": 5,
+      "status": "FAIL_CORRECTED",
+      "cause": "Qualification harness and test SQLite handles were not explicitly closed; Windows temporary-directory cleanup failed.",
+      "log_sha256": "082e392712121a5ce3bb39af8dceb6f4190f36eeaa74ef4c28b02aae1a458519"
     }
   },
   "limits": {
     "windows_reboot_tested": false,
     "automatic_host_startup_installed": false,
     "hard_disk_quota": false,
-    "live_quiesced_commit_path_exercised": false
+    "live_quiesced_commit_path_exercised": false,
+    "hostile_concurrent_path_substitution_resistance": "NOT_ESTABLISHED"
   },
   "ready_for_unattended_coding": false,
   "host_attestor_live": "PASS",
@@ -146,6 +173,142 @@
     "implementation_commit": "8fe3a36c0c83a8872f1f3e28c0224586a90d57a0",
     "branch": "satelligence/recovery-20261114",
     "draft_pr": "https://github.com/MulattoTech/MTech-LocalAI/pull/1",
-    "main_unchanged": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463"
+    "main_unchanged": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
+    "progress_recovery_parent_revision": "6e5205dbd0d80ea5aac0abfa8914482fbd3b1d3b",
+    "progress_recovery_report": "satelligence/PROGRESS-RECOVERY-2026-11-15.md"
+  },
+  "progress_recovery": {
+    "status": "PASS_AFTER_RECORDED_REPAIRS",
+    "task": "progress-condensation-v1",
+    "attempts": 2,
+    "conversation": "e4461064-a04d-4fd7-ab70-f9c07851f741",
+    "controller_status": "complete",
+    "execution_status": "finished",
+    "branch": "satelligence/progress-condensation-v1",
+    "actual_tool_observations": 4,
+    "inspection_receipts": 4,
+    "actual_condensations": 2,
+    "condensation_event_ids": [
+      "0d4cd419-5e09-4707-9bb7-12e628e92553",
+      "89c9993e-4290-4302-980c-eebc1d75f5a5"
+    ],
+    "completed_read_rejections": 1,
+    "final_stage_rejected_actions": 2,
+    "primary_generations": 7,
+    "llm_usage": {
+      "requests": 9,
+      "tokens": 60364
+    },
+    "relay_reserved": 9,
+    "interruption": {
+      "killed_controller_pid": 55180,
+      "resumed_controller_pid": 59880,
+      "same_uuid": true,
+      "same_attempt": true,
+      "same_deadline": true,
+      "retained_receipt_prefix": true,
+      "advanced_after_actual_condensation": true
+    },
+    "development_corrections": [
+      "Canvas wrapper rejected condenser max_size 8 with HTTP 422; verified GET404 and no inference, then used supported max_size20/max_tokens7000 in counted attempt2.",
+      "After four inspections, extra research proposals caused a safe block. A bounded final-stage refusal and journaled same-conversation reconciliation produced FINISHED without resetting budget."
+    ],
+    "unattended_first_run_pass": false,
+    "source_changes": 0,
+    "worker_stopped": true,
+    "summary_sha256": "4ea52036f9a53103ba352d17dcddff472b0c9ee88843cd10a28d72e789fa7112"
+  },
+  "helper_coding": {
+    "status": "BLOCKED",
+    "task": "npm-metadata-helper-v1",
+    "controller_status": "blocked_progress_repeated",
+    "branch": "satelligence/npm-metadata-helper-v1",
+    "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
+    "attempts": 2,
+    "deadline_epoch": 1794713157.215336,
+    "attempts_detail": [
+      {
+        "conversation": "46006bd0-a272-423b-b117-8ef32437cb1e",
+        "strategy": "pure_metadata_helper_only",
+        "actual_tool_observations": 5,
+        "actual_condensations": 1,
+        "primary_generations": 6,
+        "status": "blocked_progress_tool_failure",
+        "red": {
+          "exit_code": 1,
+          "tests": 4,
+          "passed": 2,
+          "failed": 2,
+          "skipped": 0,
+          "cancelled": 0,
+          "action": "15449ced-0816-4178-93e8-b2ac6033e183",
+          "observation": "189bffce-eaba-456b-bd0e-ab00422c17ad"
+        },
+        "green": {
+          "status": "FAIL",
+          "exit_code": 1,
+          "tests": 4,
+          "passed": 3,
+          "failed": 1,
+          "skipped": 0,
+          "cancelled": 0,
+          "action": "1eded810-be35-4f5a-9403-492f3d709c10",
+          "observation": "38447b7d-4b07-487d-95d8-fb5ef0bddc41"
+        },
+        "cause": "New tests used nested rather than flat metadata and included an invalid duplicate-key object equivalent to a valid case."
+      },
+      {
+        "conversation": "9608892d-d158-4e19-a571-44d76b44aed9",
+        "strategy": "reviewed_flat_metadata_contract",
+        "actual_tool_observations": 0,
+        "proposed_completed_inspections": 2,
+        "primary_generations": 1,
+        "status": "blocked_progress_repeated",
+        "cause": "Persistent completed-read rejection limit reached; proposals stopped before execution."
+      }
+    ],
+    "same_deadline_and_relay_budget": true,
+    "third_attempt_started": false,
+    "completed_canvas_usage": {
+      "requests": 8,
+      "tokens": 77741
+    },
+    "relay_reserved": 9,
+    "relay_max_requests": 16,
+    "preserved_baseline_inspection_receipts": 2,
+    "failed_patch_and_superseded_progress_archived": true,
+    "operator_reconciliation": "Only the two owned generated files restored to verified baseline after archiving failed bytes and state; attempts, deadline, global generations, repeat counter and relay budget retained.",
+    "normal_final_handoff": false,
+    "green_passed": false,
+    "independent_final_validators": "NOT_TESTED_NOT_REACHED",
+    "frozen_candidate": "NOT_REACHED",
+    "local_commit": null,
+    "pull_request": null,
+    "final_source_content_changes": 0,
+    "worker_stopped": true,
+    "task_value_sha256": "421edef276d3d89b15f302cf8a326d50b13aa787260e7ca1b7d2311b62078b2f",
+    "relay_state_sha256": "3c6278ab911ee0b21c7abd08db2e0cb126c24f1b92cb3fcf60ebd5a873b39467"
+  },
+  "original_task_preservation": {
+    "status": "PASS",
+    "task_value_sha256": "ffc12123cd299cdee3ff2e077ea872f679946025b43c242cf12f07e8917b5a17",
+    "relay_sha256": "c855ffe4e78fe2a66c4396d714c0b5d8926c09bfdb5ee0633cbb2627c9ab8afe",
+    "attempts": 3,
+    "relay_reserved": 8,
+    "deadline_and_counters_unchanged": true
+  },
+  "approval_policy": {
+    "conversation_confirmation": "AlwaysConfirm",
+    "automatic_admission": "Only reviewed progress-plan operations after fresh sandbox, scope, byte and budget checks",
+    "unattended_without_progress_plan": "BLOCKED",
+    "model_can_execute_host_commands": false
+  },
+  "latest_boundary_evidence": "20261115T032024Z-3cf7d183",
+  "latest_deterministic_fixes": {
+    "retry_prompt_skips_completed_inspections": "PASS_UNIT",
+    "earlier_conversation_condensation_links_retained": "PASS_UNIT",
+    "bounded_file_growth_read": "PASS_UNIT",
+    "sqlite_handles_explicitly_closed": "PASS_WINDOWS",
+    "revised_prompt_live_coding_acceptance": "NOT_TESTED"
   }
 }
