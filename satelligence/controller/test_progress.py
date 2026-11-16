@@ -13,11 +13,26 @@ from unittest import mock
 import uuid
 
 import progress as pg
+import contract_gate as cg
 import satelligence_controller as sc
 from progress_actions import classify_action, unmatched_actions
 
 
 HEAD = "a" * 40
+
+
+def focused_tap(phase):
+    """SDK-shaped deterministic fixture, never evidence of a live test run."""
+    lines = ["TAP version 13"]
+    for i, name in enumerate(list(pg.BASELINE_TEST_NAMES) + list(cg.TEST_NAMES), 1):
+        missing = phase == "red" and i > 2
+        lines.append(("not ok" if missing else "ok") + f" {i} - {name}")
+        if missing:
+            lines.extend(["  ---", "  error: '" + cg.MISSING_MARKER + "'", "  code: 'ERR_ASSERTION'",
+                          "  actual: 'undefined'", "  expected: 'function'", "  ..."])
+    lines.extend(["1..4", "# tests 4", "# pass " + ("2" if phase == "red" else "4"),
+                  "# fail " + ("2" if phase == "red" else "0"), "# skipped 0", "# cancelled 0", "# todo 0"])
+    return "\n".join(lines) + "\n"
 
 
 def action(ident, command, tool="terminal", response=None):
@@ -66,7 +81,8 @@ class Harness:
     def __init__(self, temp, helper=False):
         self.root = Path(temp) / "workspace"
         self.root.mkdir()
-        originals = {pg.SOURCE: "export const existingResolver = true;\n", pg.TEST: "// Existing controls remain intact.\n",
+        baseline = Path(__file__).parent / "fixtures" / "npm-baseline"
+        originals = {pg.SOURCE: (baseline / pg.SOURCE).read_text(), pg.TEST: (baseline / pg.TEST).read_text(),
                      pg.HANDOFF: "# Existing handoff\n", pg.REVIEW: "{}\n", "AGENTS.md": "# Policy\n", "README.md": "# Read me\n"}
         for name, text in originals.items():
             p = self.root / name
@@ -81,6 +97,7 @@ class Harness:
                 "require_condensation": not helper, "require_duplicate_rejection": not helper}
         if helper:
             plan["prerequisite_task"] = "unit-qualification-fixture"
+            plan["test_contract"] = pg.contract_identity()
         self.spec = {"id": "progress-test", "objective": "Qualify durable progress without repeating completed work.",
                      "allowed_paths": pg.EDITABLE if helper else [], "validators": ["npm_metadata_contract"] if helper else ["orchestration"],
                      "strategies": [{"name": "ordered", "approach": "Use the reviewed progress plan and complete the next milestone only."}],
@@ -130,15 +147,19 @@ class Harness:
         self.propose(a)
         self.observe(a)
 
-    def edit_tests(self):
+    def edit_tests(self, proposal=None):
+        proposal = cg.render_proposal(cg.example_fixtures()) if proposal is None else proposal
         a = action("tests", {"command": "insert", "path": "/projects/MTerm-CLI/" + pg.TEST,
-                              "insert_line": 1, "new_str": "// npmMajorFromMetadata coverage"}, "file_editor")
+                              "insert_line": len(self.guard.state["original_text"][pg.TEST].splitlines()), "new_str": proposal}, "file_editor")
         self.propose(a)
         p = self.root / pg.TEST
-        p.write_text(p.read_text() + "// npmMajorFromMetadata coverage\n")
+        with p.open("a", encoding="utf-8", newline="") as stream:
+            stream.write(proposal)
         self.observe(a)
 
     def red(self):
+        if self.guard.phase()[0] == "contract_review":
+            self.store.review_test_proposal(self.task, self.guard)
         a = action("red", pg.FOCUSED)
         self.propose(a)
         return a
@@ -299,24 +320,25 @@ class ProgressTests(unittest.TestCase):
     def test_wrong_red_failure_does_not_advance(self):
         h = self.helper(); h.inspect_helper(); h.edit_tests()
         a = h.red()
-        with self.assertRaisesRegex(pg.ProgressError, "RED must fail for the missing helper"):
+        with self.assertRaisesRegex(pg.ProgressError, "Focused TAP test identities"):
             h.observe(a, "ReferenceError: typo\n# tests 4\n# pass 2\n# fail 2\n# skipped 0\n# cancelled 0\n", 1)
         self.assertEqual(h.guard.phase()[0], "red")
 
-    def test_real_red_green_receipts_bind_unchanged_tests(self):
+    def test_sdk_shaped_red_green_receipts_bind_unchanged_tests(self):
         h = self.helper(); h.inspect_helper(); h.edit_tests()
         a = h.red()
-        h.observe(a, "TypeError: npmMajorFromMetadata is not a function\n# tests 4\n# pass 2\n# fail 2\n# skipped 0\n# cancelled 0\n", 1)
+        h.observe(a, focused_tap("red"), 1)
         self.assertEqual(h.guard.phase()[0], "implementation")
         code = action("implementation", {"command": "insert", "path": "/projects/MTerm-CLI/" + pg.SOURCE,
                                          "insert_line": 1, "new_str": "export function npmMajorFromMetadata() {}"}, "file_editor")
         h.propose(code)
         p = h.root / pg.SOURCE
-        p.write_text(p.read_text() + "export function npmMajorFromMetadata() {}\n")
+        with p.open("a", encoding="utf-8", newline="") as stream:
+            stream.write("export function npmMajorFromMetadata() {}\n")
         h.observe(code)
         green = action("green", pg.FOCUSED)
         h.propose(green)
-        h.observe(green, "# tests 4\n# pass 4\n# fail 0\n# skipped 0\n# cancelled 0\n")
+        h.observe(green, focused_tap("green"))
         self.assertEqual(h.guard.phase()[0], "metadata")
         red_receipt = next(r for r in h.guard.state["receipts"] if r["milestone"] == "red")
         green_receipt = next(r for r in h.guard.state["receipts"] if r["milestone"] == "green")
@@ -334,7 +356,7 @@ class ProgressTests(unittest.TestCase):
     def test_receipt_digest_covers_red_command_counts_and_output(self):
         h = self.helper(); h.inspect_helper(); h.edit_tests()
         a = h.red()
-        h.observe(a, "TypeError: npmMajorFromMetadata is not a function\n# tests 4\n# pass 2\n# fail 2\n# skipped 0\n# cancelled 0\n", 1)
+        h.observe(a, focused_tap("red"), 1)
         receipt = next(r for r in h.guard.state["receipts"] if r["milestone"] == "red")
         self.assertEqual(receipt["receipt_digest"], pg.digest({k: v for k, v in receipt.items() if k != "receipt_digest"}))
 

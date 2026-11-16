@@ -1,5 +1,7 @@
 # Satelligence progress recovery — 2026-11-15 UTC
 
+**Later continuation:** [the November 16 UTC contract-gate recovery](CONTRACT-GATE-RECOVERY-2026-11-16.md) preserves this historical record and both blocked tasks, adds independent test-proposal quarantine/review, and records the unavailable live inference prerequisite. Its active release instructions supersede the older recommendation below to revisit the helper. Neither failed objective may be reissued under another ID.
+
 ## Result and release status
 
 **The live progress probe reached COMPLETE with a normal OpenHands FINISHED handoff. Satelligence remains NOT READY for unattended coding until the separate coding acceptance passes.**

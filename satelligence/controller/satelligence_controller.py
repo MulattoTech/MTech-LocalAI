@@ -276,6 +276,28 @@ class Store:
             raise
         return events
 
+    def review_test_proposal(self, task, guard):
+        """Commit host review separately from receipt of quarantined test bytes.
+
+        Rejections are durable before the controller stops. A crash cannot turn
+        a received proposal into an accepted suite, and no worker approval is an
+        input to this operation.
+        """
+        before = json.loads(canonical(task["progress_state"]))
+        try:
+            with self.db:
+                review = guard.review_proposal()
+                task["updated_at"] = utc_now()
+                self.db.execute("UPDATE tasks SET value=? WHERE id=?", (canonical(task), task["spec"]["id"]))
+                self.db.execute("INSERT INTO journal(task,at,kind,value) VALUES (?,?,?,?)",
+                    (task["spec"]["id"], utc_now(), "independent_test_contract_review", canonical(review)))
+        except Exception:
+            task["progress_state"] = before
+            raise
+        if review["status"] != "accepted":
+            raise ProgressError("progress_contract_rejected", "Independent host rejected quarantined tests: " + review["reason"])
+        return review
+
 
 @contextlib.contextmanager
 def single_worker(directory):
@@ -1242,6 +1264,10 @@ class Controller:
                     batch = self.api.events(task["conversation_id"])
                     events = self.store.progress_events(task, batch, progress) if progress else self.store.events(task["conversation_id"], batch)
                     self.budget(task, info)
+                    if progress and progress.phase()[0] == "contract_review":
+                        self.check_head(task)
+                        self.changed(task)
+                        self.store.review_test_proposal(task, progress)
                     analyze_events(events)
                     status = info.get("execution_status")
                     task["observed_execution_status"] = status

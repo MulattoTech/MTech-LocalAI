@@ -1,0 +1,2 @@
+# These reviewed baseline snapshots must preserve their recorded byte hashes.
+*.mjs text eol=lf

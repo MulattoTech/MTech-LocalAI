@@ -1,6 +1,8 @@
 # Satelligence operations
 
-This deployment keeps local Qwen inference, the model worker, the management endpoint and the host controller separate. Read [the current progress recovery evidence](PROGRESS-RECOVERY-2026-11-15.md), [historical recovery](RECOVERY-2026-11-15.md), [the controller contract](controller/README.md) and [the isolation contract](isolation/README.md) before changing its limits. **Status: NOT READY for unattended coding.** Both coding tasks are blocked; leave the worker stopped while inspecting their saved status.
+This deployment keeps local Qwen inference, the model worker, the management endpoint and the host controller separate. Read [the current contract-gate recovery evidence](CONTRACT-GATE-RECOVERY-2026-11-16.md), [the previous progress recovery](PROGRESS-RECOVERY-2026-11-15.md), [historical recovery](RECOVERY-2026-11-15.md), [the controller contract](controller/README.md) and [the isolation contract](isolation/README.md) before changing its limits. **Status: NOT READY for unattended coding.** Both coding tasks are blocked; leave the worker stopped while inspecting their saved status.
+
+The 2026-11-16 UTC repair adds independent host review of quarantined generated tests before RED. It does not release a new coding task. LM Studio's Windows-host endpoint `127.0.0.1:1234` refused connections during the inspection, so no new task, live qualification or model worker was started. Current deterministic results and the remaining live gates are recorded in the linked contract-gate recovery report; the earlier 122-test result belongs to the 2026-11-15 UTC checkpoint.
 
 ## Current deployment
 
@@ -91,7 +93,7 @@ python $SatelligenceController --state $SatelligenceState queue '<new-reviewed-t
 
 Do not queue the same ID twice. A new relay run ID is for a genuinely new approved task, not a way to extend an expired or failed task. Preserve the old JSON budget and SQLite history.
 
-`first-task.example.json` and `next-task.draft.json` now describe already attempted scopes. They are historical records and must not be re-enqueued. The smaller helper's repeat breaker remains binding even though it used only two of the maximum three permitted attempts.
+`first-task.example.json` and `next-task.draft.json` now describe already attempted scopes. They are historical records and must not be re-enqueued. The smaller helper's repeat breaker remains binding even though it used only two of the maximum three permitted attempts. The current scope also prohibits renaming or lightly rephrasing either blocked objective as a new task. Only a genuinely distinct objective may be considered after the required live gates pass, under a separately reviewed supported contract and its own finite limits.
 
 The first task's original limits are eight agent iterations per attempt, sixteen relay requests, 4,096 maximum output tokens per request, 262,144 observed total tokens, and a 900-second task deadline. Infrastructure fixes consumed counted attempts and did not reset those limits.
 
@@ -115,14 +117,22 @@ No Windows startup task is installed. Startup after a reboot currently requires 
 
 ```powershell
 Push-Location "$SatelligenceRoot\satelligence\controller"
-python -m unittest test_controller.py test_progress_actions.py test_progress.py test_qualify_progress.py
+python -m unittest test_controller.py test_progress_actions.py test_progress.py test_qualify_progress.py test_contract_gate.py test_contract_progress.py
 Pop-Location
 Push-Location "$SatelligenceRoot\satelligence\isolation"
 python -m unittest test_relay.py test_boundaries.py test_attestation.py
 Pop-Location
 ```
 
-These deterministic tests exercise safety and compatibility behavior. They complement actual Qwen tool/FINISHED acceptance and repository tests; they are not substitutes for either.
+These deterministic tests exercise safety and compatibility behavior. The contract modules include real Node reference and incorrect-implementation controls; these use deterministic fixtures without Qwen or OpenHands inference. They complement actual Qwen tool/FINISHED acceptance and repository tests; they are not substitutes for either. Refer to [the current recovery evidence](CONTRACT-GATE-RECOVERY-2026-11-16.md) for executed commands, platform, counts and any skipped Node-dependent checks.
+
+## Generated-test review before RED
+
+The controller records an appended test proposal as `quarantined`, preserving the original test file as an exact byte prefix. A separate host-only `contract_review` phase evaluates canonical JSON fixtures inside a fixed reviewed JavaScript scaffold. No worker tool is admitted during review. The checker compares every claimed outcome and required positive, negative and boundary case with the reviewed flat-metadata contract; arbitrary code, nested-versus-flat schema confusion, contradictory outcomes and valid-as-invalid fixtures are rejected before RED.
+
+The accepted review is committed atomically to host SQLite with a journal entry. It binds the full task-specification digest, source baseline, original and proposed test hashes, fixture data, contract identity and checker source hash. The worker cannot approve the proposal or edit this authoritative state. RED and GREEN then require the exact two original test names and two scaffold test names: RED is four tests with two passes/two expected missing-helper failures; GREEN is the same four tests passing after a relevant implementation change. Skips, cancellations and todos are not accepted. The implementation must remain at baseline for RED and the accepted tests must remain unchanged for GREEN.
+
+This checker deliberately supports a finite data contract, not arbitrary JavaScript semantics. It does not replace actual tool observations, the independent final oracle, relevant regressions, frozen-candidate verification or final review. The retained helper contract and its regression fixture are infrastructure evidence; neither authorizes another helper attempt. See [the controller contract](controller/README.md#independent-generated-test-contract-gate) for exact test names, receipt fields and limits.
 
 ## Current acceptance and trusted attestation
 
@@ -136,7 +146,9 @@ python "$SatelligenceRoot\satelligence\isolation\attest_boundaries.py" --state-r
 
 This performs real negative-access probes, validates both gateways and exact network membership, checks the reviewed source manifest, and writes a fresh short-lived proof. It neither starts a task nor disables confirmation settings. Modified gateway code/configuration requires restarting only the affected owned gateway before reattestation. Review source changes before updating `reviewed-code.json`; a hash mismatch is not fixed by blindly regenerating the manifest.
 
-The coding release gate remains closed. The retained helper scope is still the next small MTerm change: a pure `npmMajorFromMetadata({name: 'npm', version})` helper and focused tests, with no installer wiring or dependency changes. Before another separately authorized coding release, establish that the new tests consistently implement that flat contract and qualify the revised retry checkpoint without repeated inspection. The delivered prompt/history corrections have deterministic coverage; no further live coding acceptance was attempted after the repeat stop.
+The coding release gate remains closed. Neither `npm12-bootstrap-v1` nor `npm-metadata-helper-v1`, including renamed or lightly rephrased versions, is an eligible next task. First verify the local model and sandbox, then demonstrate the required genuine condensation, interruption/resume, duplicate-inspection protection and normal FINISHED behavior within the authorized finite qualification limits. Only after those live gates pass may one genuinely distinct MTerm coding task be released with a separately reviewed functional contract, source baseline, file/command allowlist, ordered milestones and finite budget. The controller currently supports only the inspection probe and retained helper plan; a different coding task requires a narrowly tested supported-contract extension before queueing. No free-form bypass is authorized.
+
+The contract-gate repair started no task or worker and produced no new live coding acceptance. A complete, genuinely distinct MTerm iteration with independent acceptance and a verified local development commit is still required before changing `ready_for_unattended_coding` to true.
 
 For controller rollback, keep the worker stopped, preserve the SQLite database, conversation volume, relay records and failed-patch archives, and revert only reviewed code through the infrastructure development branch. Never point the older controller at a progress-gated task: it lacks the admission/receipt contract. Do not downgrade by clearing progress fields or restoring an older database. An ambiguous approval or commit needs evidence reconciliation rather than replay.
 

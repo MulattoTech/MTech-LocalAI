@@ -9,12 +9,14 @@ The supervisor addresses the model worker `satelligence-worker`, its Canvas endp
 The automated suite includes a local fake HTTP server, separate-process queue persistence, saved-conversation resumption, ambiguous POST readback, local commit reconciliation, and failure paths. Run it with:
 
 ```powershell
-python -m unittest -v test_controller.py test_progress_actions.py test_progress.py test_qualify_progress.py
+python -m unittest -v test_controller.py test_progress_actions.py test_progress.py test_qualify_progress.py test_contract_gate.py test_contract_progress.py
 ```
 
 These tests establish controller behavior against controlled fixtures. They do not establish live Qwen reliability, actual Windows reboot recovery, host auto-start, or a verified sandbox. Those require deployment evidence. No Windows startup task is installed by this component.
 
-The final Windows and Linux runs passed 122 tests: 55 original controller, 26 action-parser, 34 progress and 7 qualification-harness cases. The harness includes an actual child-process kill and restart against SQLite. The separate live qualification crossed two real condensations and reached FINISHED after recorded development corrections; the smaller coding task remains blocked. See [the exact acceptance and failures](../PROGRESS-RECOVERY-2026-11-15.md). Deterministic success does not establish coding readiness.
+The previous checkpoint dated 2026-11-15 UTC recorded 122 passing tests on Windows and Linux: 55 original controller, 26 action-parser, 34 progress and 7 qualification-harness cases. The harness includes an actual child-process kill and restart against SQLite. That checkpoint's separate live qualification crossed two real condensations and reached FINISHED after recorded development corrections; the smaller coding task remained blocked. See [the historical acceptance and failures](../PROGRESS-RECOVERY-2026-11-15.md).
+
+The 2026-11-16 UTC repair adds independent contract-checker and progress-integration regressions, including executable Node reference and negative controls. See [the contract-gate recovery record](../CONTRACT-GATE-RECOVERY-2026-11-16.md) for the current commands, counts and limitations. These Node controls execute deterministic fixtures; they are not Qwen/OpenHands qualification. The Windows LM Studio endpoint refused connections during this repair, so no new task or model worker was started. Deterministic success does not establish coding readiness.
 
 ## Host deployment
 
@@ -28,7 +30,7 @@ Canvas settings responses redact LLM API keys. When constructing a new conversat
 
 ## Queue, status and supervised execution
 
-The historical `first-task.example.json` and `next-task.draft.json` are records of tasks that have already been attempted. Do not enqueue or rerun their IDs. The exhausted `npm12-bootstrap-v1` and subsequent `npm-metadata-helper-v1` are blocked, and their complete histories and relay records must remain intact. A genuinely new task needs a separately reviewed scope, explicit progress plan, fresh source receipt and its own authorized finite budget. A replacement ID is not permission to continue a blocked task.
+The historical `first-task.example.json` and `next-task.draft.json` are records of tasks that have already been attempted. Do not enqueue or rerun their IDs. The exhausted `npm12-bootstrap-v1` and subsequent `npm-metadata-helper-v1` are blocked, and their complete histories and relay records must remain intact. The current recovery scope also prohibits releasing the same helper objective under a replacement ID or lightly rephrased specification. After the required live recovery gates pass, any new coding task must be genuinely different in behavior and scope, with a separately reviewed supported contract, explicit progress plan, fresh source receipt and its own finite budget. If that task needs a new plan kind, implement and test the narrow extension before queueing it. The contract-gate repair does not release a task or authorize rewriting either failed task.
 
 From this directory:
 
@@ -111,7 +113,30 @@ The controller does not generate its own passing attestation. Signature validati
 
 Version 1 supports two reviewed plan kinds: a read-only `inspection_probe` and the narrowly scoped `npm_metadata_helper`. The task contains a root-reviewed base revision, file hashes and bounded policy summary. Its authoritative SQLite `progress_state` records inspected ranges, original content, expected hashes, ordered receipts, action/observation IDs, approval decisions, conversation generations and condensation links. Model prose cannot mark a milestone complete.
 
-The helper sequence is fixed: inspect source/tests once, append tests, observe RED, append the helper, observe GREEN on the same tests, create exact metadata and prepend the handoff, execute the exact roadmap sequence, then finish. Each stage verifies real observations and file bytes before admitting the next one. RED requires the original controls to pass and the new tests to fail because the helper is missing; GREEN requires zero failures without changing those RED test bytes. A later independent oracle checks the intended flat `{name: 'npm', version: '12.2.2'}` contract before any commit. The live failed attempt showed that the RED gate alone does not prove test-contract consistency: mutually contradictory new assertions can still reach RED. Contract consistency needs separate evidence before another coding release.
+The retained helper plan's sequence is fixed: inspect source/tests once, append and quarantine proposed tests, record independent host `contract_review`, observe RED, append the helper, observe GREEN on the same tests, create exact metadata and prepend the handoff, execute the exact roadmap sequence, then finish. Each stage verifies real observations and file bytes before admitting the next one. The historical failure showed why the separate review is necessary: a missing export made contradictory tests fail in RED without exposing their invalid expectations. The later frozen-candidate `npm_metadata_contract` oracle remains an additional implementation check before a commit; it does not replace the earlier test-contract gate.
+
+### Independent generated-test contract gate
+
+`contract_gate.py` is a host-owned checker outside the worker workspace. It accepts canonical JSON fixture data embedded in an exact reviewed JavaScript scaffold. The worker may propose fixture inputs and expected outcomes, but it cannot replace the scaffold, edit the host contract, supply a checker command, or approve its own proposal. Arbitrary JavaScript remains quarantined. The checker evaluates data in Python without executing the proposed JavaScript.
+
+The reviewed `npm-metadata-flat-stable-v1` contract accepts a non-array object with its own `name: 'npm'` and string `version` fields. The complete stable ASCII `major.minor.patch` components must have no leading zeros except literal zero, whitespace, suffixes or unsafe integers. Unrelated own package-metadata fields are permitted. Required fixtures include the known npm 11/12 examples, zero, the safe-integer boundary in each component, and structural, malformed-version, inheritance and error-disclosure negatives. Every declared return or rejection is compared with the host's reference semantics. Equivalent fixtures cannot carry contradictory outcomes or inflate coverage. Duplicate JSON keys, unsupported values, missing coverage and changes to the scaffold are rejected. Proposals are bounded to 24 KiB and 64 cases, with bounded nesting and strings.
+
+The `test_edit` receipt records only that the permitted append occurred. It preserves the original tests as an exact byte prefix and stores the proposal as `quarantined`; it grants no test-execution permission. The next phase is `contract_review`, during which no worker tool is admitted. `Store.review_test_proposal()` commits the host decision and `independent_test_contract_review` journal entry in a separate SQLite transaction. Acceptance creates a contract-review receipt; rejection remains durable before the task stops. A failed transaction restores the in-memory checkpoint, so an interrupted review cannot turn a quarantined proposal into an accepted one.
+
+The release plan identifies the host contract and checker digest. Initialization binds the complete task specification, including scope and budgets, to a digest. The review links that specification and source baseline SHA to the exact implementation, original test, complete proposed test, appended proposal, fixture, contract and checker hashes, plus the original edit receipt. Later admission and completion checks revalidate this binding. A changed specification, checker, baseline or accepted test artifact invalidates the approval. These are host-state integrity checks; they do not let model-authored evidence authorize a stage or migrate an old failed task into the new contract.
+
+The focused TAP command must report these four test names in this order:
+
+| Test | Role |
+|---|---|
+| `npm resolver recognizes Windows adjacent and Unix lib installation layouts` | Preserved original control |
+| `npm resolver gives actionable absence and respects an explicit existing npm_execpath` | Preserved original control |
+| `npmMajorFromMetadata contract valid fixtures` | Reviewed positive fixtures |
+| `npmMajorFromMetadata contract invalid fixtures` | Reviewed negative fixtures |
+
+RED requires exit 1, exactly four tests, both original controls passing and both new tests failing: two passes, two failures, and zero skipped, cancelled or todo tests. Each new failure must be the scaffold's `SATELLIGENCE_EXPECTED_MISSING_NPM_METADATA_HELPER` existence assertion, reporting expected `function` and actual `undefined`; an import, syntax, environment or unrelated assertion failure cannot satisfy it. Implementation bytes must still equal the baseline. GREEN requires exit 0, the same four names, four passes and zero failures/skips/cancellations/todos, unchanged accepted test bytes, and an actual implementation change. Both receipts retain the command, exit code, counts, output digest and linked real action/observation IDs.
+
+The deterministic regressions independently execute the accepted scaffold against a correct Node reference, a missing implementation, the exact historical failed suite, and incorrect implementations covering nested metadata, constant results, permissive acceptance, inheritance, leading zeros and error leakage. These controls check the checker and scaffold; they are not automatically executed for every proposal and do not constitute a live Qwen run. The gate validates this finite supported data contract, not arbitrary JavaScript semantics or all possible implementations. Independent diff review, relevant regressions, frozen-candidate verification and a normal live handoff remain required.
 
 `progress_actions.py` parses only a finite command grammar. Equivalent bounded `cat`, `head`, single-file `sed`, and `file_editor view` operations are compared using path, source hash and observed line coverage. Unsupported shell syntax, arbitrary commands, substitution, pipes, redirects, interactive input, reset/undo and out-of-stage edits stop the task. This is not a general semantic analyzer; unsupported forms are refused rather than guessed equivalent.
 

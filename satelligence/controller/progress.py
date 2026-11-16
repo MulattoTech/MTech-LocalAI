@@ -14,6 +14,7 @@ import re
 import time
 import uuid
 
+import contract_gate
 from progress_actions import classify_action, unmatched_actions, ProgressViolation
 
 SOURCE = "scripts/orchestration/npm-entry.mjs"
@@ -26,6 +27,16 @@ EDITABLE = [SOURCE, TEST, CHANGE, HANDOFF, REVIEW]
 IDS = {"CLI-149", "CLI-175", "CLI-291", "CLI-292", "CLI-297", "CLI-300"}
 FOCUSED = "node --test --test-concurrency=1 --test-reporter=tap tests/npm-runtime.test.mjs"
 MAX_FILE = 2 * 1024 * 1024
+BASELINE_TEST_NAMES = (
+    "npm resolver recognizes Windows adjacent and Unix lib installation layouts",
+    "npm resolver gives actionable absence and respects an explicit existing npm_execpath",
+)
+
+
+def contract_identity():
+    """Host-owned checker identity; no worker-supplied approval is accepted."""
+    return {"id": contract_gate.CONTRACT["id"], "sha256": contract_gate.CONTRACT_DIGEST,
+            "checker_sha256": hashlib.sha256(Path(contract_gate.__file__).read_bytes()).hexdigest()}
 
 
 class ProgressError(ValueError):
@@ -52,7 +63,7 @@ def relative_path(path):
 
 def validate_progress(plan, task):
     fields = {"version", "kind", "receipt", "inspections", "require_condensation", "require_duplicate_rejection"}
-    require(isinstance(plan, dict) and fields <= set(plan) and not set(plan) - fields - {"prerequisite_task"}, "progress_plan", "Unknown or missing progress-plan fields")
+    require(isinstance(plan, dict) and fields <= set(plan) and not set(plan) - fields - {"prerequisite_task", "test_contract"}, "progress_plan", "Unknown or missing progress-plan fields")
     require(plan["version"] == 1 and plan["kind"] in {"inspection_probe", "npm_metadata_helper"}, "progress_plan", "Unreviewed progress plan")
     require(type(plan["require_condensation"]) is bool and type(plan["require_duplicate_rejection"]) is bool, "progress_plan", "Progress gates must be booleans")
     paths = plan["inspections"]
@@ -67,6 +78,7 @@ def validate_progress(plan, task):
     if plan["kind"] == "inspection_probe":
         require(task["allowed_paths"] == [] and plan["require_condensation"] and plan["require_duplicate_rejection"], "progress_plan", "Probe is read-only and must qualify real condensation and duplicate rejection")
     else:
+        require(plan.get("test_contract") == contract_identity(), "progress_contract", "Helper release requires the exact independently reviewed host test contract/checker identity")
         require(paths == [SOURCE, TEST] and set(task["allowed_paths"]) == set(EDITABLE), "progress_plan", "Helper task has a fixed source and metadata scope")
         require({SOURCE, TEST, HANDOFF, REVIEW, "AGENTS.md"} <= set(receipt["files"]), "progress_plan", "Incomplete helper starting receipt")
         require("npm_metadata_contract" in task["validators"], "progress_plan", "Independent helper validator is required")
@@ -74,7 +86,7 @@ def validate_progress(plan, task):
     return plan
 
 
-def read_file(root, name):
+def read_file(root, name, prefix_bytes=None):
     require(relative_path(name), "progress_path", "Invalid evidence path")
     root = Path(root).resolve()
     current = root
@@ -91,7 +103,10 @@ def read_file(root, name):
         data = stream.read(MAX_FILE + 1)
     require(len(data) <= MAX_FILE, "progress_path", "Evidence grew beyond the bound")
     text = data.decode("utf-8").replace("\r\n", "\n")
-    return {"sha256": hashlib.sha256(data).hexdigest(), "lines": len(text.splitlines()), "bytes": len(data), "text": text}
+    result = {"sha256": hashlib.sha256(data).hexdigest(), "lines": len(text.splitlines()), "bytes": len(data), "text": text}
+    if prefix_bytes is not None:
+        result["prefix_sha256"] = hashlib.sha256(data[:prefix_bytes]).hexdigest()
+    return result
 
 
 def public_snapshot(value):
@@ -105,7 +120,7 @@ def event_text(event):
 def tap_counts(text):
     clean = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text).replace("\r", "")
     values = {}
-    for key in ("tests", "pass", "fail", "skipped", "cancelled"):
+    for key in ("tests", "pass", "fail", "skipped", "cancelled", "todo"):
         found = re.findall(r"(?m)^\s*# " + key + r" (\d+)\s*$", clean)
         if found:
             values[key] = int(found[-1])
@@ -132,9 +147,11 @@ def progress_prompt(plan, state=None):
                      + SOURCE + ":\n" + state["original_text"][SOURCE] + "\n" + TEST + ":\n" + state["original_text"][TEST] + "\n")
         else:
             text += "Perform both source inspections in one terminal call: cat " + SOURCE + " " + TEST + ".\n"
-        text += ("Then append tests to " + TEST + " preserving its entire current content. Add a separate namespace import of ../scripts/orchestration/npm-entry.mjs; "
-                 "the existing mod import tests a different module and must remain unchanged. Use at least two new tests and a namespace missing-function assertion so existing controls still run RED.\n"
-                 "Run exactly: " + FOCUSED + ". The host records actual RED before any implementation edit.\n"
+        text += ("Then append the following host-reviewed data-driven test scaffold to " + TEST + ", preserving every existing byte. "
+                 "Only its JSON fixture data may be changed; arbitrary JavaScript is refused. The host independently checks every positive, negative and boundary fixture. "
+                 "The appended file remains quarantined until a separate host contract_review receipt is recorded. You cannot approve it.\n"
+                 + contract_gate.render_proposal(contract_gate.example_fixtures()) + "\n"
+                 "After host contract approval, run exactly: " + FOCUSED + ". The host records actual RED before any implementation edit.\n"
                  "Then append the pure exported helper to " + SOURCE + ", preserving its resolver and original content. Run the same focused command for GREEN.\n"
                  "After GREEN, create " + CHANGE + " and prepend " + HANDOFF + " (insert_line=0), with two file_editor calls in one response. "
                  "The change record requires change_id, provider/model (observed local Qwen3.8-27B Q4_K_M alias mtech-local), UTC, base_sha, files, decisions, actual RED/GREEN tests, limitations, next_unverified_action, "
@@ -164,11 +181,19 @@ class ProgressGuard:
 
     def snapshot(self):
         names = set(self.plan["receipt"]["files"]) | set(self.task["spec"]["allowed_paths"])
-        return {p: read_file(self.root, p) for p in sorted(names)}
+        baseline = self.task.get("progress_state", {}).get("baseline", {})
+        return {p: read_file(self.root, p, baseline.get(p, {}).get("bytes") if p in (SOURCE, TEST) else None) for p in sorted(names)}
+
+    def check_contract_identity(self):
+        if self.plan["kind"] == "npm_metadata_helper":
+            require(self.plan.get("test_contract") == contract_identity(), "progress_contract", "Reviewed host contract or checker changed")
+            require(self.state.get("spec_digest") == digest(self.task["spec"]), "progress_contract", "Released task specification changed or lacks independent contract binding")
+            require(not Path(contract_gate.__file__).resolve().is_relative_to(Path(self.root).resolve()), "progress_contract", "Contract checker must be outside the worker workspace")
 
     def initialize(self):
         if "progress_state" in self.task:
             require(self.state["plan_digest"] == digest(self.plan), "progress_drift", "Progress plan changed")
+            self.check_contract_identity()
             return
         require(self.task["head"] == self.plan["receipt"]["base_head"], "progress_drift", "Reviewed starting revision changed")
         if self.plan["kind"] == "npm_metadata_helper":
@@ -181,13 +206,14 @@ class ProgressGuard:
                     "progress_release", "Prerequisite evidence does not match this source baseline")
         snap = self.snapshot()
         require(all(snap[p]["sha256"] == h for p, h in self.plan["receipt"]["files"].items()), "progress_drift", "Reviewed starting file bytes changed")
-        self.task["progress_state"] = {"version": 1, "plan_digest": digest(self.plan),
+        self.task["progress_state"] = {"version": 1, "plan_digest": digest(self.plan), "spec_digest": digest(self.task["spec"]),
             "baseline": {p: public_snapshot(v) for p, v in snap.items()},
             "expected": {p: v["sha256"] for p, v in snap.items()},
             "original_text": {p: snap[p]["text"] for p in (SOURCE, TEST, HANDOFF) if p in snap},
             "receipts": [], "inspections": {}, "decisions": [], "active_decision": None,
             "condensations": [], "generation_ids": [], "duplicate_denials": 0, "finish_denials": 0,
             "phase": "inspect", "next": self.plan["inspections"][0]}
+        self.check_contract_identity()
         self.c.checkpoint(self.task, "progress_plan_verified", {"plan_digest": self.state["plan_digest"], "base_head": self.task["head"]})
 
     def phase(self):
@@ -198,7 +224,7 @@ class ProgressGuard:
         if self.plan["kind"] == "inspection_probe":
             return "finish", "normal final handoff"
         done = {x["milestone"] for x in s["receipts"]}
-        for name, hint in (("test_edit", TEST), ("red", FOCUSED), ("implementation", SOURCE), ("green", FOCUSED),
+        for name, hint in (("test_edit", TEST), ("contract_review", "independent host review of quarantined test fixtures"), ("red", FOCUSED), ("implementation", SOURCE), ("green", FOCUSED),
                            ("metadata", CHANGE + " and " + HANDOFF), ("roadmap", "review, render, check")):
             if name not in done:
                 return name, hint
@@ -226,11 +252,93 @@ class ProgressGuard:
                  "base_head": self.task["base_head"], "hashes": hashes,
                  "attempt": len(self.task["attempts"]), "deadline": self.task["deadline"],
                  "verified_at": self.c.clock()}
+        if self.plan["kind"] == "npm_metadata_helper":
+            value["spec_digest"] = self.state["spec_digest"]
         value["receipt_digest"] = digest(value)
         self.state["receipts"].append(value)
 
+    def review_proposal(self):
+        """Evaluate data only, outside the model; Store commits before any RED.
+
+        A rejection is returned, not raised here, so quarantine and the negative
+        review survive the later stop. No command or claimed approval is read
+        from the worker. The fixed scaffold, not arbitrary JavaScript, is checked.
+        """
+        self.check_contract_identity()
+        require(self.phase()[0] == "contract_review" and not self.state["active_decision"],
+                "progress_contract", "Test proposal is not ready for independent review")
+        snap = self.snapshot()
+        self.check_expected(snap)
+        proposal = self.state.get("test_proposal", {})
+        require(proposal.get("status") == "quarantined" and proposal.get("test_sha256") == snap[TEST]["sha256"]
+                and proposal.get("spec_digest") == self.state["spec_digest"],
+                "progress_contract", "Quarantined proposal identity changed or already failed review")
+        require(snap[SOURCE]["sha256"] == self.state["baseline"][SOURCE]["sha256"],
+                "progress_contract", "Implementation changed before test-contract review")
+        review = {"reviewer": "independent host contract checker", "reviewed_at": self.c.clock(),
+                  "contract": contract_identity(), "spec_digest": self.state["spec_digest"],
+                  "base_head": self.task["base_head"], "test_sha256": snap[TEST]["sha256"],
+                  "source_sha256": snap[SOURCE]["sha256"],
+                  "baseline_test_sha256": self.state["baseline"][TEST]["sha256"],
+                  "proposal_sha256": proposal["proposal_sha256"]}
+        try:
+            review["checks"] = contract_gate.parse_and_review(proposal["text"])
+        except contract_gate.ContractError as exc:
+            review.update(status="rejected", reason=str(exc)[:300])
+            proposal.update(status="rejected", review=review)
+            return review
+        review["status"] = "accepted"
+        proposal.update(status="accepted", review=review)
+        self.receipt("contract_review", {"action_ids": []}, [], {TEST: snap[TEST]["sha256"], SOURCE: snap[SOURCE]["sha256"]})
+        receipt = self.state["receipts"][-1]
+        receipt.update(review=review, test_edit_receipt=proposal["edit_receipt_digest"])
+        receipt["receipt_digest"] = digest({k: v for k, v in receipt.items() if k != "receipt_digest"})
+        self.state["phase"], self.state["next"] = self.phase()
+        return review
+
+    def check_contract_approval(self, snap):
+        self.check_contract_identity()
+        proposal = self.state.get("test_proposal", {})
+        reviews = [r for r in self.state["receipts"] if r["milestone"] == "contract_review"]
+        require(proposal.get("status") == "accepted" and len(reviews) == 1,
+                "progress_contract", "Tests remain quarantined without independent host acceptance")
+        receipt, review = reviews[0], proposal.get("review", {})
+        require(receipt.get("review") == review and review.get("status") == "accepted"
+                and receipt.get("receipt_digest") == digest({k: v for k, v in receipt.items() if k != "receipt_digest"})
+                and review.get("contract") == contract_identity()
+                and review.get("spec_digest") == self.state["spec_digest"]
+                and review.get("base_head") == self.task["base_head"]
+                and review.get("test_sha256") == snap[TEST]["sha256"]
+                and review.get("source_sha256") == self.state["baseline"][SOURCE]["sha256"]
+                and review.get("baseline_test_sha256") == self.state["baseline"][TEST]["sha256"]
+                and review.get("proposal_sha256") == hashlib.sha256(proposal.get("text", "").encode()).hexdigest(),
+                "progress_contract", "Independent test-contract approval is stale or inconsistent")
+
+    def check_test_run(self, phase, counts, output):
+        """The supported scaffold has two new tests and two reviewed controls."""
+        expected_names = list(BASELINE_TEST_NAMES) + list(contract_gate.TEST_NAMES)
+        results = re.findall(r"(?m)^(ok|not ok) \d+ - (.+)$", output)
+        require([name for _, name in results] == expected_names,
+                "progress_test_evidence", "Focused TAP test identities differ from the reviewed suite")
+        expected = {"tests": 4, "pass": 2 if phase == "red" else 4,
+                    "fail": 2 if phase == "red" else 0, "skipped": 0, "cancelled": 0, "todo": 0}
+        require(counts == expected, "progress_test_evidence", "Focused TAP counts differ from the reviewed controls")
+        if phase == "red":
+            require([result for result, _ in results] == ["ok", "ok", "not ok", "not ok"],
+                    "progress_test_evidence", "RED must retain both original passing controls")
+            # Each failed new test must stop at the same first existence check.
+            # A single expected error mixed with another cause cannot count RED.
+            blocks = re.split(r"(?m)^not ok \d+ - ", output)[1:]
+            require(len(blocks) == 2 and all(contract_gate.MISSING_MARKER in b
+                    and "ERR_ASSERTION" in b and re.search(r"(?m)^\s+actual: ['\"]undefined['\"]\s*$", b)
+                    and re.search(r"(?m)^\s+expected: ['\"]function['\"]\s*$", b) for b in blocks),
+                    "progress_test_evidence", "RED must fail for the missing helper in every new test")
+        else:
+            require(all(result == "ok" for result, _ in results), "progress_test_evidence", "GREEN contains a failed test")
+
     def reconcile(self, events):
         s = self.state
+        self.check_contract_identity()
         by_conversation = s.setdefault("generations_by_conversation", {})
         current_generations = by_conversation.setdefault(self.task["conversation_id"], [])
         require(s["plan_digest"] == digest(self.plan), "progress_drift", "Progress plan changed")
@@ -325,20 +433,30 @@ class ProgressGuard:
             p = TEST if phase == "test_edit" else SOURCE
             require(snap[p]["sha256"] != decision["before"][p], "progress_no_change", "Edit did not change the authorized file")
             require(snap[p]["text"].startswith(s["original_text"][p]), "progress_scope", "Original resolver/source or test assertions were changed")
+            require(snap[p].get("prefix_sha256") == s["baseline"][p]["sha256"], "progress_scope", "Original source/test bytes were not preserved exactly")
             require("npmMajorFromMetadata" in snap[p]["text"][len(s["original_text"][p]):], "progress_scope", "Expected helper contract is absent from the appended change")
             self.receipt(phase, decision, evidence, hashes)
+            if phase == "test_edit":
+                proposed = snap[p]["text"][len(s["original_text"][p]):]
+                s["test_proposal"] = {"status": "quarantined", "text": proposed,
+                    "proposal_sha256": hashlib.sha256(proposed.encode()).hexdigest(),
+                    "test_sha256": snap[p]["sha256"], "spec_digest": s["spec_digest"],
+                    "base_head": self.task["base_head"], "contract": contract_identity(),
+                    "edit_receipt_digest": s["receipts"][-1]["receipt_digest"]}
         elif phase in {"red", "green"}:
+            self.check_contract_approval(snap)
             require(len(evidence) == 1, "progress_uncertain", "Expected one focused test observation")
             counts, output = tap_counts(event_text(evidence[0]))
-            require(counts.get("tests", 0) >= 4 and counts.get("pass", 0) >= 2 and counts.get("skipped", 0) == 0 and counts.get("cancelled", 0) == 0, "progress_test_evidence", "Missing complete TAP evidence and original passing controls")
             exit_code = evidence[0]["observation"].get("exit_code")
             if phase == "red":
-                require(exit_code == 1 and counts.get("fail", 0) >= 1 and "npmMajorFromMetadata" in output and ("not a function" in output or "undefined" in output), "progress_test_evidence", "RED must fail for the missing helper, not an arbitrary command error")
+                require(exit_code == 1, "progress_test_evidence", "RED must fail for the missing helper, not an arbitrary command error")
                 require(snap[SOURCE]["sha256"] == s["baseline"][SOURCE]["sha256"], "progress_scope", "Implementation changed before RED")
             else:
                 require(exit_code == 0 and counts.get("fail") == 0 and counts["pass"] == counts["tests"], "progress_test_evidence", "GREEN did not pass all focused tests")
                 red = next(r for r in s["receipts"] if r["milestone"] == "red")
                 require(snap[TEST]["sha256"] == red["hashes"][TEST], "progress_scope", "Tests changed after RED")
+                require(snap[SOURCE]["sha256"] != s["baseline"][SOURCE]["sha256"], "progress_no_change", "GREEN requires a relevant implementation change")
+            self.check_test_run(phase, counts, output)
             self.receipt(phase, decision, evidence, hashes)
             s["receipts"][-1].update(command=FOCUSED, exit_code=exit_code, counts=counts, output_sha256=hashlib.sha256(output.encode()).hexdigest())
             last = s["receipts"][-1]
@@ -384,6 +502,10 @@ class ProgressGuard:
 
     def classify_batch(self, pending, snap):
         phase, _ = self.phase()
+        self.check_contract_identity()
+        require(phase != "contract_review", "progress_contract", "Test proposal is quarantined pending independent host review; no worker tool is authorized")
+        if self.plan["kind"] == "npm_metadata_helper" and phase not in {"inspect", "test_edit"}:
+            self.check_contract_approval(snap)
         require(1 <= len(pending) <= 4, "progress_scope", "Pending batch exceeds reviewed bound")
         if phase == "finish":
             # No more tool work is authorized once the external receipts are
@@ -440,6 +562,7 @@ class ProgressGuard:
 
     def handle_pending(self, pending, events, status):
         s = self.state
+        self.check_contract_identity()
         if s["active_decision"]:
             decision = s["active_decision"]
             if decision["dispatch"] == "prepared":
@@ -490,6 +613,8 @@ class ProgressGuard:
         require([a["id"] for a in pending] == decision["action_ids"] and [digest(a.get("action")) for a in pending] == decision["action_hashes"], "progress_approval_uncertain", "Pending batch changed before confirmation")
         snap = self.snapshot()
         require(all(snap[p]["sha256"] == h for p, h in decision["before"].items()), "progress_drift", "Files changed after the pending decision was prepared")
+        if self.plan["kind"] == "npm_metadata_helper" and decision["phase"] not in {"inspect", "test_edit"}:
+            self.check_contract_approval(snap)
         self.c.check_head(self.task)
         self.c.changed(self.task)
         self.c.boundary()
@@ -515,5 +640,6 @@ class ProgressGuard:
                         and x.get("deadline") == self.task["deadline"] and x.get("attempts") == len(self.task["attempts"])
                         for x in sessions[1:]), "progress_incomplete", "Controller interruption recovery with an existing receipt was not observed")
         if self.plan["kind"] == "npm_metadata_helper":
+            self.check_contract_approval(self.snapshot())
             green = next(r for r in self.state["receipts"] if r["milestone"] == "green")
             require(all(self.state["expected"][p] == green["hashes"][p] for p in (SOURCE, TEST)), "progress_drift", "GREEN is stale for the current source/test bytes")
