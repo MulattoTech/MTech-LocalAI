@@ -244,6 +244,49 @@ class ControllerTests(unittest.TestCase):
         self.assertIsNone(settings["agent_settings"]["llm"]["api_key"])
         self.assertEqual(settings["agent_settings"]["condenser"]["llm"]["api_key"], "**********")
 
+    def test_inspection_probe_exposes_only_file_editor_and_retains_always_confirm(self):
+        # The last real Gate 2 attempt was blocked after Qwen proposed a
+        # combined terminal git/pwd/ls diagnostic after condensation.
+        # Read-only inspection probes must not advertise that tool.
+        from test_progress import Harness
+        with tempfile.TemporaryDirectory() as directory:
+            fixture = Harness(directory)
+            try:
+                task = self.add(id="tool-surface-unit", allowed_paths=[],
+                                validators=["diff_check"],
+                                progress=copy.deepcopy(fixture.spec["progress"]))
+                task.update(head=HEAD, branch=self.docker.branch,
+                            deadline=self.clock + 900,
+                            protected_refs=copy.deepcopy(self.docker.refs))
+                supplied = self.api.settings()
+                supplied["agent_settings"]["condenser"] = {
+                    "condenser_kind": "llm_summarizing",
+                    "llm": copy.deepcopy(supplied["agent_settings"]["llm"]),
+                    "max_size": 20,
+                }
+                self.api.settings = lambda: supplied
+                self.controller.create_attempt(task)
+                sent = self.api.created[0]
+                self.assertEqual(sent["agent_settings"]["tools"], [{"name": "file_editor"}])
+                self.assertEqual(sent["agent_settings"]["tool_concurrency_limit"], 1)
+                self.assertEqual(sent["confirmation_policy"], {"kind": "AlwaysConfirm"})
+                message = sent["initial_message"]["content"][0]["text"]
+                self.assertIn("Never invoke terminal", message)
+                self.assertIn("file_editor", message)
+                self.assertIn("AGENTS.md", message)
+                self.assertEqual(sent["agent_settings"]["llm"]["max_output_tokens"], sc.MAX_OUTPUT)
+                self.assertEqual(len(task["attempts"]), 1)
+            finally:
+                fixture.close()
+
+    def test_coding_attempt_keeps_existing_reviewed_terminal_tools(self):
+        task = self.add()
+        self.controller.begin(task)
+        self.controller.create_attempt(task)
+        self.assertEqual(self.api.created[0]["agent_settings"]["tools"],
+                         [{"name": "terminal"}, {"name": "file_editor"}])
+        self.assertEqual(self.api.created[0]["confirmation_policy"], {"kind": "AlwaysConfirm"})
+
     def test_inherited_condenser_llm_is_not_replaced(self):
         task = self.add()
         self.controller.begin(task)

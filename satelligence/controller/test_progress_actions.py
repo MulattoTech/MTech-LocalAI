@@ -92,6 +92,15 @@ class ActionGrammarTests(unittest.TestCase):
             with self.subTest(command=command), self.assertRaises(pa.ProgressViolation):
                 pa.classify_action(terminal(command))
 
+    def test_real_gated_qualifier_shell_inventory_chain_stays_refused(self):
+        # Reproduces the unexecuted ActionEvent that blocked the last Gate 2.
+        untrusted = ('cd /projects/MTerm-CLI && pwd && git rev-parse HEAD 2>/dev/null; '
+                     'git branch --show-current 2>/dev/null; echo "---FILES---"; '
+                     'ls -la docs/REPOSITORY_SPLIT.md docs/automation/README.md '
+                     'docs/ARCHITECTURE.md docs/UPSTREAMS.md 2>&1')
+        with self.assertRaisesRegex(pa.ProgressViolation, "Shell operators"):
+            pa.classify_action(terminal(untrusted))
+
     def test_unrecognized_options_and_commands_rejected(self):
         commands = ["cat -n AGENTS.md", "cat -- AGENTS.md", "head -20 AGENTS.md", "head -n 0 AGENTS.md",
                     "head -n -1 AGENTS.md", "head -n 01 AGENTS.md", "sed -n '1,$p' AGENTS.md",

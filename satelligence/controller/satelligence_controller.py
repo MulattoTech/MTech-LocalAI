@@ -1055,10 +1055,17 @@ class Controller:
                 raise Stop("configuration", role + " LLM is not the verified local relay model")
         for _, configured_llm in local_llms:
             configured_llm["api_key"] = LOCAL_LLM_API_KEY
-        settings["tools"] = [{"name": "terminal"}, {"name": "file_editor"}]
+        progress = task["spec"].get("progress")
+        # The qualification never needs shell access: its host-reviewed
+        # inspection milestones use file_editor view only. Do not expose a
+        # terminal tool that invites exploratory git/pwd/ls chains following
+        # condensation. Retain the existing coding tool set and all host
+        # action-grammar/AlwaysConfirm checks unchanged.
+        settings["tools"] = ([{"name": "file_editor"}]
+                             if progress and progress["kind"] == "inspection_probe"
+                             else [{"name": "terminal"}, {"name": "file_editor"}])
         settings["tool_concurrency_limit"] = 1
         settings["enable_classify_and_switch_llm_tool"] = False
-        progress = task["spec"].get("progress")
         if progress and progress["kind"] == "inspection_probe":
             # Supported per-conversation threshold; no global profile mutation
             # or unsafe manual /condense call while actions await confirmation.

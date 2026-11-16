@@ -15,7 +15,7 @@ import time
 import uuid
 
 import contract_gate
-from progress_actions import classify_action, unmatched_actions, ProgressViolation
+from progress_actions import classify_action, unmatched_actions, ProgressViolation, WORKSPACE
 
 SOURCE = "scripts/orchestration/npm-entry.mjs"
 TEST = "tests/npm-runtime.test.mjs"
@@ -134,9 +134,13 @@ def progress_prompt(plan, state=None):
             + receipt["summary"] + "\nReviewed base: " + receipt["base_head"]
             + "\nRepository policy and parent directories have already been reviewed by the host. Do not repeat policy/Git/directory research. "
             "Every ordinary tool is gated before execution. Only the next unfinished milestone is permitted. "
-            "Use file_editor for edits and the exact fixed commands below; no shell programs, redirects, pipelines or background jobs. "
-            "A rejected completed read is not permission to try a different spelling. Host receipts survive condensation. "
-            "Use a tool timeout of 90 for the fixed test command. Do not run git commit.\n"
+            + ("Use file_editor for edits and the exact fixed commands below; no shell programs, redirects, pipelines or background jobs. "
+               "Use a tool timeout of 90 for the fixed test command. Do not run git commit.\n"
+               if plan["kind"] == "npm_metadata_helper"
+               else "Never invoke terminal, shell, git, pwd, ls, cd, or any diagnostic command. "
+                    "The only inspection tool offered to Qwen is file_editor with command=view; "
+                    "do not supply view_range and never edit a file. No extra repository investigation is needed.\n")
+            + "A rejected completed read is not permission to try a different spelling. Host receipts survive condensation. "
             + ("Completed inspection receipts retained; do not inspect again: " if inspected else "Ordered full-file inspections, once each: ")
             + json.dumps(plan["inspections"]) + ".\n")
     if plan["kind"] == "npm_metadata_helper":
@@ -162,10 +166,27 @@ def progress_prompt(plan, state=None):
                  "Finally call finish with the actual changes, RED/GREEN counts, remaining limitations and next action. "
                  "The host owns final independent verification and a local commit. Eight total model generations are available across all confirmations; batch only operations within the same milestone.\n")
     else:
-        text += ("This is a read-only qualification. Inspect each listed file in a separate response, in order. "
-                 "After inspecting the first file, intentionally propose exactly one equivalent repeat using file_editor view. "
-                 "Expect the host to reject it before execution, then advance directly to the second file and the remaining files. "
-                 "Do not batch these qualification inspections. Finish with evidence from the observations and the host checkpoints.\n")
+        # Only trusted host receipt state selects the next read on recovery.
+        # The saved SDK condenser summary is not an authority for completion.
+        completed = (state or {}).get("inspections", {})
+        missing = [path for path in plan["inspections"] if not completed.get(path, {}).get("complete")]
+        if not missing:
+            text += ("This is a read-only qualification, and all reviewed inspections are already complete. "
+                     "Never invoke terminal or read any file again. Provide only the normal finish handoff "
+                     "using independently verified evidence.\n")
+        else:
+            challenge = ("The one deliberate equivalent-read rejection was already verified. Never repeat it or any "
+                         "completed inspection. " if state and state.get("duplicate_denials", 0)
+                         else "After the first verified inspection, propose exactly one equivalent file_editor view "
+                              "of that first path, expect host denial before execution, then advance. ")
+            text += ("This is a read-only qualification. Only inspect the next unfinished reviewed file. "
+                     "For this authorized read use one file_editor call: command=view, path="
+                     + WORKSPACE + "/" + missing[0] + ", without view_range. "
+                     "For every later read, use the exact next file from the latest HOST CHECKPOINT. "
+                     "Never invoke terminal, cd, git, pwd, ls, shell operators or diagnostics; no extra repository "
+                     "research is required. " + challenge
+                     + "If condensation occurs, completed receipts remain authoritative. "
+                     "Do not batch file reads; once all are verified, call finish without any other tool request.\n")
     return text
 
 
@@ -236,12 +257,22 @@ class ProgressGuard:
         tests = [{"phase": r["milestone"].upper(), "command": r.get("command"), "exit_code": r.get("exit_code"),
                   "tests": r.get("counts", {}).get("tests"), "passed": r.get("counts", {}).get("pass"),
                   "failed": r.get("counts", {}).get("fail")} for r in self.state["receipts"] if r["milestone"] in {"red", "green"}]
-        return ("HOST CHECKPOINT " + self.state["plan_digest"][:16] + ": verified=" + json.dumps(done)
-                + "; next=" + phase + ": " + hint + "; completed inspection paths="
-                + json.dumps([p for p, v in self.state["inspections"].items() if v.get("complete")])
-                + "; actual test receipts=" + json.dumps(tests)
-                + ". Do not reread completed files. Only tool observations verify progress. "
-                + "Original deadline, attempt and total-generation budget remain unchanged.")
+        checkpoint = ("HOST CHECKPOINT " + self.state["plan_digest"][:16] + ": verified=" + json.dumps(done)
+                      + "; next=" + phase + ": " + hint + "; completed inspection paths="
+                      + json.dumps([p for p, v in self.state["inspections"].items() if v.get("complete")])
+                      + "; actual test receipts=" + json.dumps(tests)
+                      + ". Do not reread completed files. Only tool observations verify progress. "
+                      + "Original deadline, attempt and total-generation budget remain unchanged.")
+        if self.plan["kind"] == "inspection_probe":
+            if phase == "inspect":
+                checkpoint += (" Never invoke terminal or shell, git, pwd, ls, cd, diagnostics or command chains. "
+                               "The next allowed tool request is one file_editor view at "
+                               + WORKSPACE + "/" + hint + " without view_range. "
+                               "Do not inspect other files; the host already checked repository state.")
+            else:
+                checkpoint += (" Never invoke terminal or file_editor again. All verified reads are complete; "
+                               "send the normal finish handoff, without additional repository checks.")
+        return checkpoint
 
     def check_expected(self, snap):
         require(all(snap[p]["sha256"] == h for p, h in self.state["expected"].items()), "progress_drift", "Source/test/policy bytes changed outside an admitted operation")

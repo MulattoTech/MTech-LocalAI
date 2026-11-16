@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T04:54:12.627713+00:00",
+  "as_of": "2026-11-16T19:09:14.990243+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -911,9 +911,9 @@
     "next": "Obtain a supported atomic post-tool checkpoint acknowledgment before resuming Gate 2"
   },
   "checkpoint_inference_barrier": {
-    "as_of": "2026-11-16T04:54:12.627713+00:00",
-    "status": "GATED_SYSTEM_TEMPLATE_REPAIRED_OFFLINE_LIVE_PENDING",
-    "configured_active": true,
+    "as_of": "2026-11-16T19:09:14.990243+00:00",
+    "status": "GATE2_LIVE_BLOCKED_UNSUPPORTED_ACTION_OFFLINE_TOOL_SELECTION_PATCHED",
+    "configured_active": false,
     "gate2_passed": false,
     "gate3_started": false,
     "files": [
@@ -937,7 +937,7 @@
       "isolation-pinned": "d0a8a4030afd29bda719ea243dadc58a6483d4e068e18ab2eeaf487f4e53f28e"
     },
     "report": "satelligence/CHECKPOINT-BARRIER-2026-11-16.md",
-    "next": "One new independently reviewed, distinct live Gate 2 qualification; never retry the failed first gated task",
+    "next": "Model unloaded by owner; requalification deferred without any model activity",
     "gated_attestor_test_counts": {
       "windows_controller": 181,
       "windows_isolation": 64,
@@ -971,6 +971,40 @@
       "controller-pinned": "fb644d3923033f288c4cce389b42b3d0f093c9f65e7aeec74b3941c08c2f15a6",
       "isolation-pinned": "3c10de050bdf9a02e9f813a8af78150f3d201231acb64fb65dfe98b3344e6cf2"
     },
-    "system_template_report": "satelligence/GATE2-SYSTEM-TEMPLATE-COMPATIBILITY-2026-11-16.md"
+    "system_template_report": "satelligence/GATE2-SYSTEM-TEMPLATE-COMPATIBILITY-2026-11-16.md",
+    "latest_live_failure": "architecture-automation-continuity-v1 blocked_progress_unsupported",
+    "latest_offline_repair_report": "satelligence/GATE2-CPU-ONLY-TOOL-SELECTION-2026-11-16.md"
+  },
+  "gate2_cpu_only_tool_selection": {
+    "as_of": "2026-11-16T19:09:14.990243+00:00",
+    "status": "OFFLINE_PASS_LIVE_MODEL_UNLOADED_GATED_QUALIFICATION_PENDING",
+    "last_live_task_id": "architecture-automation-continuity-v1",
+    "last_live_task_status": "blocked_progress_unsupported",
+    "last_live_verified_inspections": 2,
+    "last_live_condensations": 2,
+    "last_live_duplicate_rejections": 1,
+    "last_live_controlled_restart": true,
+    "last_live_relay_reserved": 6,
+    "last_live_relay_max_requests": 16,
+    "last_live_normal_finish": false,
+    "user_gpu_model_unloaded": true,
+    "model_used_or_reloaded_during_this_repair": false,
+    "worker_or_gateway_started_during_this_repair": false,
+    "new_live_task_or_budget_created": false,
+    "windows_controller_tests_passed": 186,
+    "windows_isolation_tests_passed": 66,
+    "pinned_controller_tests_passed": 186,
+    "pinned_isolation_tests_passed": 66,
+    "one_windows_symlink_test_skipped": true,
+    "gate2_passed": false,
+    "gate3_started": false,
+    "report": "satelligence/GATE2-CPU-ONLY-TOOL-SELECTION-2026-11-16.md",
+    "test_log_sha256": {
+      "final-windows-controller": "1d58be19131bbc038327ff332da54c2f22ccdf5ec277c0a84509454736201fdd",
+      "final-windows-isolation": "d625019fddf7865dfd0d3f3655aab929712b5fe6bfe336c0e97b23e8d2ac1861",
+      "final-pinned-controller": "9ed3123b8cc1884d64890971ee3dfbcfda639e4299425560f0a4dca91d122367",
+      "final-pinned-isolation": "c9f7ec1f32716cbd71658b43a73d64bf8db195cd0dce3b60a299f559c2b6ad96"
+    },
+    "next": "Wait for explicit permission to use the local model; then new independently scoped read-only qualification, never a reset of blocked tasks"
   }
 }
