@@ -596,15 +596,39 @@ class ProgressGuard:
     def generation_count(self):
         return len(self.state.get("generations_by_conversation", {}).get(self.task["conversation_id"], self.state["generation_ids"]))
 
+    def conditional_inspection_successor(self, decision):
+        """Tell Qwen where to go after a pending read, without awarding a receipt.
+
+        A verified checkpoint describes the state before a tool runs. During live
+        condensation that stale next step became the model's last visible directive;
+        it later repeated an already observed read. Derive the successor only from
+        the host-reviewed plan and the exact already-admitted action, not from the
+        model or the unverified outcome. Never mutate durable progress state.
+        """
+        if not decision["accept"] or decision["phase"] != "inspect":
+            return ""
+        paths = [op["path"] for op in decision["operations"] if op["kind"] == "inspect"]
+        missing = [path for path in self.plan["inspections"]
+                   if not self.state["inspections"].get(path, {}).get("complete")]
+        require(bool(paths) and paths == missing[:len(paths)], "progress_order",
+                "Cannot predict the successor of an unreviewed inspection batch")
+        remaining = missing[len(paths):]
+        successor = ("next required inspection: " + remaining[0]) if remaining else "next required action: finish normally"
+        return (" IF this authorized inspection succeeds AND the host verifies its genuine full-file observation, "
+                + successor + ". Do not repeat " + ", ".join(paths)
+                + " or any earlier verified inspection. If the observation fails or is incomplete, stop rather than advance. "
+                "This is a conditional instruction, NOT a verified receipt or permission to skip a milestone.")
+
     def dispatch(self, decision, events):
         marker = "[satelligence-progress:" + decision["decision_id"] + "]"
+        feedback = self.checkpoint_text() + self.conditional_inspection_successor(decision)
         if decision["feedback"] != "done":
             exists = any(e.get("kind") == "MessageEvent" and e.get("source") == "user" and marker in json.dumps(e.get("llm_message", {})) for e in events)
             if not exists:
                 require(decision["feedback"] == "not_sent", "progress_feedback_uncertain", "Checkpoint delivery is uncertain; it will not be repeated")
                 decision["feedback"] = "sent"
                 self.c.store.save(self.task)
-                self.c.api.message(self.task["conversation_id"], marker + " " + self.checkpoint_text() + " Current pending action decision: " + decision["reason"])
+                self.c.api.message(self.task["conversation_id"], marker + " " + feedback + " Current pending action decision: " + decision["reason"])
             decision["feedback"] = "done"
             self.c.store.save(self.task)
         # Recheck exact pending batch immediately before the ID-less SDK endpoint.
@@ -621,7 +645,7 @@ class ProgressGuard:
         self.c.budget(self.task)
         decision["dispatch"] = "sent"
         self.c.store.save(self.task)
-        self.c.api.confirm(self.task["conversation_id"], decision["accept"], decision["reason"] + ". " + self.checkpoint_text())
+        self.c.api.confirm(self.task["conversation_id"], decision["accept"], decision["reason"] + ". " + feedback)
         decision["dispatch"] = "acknowledged"
         self.c.store.save(self.task)
 

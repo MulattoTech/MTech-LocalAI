@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T01:22:14.545810+00:00",
+  "as_of": "2026-11-16T03:26:20.721186+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -855,5 +855,25 @@
     "private_evidence_directory": "C:\\Tools\\Dev\\MTech-LocalAI\\.state\\satelligence-20261114-recovery\\contract-gate-recovery-20261116",
     "post_verification_evidence": "post-verification-v2.json",
     "post_verification_evidence_sha256": "83bf08655e57a28a4ae58f4713774810c15b2fc4b0b8e44361628b094a543040"
+  },
+  "gate2_successor_feedback_repair": {
+    "as_of": "2026-11-16T03:26:20.721186+00:00",
+    "status": "DETERMINISTIC_PASS_LIVE_PENDING",
+    "source_files": [
+      "satelligence/controller/progress.py",
+      "satelligence/controller/test_progress.py"
+    ],
+    "test_counts": {
+      "windows_controller": 174,
+      "windows_isolation": 38,
+      "offline_pinned_verifier": 174
+    },
+    "log_sha256": {
+      "controller-tests.log": "73a4ebd908f37f41d430f6a332ab94a4b29f396641e859d9891bf4d4f7338fd2",
+      "isolation-tests.log": "c859a34f2752fd55321e79352157b456d0f6043d147e86649effd61d9eb2abd6",
+      "offline-verifier-controller.log": "fab764101364d77af68ad221ac3531370194e0c192fcf84f84da73eb0d40a99a"
+    },
+    "next": "Fresh reviewed, isolated, bounded live Gate 2 qualification; never revive blocked coding tasks",
+    "gate3_started": false
   }
 }

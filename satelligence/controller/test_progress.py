@@ -201,6 +201,43 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(h.guard.phase(), ("inspect", "README.md"))
         self.assertFalse(any(e.get("kind") == "ObservationEvent" and e.get("action_id") == "repeat" for e in h.api.history))
 
+    def test_inspection_feedback_predicts_successor_conditionally(self):
+        # Regression: the live third-file checkpoint named the file *being* read.
+        # After condensation, Qwen repeated AGENTS.md instead of reading the fourth.
+        h = self.h
+        first = action("first", "cat AGENTS.md")
+        h.propose(first)
+        for feedback in (h.api.messages[-1], h.api.confirmations[-1]["reason"]):
+            self.assertIn("IF this authorized inspection succeeds", feedback)
+            self.assertIn("next required inspection: README.md", feedback)
+            self.assertIn("Do not repeat AGENTS.md", feedback)
+        # A prediction is not a receipt: actual tool observations remain authoritative.
+        self.assertEqual(h.guard.phase(), ("inspect", "AGENTS.md"))
+        self.assertFalse(h.guard.state["receipts"])
+        h.observe(first)
+        self.assertEqual(h.guard.phase(), ("inspect", "README.md"))
+        second = action("second", "cat README.md")
+        h.propose(second)
+        for feedback in (h.api.messages[-1], h.api.confirmations[-1]["reason"]):
+            self.assertIn("IF this authorized inspection succeeds", feedback)
+            self.assertIn("next required action: finish normally", feedback)
+            self.assertIn("Do not repeat README.md", feedback)
+        self.assertEqual(h.guard.phase(), ("inspect", "README.md"))
+        self.assertEqual(len(h.guard.state["receipts"]), 1)
+
+    def test_denied_duplicate_has_no_false_successor_prediction(self):
+        h = self.h
+        first = action("first", "cat AGENTS.md")
+        h.propose(first)
+        h.observe(first)
+        repeat = action("repeat", {"command": "view", "path": "/projects/MTerm-CLI/AGENTS.md"}, "file_editor")
+        h.propose(repeat)
+        self.assertFalse(h.api.confirmations[-1]["accept"])
+        for feedback in (h.api.messages[-1], h.api.confirmations[-1]["reason"]):
+            self.assertIn("Completed inspection refused before execution", feedback)
+            self.assertNotIn("IF this authorized inspection succeeds", feedback)
+        self.assertEqual(h.guard.phase(), ("inspect", "README.md"))
+
     def test_second_duplicate_stops_before_another_confirmation(self):
         h = self.h
         a = action("first", "cat AGENTS.md")
