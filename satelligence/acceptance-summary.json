@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T20:53:31.921856+00:00",
+  "as_of": "2026-11-16T23:08:22.247792+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -1039,8 +1039,8 @@
     "next": "Prepare a distinct minimal Gate 3 coding contract; preserve every prior task and budget"
   },
   "gate3_first_coding_pilot": {
-    "as_of": "2026-11-16T20:53:31.921856+00:00",
-    "status": "FIXED_EXTERNAL_CONTRACT_OFFLINE_PASS_LIVE_NOT_STARTED",
+    "as_of": "2026-11-16T23:08:22.247792+00:00",
+    "status": "MODEL_EDIT_VERIFIED_HOST_SALVAGED_TASK_BLOCKED_ISOLATION",
     "source": "scripts/package-workspace.mjs",
     "source_head": "15dd5de8387507774f6471e4b34d108a492393dc",
     "contract_id": "credential-env-isolation-pilot-v1",
@@ -1055,7 +1055,7 @@
     "green_disposable_candidate_exit": 0,
     "green_marker_verified": true,
     "source_change_fixed_and_reviewed": true,
-    "model_coding_started": false,
+    "model_coding_started": true,
     "gate3_passed": false,
     "ready_for_unattended_coding": false,
     "old_blocked_tasks_requeued": false,
@@ -1065,7 +1065,19 @@
       "pinned_controller": 199,
       "pinned_isolation": 66
     },
-    "report": "satelligence/GATE3-FIRST-CODING-PREFLIGHT-2026-11-16.md",
-    "next": "New distinct bounded actual Qwen coding task, host independent GREEN and local commit required"
+    "report": "satelligence/GATE3-VERIFIER-RECOVERY-2026-11-16.md",
+    "next": "A new bounded coding pilot must prove automatic verified commit; keep blocked Gate3 task immutable",
+    "first_task_id": "gate3-credential-env-v1",
+    "first_task_status": "blocked_isolation",
+    "first_task_attempts": 1,
+    "first_task_relay_reserved": 3,
+    "first_task_relay_max_requests": 12,
+    "first_task_inspection_and_edit_receipts": 2,
+    "first_task_automated_verifier_passed": false,
+    "first_task_task_owned_commit": false,
+    "model_authored_source_independent_green": true,
+    "preserved_local_source_commit": "6df495494a6f7b3ef6cfec5093f9d3344e86b9e7",
+    "preserved_local_source_branch": "satelligence/gate3-credential-env-v1",
+    "unrelated_task_records_changed": false
   }
 }

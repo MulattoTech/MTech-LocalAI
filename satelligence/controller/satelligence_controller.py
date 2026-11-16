@@ -474,7 +474,17 @@ class Docker:
             raise Stop("isolation", "Refusing an unowned Docker reference")
         r = self.invoke(["docker", "inspect", reference], record=False, timeout=15)
         if r.returncode:
-            if missing_ok and "No such" in r.stderr:
+            # Docker Desktop versions vary error capitalization. A not-yet-
+            # created verifier is expected, but *only* when the response names
+            # precisely this owned verifier and contains no other error. Never
+            # turn daemon failures, permission problems, missing workers, or a
+            # different container name into permission to create anything.
+            owned_verifier = re.fullmatch(r"satelligence-verifier-[a-z0-9_-]{1,40}", reference)
+            missing = re.fullmatch(
+                r"(?:error|error response from daemon): no such (?:object|container): "
+                + re.escape(reference), r.stderr.strip(), flags=re.IGNORECASE,
+            )
+            if missing_ok and owned_verifier and missing and r.stdout.strip() in ("", "[]"):
                 return None
             raise Stop("isolation", "Dedicated worker cannot be inspected")
         try:

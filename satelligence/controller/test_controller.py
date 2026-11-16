@@ -732,6 +732,68 @@ class PureTests(unittest.TestCase):
         self.assertLessEqual(len(journal[0]["stdout"].encode()), sc.CAPTURE_BYTES_PER_STREAM)
         self.assertTrue(journal[0]["output_truncated"])
 
+    def test_owned_verifier_missing_inspect_is_exact_case_insensitive_only(self):
+        verifier="satelligence-verifier-gate3-credential-env-v1"
+        docker=sc.Docker(None)
+        inputs=[
+            "error: no such object: "+verifier+"\n",
+            "Error: No such object: "+verifier+"\n",
+            "Error response from daemon: No such container: "+verifier+"\n",
+        ]
+        for stderr in inputs:
+            with self.subTest(stderr=stderr):
+                docker.invoke=lambda argv, **kwargs: subprocess.CompletedProcess(argv,1,"[]\n",stderr)
+                self.assertIsNone(docker.container_info(verifier,missing_ok=True))
+                with self.assertRaises(sc.Stop) as bad:
+                    docker.container_info(verifier,missing_ok=False)
+                self.assertEqual(bad.exception.code,"isolation")
+        for stderr in (
+            "permission denied while trying to connect to the Docker daemon",
+            "Cannot connect to the Docker daemon",
+            "error: no such object: other-verifier",
+            "error: no such object: "+verifier+"-other",
+            "error: no such object: "+verifier+"\npermission denied",
+            "unrecognized Docker server error",
+        ):
+            with self.subTest(stderr=stderr):
+                docker.invoke=lambda argv, **kwargs: subprocess.CompletedProcess(argv,1,"[]\n",stderr)
+                with self.assertRaises(sc.Stop) as bad:
+                    docker.container_info(verifier,missing_ok=True)
+                self.assertEqual(bad.exception.code,"isolation")
+        docker.invoke=lambda argv, **kwargs: subprocess.CompletedProcess(
+            argv,1,"[]\n","error: no such object: satelligence-worker\n")
+        with self.assertRaises(sc.Stop):
+            docker.container_info("satelligence-worker",missing_ok=True)
+
+    def test_verifier_creation_after_real_lowercase_absent_result(self):
+        worker=inspect_info()
+        worker["State"]["Running"]=False
+        ident="satelligence-verifier-fixture"
+        task={"spec":{"id":"fixture"},
+              "verifier":{"name":ident,"owner":"fixed-owned-test"}}
+        docker=sc.Docker(None)
+        calls=[]
+        def invoke(argv, *args, **kwargs):
+            calls.append(argv)
+            if argv==["docker","inspect",ident]:
+                return subprocess.CompletedProcess(argv,1,"[]\n",
+                    "error: no such object: "+ident+"\n")
+            if argv[:3]==["docker","create","--name"]:
+                return subprocess.CompletedProcess(argv,0,"f"*64+"\n","")
+            raise AssertionError(argv)
+        docker.invoke=invoke
+        created=docker.create_verifier(task,worker,200)
+        self.assertEqual(created,"f"*64)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(calls[0],["docker","inspect",ident])
+        argv=calls[1]
+        self.assertEqual(argv[argv.index("--name")+1],ident)
+        self.assertEqual(argv[argv.index("--network")+1],"none")
+        self.assertEqual(argv[argv.index("--read-only")],"--read-only")
+        self.assertIn("--cap-drop",argv)
+        self.assertEqual(argv[argv.index("--cap-drop")+1],"ALL")
+        self.assertNotIn("docker.sock"," ".join(argv))
+
     def test_verifier_creation_has_fixed_isolation_and_no_host_secrets(self):
         task = {"spec": {"id": "fixture"}, "verifier": {"name": "satelligence-verifier-fixture", "owner": "trusted-uuid"}}
         worker = inspect_info()
