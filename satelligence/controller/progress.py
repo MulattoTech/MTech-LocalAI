@@ -15,6 +15,7 @@ import time
 import uuid
 
 import contract_gate
+import gate3_env_contract as gate3
 from progress_actions import classify_action, unmatched_actions, ProgressViolation, WORKSPACE
 
 SOURCE = "scripts/orchestration/npm-entry.mjs"
@@ -63,8 +64,8 @@ def relative_path(path):
 
 def validate_progress(plan, task):
     fields = {"version", "kind", "receipt", "inspections", "require_condensation", "require_duplicate_rejection"}
-    require(isinstance(plan, dict) and fields <= set(plan) and not set(plan) - fields - {"prerequisite_task", "test_contract"}, "progress_plan", "Unknown or missing progress-plan fields")
-    require(plan["version"] == 1 and plan["kind"] in {"inspection_probe", "npm_metadata_helper"}, "progress_plan", "Unreviewed progress plan")
+    require(isinstance(plan, dict) and fields <= set(plan) and not set(plan) - fields - {"prerequisite_task", "test_contract", "red_evidence"}, "progress_plan", "Unknown or missing progress-plan fields")
+    require(plan["version"] == 1 and plan["kind"] in {"inspection_probe", "npm_metadata_helper", "gate3_env_pilot"}, "progress_plan", "Unreviewed progress plan")
     require(type(plan["require_condensation"]) is bool and type(plan["require_duplicate_rejection"]) is bool, "progress_plan", "Progress gates must be booleans")
     paths = plan["inspections"]
     require(isinstance(paths, list) and 1 <= len(paths) <= 4 and len(set(paths)) == len(paths) and all(relative_path(p) for p in paths), "progress_plan", "Invalid bounded inspection paths")
@@ -77,6 +78,22 @@ def validate_progress(plan, task):
     require(isinstance(receipt["summary"], str) and 50 <= len(receipt["summary"]) <= 6000 and all(isinstance(receipt[k], str) and 1 <= len(receipt[k]) <= 120 for k in ("reviewer", "reviewed_at")), "progress_plan", "Missing bounded policy receipt")
     if plan["kind"] == "inspection_probe":
         require(task["allowed_paths"] == [] and plan["require_condensation"] and plan["require_duplicate_rejection"], "progress_plan", "Probe is read-only and must qualify real condensation and duplicate rejection")
+    elif plan["kind"] == "gate3_env_pilot":
+        require(paths == [gate3.SOURCE] and task["allowed_paths"] == [gate3.SOURCE]
+                and "gate3_env_contract" in task["validators"] and not plan["require_duplicate_rejection"]
+                and not plan["require_condensation"], "progress_plan", "Gate 3 has one fixed reviewed source path and external validator")
+        require(plan.get("test_contract") == gate3.identity()
+                and plan.get("prerequisite_task") == "release-evidence-continuity-v1",
+                "progress_contract", "Gate 3 contract or approved Gate 2 prerequisite differs")
+        red=plan.get("red_evidence")
+        require(isinstance(red,dict) and set(red)=={"source_sha256","output_sha256","test_sha256","exit_code","marker"}
+                and red["source_sha256"]==receipt["files"][gate3.SOURCE]
+                and red["test_sha256"]==gate3.identity()["node_test_sha256"]
+                and type(red["exit_code"]) is int and red["exit_code"]==1
+                and red["marker"]==gate3.RED_MARKER
+                and isinstance(red["output_sha256"],str)
+                and re.fullmatch("[a-f0-9]{64}",red["output_sha256"]),
+                "progress_contract", "Gate 3 requires separately reviewed exact-baseline RED evidence")
     else:
         require(plan.get("test_contract") == contract_identity(), "progress_contract", "Helper release requires the exact independently reviewed host test contract/checker identity")
         require(paths == [SOURCE, TEST] and set(task["allowed_paths"]) == set(EDITABLE), "progress_plan", "Helper task has a fixed source and metadata scope")
@@ -143,7 +160,26 @@ def progress_prompt(plan, state=None):
             + "A rejected completed read is not permission to try a different spelling. Host receipts survive condensation. "
             + ("Completed inspection receipts retained; do not inspect again: " if inspected else "Ordered full-file inspections, once each: ")
             + json.dumps(plan["inspections"]) + ".\n")
-    if plan["kind"] == "npm_metadata_helper":
+    if plan["kind"] == "gate3_env_pilot":
+        inspected_paths=(state or {}).get("inspections",{})
+        if not inspected_paths.get(gate3.SOURCE,{}).get("complete"):
+            text += ("Gate 3 independent host has already verified RED on the reviewed unchanged source. "
+                     "First, and only first, use one file_editor command=view path="
+                     + WORKSPACE + "/" + gate3.SOURCE + " without view_range. "
+                     "No terminal, Git, scripts, installation or other inspection is allowed. ")
+        elif not any(x.get("milestone")=="implementation" for x in (state or {}).get("receipts",[])):
+            text += ("Now make exactly one file_editor command=str_replace in "
+                     + WORKSPACE + "/" + gate3.SOURCE
+                     + ". old_str=" + gate3.BEFORE + " and new_str=" + gate3.AFTER
+                     + ". The entire source must differ by that exact expression replacement only. "
+                     "No imports, appended code or unrelated edits. ")
+        else:
+            text += ("Only finish normally; external trusted host will independently run GREEN "
+                     "and commit if every validator passes. Do not call any further tool. ")
+        text += ("Do not claim you executed tests: RED was verified externally; GREEN "
+                 "remains pending the trusted post-execution host checker. "
+                 "The previous blocked npm tasks are not involved.\n")
+    elif plan["kind"] == "npm_metadata_helper":
         if inspected:
             text += ("The source inspections are already complete and retained from the earlier attempt. DO NOT repeat them. "
                      "The host archived the failed patch and restored only this task's two generated files to their exact baseline. Start with the test edit. "
@@ -206,6 +242,14 @@ class ProgressGuard:
         return {p: read_file(self.root, p, baseline.get(p, {}).get("bytes") if p in (SOURCE, TEST) else None) for p in sorted(names)}
 
     def check_contract_identity(self):
+        if self.plan["kind"] == "gate3_env_pilot":
+            require(self.plan.get("test_contract")==gate3.identity()
+                    and self.state.get("spec_digest")==digest(self.task["spec"]),
+                    "progress_contract", "Gate 3 independent checker identity or task specification changed")
+            require(not Path(gate3.__file__).resolve().is_relative_to(Path(self.root).resolve()),
+                    "progress_contract", "Gate 3 checker must remain outside model workspace")
+            require(self.state.get("host_red")==self.plan["red_evidence"],
+                    "progress_contract", "Gate 3 baseline RED receipt was changed")
         if self.plan["kind"] == "npm_metadata_helper":
             require(self.plan.get("test_contract") == contract_identity(), "progress_contract", "Reviewed host contract or checker changed")
             require(self.state.get("spec_digest") == digest(self.task["spec"]), "progress_contract", "Released task specification changed or lacks independent contract binding")
@@ -217,6 +261,12 @@ class ProgressGuard:
             self.check_contract_identity()
             return
         require(self.task["head"] == self.plan["receipt"]["base_head"], "progress_drift", "Reviewed starting revision changed")
+        if self.plan["kind"] == "gate3_env_pilot":
+            prior=self.c.store.get(self.plan["prerequisite_task"])
+            require(prior.get("status")=="complete" and prior.get("qualification_only") is True
+                    and prior.get("head")==self.task["head"]
+                    and prior.get("spec",{}).get("progress",{}).get("kind")=="inspection_probe",
+                    "progress_release", "Gate 3 requires the independently completed Gate 2 at the exact same source HEAD")
         if self.plan["kind"] == "npm_metadata_helper":
             prior = self.c.store.get(self.plan["prerequisite_task"])
             require(prior.get("status") == "complete" and prior.get("qualification_only") is True
@@ -227,10 +277,20 @@ class ProgressGuard:
                     "progress_release", "Prerequisite evidence does not match this source baseline")
         snap = self.snapshot()
         require(all(snap[p]["sha256"] == h for p, h in self.plan["receipt"]["files"].items()), "progress_drift", "Reviewed starting file bytes changed")
+        if self.plan["kind"] == "gate3_env_pilot":
+            try:
+                approved=gate3.approve_baseline(snap[gate3.SOURCE]["text"].encode("utf-8"))
+            except (ValueError,UnicodeError) as exc:
+                raise ProgressError("progress_contract", "Gate 3 frozen source does not match the reviewed external RED contract") from exc
+            require(approved==self.plan["red_evidence"]["source_sha256"]
+                    and self.plan["red_evidence"]["output_sha256"]==
+                    gate3.digest((gate3.RED_MARKER+"\n").encode("utf-8")),
+                    "progress_contract", "Gate 3 independent RED marker/source digest differs from exact reviewed evidence")
         self.task["progress_state"] = {"version": 1, "plan_digest": digest(self.plan), "spec_digest": digest(self.task["spec"]),
             "baseline": {p: public_snapshot(v) for p, v in snap.items()},
             "expected": {p: v["sha256"] for p, v in snap.items()},
-            "original_text": {p: snap[p]["text"] for p in (SOURCE, TEST, HANDOFF) if p in snap},
+            "original_text": {p: snap[p]["text"] for p in (SOURCE, TEST, HANDOFF, gate3.SOURCE) if p in snap},
+            "host_red": self.plan.get("red_evidence") if self.plan["kind"]=="gate3_env_pilot" else None,
             "receipts": [], "inspections": {}, "decisions": [], "active_decision": None,
             "condensations": [], "generation_ids": [], "duplicate_denials": 0, "finish_denials": 0,
             "phase": "inspect", "next": self.plan["inspections"][0]}
@@ -245,6 +305,8 @@ class ProgressGuard:
         if self.plan["kind"] == "inspection_probe":
             return "finish", "normal final handoff"
         done = {x["milestone"] for x in s["receipts"]}
+        if self.plan["kind"] == "gate3_env_pilot":
+            return ("finish", "normal final handoff") if "implementation" in done else ("implementation", gate3.SOURCE)
         for name, hint in (("test_edit", TEST), ("contract_review", "independent host review of quarantined test fixtures"), ("red", FOCUSED), ("implementation", SOURCE), ("green", FOCUSED),
                            ("metadata", CHANGE + " and " + HANDOFF), ("roadmap", "review, render, check")):
             if name not in done:
@@ -272,6 +334,17 @@ class ProgressGuard:
             else:
                 checkpoint += (" Never invoke terminal or file_editor again. All verified reads are complete; "
                                "send the normal finish handoff, without additional repository checks.")
+        elif self.plan["kind"] == "gate3_env_pilot":
+            if phase == "inspect":
+                checkpoint += (" Only one file_editor view at " + WORKSPACE + "/" + gate3.SOURCE
+                               + " is allowed. Host RED is already verified; do not run tests or shell.")
+            elif phase == "implementation":
+                checkpoint += (" Only one file_editor str_replace on " + WORKSPACE + "/" + gate3.SOURCE
+                               + " is allowed; old_str=" + gate3.BEFORE + " new_str=" + gate3.AFTER
+                               + ". All other bytes must stay identical. Do not execute tests or shell.")
+            else:
+                checkpoint += (" Implementation receipt is durable. Call finish now; independent host "
+                               "GREEN and verified commit are pending. No additional tool calls.")
         return checkpoint
 
     def check_expected(self, snap):
@@ -461,12 +534,23 @@ class ProgressGuard:
                 record["complete"] = cursor > snap[p]["lines"]
                 self.receipt("inspect:" + p + ":" + str(op["start"]) + "-" + str(op["end"]), decision, evidence, {p: snap[p]["sha256"]})
         elif phase in {"test_edit", "implementation"}:
-            p = TEST if phase == "test_edit" else SOURCE
-            require(snap[p]["sha256"] != decision["before"][p], "progress_no_change", "Edit did not change the authorized file")
-            require(snap[p]["text"].startswith(s["original_text"][p]), "progress_scope", "Original resolver/source or test assertions were changed")
-            require(snap[p].get("prefix_sha256") == s["baseline"][p]["sha256"], "progress_scope", "Original source/test bytes were not preserved exactly")
-            require("npmMajorFromMetadata" in snap[p]["text"][len(s["original_text"][p]):], "progress_scope", "Expected helper contract is absent from the appended change")
-            self.receipt(phase, decision, evidence, hashes)
+            if self.plan["kind"] == "gate3_env_pilot":
+                require(phase=="implementation", "progress_order", "Gate 3 permits one source implementation only")
+                p=gate3.SOURCE
+                require(snap[p]["sha256"] != decision["before"][p], "progress_no_change", "Gate 3 source did not change")
+                try:
+                    gate3.approve_implementation(s["original_text"][p].encode("utf-8"),
+                                                 snap[p]["text"].encode("utf-8"))
+                except (ValueError,UnicodeError) as exc:
+                    raise ProgressError("progress_contract", "Gate 3 proposed an unreviewed source change") from exc
+                self.receipt(phase, decision, evidence, hashes)
+            else:
+                p = TEST if phase == "test_edit" else SOURCE
+                require(snap[p]["sha256"] != decision["before"][p], "progress_no_change", "Edit did not change the authorized file")
+                require(snap[p]["text"].startswith(s["original_text"][p]), "progress_scope", "Original resolver/source or test assertions were changed")
+                require(snap[p].get("prefix_sha256") == s["baseline"][p]["sha256"], "progress_scope", "Original source/test bytes were not preserved exactly")
+                require("npmMajorFromMetadata" in snap[p]["text"][len(s["original_text"][p]):], "progress_scope", "Expected helper contract is absent from the appended change")
+                self.receipt(phase, decision, evidence, hashes)
             if phase == "test_edit":
                 proposed = snap[p]["text"][len(s["original_text"][p]):]
                 s["test_proposal"] = {"status": "quarantined", "text": proposed,
@@ -576,11 +660,21 @@ class ProgressGuard:
                 if any(lo <= op["start"] and hi >= end for lo, hi in covered):
                     return False, operations, "Completed inspection range refused before execution"
         elif phase in {"test_edit", "implementation", "metadata"}:
-            allowed = {TEST} if phase == "test_edit" else {SOURCE} if phase == "implementation" else {CHANGE, HANDOFF} - set(self.state.get("metadata_files", []))
+            if self.plan["kind"] == "gate3_env_pilot":
+                require(phase == "implementation", "progress_order", "Gate 3 has no test-edit or metadata stage")
+                allowed = {gate3.SOURCE}
+            else:
+                allowed = {TEST} if phase == "test_edit" else {SOURCE} if phase == "implementation" else {CHANGE, HANDOFF} - set(self.state.get("metadata_files", []))
             require(all(o["kind"] == "edit" and o["path"] in allowed for o in operations), "progress_order", "Edit is outside the current milestone")
             require(len({o["path"] for o in operations}) == len(operations), "progress_order", "Only one edit per file is admitted in a batch")
             if phase != "metadata":
                 require(len(operations) == 1, "progress_order", "Only one source/test edit is admitted per milestone")
+            if self.plan["kind"] == "gate3_env_pilot":
+                a = pending[0].get("action", {})
+                require(a.get("command") == "str_replace"
+                        and a.get("old_str") == gate3.BEFORE
+                        and a.get("new_str") == gate3.AFTER,
+                        "progress_contract", "Gate 3 requires exactly the reviewed one-expression source replacement")
         elif phase in {"red", "green"}:
             require(len(operations) == 1 and operations[0]["kind"] == "focused_test" and "--test-reporter=tap" in operations[0]["argv"], "progress_order", "Only the fixed focused TAP test is allowed")
         elif phase == "roadmap":
@@ -694,6 +788,18 @@ class ProgressGuard:
             require(any(x.get("conversation_id") == self.task["conversation_id"] and x.get("receipts_at_start", 0) > 0
                         and x.get("deadline") == self.task["deadline"] and x.get("attempts") == len(self.task["attempts"])
                         for x in sessions[1:]), "progress_incomplete", "Controller interruption recovery with an existing receipt was not observed")
+        if self.plan["kind"] == "gate3_env_pilot":
+            self.check_contract_identity()
+            require(sum(r["milestone"] == "implementation" for r in self.state["receipts"]) == 1,
+                    "progress_incomplete", "Gate 3 lacks its one genuinely observed source edit")
+            current=self.snapshot()[gate3.SOURCE]
+            try:
+                gate3.approve_implementation(self.state["original_text"][gate3.SOURCE].encode("utf-8"),
+                                             current["text"].encode("utf-8"))
+            except (ValueError, UnicodeError) as exc:
+                raise ProgressError("progress_contract", "Gate 3 source no longer matches the exact approved change") from exc
+            require(current["sha256"] == self.state["expected"][gate3.SOURCE],
+                    "progress_drift", "Gate 3 observed source changed before host verification")
         if self.plan["kind"] == "npm_metadata_helper":
             self.check_contract_approval(self.snapshot())
             green = next(r for r in self.state["receipts"] if r["milestone"] == "green")

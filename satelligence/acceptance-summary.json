@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T20:08:47.649115+00:00",
+  "as_of": "2026-11-16T20:53:31.921856+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -1037,5 +1037,35 @@
     "hard_disk_quota": false,
     "report": "satelligence/GATE2-RELEASE-EVIDENCE-PASS-2026-11-16.md",
     "next": "Prepare a distinct minimal Gate 3 coding contract; preserve every prior task and budget"
+  },
+  "gate3_first_coding_pilot": {
+    "as_of": "2026-11-16T20:53:31.921856+00:00",
+    "status": "FIXED_EXTERNAL_CONTRACT_OFFLINE_PASS_LIVE_NOT_STARTED",
+    "source": "scripts/package-workspace.mjs",
+    "source_head": "15dd5de8387507774f6471e4b34d108a492393dc",
+    "contract_id": "credential-env-isolation-pilot-v1",
+    "contract_identity": {
+      "contract_id": "credential-env-isolation-pilot-v1",
+      "contract_sha256": "f0160eaf77b0505c8c305fe84847ea01674c593406aa4c896f3fe27db971e2b3",
+      "checker_sha256": "31ea3e371ed5e5cfe86f826052845fbad639d24ef440ff032063e7a7a3b7c559",
+      "node_test_sha256": "bd8311bf980d1893427eca3d4ee3cd23bb9da3dd2aa73d953258f96cb632ca44"
+    },
+    "red_exit": 1,
+    "red_marker_verified": true,
+    "green_disposable_candidate_exit": 0,
+    "green_marker_verified": true,
+    "source_change_fixed_and_reviewed": true,
+    "model_coding_started": false,
+    "gate3_passed": false,
+    "ready_for_unattended_coding": false,
+    "old_blocked_tasks_requeued": false,
+    "tests": {
+      "windows_controller": 199,
+      "windows_isolation": 66,
+      "pinned_controller": 199,
+      "pinned_isolation": 66
+    },
+    "report": "satelligence/GATE3-FIRST-CODING-PREFLIGHT-2026-11-16.md",
+    "next": "New distinct bounded actual Qwen coding task, host independent GREEN and local commit required"
   }
 }

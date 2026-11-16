@@ -29,6 +29,7 @@ import uuid
 
 from progress import ProgressError, ProgressGuard, progress_prompt, validate_progress
 from progress_actions import unmatched_actions
+import gate3_env_contract as gate3
 
 # Host-owned isolation code is separately reviewed and outside model mounts.
 _GATE_LIBRARY = Path(__file__).resolve().parent.parent / "isolation"
@@ -64,6 +65,8 @@ VALIDATORS = {
     "typecheck": ["npm", "run", "typecheck"],
     "orchestration": ["node", "--test", "--test-concurrency=1", "tests/orchestration.test.mjs", "tests/npm-runtime.test.mjs"],
     "roadmap_check": ["node", "scripts/roadmap.mjs", "--check"],
+    # Fixed host-reviewed pure Node regression, not model-supplied test text.
+    "gate3_env_contract": list(gate3.FIXED_ARGV),
     "npm_metadata_contract": ["node", "--input-type=module", "-e", r'''
 import assert from 'node:assert/strict';
 import { npmMajorFromMetadata as parse } from './scripts/orchestration/npm-entry.mjs';
@@ -81,7 +84,8 @@ console.log(JSON.stringify({oracle:'npm_metadata_contract',valid:4,invalid:inval
 '''],
 }
 VALIDATOR_TIMEOUTS = {"diff_check": 30, "build": 360, "typecheck": 180,
-                      "orchestration": 90, "roadmap_check": 60, "npm_metadata_contract": 30}
+                      "orchestration": 90, "roadmap_check": 60,
+                      "gate3_env_contract": 60, "npm_metadata_contract": 30}
 VERIFIER_LABEL = "com.mtechlabs.satelligence.verifier-owner"
 VERIFIER_SLEEP = "import sys,time; time.sleep(int(sys.argv[1]))"
 GIT_CONFIGURATION_AUDIT = r'''
@@ -1062,7 +1066,7 @@ class Controller:
         # condensation. Retain the existing coding tool set and all host
         # action-grammar/AlwaysConfirm checks unchanged.
         settings["tools"] = ([{"name": "file_editor"}]
-                             if progress and progress["kind"] == "inspection_probe"
+                             if progress and progress["kind"] in {"inspection_probe", "gate3_env_pilot"}
                              else [{"name": "terminal"}, {"name": "file_editor"}])
         settings["tool_concurrency_limit"] = 1
         settings["enable_classify_and_switch_llm_tool"] = False
@@ -1226,6 +1230,14 @@ class Controller:
                 self.budget(task)
                 if result.returncode:
                     raise Stop("validation_failed", "Deterministic validator failed: " + name)
+                if name == "gate3_env_contract":
+                    try:
+                        green_sha=gate3.assess_test("green", result.returncode,
+                                                    result.stdout + result.stderr)
+                    except ValueError as exc:
+                        raise Stop("validation_failed", "Gate 3 external GREEN marker was not independently verified") from exc
+                    self.checkpoint(task, "gate3_independent_green_verified",
+                                    {"contract": gate3.identity(), "output_sha256": green_sha})
                 self.candidate_unchanged(task)
             self.candidate_unchanged(task)
             tid = task["spec"]["id"]
