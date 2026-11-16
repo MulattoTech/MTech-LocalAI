@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T03:35:50.295669+00:00",
+  "as_of": "2026-11-16T04:03:33.662503+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -892,5 +892,22 @@
       "MTerm_source_unchanged": true
     },
     "report": "satelligence/GATE2-LIVE-QUALIFICATION-2026-11-16.md"
+  },
+  "post_observation_api_audit": {
+    "as_of": "2026-11-16T04:03:33.662503+00:00",
+    "status": "BLOCKED_UNSUPPORTED_INSTALLED_API",
+    "agent_server_version": "1.62.0",
+    "sdk_version": "1.62.0",
+    "source_manifest_sha256": "95f3aaf44c5ea42f6bf36f96e1fdfaa06815b4cbf2b895601f260bdba5546323",
+    "negative_api_contract_tests_passed": 6,
+    "windows_controller_tests_passed": 174,
+    "windows_isolation_tests_passed": 38,
+    "offline_pinned_controller_tests_passed": 174,
+    "controller_fix_implemented": false,
+    "live_qualification_started": false,
+    "gate3_started": false,
+    "ready_for_unattended_coding": false,
+    "report": "satelligence/GATE2-POST-OBSERVATION-API-BLOCKER-2026-11-16.md",
+    "next": "Obtain a supported atomic post-tool checkpoint acknowledgment before resuming Gate 2"
   }
 }
