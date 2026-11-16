@@ -66,7 +66,8 @@ class AttestationTests(unittest.TestCase):
     def test_gateway_controls_and_secret_values_not_exposed(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);code=root/"code";state=root/"state";code.mkdir();state.mkdir()
-            (code/"relay.py").write_text("# reviewed");(code/"ingress.json").write_text("{}");(state/"relay-config.json").write_text("{}")
+            (code/"relay.py").write_text("# reviewed");(code/"checkpoint_gate.py").write_text("# reviewed")
+            (code/"ingress.json").write_text("{}");(state/"relay-config.json").write_text("{}")
             for name in a.NAMES[1:]:
                 original=gateway(name,code,state)
                 self.assertEqual(a.validate_gateway(original,name,code,state)["id"],name+"-id")
@@ -78,6 +79,35 @@ class AttestationTests(unittest.TestCase):
                     if mutation=="secret":bad["Config"]["Env"].append("GITHUB_TOKEN=never-log-this")
                     with self.subTest(name=name,mutation=mutation),self.assertRaises(a.Refused) as caught:a.validate_gateway(bad,name,code,state)
                     self.assertNotIn("never-log-this",str(caught.exception))
+
+    def test_attestor_accepts_only_bounded_opt_in_checkpoint_fields(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            (root/"relay").mkdir()
+            cfg={"mode":"inference","listen_host":"10.254.250.2","listen_port":8080,
+                 "upstream_host":"host.docker.internal","upstream_port":1234,
+                 "model":"mtech-local","state_dir":"/relay-state",
+                 "run_id":"satelligence-attestor-fixture","max_requests":16,
+                 "max_seconds":900,"max_output_tokens":4096,"request_timeout_seconds":180,
+                 "checkpoint_mode":"host_file","checkpoint_wait_seconds":60}
+            def write_cfg(value):
+                (root/"relay-config.json").write_text(json.dumps(value))
+            write_cfg(cfg)
+            fingerprint=hashlib.sha256(json.dumps({k:cfg[k] for k in
+                 ("run_id","model","max_requests","max_seconds","max_output_tokens",
+                  "upstream_host","upstream_port")},sort_keys=True).encode()).hexdigest()
+            (root/"relay"/(cfg["run_id"]+".json")).write_text(json.dumps(
+                 {"fingerprint":fingerprint,"run_id":cfg["run_id"]}))
+            self.assertEqual(a.validate_relay_config(root)["run_id"],cfg["run_id"])
+            for change in ({"checkpoint_wait_seconds":91},{"checkpoint_mode":"disabled"},
+                           {"checkpoint_wait_seconds":-1}):
+                bad=dict(cfg,**change)
+                write_cfg(bad)
+                with self.assertRaisesRegex(a.Refused,"relay_checkpoint_configuration"):
+                    a.validate_relay_config(root)
+            legacy={k:v for k,v in cfg.items() if k not in {"checkpoint_mode","checkpoint_wait_seconds"}}
+            write_cfg(legacy)
+            self.assertEqual(a.validate_relay_config(root)["run_id"],cfg["run_id"])
 
     def test_reviewed_manifest_rejects_file_drift(self):
         with tempfile.TemporaryDirectory() as temp:

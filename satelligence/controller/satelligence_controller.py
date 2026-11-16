@@ -30,6 +30,12 @@ import uuid
 from progress import ProgressError, ProgressGuard, progress_prompt, validate_progress
 from progress_actions import unmatched_actions
 
+# Host-owned isolation code is separately reviewed and outside model mounts.
+_GATE_LIBRARY = Path(__file__).resolve().parent.parent / "isolation"
+if str(_GATE_LIBRARY) not in sys.path:
+    sys.path.insert(0, str(_GATE_LIBRARY))
+from checkpoint_gate import publish_grant, GateRefusal, sha as checkpoint_sha
+
 WORKER = "satelligence-worker"
 WORKSPACE = "/projects/MTerm-CLI"
 ENDPOINT = "http://127.0.0.1:18331"
@@ -791,10 +797,12 @@ class DiskWatchdog:
 class Controller:
     def __init__(self, store, docker, api, *, unattended=False, attestation=None,
                  attestation_key=None, relay_state=None, clock=time.time, sleeper=time.sleep,
-                 disk_watchdog=None):
+                 disk_watchdog=None, checkpoint_gate_root=None, checkpoint_relay_config=None):
         self.store, self.docker, self.api = store, docker, api
         self.unattended, self.attestation, self.attestation_key = unattended, attestation, attestation_key
         self.relay_state = relay_state
+        self.checkpoint_gate_root = checkpoint_gate_root
+        self.checkpoint_relay_config = checkpoint_relay_config
         self.clock, self.sleeper = clock, sleeper
         self.attested = False
         self.disk_watchdog = disk_watchdog or DiskWatchdog()
@@ -820,7 +828,8 @@ class Controller:
             else:
                 raise Stop("isolation", "Worker has an unexpected bind or volume mount")
             source = comparable_host_path(mount.get("Source", ""))
-            for private in (self.store.directory, self.attestation, self.attestation_key, self.relay_state):
+            for private in (self.store.directory, self.attestation, self.attestation_key, self.relay_state,
+                            self.checkpoint_gate_root, self.checkpoint_relay_config):
                 if not private:
                     continue
                 state = comparable_host_path(private)
@@ -833,6 +842,15 @@ class Controller:
         if self.unattended:
             if not self.attestation or not self.attestation_key or not self.relay_state:
                 raise Stop("isolation", "Unattended operation requires signed sandbox evidence, host-only key, and independent relay hard budget")
+            if self.checkpoint_gate_root:
+                if (not self.checkpoint_relay_config or not self.relay_state
+                        or Path(self.checkpoint_gate_root).resolve() != Path(self.relay_state).resolve().parent):
+                    raise Stop("isolation", "Checkpoint authority must be exactly the separate host-only relay state directory")
+                cfg = json.loads(Path(self.checkpoint_relay_config).read_text(encoding="utf-8-sig"))
+                if (cfg.get("checkpoint_mode") != "host_file"
+                        or cfg.get("run_id") != Path(self.relay_state).stem
+                        or cfg.get("model") != "mtech-local"):
+                    raise Stop("isolation", "Active relay is not configured for the verified host checkpoint barrier")
             key = Path(self.attestation_key).read_bytes()
             if len(key) < 32:
                 raise Stop("isolation", "Attestation key is too short")
@@ -840,6 +858,55 @@ class Controller:
             verify_attestation(proof, key, info, self.clock(), not self.attested)
             self.attested = True
         return info
+
+    def publish_verified_checkpoint(self, task, guard):
+        """Release exactly one new primary generation only for durable host progress.
+
+        Store the grant intent before publishing it to the isolated relay. If
+        publication is interrupted, the same immutable grant is reconciled
+        without bumping revision, retries, budgets or receipts.
+        """
+        if not self.checkpoint_gate_root:
+            return
+        spec = task["spec"]
+        if not spec.get("progress") or not task.get("conversation_id") or "progress_state" not in task:
+            raise Stop("checkpoint", "Cannot issue a generation grant without a verified plan and durable conversation")
+        s = guard.state
+        self.budget(task)
+        receipts = [r["receipt_digest"] for r in s["receipts"]]
+        completed = {"receipts": receipts, "duplicate_denials": s.get("duplicate_denials", 0),
+                     "finish_denials": s.get("finish_denials", 0), "base_head": task["head"],
+                     "plan": s["plan_digest"]}
+        revision = 1 + len(receipts) + completed["duplicate_denials"] + completed["finish_denials"]
+        checkpoint = guard.checkpoint_text()
+        if len(checkpoint) > 2000:
+            raise Stop("checkpoint", "Verified checkpoint exceeds fixed inference budget")
+        expiry = task["deadline"]
+        if not self.clock() < expiry <= self.clock() + 3600:
+            raise Stop("checkpoint", "Checkpoint deadline is invalid or expired")
+        grant = {"version": 1, "run_id": spec["relay_run_id"],
+                 "conversation_id": task["conversation_id"], "task_id": spec["id"],
+                 "head": task["head"], "revision": revision,
+                 "receipt_digest": checkpoint_sha(completed), "checkpoint": checkpoint,
+                 "expires_at": expiry}
+        record = {"revision": revision, "sha256": checkpoint_sha(grant)}
+        prior = task.get("checkpoint_gate")
+        if prior is not None:
+            if prior["revision"] > revision:
+                raise Stop("checkpoint", "Verified checkpoint revision went backwards")
+            if prior["revision"] == revision and prior["sha256"] != record["sha256"]:
+                raise Stop("checkpoint", "Unverified checkpoint rewrite was refused")
+            if prior["revision"] + 1 < revision:
+                raise Stop("checkpoint", "Unverified checkpoint revision gap")
+        if prior != record:
+            task["checkpoint_gate"] = record
+            self.store.save(task)
+        try:
+            result = publish_grant(self.checkpoint_gate_root, spec["relay_run_id"], grant)
+        except (ValueError, OSError, RuntimeError, GateRefusal) as exc:
+            raise Stop("checkpoint", "Host checkpoint file publication refused") from exc
+        if result != record["sha256"]:
+            raise Stop("checkpoint", "Relay checkpoint digest mismatch")
 
     def checkpoint(self, task, name, details=None):
         task["checkpoints"].append({"at": utc_now(), "name": name, "details": details or {}})
@@ -1025,6 +1092,8 @@ class Controller:
         task.update(conversation_id=cid, status="creating")
         task["attempts"].append({"conversation_id": cid, "strategy": strategy["name"], "started_at": utc_now()})
         self.store.save(task)  # UUID is durable before the network mutation.
+        if self.checkpoint_gate_root:
+            self.publish_verified_checkpoint(task, ProgressGuard(self, task))
         try:
             response = self.api.create(payload)
         except Stop as creation_error:
@@ -1263,6 +1332,10 @@ class Controller:
                         raise Stop("protocol", "Active conversation disappeared")
                     batch = self.api.events(task["conversation_id"])
                     events = self.store.progress_events(task, batch, progress) if progress else self.store.events(task["conversation_id"], batch)
+                    if progress and self.checkpoint_gate_root:
+                        # Store.progress_events commits the real action/observation
+                        # receipt before this grant unblocks the pending LLM call.
+                        self.publish_verified_checkpoint(task, progress)
                     self.budget(task, info)
                     if progress and progress.phase()[0] == "contract_review":
                         self.check_head(task)
@@ -1340,6 +1413,8 @@ def main(argv=None):
     run.add_argument("--attestation")
     run.add_argument("--attestation-key")
     run.add_argument("--relay-state")
+    run.add_argument("--checkpoint-gate-root", help="Host-only relay-state directory with immutable inference authorization")
+    run.add_argument("--checkpoint-relay-config", help="Active attested relay configuration; must enable host_file mode")
     sub.add_parser("fingerprint", help="Print current worker digest for a separate trusted attestor")
     args = parser.parse_args(argv)
     with single_worker(args.state):
@@ -1357,7 +1432,8 @@ def main(argv=None):
                     result = {"worker_id": info["Id"], "worker_fingerprint": worker_fingerprint(info)}
                 else:
                     controller = Controller(store, docker, Canvas(key_loader=docker.key), unattended=args.unattended,
-                        attestation=args.attestation, attestation_key=args.attestation_key, relay_state=args.relay_state)
+                        attestation=args.attestation, attestation_key=args.attestation_key, relay_state=args.relay_state,
+                        checkpoint_gate_root=args.checkpoint_gate_root, checkpoint_relay_config=args.checkpoint_relay_config)
                     result = controller.run(args.task_id)
             print(json.dumps(result, indent=2))
             return 0 if args.command != "run" or result["status"] == "complete" else 2

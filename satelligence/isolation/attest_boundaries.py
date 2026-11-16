@@ -21,7 +21,7 @@ NAMES=("satelligence-worker","satelligence-inference-relay","satelligence-api-in
 NETWORKS=("satelligence_isolated","satelligence_management","satelligence_inference_egress")
 REQUIRED={"workspace_scope","no_docker_socket","unprivileged","no_host_secrets","production_unreachable",
           "network_restricted","resource_limits","model_command_isolation","relay_allowlist","state_outside_worker"}
-REVIEWED={"attest_boundaries.py","verify_boundaries.py","relay.py","ingress.json","compose.isolated.yaml"}
+REVIEWED={"attest_boundaries.py","verify_boundaries.py","relay.py","checkpoint_gate.py","ingress.json","compose.isolated.yaml"}
 
 class Refused(RuntimeError): pass
 def require(condition,code):
@@ -116,7 +116,8 @@ def validate_gateway(info,name,code_dir,state_root):
     suspicious={k for k in env if re.search(r"TOKEN|SECRET|PASSWORD|PASSWD|API.?KEY|CREDENTIAL|AUTH|PRIVATE.?KEY",k,re.I)}
     require(not (suspicious-{"VITE_POSTHOG_API_KEY"}),"gateway_credential_environment")
     # Files modified since process start have not been proven to be loaded.
-    loaded=[code_dir/"relay.py",state_root/"relay-config.json" if inference else code_dir/"ingress.json"]
+    loaded=[code_dir/"relay.py", code_dir/"checkpoint_gate.py",
+            state_root/"relay-config.json" if inference else code_dir/"ingress.json"]
     require(all(p.stat().st_mtime<=epoch(info["State"]["StartedAt"])+1 for p in loaded),"gateway_restart_required_after_file_change")
     return {"id":info["Id"],"fingerprint":verify.worker_fingerprint(info),"code_mount_read_only":True}
 
@@ -126,7 +127,8 @@ s=dict(line.split(':',1) for line in rd('/proc/self/status').splitlines() if ':'
 print(json.dumps({'uid':os.getuid(),'cap_eff':s['CapEff'].strip(),'nnp':s['NoNewPrivs'].strip(),
 'forward':rd('/proc/sys/net/ipv4/ip_forward'),'ipv6':rd('/proc/sys/net/ipv6/conf/all/disable_ipv6'),
 'memory':rd('/sys/fs/cgroup/memory.max'),'cpu':rd('/sys/fs/cgroup/cpu.max'),'pids':rd('/sys/fs/cgroup/pids.max'),
-'relay_sha256':hashlib.sha256(pathlib.Path('/opt/satelligence/relay.py').read_bytes()).hexdigest()}))
+'relay_sha256':hashlib.sha256(pathlib.Path('/opt/satelligence/relay.py').read_bytes()).hexdigest(),
+ 'checkpoint_gate_sha256':hashlib.sha256(pathlib.Path('/opt/satelligence/checkpoint_gate.py').read_bytes()).hexdigest()}))
 """
 def gateway_probe(name,hashes):
     require(name in NAMES[1:],"invalid_gateway_probe_target")
@@ -135,14 +137,24 @@ def gateway_probe(name,hashes):
     require(data.get("uid")==10001 and data.get("cap_eff")=="0000000000000000" and data.get("nnp")=="1"
             and data.get("forward")=="0" and data.get("ipv6")=="1" and data.get("memory")==str(256*1024**2)
             and data.get("pids")=="32" and len(cpu)==2 and all(x.isdigit() for x in cpu) and int(cpu[0])*2==int(cpu[1])
-            and data.get("relay_sha256")==hashes["relay.py"],"gateway_live_probe_failed")
+            and data.get("relay_sha256")==hashes["relay.py"]
+            and data.get("checkpoint_gate_sha256")==hashes["checkpoint_gate.py"],"gateway_live_probe_failed")
     return data
 
 def validate_relay_config(state_root):
     cfg=read_json(state_root/"relay-config.json")
     fixed={"mode":"inference","listen_host":"10.254.250.2","listen_port":8080,"upstream_host":"host.docker.internal",
            "upstream_port":1234,"model":"mtech-local","state_dir":"/relay-state"}
-    require(set(cfg)==set(fixed)|{"run_id","max_requests","max_seconds","max_output_tokens","request_timeout_seconds"},"relay_config_fields")
+    base=set(fixed)|{"run_id","max_requests","max_seconds","max_output_tokens","request_timeout_seconds"}
+    mode=cfg.get("checkpoint_mode")
+    if mode is None:
+        require(set(cfg)==base,"relay_config_fields")
+    else:
+        require(set(cfg)==base|{"checkpoint_mode","checkpoint_wait_seconds"}
+                and mode=="host_file"
+                and type(cfg["checkpoint_wait_seconds"]) is int
+                and 0 <= cfg["checkpoint_wait_seconds"] <= 90,
+                "relay_checkpoint_configuration")
     require(all(cfg[k]==v for k,v in fixed.items()),"relay_fixed_endpoint_contract")
     require(isinstance(cfg["run_id"],str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}",cfg["run_id"]),"relay_run_id")
     for key,limit in {"max_requests":64,"max_seconds":3600,"max_output_tokens":4096,"request_timeout_seconds":180}.items():

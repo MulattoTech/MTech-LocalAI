@@ -146,11 +146,19 @@ def write_json(directory, name, value):
 
 
 def controller_argv(args):
-    return [sys.executable, str(Path(__file__).resolve().with_name("satelligence_controller.py")),
+    argv = [sys.executable, str(Path(__file__).resolve().with_name("satelligence_controller.py")),
             "--state", str(Path(args.state).resolve()), "run", args.task, "--unattended",
             "--attestation", str(Path(args.attestation).resolve()),
             "--attestation-key", str(Path(args.attestation_key).resolve()),
             "--relay-state", str(Path(args.relay_state).resolve())]
+    gate_root = getattr(args, "checkpoint_gate_root", None)
+    relay_config = getattr(args, "checkpoint_relay_config", None)
+    if bool(gate_root) != bool(relay_config):
+        raise QualificationError("Checkpoint gate needs both host authority root and active relay config")
+    if gate_root:
+        argv.extend(["--checkpoint-gate-root", str(Path(gate_root).resolve()),
+                     "--checkpoint-relay-config", str(Path(relay_config).resolve())])
+    return argv
 
 
 def launch(argv, directory, label):
@@ -325,6 +333,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("state", "task", "attestation", "attestation-key", "relay-state", "output-dir"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--checkpoint-gate-root", help="Host-only relay checkpoint authority root (opt-in)")
+    parser.add_argument("--checkpoint-relay-config", help="Attested host_file-enabled relay configuration (opt-in)")
     parser.add_argument("--timeout-seconds", type=float, default=1050,
                         help="Independent harness limit, 10..1200 seconds (default: 1050)")
     args = parser.parse_args(argv)

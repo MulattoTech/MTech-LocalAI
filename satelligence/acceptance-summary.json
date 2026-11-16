@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T04:03:33.662503+00:00",
+  "as_of": "2026-11-16T04:34:01.896086+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -909,5 +909,34 @@
     "ready_for_unattended_coding": false,
     "report": "satelligence/GATE2-POST-OBSERVATION-API-BLOCKER-2026-11-16.md",
     "next": "Obtain a supported atomic post-tool checkpoint acknowledgment before resuming Gate 2"
+  },
+  "checkpoint_inference_barrier": {
+    "as_of": "2026-11-16T04:34:01.896086+00:00",
+    "status": "OPT_IN_IMPLEMENTED_OFFLINE_TESTED_LIVE_ATTESTATION_PENDING",
+    "configured_active": false,
+    "gate2_passed": false,
+    "gate3_started": false,
+    "files": [
+      "satelligence/isolation/checkpoint_gate.py",
+      "satelligence/isolation/relay.py",
+      "satelligence/controller/satelligence_controller.py",
+      "satelligence/controller/qualify_progress.py",
+      "satelligence/isolation/attest_boundaries.py"
+    ],
+    "test_counts": {
+      "windows_controller": 181,
+      "windows_isolation": 62,
+      "pinned_controller": 181,
+      "pinned_isolation": 62
+    },
+    "windows_isolation_skipped_symlink": 1,
+    "suite_log_sha256": {
+      "controller-win": "15dc85cd67cf2071368e4e231597997573ee89b3b2bc45a0088384c7aec2a584",
+      "isolation-win": "16753251fe51044745cc9509c5f7ebc887e13fea14eaae25b0a3de23e99e5c33",
+      "controller-pinned": "9cec71d1dd6456d834c466ff3ba2d03fd5860ec514226b5e279a7ae114e12013",
+      "isolation-pinned": "d0a8a4030afd29bda719ea243dadc58a6483d4e068e18ab2eeaf487f4e53f28e"
+    },
+    "report": "satelligence/CHECKPOINT-BARRIER-2026-11-16.md",
+    "next": "Adapt host attestation for host_file inference without consuming task grant or recycling previous relay budget; then attempt distinct bounded live Gate 2 qualification"
   }
 }

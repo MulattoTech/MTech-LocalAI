@@ -20,6 +20,8 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
+from checkpoint_gate import CheckpointGate, GateRefusal, checkpoint_message
+
 MAX_BODY = 2 * 1024 * 1024
 MAX_RESPONSE = 8 * 1024 * 1024
 UUID = r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
@@ -218,8 +220,19 @@ class Gateway(ThreadingHTTPServer):
                     and 1 <= cfg["max_seconds"] <= 86400):
                 raise ValueError("unsafe inference budget")
             self.budget = Budget(cfg)
+            mode = cfg.get("checkpoint_mode", "disabled")
+            if mode not in {"disabled", "host_file"}:
+                raise ValueError("unsupported_checkpoint_mode")
+            wait = cfg.get("checkpoint_wait_seconds", 60)
+            if type(wait) is not int or not 0 <= wait <= 90:
+                raise ValueError("invalid_checkpoint_wait")
+            self.checkpoint_gate = (CheckpointGate(cfg["state_dir"], cfg["run_id"], wait_seconds=wait)
+                                    if mode == "host_file" else None)
         else:
+            if "checkpoint_mode" in cfg or "checkpoint_wait_seconds" in cfg:
+                raise ValueError("ingress_has_no_inference_checkpoint")
             self.budget = None
+            self.checkpoint_gate = None
         self.inflight = threading.BoundedSemaphore(1 if self.budget else 4)
         self.denied = [ipaddress.ip_network(s) for s in cfg.get("deny_client_subnets", [])]
         super().__init__(address, Handler)
@@ -306,6 +319,10 @@ class Handler(BaseHTTPRequestHandler):
             if raw:
                 payload = decode_json(raw)
                 if cfg["mode"] == "inference":
+                    # Validate the SDK request before admission. Preserve the
+                    # original prompt_cache_key only inside this trusted scope.
+                    validate_chat(payload, cfg)
+                    pending_checkpoint_payload = payload if self.server.checkpoint_gate is not None else None
                     payload = validate_chat(payload, cfg)
                 raw = json.dumps(payload, allow_nan=False).encode()
             elif cfg["mode"] == "inference":
@@ -313,6 +330,14 @@ class Handler(BaseHTTPRequestHandler):
             acquired = self.server.inflight.acquire(blocking=False)
             if not acquired:
                 raise Rejected(429, "concurrency_limit")
+            # A blocked inference request holds the *single* inflight slot.
+            # Never spawn unbounded threads waiting on a host checkpoint.
+            if cfg["mode"] == "inference" and self.server.checkpoint_gate is not None:
+                if target.path == "/v1/chat/completions":
+                    if not raw or pending_checkpoint_payload is None:
+                        raise Rejected(400, "checkpoint_body_required")
+                    _, forwarded = checkpoint_message(self.server.checkpoint_gate, pending_checkpoint_payload)
+                    raw = json.dumps(validate_chat(forwarded, cfg), allow_nan=False).encode()
             deadline = time.time() + cfg.get("request_timeout_seconds", 180)
             if self.server.budget:
                 request_number, run_deadline = self.server.budget.reserve()
@@ -358,6 +383,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._reply(status, answer)
             finally:
                 connection.close()
+        except GateRefusal as exc:
+            status, code = 403, "checkpoint_" + exc.code
+            self._reject(status, code)
         except Rejected as exc:
             status, code = exc.status, exc.code
             self._reject(status, code)
