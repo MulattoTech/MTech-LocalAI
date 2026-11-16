@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T03:26:20.721186+00:00",
+  "as_of": "2026-11-16T03:35:50.295669+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -857,8 +857,8 @@
     "post_verification_evidence_sha256": "83bf08655e57a28a4ae58f4713774810c15b2fc4b0b8e44361628b094a543040"
   },
   "gate2_successor_feedback_repair": {
-    "as_of": "2026-11-16T03:26:20.721186+00:00",
-    "status": "DETERMINISTIC_PASS_LIVE_PENDING",
+    "as_of": "2026-11-16T03:35:50.295669+00:00",
+    "status": "DETERMINISTIC_PASS_LIVE_FAILED_PROGRESS_REPEATED",
     "source_files": [
       "satelligence/controller/progress.py",
       "satelligence/controller/test_progress.py"
@@ -873,7 +873,24 @@
       "isolation-tests.log": "c859a34f2752fd55321e79352157b456d0f6043d147e86649effd61d9eb2abd6",
       "offline-verifier-controller.log": "fab764101364d77af68ad221ac3531370194e0c192fcf84f84da73eb0d40a99a"
     },
-    "next": "Fresh reviewed, isolated, bounded live Gate 2 qualification; never revive blocked coding tasks",
-    "gate3_started": false
+    "next": "Review support for authoritative post-observation checkpoint delivery; fail closed, preserve all failed records",
+    "gate3_started": false,
+    "live_probe": {
+      "task_id": "toolchain-provenance-v1",
+      "status": "blocked_progress_repeated",
+      "attempts": 1,
+      "real_inspections": 2,
+      "real_condensations": 1,
+      "duplicate_denials": 1,
+      "controlled_interruption": true,
+      "controlled_resumption": true,
+      "normal_finish": false,
+      "relay_reserved": 6,
+      "relay_max_requests": 16,
+      "earlier_records_and_budgets_unmodified": 11,
+      "worker_stopped": true,
+      "MTerm_source_unchanged": true
+    },
+    "report": "satelligence/GATE2-LIVE-QUALIFICATION-2026-11-16.md"
   }
 }
