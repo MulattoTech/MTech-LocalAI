@@ -1,5 +1,24 @@
 # M-TechLabs Local AI
 
+## Satelligence supervised local prompt interface (November 16, 2026)
+
+For **local prompt-driven development right now**, open
+http://127.0.0.1:18330/canvas using the **Satelligence - Prompt Studio**
+desktop shortcut. The pinned OpenHands frontend uses local LM Studio Qwen and
+now mounts only the clean development MTerm-CLI clone, not the parent folder
+containing Satelligence recovery worktrees. Begin with the
+[reusable supervised engineering prompt](agent-canvas/prompts/SATELLIGENCE_LOCAL_ITERATION.md).
+Tool confirmations and human review are required; this interface is not
+certified for unattended coding, cloud publishing or deployment. See
+[supervised Canvas instructions](agent-canvas/README.md) and the [verified Prompt Studio delivery report](agent-canvas/PROMPT-STUDIO-DELIVERY-2026-11-16.md).
+
+The hardened Gate 2 read-only continuity qualification passed, but the first
+Gate 3 coding task remains recorded as blocked after a verifier handoff issue.
+Its independently GREEN one-line credential-filter change was separately
+preserved as a local MTerm commit
+`6df495494a6f7b3ef6cfec5093f9d3344e86b9e7`. Do not requeue the failed
+task or claim unattended coding certification based on that salvage.
+
 ## Qwen coding agent (November 13, 2026)
 
 An isolated OpenHands Agent Canvas installation now lives under [agent-canvas/](agent-canvas/README.md). Its image, Compose settings, launcher, verification scripts and bounded prompts are versioned. The working copy of MTerm-CLI in the agent's Docker mount is **separate** from the developer's existing production/dirty checkout. The agent is configured with local-only `openai/mtech-local` through LM Studio; no hosted API billing key is supplied. Default agent runs have 12 iterations and ask for confirmation.

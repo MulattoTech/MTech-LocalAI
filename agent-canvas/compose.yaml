@@ -19,8 +19,8 @@ services:
     volumes:
       - agent_state:/home/openhands/.openhands
       - type: bind
-        source: ${MTECH_QWEN_PROJECTS_PATH}
-        target: /projects
+        source: ${MTECH_QWEN_PROJECTS_PATH}/MTerm-CLI
+        target: /projects/MTerm-CLI
         read_only: false
     mem_limit: 4g
     cpus: 2.0

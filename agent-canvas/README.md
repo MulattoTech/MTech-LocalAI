@@ -2,6 +2,43 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
+## Satelligence Prompt Studio (supervised, locally hosted)
+
+This is the **first usable prompt interface**, not the hardened Satelligence
+Gate 2/3 controller. It allows local Qwen development inside a separate,
+clean MTerm-CLI clone with visible, manually approved tool actions.
+
+- Open on this PC: http://127.0.0.1:18330/canvas
+- Use desktop **Satelligence - Prompt Studio** to start and open it, and
+  **Satelligence - Stop Prompt Studio** to stop it without unloading LM Studio.
+- Open **Satelligence - Starter Prompt.txt** from the Desktop, or copy the
+  [versioned local iteration prompt](prompts/SATELLIGENCE_LOCAL_ITERATION.md)
+  into a fresh Canvas conversation.
+- Replace the final task line with one small improvement. With no task specified,
+  it proposes a narrow read-only plan and asks for approval.
+- Review its plan, then reply **Yes, I approve, continue** for that one change.
+  Approve individual tool actions in OpenHands when required.
+- Review actual Git diff and test evidence before authorizing any commit.
+
+The **only writable Windows project bind** is
+`C:\Tools\Dev\MTech-Qwen-Agent\projects\MTerm-CLI` to
+`/projects/MTerm-CLI`. The OpenHands image also declares a Docker-managed
+anonymous scratch volume at `/projects`; this is NOT a bind of the Windows
+parent projects directory. Conversation/settings data remains in the named
+`mtech-qwen-agent-state` volume.
+
+The UI binds to Windows loopback only. Its Docker bridge network is **not**
+egress-blocked, however, and this supervised UI is **not** governed by the
+host-owned Gate 2/3 action admission and independent test contract. Never
+paste secrets, allow network deployment, grant broad host folders, or trust
+unreviewed model edits. Use the separate authorized controller for hardened
+bounded engineering. Do not publish port 18330 through Cloudflare without a
+separate authentication and isolation review.
+
+Check the UI's selected model is `openai/mtech-local` and the base URL is
+`http://host.docker.internal:1234/v1` if any older saved settings appear.
+Keep confirmations on and never supply a real OpenAI billing key.
+
 ## Open it
 - UI: http://127.0.0.1:18330/canvas (accessible on this Windows computer only)
 - Desktop: **Start Qwen Engineering Agent** (launch/opens UI)
@@ -14,7 +51,7 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 - Qwen3.8-27B Q4_K_M, loaded as `mtech-local` on LM Studio localhost:1234; context **24,576** tokens, no idle timeout.
 - OpenHands provider is `openai/mtech-local`, base URL `http://host.docker.internal:1234/v1`, placeholder key `local-llm`. Initial hosted-model default was replaced and read back. No hosted provider key or cloud fallback was added.
 - Dedicated container `mtech-qwen-agent-canvas` on Docker's default bridge, host port **127.0.0.1:18330**, CPU cap 2, memory cap 4 GiB; no Docker socket, privileged mode, or host production source mount.
-- Only writable host project mapping: `C:\Tools\Dev\MTech-Qwen-Agent\projects` → `/projects`. The clean `MTerm-CLI` clone under this directory originates from `MulattoTech/MTerm-CLI` main.
+- The only writable HOST project bind is the clean `MTerm-CLI` checkout at `/projects/MTerm-CLI`; the image-managed anonymous scratch volume at `/projects` is not a Windows host bind.
 - Persistent Docker volume `mtech-qwen-agent-state` holds OpenHands settings and conversations; do not commit or publish this volume.
 
 ## First real tool test

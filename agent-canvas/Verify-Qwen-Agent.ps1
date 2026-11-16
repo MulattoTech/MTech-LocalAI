@@ -30,4 +30,17 @@ if ($one.HostConfig.Privileged -or @($one.Mounts | Where-Object { $_.Destination
 if (@($one.NetworkSettings.Ports.'8000/tcp' | Where-Object { $_.HostIp -ne '127.0.0.1' }).Count) {
     throw 'Canvas is not restricted to 127.0.0.1.'
 }
+# A nested reviewed bind and an image-declared scratch VOLUME are fine.
+# A leftover parent host bind of /projects exposes unrelated worktrees.
+$projectBinds = @($one.Mounts | Where-Object { $_.Type -eq 'bind' })
+$expectedSuffix = '/mtech-qwen-agent/projects/mterm-cli'
+if ($projectBinds.Count -ne 1 -or
+    $projectBinds[0].Destination -ne '/projects/MTerm-CLI' -or
+    !$projectBinds[0].Source.Replace('\', '/').ToLowerInvariant().EndsWith($expectedSuffix)) {
+    throw 'Prompt Studio has a writable host mount beyond the single reviewed MTerm checkout.'
+}
+if (@($one.Mounts | Where-Object { $_.Type -eq 'volume' -and $_.Destination -eq '/home/openhands/.openhands' }).Count -ne 1) {
+    throw 'Named conversation/settings volume is missing or duplicated.'
+}
+Write-Output 'SUPERVISED_PROMPT_STUDIO_SINGLE_CHECKOUT_PASS'
 Write-Output 'AGENT_ISOLATION_CHECKS_PASS'

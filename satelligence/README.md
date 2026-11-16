@@ -4,6 +4,24 @@ This deployment keeps local Qwen inference, the model worker, the management end
 
 The 2026-11-16 UTC repair adds independent host review of quarantined generated tests before RED. It does not release a new coding task. LM Studio's Windows-host endpoint `127.0.0.1:1234` refused connections during the inspection, so no new task, live qualification or model worker was started. Current deterministic results and the remaining live gates are recorded in the linked contract-gate recovery report; the earlier 122-test result belongs to the 2026-11-15 UTC checkpoint.
 
+## Local prompt-driven improvement (supervised)
+
+For hands-on Qwen software improvements, the separate local OpenHands UI is
+running at http://127.0.0.1:18330/canvas. Start it using the
+**Satelligence - Prompt Studio** desktop shortcut and paste
+[the versioned local iteration prompt](../agent-canvas/prompts/SATELLIGENCE_LOCAL_ITERATION.md).
+It is confined to a clean MTerm-CLI clone, requires manual tool approvals,
+and does NOT write the hardened Satelligence controller worktree. See
+[Canvas operations](../agent-canvas/README.md) and [Prompt Studio delivery evidence](../agent-canvas/PROMPT-STUDIO-DELIVERY-2026-11-16.md).
+
+Gate 2's bounded read-only progress test is PASS. The first Gate 3 coding
+task is still persisted as `blocked_isolation`: Qwen produced the exact
+reviewed one-line change and it passed independent GREEN, but automatic
+verifier handoff failed. That change was separately salvaged as a host-reviewed
+local MTerm commit `6df495494a6f7b3ef6cfec5093f9d3344e86b9e7`
+on `satelligence/gate3-credential-env-v1`, without changing the failed
+task record. Unattended coding and autonomous publishing remain unqualified.
+
 ## Current deployment
 
 | Component | Address / location |

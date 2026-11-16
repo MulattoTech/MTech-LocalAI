@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T23:08:22.247792+00:00",
+  "as_of": "2026-11-16T23:10:36.025704+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -1079,5 +1079,30 @@
     "preserved_local_source_commit": "6df495494a6f7b3ef6cfec5093f9d3344e86b9e7",
     "preserved_local_source_branch": "satelligence/gate3-credential-env-v1",
     "unrelated_task_records_changed": false
+  },
+  "supervised_local_prompt_studio": {
+    "as_of": "2026-11-16T23:10:36.025704+00:00",
+    "status": "LOCAL_SUPERVISED_BROWSER_INTERFACE_RUNNING_AND_VERIFIED",
+    "url": "http://127.0.0.1:18330/canvas",
+    "frontend_backend_http_verified": true,
+    "model_alias": "mtech-local",
+    "model_local_endpoint_reachable": true,
+    "saved_conversation_model_choice_must_be_confirmed_in_ui": true,
+    "writable_host_project": "C:/Tools/Dev/MTech-Qwen-Agent/projects/MTerm-CLI",
+    "writable_other_projects_mounted": false,
+    "public_web_listener": false,
+    "anonymous_docker_projects_scratch_volume": true,
+    "existing_named_conversation_volume_preserved": true,
+    "docker_socket_mounted": false,
+    "container_privileged": false,
+    "default_bridge_network_egress_not_hardened": true,
+    "user_tool_confirmations_required": true,
+    "desktop_shortcuts_created": true,
+    "starter_prompt_copied_to_desktop": true,
+    "policy_tests_passed": 5,
+    "hardened_gate3_passed": false,
+    "ready_for_unattended_coding": false,
+    "report": "agent-canvas/PROMPT-STUDIO-DELIVERY-2026-11-16.md",
+    "next": "Start supervised prompt-driven MTerm iteration locally; separately review authenticated Satelligence-self-development workspace later"
   }
 }

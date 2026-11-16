@@ -27,12 +27,36 @@ docker compose -f $compose -p mtech-qwen-agent config --quiet
 if ($LASTEXITCODE -ne 0) { throw 'Agent Compose configuration invalid.' }
 docker compose -f $compose -p mtech-qwen-agent up -d --no-build
 if ($LASTEXITCODE -ne 0) { throw 'Qwen Agent container could not start.' }
+# Docker's pinned image also declares its own anonymous /projects scratch
+# volume. It is allowed; a parent HOST bind of /projects is not. Check the
+# actual container rather than trusting the desired Compose spec alone.
+$runtime = @(docker inspect mtech-qwen-agent-canvas | ConvertFrom-Json)
+if ($LASTEXITCODE -ne 0 -or $runtime.Count -ne 1) { throw 'Cannot inspect the owned Prompt Studio container.' }
+$running = $runtime[0]
+$binds = @($running.Mounts | Where-Object { $_.Type -eq 'bind' })
+$expectedSuffix = '/mtech-qwen-agent/projects/mterm-cli'
+$source = if ($binds.Count -eq 1) { $binds[0].Source.Replace('\', '/').ToLowerInvariant() } else { '' }
+$ports = @($running.HostConfig.PortBindings.'8000/tcp')
+if ($running.State.Running -ne $true -or
+    $binds.Count -ne 1 -or
+    $binds[0].Destination -ne '/projects/MTerm-CLI' -or
+    !$source.EndsWith($expectedSuffix) -or
+    $binds[0].RW -ne $true -or
+    $running.HostConfig.Privileged -or
+    $ports.Count -ne 1 -or
+    $ports[0].HostIp -ne '127.0.0.1' -or
+    $ports[0].HostPort -ne '18330' -or
+    @($running.Mounts | Where-Object { $_.Destination -eq '/var/run/docker.sock' }).Count -gt 0) {
+    docker compose -f $compose -p mtech-qwen-agent stop canvas | Out-Null
+    throw 'Unsafe supervised Prompt Studio mount, privileges or port. Container stopped; no model task started.'
+}
+Write-Output 'Prompt Studio workspace: one reviewed MTerm-CLI bind; loopback browser; no Docker socket.'
 Write-Output 'Agent Canvas: http://127.0.0.1:18330/canvas'
 Write-Output 'Model: local Qwen / LM Studio (no OpenAI billing key)'
 Write-Output 'Workspace: isolated copy of MTerm-CLI'
 # Avoid opening the browser before the isolated agent backend is ready.
 $ready = $false
-for ($i = 0; $i -lt 45; $i++) {
+for ($i = 0; $i -lt 120; $i++) {
     try {
         $response = Invoke-WebRequest 'http://127.0.0.1:18330/alive' -NoProxy -TimeoutSec 3 -UseBasicParsing
         if ($response.StatusCode -eq 200) { $ready = $true; break }
