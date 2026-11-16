@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T04:40:55.671605+00:00",
+  "as_of": "2026-11-16T04:54:12.627713+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -911,9 +911,9 @@
     "next": "Obtain a supported atomic post-tool checkpoint acknowledgment before resuming Gate 2"
   },
   "checkpoint_inference_barrier": {
-    "as_of": "2026-11-16T04:40:55.671605+00:00",
-    "status": "GATED_ATTESTOR_OFFLINE_VERIFIED_LIVE_TASK_PENDING",
-    "configured_active": false,
+    "as_of": "2026-11-16T04:54:12.627713+00:00",
+    "status": "GATED_SYSTEM_TEMPLATE_REPAIRED_OFFLINE_LIVE_PENDING",
+    "configured_active": true,
     "gate2_passed": false,
     "gate3_started": false,
     "files": [
@@ -937,7 +937,7 @@
       "isolation-pinned": "d0a8a4030afd29bda719ea243dadc58a6483d4e068e18ab2eeaf487f4e53f28e"
     },
     "report": "satelligence/CHECKPOINT-BARRIER-2026-11-16.md",
-    "next": "Fresh signed gated attestation and one genuinely distinct bounded live Gate 2 qualification; do not start Gate 3",
+    "next": "One new independently reviewed, distinct live Gate 2 qualification; never retry the failed first gated task",
     "gated_attestor_test_counts": {
       "windows_controller": 181,
       "windows_isolation": 64,
@@ -950,6 +950,27 @@
       "controller-pinned-gated-attestor": "c5ac54f270f2d6fbbcf369b07d34b788c216632e04952c520d310b9a34a35579",
       "isolation-pinned-gated-attestor": "07b441e4a8734716cb28585f147a6bab25776539042d3df04dc9147799113e33"
     },
-    "gated_attestor_report": "satelligence/GATED-ATTESTATION-2026-11-16.md"
+    "gated_attestor_report": "satelligence/GATED-ATTESTATION-2026-11-16.md",
+    "first_gated_task": {
+      "id": "packaging-orchestration-continuity-v1",
+      "status": "blocked_agent_error",
+      "attempts": 1,
+      "relay_reserved": 1,
+      "receipts": 0,
+      "failure": "Local Qwen template refused an extra developer role after first system message"
+    },
+    "latest_test_counts": {
+      "windows_controller": 181,
+      "windows_isolation": 66,
+      "pinned_controller": 181,
+      "pinned_isolation": 66
+    },
+    "latest_test_log_sha256": {
+      "controller-windows": "45bf59d6da6536f2bb0ac26385b232c96cb5a71a717ea85de282de8d970bb269",
+      "isolation-windows": "0ad68eb04e217b99ab287d0c15118ab560365aacc1d4c4d4b1a89e85e032f7ac",
+      "controller-pinned": "fb644d3923033f288c4cce389b42b3d0f093c9f65e7aeec74b3941c08c2f15a6",
+      "isolation-pinned": "3c10de050bdf9a02e9f813a8af78150f3d201231acb64fb65dfe98b3344e6cf2"
+    },
+    "system_template_report": "satelligence/GATE2-SYSTEM-TEMPLATE-COMPATIBILITY-2026-11-16.md"
   }
 }

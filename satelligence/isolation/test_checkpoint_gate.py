@@ -105,10 +105,34 @@ class TestCheckpointGate(unittest.TestCase):
         self.publish()
         kind,body=checkpoint_message(self.gate,request())
         self.assertEqual(kind,'agent')
-        self.assertEqual(body['messages'][1]['role'],'developer')
-        self.assertIn('HOST-VERIFIED',body['messages'][1]['content'])
-        self.assertIn('next=inspect: AGENTS.md',body['messages'][1]['content'])
+        self.assertEqual([m['role'] for m in body['messages']],['system','user'])
+        self.assertTrue(body['messages'][0]['content'].startswith('Follow instructions'))
+        self.assertIn('HOST-VERIFIED',body['messages'][0]['content'])
+        self.assertIn('next=inspect: AGENTS.md',body['messages'][0]['content'])
         self.assertEqual(request()['messages'][0]['content'],'Follow instructions')
+    def test_structured_system_content_is_not_reordered(self):
+        self.publish()
+        original=request()
+        original['messages'][0]['content']=[{'type':'text','text':'Original pinned system instructions'}]
+        kind,out=checkpoint_message(self.gate,original)
+        self.assertEqual(kind,'agent')
+        self.assertEqual([m['role'] for m in out['messages']],['system','user'])
+        self.assertEqual(out['messages'][0]['content'][0]['text'],'Original pinned system instructions')
+        self.assertEqual(out['messages'][0]['content'][-1]['type'],'text')
+        self.assertIn('HOST-VERIFIED CHECKPOINT',out['messages'][0]['content'][-1]['text'])
+        self.assertEqual(len(original['messages'][0]['content']),1)
+
+    def test_invalid_system_does_not_consume_valid_grant(self):
+        self.publish()
+        bad=request()
+        bad['messages'][0]['content']=None
+        with self.assertRaises(GateRefusal):
+            checkpoint_message(self.gate,bad)
+        good=request()
+        self.assertEqual(checkpoint_message(self.gate,good)[0],'agent')
+        with self.assertRaises(GateRefusal):
+            checkpoint_message(self.gate,good)
+
     def test_retry_waits_for_real_host_grant(self):
         results=[]
         def take():

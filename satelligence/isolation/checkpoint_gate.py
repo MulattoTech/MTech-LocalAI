@@ -248,14 +248,37 @@ def checkpoint_message(gate,body,wait_seconds=None):
     The original SDK request is not mutated; stale already-built SDK context
     cannot override the host receipt inserted immediately before forwarding.
     """
+    # Reject malformed SDK system envelopes BEFORE consuming the one-shot
+    # host grant. An invalid worker input must never spend a valid admission.
+    if not isinstance(body, dict) or not isinstance(body.get("messages"),list) or not body["messages"]:
+        raise GateRefusal("invalid_inference_messages")
+    initial=body["messages"][0]
+    if not isinstance(initial,dict) or initial.get("role")!="system":
+        raise GateRefusal("system_message_missing")
+    original=initial.get("content")
+    if not (isinstance(original,str) or
+            (isinstance(original,list) and original
+             and all(isinstance(part,dict) and part.get("type")=="text"
+                     and isinstance(part.get("text"),str) for part in original))):
+        raise GateRefusal("unsupported_system_message")
     kind,checkpoint=gate.admit(body,wait_seconds)
     outgoing=copy.deepcopy(body)
-    if not isinstance(outgoing.get("messages"),list) or not outgoing["messages"]:
-        raise GateRefusal("invalid_inference_messages")
-    if outgoing["messages"][0].get("role")!="system":
-        raise GateRefusal("system_message_missing")
-    outgoing["messages"].insert(1,{"role":"developer","content":
-        "[SATELLIGENCE HOST-VERIFIED CHECKPOINT - trusted controller, not model memory]\n"
-        + checkpoint + "\nThis checkpoint is authoritative over condensed summaries. "
-        "Never repeat completed actions. Do not claim unverified work."})
+    # Qwen's LM Studio template requires the system message to occur only
+    # at the beginning of the list. A separate developer message can be
+    # converted to a second system role and rejected by its Jinja template.
+    # Append trusted host content to the existing first system message
+    # without adding or reordering any message role.
+    verified = ("[SATELLIGENCE HOST-VERIFIED CHECKPOINT - trusted controller, not model memory]\\n"
+                + checkpoint + "\\nThis checkpoint is authoritative over condensed summaries. "
+                "Never repeat completed actions. Do not claim unverified work.")
+    system = outgoing["messages"][0]
+    content = system.get("content")
+    if isinstance(content, str):
+        system["content"] = content + "\\n\\n" + verified
+    elif (isinstance(content, list) and content
+          and all(isinstance(part, dict) and part.get("type") == "text"
+                  and isinstance(part.get("text"), str) for part in content)):
+        content.append({"type": "text", "text": verified})
+    else:
+        raise GateRefusal("unsupported_system_message")
     return kind,outgoing

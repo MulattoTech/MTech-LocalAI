@@ -89,9 +89,9 @@ class TestHTTPCheckpoint(unittest.TestCase):
         self.assertEqual(replies[0][0],200)
         self.assertEqual(self.budget.total,1)
         outgoing=self.observed[0]['body']
-        self.assertEqual(outgoing['messages'][1]['role'],'developer')
-        self.assertIn('HOST-VERIFIED CHECKPOINT',outgoing['messages'][1]['content'])
-        self.assertIn('AGENTS.md',outgoing['messages'][1]['content'])
+        self.assertEqual([m['role'] for m in outgoing['messages']],['system','user'])
+        self.assertIn('HOST-VERIFIED CHECKPOINT',outgoing['messages'][0]['content'])
+        self.assertIn('AGENTS.md',outgoing['messages'][0]['content'])
         self.assertNotIn('prompt_cache_key',outgoing)
     def test_replayed_primary_denied_before_upstream_or_budget(self):
         publish_grant(self.root,RUN,grant())
