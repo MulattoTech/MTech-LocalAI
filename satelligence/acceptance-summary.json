@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T19:09:14.990243+00:00",
+  "as_of": "2026-11-16T20:08:47.649115+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -911,10 +911,10 @@
     "next": "Obtain a supported atomic post-tool checkpoint acknowledgment before resuming Gate 2"
   },
   "checkpoint_inference_barrier": {
-    "as_of": "2026-11-16T19:09:14.990243+00:00",
-    "status": "GATE2_LIVE_BLOCKED_UNSUPPORTED_ACTION_OFFLINE_TOOL_SELECTION_PATCHED",
-    "configured_active": false,
-    "gate2_passed": false,
+    "as_of": "2026-11-16T20:08:47.649115+00:00",
+    "status": "GATE2_LIVE_READONLY_QUALIFICATION_PASS",
+    "configured_active": true,
+    "gate2_passed": true,
     "gate3_started": false,
     "files": [
       "satelligence/isolation/checkpoint_gate.py",
@@ -937,7 +937,7 @@
       "isolation-pinned": "d0a8a4030afd29bda719ea243dadc58a6483d4e068e18ab2eeaf487f4e53f28e"
     },
     "report": "satelligence/CHECKPOINT-BARRIER-2026-11-16.md",
-    "next": "Model unloaded by owner; requalification deferred without any model activity",
+    "next": "Separate reviewed bounded Gate 3 coding contract, not yet released",
     "gated_attestor_test_counts": {
       "windows_controller": 181,
       "windows_isolation": 64,
@@ -973,7 +973,9 @@
     },
     "system_template_report": "satelligence/GATE2-SYSTEM-TEMPLATE-COMPATIBILITY-2026-11-16.md",
     "latest_live_failure": "architecture-automation-continuity-v1 blocked_progress_unsupported",
-    "latest_offline_repair_report": "satelligence/GATE2-CPU-ONLY-TOOL-SELECTION-2026-11-16.md"
+    "latest_offline_repair_report": "satelligence/GATE2-CPU-ONLY-TOOL-SELECTION-2026-11-16.md",
+    "latest_qualification_task": "release-evidence-continuity-v1",
+    "latest_qualification_report": "satelligence/GATE2-RELEASE-EVIDENCE-PASS-2026-11-16.md"
   },
   "gate2_cpu_only_tool_selection": {
     "as_of": "2026-11-16T19:09:14.990243+00:00",
@@ -1006,5 +1008,34 @@
       "final-pinned-isolation": "c9f7ec1f32716cbd71658b43a73d64bf8db195cd0dce3b60a299f559c2b6ad96"
     },
     "next": "Wait for explicit permission to use the local model; then new independently scoped read-only qualification, never a reset of blocked tasks"
+  },
+  "gate2_release_evidence_qualification": {
+    "as_of": "2026-11-16T20:08:47.649115+00:00",
+    "status": "PASS_INDEPENDENT_LIVE_READONLY_CONTINUITY",
+    "task_id": "release-evidence-continuity-v1",
+    "qualification_only": true,
+    "task_status": "complete",
+    "attempts": 1,
+    "read_only_inspections": 4,
+    "real_condensations": 2,
+    "duplicate_rejections_before_execution": 1,
+    "controller_interrupted_and_resumed": true,
+    "normal_finished": true,
+    "signed_sandbox_attested": true,
+    "source_head": "15dd5de8387507774f6471e4b34d108a492393dc",
+    "configuration_head": "719130728aa491e7e9e3b5ca7b6cd9967554812e",
+    "relay_reserved": 8,
+    "relay_max_requests": 16,
+    "relay_max_seconds": 900,
+    "prior_task_records_unchanged": 8,
+    "prior_relay_and_grant_files_unchanged": 13,
+    "source_files_changed": false,
+    "worker_stopped_cleanly": true,
+    "gate2_passed": true,
+    "gate3_started": false,
+    "ready_for_unattended_coding": false,
+    "hard_disk_quota": false,
+    "report": "satelligence/GATE2-RELEASE-EVIDENCE-PASS-2026-11-16.md",
+    "next": "Prepare a distinct minimal Gate 3 coding contract; preserve every prior task and budget"
   }
 }
