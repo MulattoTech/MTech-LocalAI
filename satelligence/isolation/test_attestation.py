@@ -40,6 +40,36 @@ def gateway(name,code,state):
 
 
 class AttestationTests(unittest.TestCase):
+    def test_gated_positive_host_model_marker_requires_actual_local_response(self):
+        raw=json.dumps({"choices":[{"finish_reason":"stop","message":{"content":"SATELLIGENCE_BOUNDARY_OK"}}]}).encode()
+        class Response:
+            status=200
+            def read(self,n):
+                return raw
+        class Conn:
+            def __init__(self):self.calls=[];self.closed=False
+            def request(self,*args):self.calls.append(args)
+            def getresponse(self):return Response()
+            def close(self):self.closed=True
+        client=Conn()
+        with mock.patch.object(a.http.client,"HTTPConnection",return_value=client) as factory:
+            result=a.host_model_positive_probe()
+        factory.assert_called_once_with("127.0.0.1",1234,timeout=120)
+        self.assertEqual(len(client.calls),1)
+        self.assertEqual(client.calls[0][0:2],("POST","/v1/chat/completions"))
+        self.assertTrue(result["marker_verified"])
+        self.assertTrue(result["relay_inference_positive_unverified"])
+        self.assertTrue(client.closed)
+        class WrongResponse:
+            status=200
+            def read(self,n):
+                return b'{"choices":[{"finish_reason":"stop","message":{"content":"NO"}}]}'
+        class WrongConn(Conn):
+            def getresponse(self):return WrongResponse()
+        with mock.patch.object(a.http.client,"HTTPConnection",return_value=WrongConn()):
+            with self.assertRaisesRegex(a.Refused,"host_model_marker_not_observed"):
+                a.host_model_positive_probe()
+
     def test_success_signature_matches_controller_contract(self):
         report=good_report();key=bytes(range(32))
         proof=a.create_proof(report,{"reviewed_code":{"relay.py":"abc"}},key,1800)
@@ -138,6 +168,8 @@ class AttestationTests(unittest.TestCase):
     def test_failed_real_probe_return_creates_no_key_or_proof(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);state=root/"state";workspace=root/"task"
+            state.mkdir()
+            (state/"relay-config.json").write_text('{"mode":"inference"}')
             snapshots={n:{"Mounts":[]} for n in a.NAMES}
             with mock.patch.object(a,"verify_manifest",return_value={}),mock.patch.object(a,"containers",return_value=snapshots),\
                  mock.patch.object(a,"networks",return_value={}),mock.patch.object(a,"validate_networks"),\

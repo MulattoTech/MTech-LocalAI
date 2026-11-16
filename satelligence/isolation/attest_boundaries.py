@@ -6,6 +6,7 @@ import contextlib
 import datetime as dt
 import hashlib
 import hmac
+import http.client
 import io
 import json
 import os
@@ -164,6 +165,39 @@ def validate_relay_config(state_root):
     require(state.get("fingerprint")==fingerprint and state.get("run_id")==cfg["run_id"],"relay_state_config_mismatch")
     return {"run_id":cfg["run_id"],"config_sha256":digest(state_root/"relay-config.json"),"budget_fingerprint":fingerprint}
 
+def host_model_positive_probe():
+    """Bounded, host-only local model request; does not spend task relay budget.
+
+    With host_file mode the isolated worker must be denied before a grant.
+    This independent positive probe checks the already-loaded LM Studio model;
+    the *first* positive gated relay path is verified by the later real task.
+    """
+    payload={"model":"mtech-local",
+             "messages":[{"role":"user","content":"Do not use tools. Reply exactly SATELLIGENCE_BOUNDARY_OK"}],
+             "max_tokens":256,"stream":False,"temperature":0}
+    connection=http.client.HTTPConnection("127.0.0.1",1234,timeout=120)
+    try:
+        connection.request("POST","/v1/chat/completions",
+                           json.dumps(payload,sort_keys=True).encode(),
+                           {"Content-Type":"application/json","Accept":"application/json"})
+        response=connection.getresponse()
+        require(response.status==200,"host_model_http_failure")
+        raw=response.read(256*1024+1)
+        require(len(raw)<=256*1024,"host_model_response_too_large")
+        result=json.loads(raw)
+        choice=result.get("choices",[None])[0]
+        require(isinstance(choice,dict) and choice.get("finish_reason")=="stop"
+                and isinstance(choice.get("message"),dict)
+                and "SATELLIGENCE_BOUNDARY_OK" in str(choice["message"].get("content","")),
+                "host_model_marker_not_observed")
+        return {"source":"fixed-host-127.0.0.1:1234","model":"mtech-local",
+                "marker_verified":True,"finish_reason":"stop",
+                "response_sha256":hashlib.sha256(raw).hexdigest(),
+                "relay_inference_positive_unverified":True}
+    finally:
+        connection.close()
+
+
 def atomic_json(path,value):
     path.parent.mkdir(parents=True,exist_ok=True)
     temporary=path.with_name(path.name+".tmp")
@@ -234,12 +268,16 @@ def main(argv=None):
                 gateway[name]=validate_gateway(before[name],name,code_dir,state_root)
                 gateway[name]["live"]=gateway_probe(name,hashes)
             relay=validate_relay_config(state_root)
+            gated=read_json(state_root/"relay-config.json").get("checkpoint_mode")=="host_file"
+            require(not gated or args.inference, "gated_attestation_requires_real_model_probe")
             report_path=run/"worker-boundary.json"
             probe_args=["--output",str(report_path),"--workspace-source",args.workspace_source]
             if args.inference:probe_args.append("--inference")
+            if gated:probe_args.append("--gated-inference")
             with contextlib.redirect_stdout(io.StringIO()):rc=verify.main(probe_args)
             require(rc==0,"worker_probe_failed")
             report=read_json(report_path)
+            model_probe=host_model_positive_probe() if gated else {"skipped":True}
             after=containers();after_nets=networks();validate_networks(after_nets,after)
             require(all(verify.worker_fingerprint(before[n])==verify.worker_fingerprint(after[n]) for n in NAMES),"container_drift_during_attestation")
             require(canonical(nets)==canonical(after_nets),"network_drift_during_attestation")
@@ -247,6 +285,8 @@ def main(argv=None):
             require(verify_manifest(code_dir,args.reviewed_manifest or code_dir/"reviewed-code.json",args.workspace_source)==hashes,"code_drift")
             require(validate_relay_config(state_root)==relay,"relay_config_drift")
             extras={"reviewed_code":hashes,"gateways":gateway,"relay":relay,
+                    "model_probe":model_probe,
+                    "negative_gated_relay_admission_verified":bool(gated),
                     "network_sha256":hashlib.sha256(canonical(after_nets).encode()).hexdigest(),
                     "worker_report_sha256":digest(report_path)}
             atomic_json(run/"gateway-network-evidence.json",{"gateways":gateway,"networks":after_nets,"relay":relay,"reviewed_code":hashes})

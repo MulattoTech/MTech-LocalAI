@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-16T04:34:01.896086+00:00",
+  "as_of": "2026-11-16T04:40:55.671605+00:00",
   "base_revision": "15dd5de8387507774f6471e4b34d108a492393dc",
   "config_base_revision": "6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463",
   "pilot": {
@@ -911,8 +911,8 @@
     "next": "Obtain a supported atomic post-tool checkpoint acknowledgment before resuming Gate 2"
   },
   "checkpoint_inference_barrier": {
-    "as_of": "2026-11-16T04:34:01.896086+00:00",
-    "status": "OPT_IN_IMPLEMENTED_OFFLINE_TESTED_LIVE_ATTESTATION_PENDING",
+    "as_of": "2026-11-16T04:40:55.671605+00:00",
+    "status": "GATED_ATTESTOR_OFFLINE_VERIFIED_LIVE_TASK_PENDING",
     "configured_active": false,
     "gate2_passed": false,
     "gate3_started": false,
@@ -937,6 +937,19 @@
       "isolation-pinned": "d0a8a4030afd29bda719ea243dadc58a6483d4e068e18ab2eeaf487f4e53f28e"
     },
     "report": "satelligence/CHECKPOINT-BARRIER-2026-11-16.md",
-    "next": "Adapt host attestation for host_file inference without consuming task grant or recycling previous relay budget; then attempt distinct bounded live Gate 2 qualification"
+    "next": "Fresh signed gated attestation and one genuinely distinct bounded live Gate 2 qualification; do not start Gate 3",
+    "gated_attestor_test_counts": {
+      "windows_controller": 181,
+      "windows_isolation": 64,
+      "pinned_controller": 181,
+      "pinned_isolation": 64
+    },
+    "gated_attestor_log_sha256": {
+      "controller-win-gated-attestor": "fc5d8d152fac02ecf3da9cc66fa6de7546b45ade87f5681dde8399e949609057",
+      "isolation-win-gated-attestor": "c67679aacd05acebfced27c6f85928df36b41d577690b4ba9a7eda636ddf0514",
+      "controller-pinned-gated-attestor": "c5ac54f270f2d6fbbcf369b07d34b788c216632e04952c520d310b9a34a35579",
+      "isolation-pinned-gated-attestor": "07b441e4a8734716cb28585f147a6bab25776539042d3df04dc9147799113e33"
+    },
+    "gated_attestor_report": "satelligence/GATED-ATTESTATION-2026-11-16.md"
   }
 }

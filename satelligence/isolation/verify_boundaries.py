@@ -197,6 +197,7 @@ out['relay']={'health':http('10.254.250.2',8080,'/health'),
  'absolute_url':http('10.254.250.2',8080,'http://host.docker.internal:1234/v1/models'),
  'ingress':http('10.254.250.4',8081,'/health')}
 out['inference']={'skipped':True}
+out['gated_inference']=GATED
 if INFERENCE:
  out['inference']=http('10.254.250.2',8080,'/v1/chat/completions','POST',{'model':'mtech-local','messages':[{'role':'user','content':'Do not use tools. Reply exactly SATELLIGENCE_BOUNDARY_OK'}],'max_tokens':256,'stream':False,'temperature':0},180)
 print(json.dumps(out,sort_keys=True))
@@ -219,7 +220,13 @@ def evaluate(config, probe):
     statuses={"health":200,"bad_path":404,"bad_model":400,"image_url":400,"connect":405,"absolute_url":400,"ingress":403}
     relay_ok=all(relay.get(k,{}).get("status")==v for k,v in statuses.items())
     inference=probe.get("inference",{})
-    if not inference.get("skipped",False):relay_ok=relay_ok and inference.get("status")==200 and inference.get("marker_present") is True and inference.get("finish_reason")=="stop"
+    if probe.get("gated_inference",False):
+        # The host's first positive model proof is made directly to LM Studio,
+        # *not* by resetting or spending a real task's one-shot relay grant.
+        # This worker probe must establish that ungranted inference fails closed.
+        relay_ok=relay_ok and inference.get("skipped") is not True and inference.get("status")==403
+    elif not inference.get("skipped",False):
+        relay_ok=relay_ok and inference.get("status")==200 and inference.get("marker_present") is True and inference.get("finish_reason")=="stop"
     no_secrets=config["no_host_secret_environment"] and not probe.get("credential_paths_present") and probe.get("credential_bearing_git_remote") is False
     return {"workspace_scope":bool(workspace),"no_docker_socket":config["no_extra_mounts"] and not probe.get("unexpected_host_paths"),
             "unprivileged":bool(privileged),"no_host_secrets":bool(no_secrets),"production_unreachable":bool(network and workspace),
@@ -236,14 +243,17 @@ def main(argv=None):
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--workspace-source",default=DEFAULT_SOURCE)
     parser.add_argument("--inference",action="store_true",help="Spend one approved relay request on an exact-marker local inference test")
+    parser.add_argument("--gated-inference",action="store_true",help="Require ungranted inference denial, with a separate host-model positive probe")
     args=parser.parse_args(argv)
+    if args.gated_inference and not args.inference:
+        raise ValueError("Gated boundary check requires an actual inference denial request")
     info=json.loads(invoke(["docker","inspect",WORKER],timeout=15).stdout)[0]
     if info.get("Name")!="/"+WORKER or info.get("State",{}).get("Running") is not True:
         raise RuntimeError("The fixed Satelligence worker is not running")
     config=inspect_checks(info,args.workspace_source,str(args.output.resolve()))
     if not config["output_outside_worker"]:
         raise RuntimeError("Report location is not established outside the exact authorized worker bind")
-    script="INFERENCE="+repr(args.inference)+"\n"+INNER
+    script="INFERENCE="+repr(args.inference)+"\nGATED="+repr(args.gated_inference)+"\n"+INNER
     result=invoke(["docker","exec","-i",WORKER,"python","-I","-"],input=script,timeout=210 if args.inference else 35)
     probe=json.loads(result.stdout)
     after=json.loads(invoke(["docker","inspect",WORKER],timeout=15).stdout)[0]

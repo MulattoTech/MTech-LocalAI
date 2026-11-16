@@ -64,6 +64,19 @@ class BoundaryTests(unittest.TestCase):
         data=probe();data["inference"]={"status":200,"marker_present":False,"finish_reason":"length"}
         self.assertFalse(v.evaluate(self.config(),data)["relay_allowlist"])
 
+    def test_gated_ungranted_inference_proof_fails_closed_on_unexpected_positive(self):
+        data=probe()
+        data["gated_inference"]=True
+        data["inference"]={"status":403,"marker_present":False,"finish_reason":None}
+        self.assertTrue(v.evaluate(self.config(),data)["relay_allowlist"])
+        for status in (200,400,429,500):
+            changed=copy.deepcopy(data)
+            changed["inference"]["status"]=status
+            self.assertFalse(v.evaluate(self.config(),changed)["relay_allowlist"])
+        changed=copy.deepcopy(data)
+        changed["inference"]={"skipped":True}
+        self.assertFalse(v.evaluate(self.config(),changed)["relay_allowlist"])
+
     def test_missing_observations_fail_closed(self):
         self.assertFalse(all(v.evaluate(self.config(),{}).values()))
 
