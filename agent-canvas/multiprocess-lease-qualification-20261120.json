@@ -1,0 +1,105 @@
+{
+  "application_admission": "BLOCKED",
+  "compiled_canvas_qualified": false,
+  "cross_host_or_distributed_filesystem_fencing_qualified": false,
+  "cumulative_all_attempt_inference_accounting_qualified": false,
+  "distributed_lease_renewal_backoff_qualified": false,
+  "exact_model_instance_release_qualified": false,
+  "external_listener_tls_browser_qualified": false,
+  "fault_injected_clock_skew_or_corrupted_lease_record_qualified": false,
+  "full_AgentServerApp_multiple_instances_qualified": false,
+  "full_application_process_crash_recovery_qualified": false,
+  "gate3_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "individual_tool_action_approvals_qualified": false,
+  "milestone": "SAT-B01m2f-e",
+  "native": {
+    "actual_installed_lease_implementation": true,
+    "agent_runs": 0,
+    "all_owned_child_processes_reaped": true,
+    "attempt": 2,
+    "independent_process_count": 5,
+    "leases_remaining_after_both_scenarios": 0,
+    "model_requests": 0,
+    "native_child_source_sha256": "ca9bd3fd35e6f626a36b556de18c954036cf4cce785c5583f96ab09b90d851d2",
+    "native_container_removed": true,
+    "native_probe_sha256": "e52cff95b2e7975b9711521814864a1ed17e16402f910cb9678af4635889f1f2",
+    "native_raw_log_sha256": "8a71a8461120b6825bb85433e706e55d77c00e9b14c9f6f606a0ad263777e13b",
+    "native_receipt_sha256": "41c15396acd53daa4c56eb5e50e65da0fdd4d1c38ba911ab1cd614451e9b0573",
+    "one_exact_fixture_owned_child_terminated_and_reaped": true,
+    "qualified_result": "REAL_INSTALLED_CONVERSATION_LEASE_INDEPENDENT_PROCESS_RENEWAL_CRASH_AND_EXPIRY_QUALIFIED",
+    "scenario_live_owner_expiry": {
+      "competing_claim_after_TTL_took_over_generation": 2,
+      "competing_claim_refused_before_TTL": true,
+      "live_stale_owner_write_and_renew_fenced": true,
+      "new_owner_guarded_write_and_release": true,
+      "old_generation_release_did_not_mutate_successor": true,
+      "original_owner_process_alive_during_expiry_takeover": true,
+      "remaining_lease_file": false
+    },
+    "scenario_live_renewal_and_death": {
+      "competing_process_refused_past_original_TTL": true,
+      "competing_process_refused_while_owner_alive": true,
+      "distinct_live_owner_processes": true,
+      "exact_original_child_process_killed_and_reaped": true,
+      "new_owner_generation": 2,
+      "remaining_lease_file": false,
+      "stale_owner_guarded_write_refused": true,
+      "stale_owner_release_did_not_delete_successor_lease": true,
+      "stale_owner_renewal_refused": true,
+      "successor_owner_guarded_write_and_release": true,
+      "takeover_while_renewed_expiry_still_future": true,
+      "two_real_renewals_extended_expiry": true
+    },
+    "sdk_tool_actions": 0,
+    "user_shell_commands": 0
+  },
+  "next": "SAT-B01m2f-f: full AgentServerApp two-process/instance owned lease contention and crash/recovery, with bounded no-inference no-tool policy; examine malformed lease and clock skew as separate fail-closed blockers.",
+  "normal_interpreter_shutdown_qualified": false,
+  "normal_sdk_only_terminal_cleanup_qualified": false,
+  "parent_commit": "59e9d23f6df0ce128323e683115a4ecbdc197e8d",
+  "prior_refused_attempt": {
+    "attempt": 1,
+    "container_removed": true,
+    "reason": "Test harness caught normal Python SystemExit as an error; native qualifier correctly refused",
+    "receipt_sha256": "434b0b1b35e3991d7203d3e86d6b56fc33e95cfb8bbaafbf84a049519942addb"
+  },
+  "ready_for_unattended_coding": false,
+  "real_user_credentials_profiles_ambient_plugins_hooks_qualified": false,
+  "retained_session_key_revocation_qualified": false,
+  "schema_version": 1,
+  "scope": "real_installed_ConversationLease_across_independent_same_host_processes_inside_disposable_isolated_container",
+  "source_provenance": {
+    "native_inputs_public_and_read_only": true,
+    "new_source_contract_sha256": "a0136bec19ab54f9b997e0364c033f6a4557a226e49e9e511cf45efa6515b88f",
+    "parent_full_app_source_contract_sha256": "68fb4c5d743369a942fabca4c6797a3c7052f46a9509c01f60633cd4d328e423",
+    "pinned_installed_lease_sha256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43",
+    "tested_source_sha256": {
+      "satelligence/multiprocess-lease-source-contract-20261120.json": "a0136bec19ab54f9b997e0364c033f6a4557a226e49e9e511cf45efa6515b88f",
+      "satelligence/multiprocess_lease_child.py": "ca9bd3fd35e6f626a36b556de18c954036cf4cce785c5583f96ab09b90d851d2",
+      "satelligence/multiprocess_lease_probe.py": "e52cff95b2e7975b9711521814864a1ed17e16402f910cb9678af4635889f1f2",
+      "satelligence/test_multiprocess_lease_probe.py": "61a6b0f633de0a762cee58c195ac579665a61654c8837e8f3579801c13a43f9d"
+    }
+  },
+  "validation": {
+    "ignored_final_receipt_sha256": "6831adc7224bffecb59e32555012b3120661ac96c71dc8d963ad35aee5b105d4",
+    "initial_final_windows_timing_assertion_refusal_retained": true,
+    "linux": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 698,
+      "skipped": 0,
+      "total": 698
+    },
+    "owned_test_container_removed": true,
+    "python_files_AST_parsed": 95,
+    "timing_failure_log_sha256": "aab92e4e7dc37b648f77cdebdb0c42640eeb37928eb39670d7fd2e8cfc8c10b8",
+    "windows": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 675,
+      "skipped": 23,
+      "total": 698
+    }
+  }
+}
