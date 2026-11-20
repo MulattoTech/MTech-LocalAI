@@ -1,0 +1,119 @@
+{
+  "application_admission": "BLOCKED",
+  "automatic_production_owned_cleanup_deployed": false,
+  "compiled_canvas_qualified": false,
+  "cross_host_lease_fencing_or_crash_recovery_qualified": false,
+  "cumulative_all_attempt_inference_accounting_qualified": false,
+  "exact_loaded_model_instance_release_qualified": false,
+  "external_listener_TLS_browser_proxy_qualified": false,
+  "full_ASGI_lifespan_and_in_process_header_auth_qualified": true,
+  "gate_3_qualified": false,
+  "individual_tool_action_approvals_qualified": false,
+  "milestone": "SAT-B01m2f-d",
+  "native": {
+    "actual_ConversationService_owned_lease_activated": true,
+    "actual_pinned_AgentServerApp_started": true,
+    "agent_runs": 0,
+    "central_lease_renewal_task_alive_during_use": true,
+    "central_lease_renewal_task_cancelled": true,
+    "competing_owner_claim_refused": true,
+    "competing_owner_guarded_write_refused": true,
+    "competitor_claimed_only_after_release": true,
+    "competitor_released_and_left_no_lease_file": true,
+    "durable_synthetic_HTTP_user_events": 1,
+    "effective_initialized_tool_names": [
+      "finish",
+      "terminal"
+    ],
+    "explicit_fixture_owned_terminal_cleanup_qualified": true,
+    "full_app_qualification_stages_passed": 10,
+    "independent_disk_EventLog_readback": true,
+    "lease_ttl_seconds": 60,
+    "model_requests": 0,
+    "multiple_independent_OS_processes_or_hosts_tested": false,
+    "normal_SDK_only_terminal_cleanup_qualified": false,
+    "original_lease_file_unchanged_by_competitor": true,
+    "original_lease_generation_cleared": true,
+    "original_lease_released_on_full_app_shutdown": true,
+    "owned_native_container_removed": true,
+    "owner_guarded_write_after_http": true,
+    "owner_guarded_write_before_http": true,
+    "passing_native_probe_source_sha256": "4bbb5ae32de2edfbc30935a627dfa0dc8af68185218c16ddac934a74c36d11e4",
+    "passing_native_receipt_sha256": "09773a9e6294da35d2e7412c41687cff5d8b1e6d3891dbfa6138513d7d7fae82",
+    "qualifying_attempt": 2,
+    "real_EventService_lease_claimed_generation_one": true,
+    "same_process_competitor_only": true,
+    "sdk_tool_actions": 0,
+    "server_run_branch_calls": 0,
+    "source_checked_local_socket_gethostname_calls": 3,
+    "synthetic_authenticated_HTTP_status_matrix": [
+      [
+        "message_no_header",
+        401
+      ],
+      [
+        "message_wrong_header",
+        401
+      ],
+      [
+        "message_cookie_only",
+        401
+      ],
+      [
+        "message_wrong_plus_cookie",
+        401
+      ],
+      [
+        "message_valid_header",
+        200
+      ]
+    ],
+    "unexpected_audited_effect_denials": 0,
+    "wrong_owner_release_no_op": true
+  },
+  "next": "SAT-B01m2f-e: independently qualify cross-process lease-loss fencing and crash/renewal/failure paths under owned full-app state, then tackle retained-key revocation and per-action approval/accounting without live inference.",
+  "normal_SDK_only_terminal_shutdown_qualified": false,
+  "normal_interpreter_shutdown_qualified": false,
+  "parent_commit": "b490e0612cc9794299d60514a806be0af536f480",
+  "pinned_image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "prior_refused_attempt": {
+    "attempt": 1,
+    "owned_container_removed": true,
+    "reason": "Source-bound guard rejected lease hostname capability before qualification",
+    "record_preserved_sha256": "7182843c3c562d0ee8c83b9e3794d1d75833d4417a9da92ee4da3fc92ecf0f4b"
+  },
+  "ready_for_unattended_coding": false,
+  "real_user_credentials_profiles_ambient_plugins_hooks_qualified": false,
+  "retained_session_key_revocation_qualified": false,
+  "schema_version": 1,
+  "scope": "real_pinned_AgentServerApp_full_ASGI_lifecycle_with_nonzero_60_second_lease_and_same_process_competing_owner",
+  "source_review": {
+    "additional_lease_manifest_sha256": "68fb4c5d743369a942fabca4c6797a3c7052f46a9509c01f60633cd4d328e423",
+    "additional_lease_source_files_sha256_verified": 5,
+    "original_73_file_application_manifest_unchanged": true,
+    "original_73_file_manifest_sha256": "b1c5b71a0052bc70385fde206742e5c47e2a2e8148d9735ed198e2fb55b842ad",
+    "source_byte_identity_matches_native_receipt": true
+  },
+  "validation": {
+    "ignored_final_validation_receipt_sha256": "ba50dd0e4172f585f0a258452fdeef400939ea712efa8d33642e91f8376a8674",
+    "linux": {
+      "failures": 0,
+      "passed": 671,
+      "skipped": 0,
+      "total": 671
+    },
+    "owned_linux_test_container_removed": true,
+    "python_AST_files": 92,
+    "tested_source_sha256": {
+      "satelligence/full-app-lease-source-contract-20261120.json": "68fb4c5d743369a942fabca4c6797a3c7052f46a9509c01f60633cd4d328e423",
+      "satelligence/full_app_nonzero_lease_probe.py": "4bbb5ae32de2edfbc30935a627dfa0dc8af68185218c16ddac934a74c36d11e4",
+      "satelligence/test_full_app_nonzero_lease.py": "89c8053c147a4c57289d2203f8971b1da17ad651a3914a009ff8bb63af748cb6"
+    },
+    "windows": {
+      "failures": 0,
+      "passed": 648,
+      "skipped": 23,
+      "total": 671
+    }
+  }
+}
