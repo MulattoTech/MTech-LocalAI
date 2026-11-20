@@ -2,6 +2,16 @@
 
 ## Current engineering state — November 20, 2026 (America/Chicago)
 
+SAT-B01h adds a [joint saved-policy preview](agent-canvas/JOINT-POLICY-PREVIEW.md)
+and an [isolated pilot construction plan](agent-canvas/ISOLATED-PILOT-PLAN.md).
+The preview combines 32 dated Boolean/null comparisons into 16 historical
+matches, 11 mismatches and 5 unknowns, with fixed public policy intentions.
+It reads a pinned public ledger, refreshes no private observation, and emits no
+replacement settings or launch request. The plan isolates future home, state
+and workspace construction from existing profiles and ambient discovery.
+See the [joint-policy checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-JOINT-POLICY.md).
+Startup admission remains **BLOCKED**.
+
 SAT-B01g adds a [bounded saved agent-profile catalog observer](agent-canvas/AGENT-PROFILE-OBSERVATION.md).
 It validates the complete accepted catalog before resolving the settings UUID,
 compares the selected agent's LLM reference with the saved top-level selection,
@@ -72,9 +82,9 @@ GET endpoints without starting services or loading a model. Exit 0 means a
 report was produced; it does not mean the deployment is ready. See the
 [runtime report guide](satelligence/RUNTIME-STATUS.md).
 
-Agent-profile development uses `satelligence/offline-agent-profile-20261120`
-on published LLM-profile commit `5adfecbc708e53a04553a56960ab619e1a4d6f66`.
-The prior profile and policy-proposal branches remain unchanged.
+Joint-policy development uses `satelligence/offline-joint-policy-20261120`
+on published agent-profile commit `cfbcfa91107fccb17a2a258bfc29695cba4f701a`.
+The prior agent-profile, LLM-profile and policy-proposal branches remain unchanged.
 The executable launch source remains pinned to verification commit
 `8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0` and its separate Windows checkout. Main and recovery remain at
 `6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463` and

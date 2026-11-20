@@ -4,6 +4,15 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 
 ## Current preflight — November 20, 2026 (America/Chicago)
 
+The [joint-policy preview](JOINT-POLICY-PREVIEW.md) combines the dated saved LLM
+and agent observations with explicit public policy intentions. Its 32
+comparisons retain 16 matches, 11 mismatches and 5 unknowns; they do not represent
+a current joint runtime capture. The [isolated pilot plan](ISOLATED-PILOT-PLAN.md)
+specifies fresh home, state and workspace construction and a distinct inline
+agent-settings path to qualify. See the
+[joint-policy checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-JOINT-POLICY.md).
+Neither artifact applies settings or releases startup; admission stays **BLOCKED**.
+
 The [saved agent-profile guide](AGENT-PROFILE-OBSERVATION.md) describes bounded
 in-memory catalog acquisition, complete identity validation and exact saved-UUID
 resolution. It compares the selected LLM reference and fifteen saved controls;

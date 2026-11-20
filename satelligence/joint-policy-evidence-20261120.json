@@ -1,0 +1,102 @@
+{
+  "evidence_id": "sat-b01h-historical-profile-evidence-v1",
+  "schema_version": 1,
+  "scope": "selected_boolean_projections_from_pinned_safe_receipts",
+  "sources": {
+    "agent": {
+      "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+      "checkpoint_url": "https://github.com/MulattoTech/MTech-LocalAI/blob/cfbcfa91107fccb17a2a258bfc29695cba4f701a/satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md",
+      "comparisons": {
+        "classifier_disabled": true,
+        "condenser_has_no_llm_under_reference_mapping": false,
+        "critic_disabled": true,
+        "expected_agent_class": true,
+        "integration_selection_empty": false,
+        "iterative_refinement_disabled": true,
+        "mcp_server_selection_empty": false,
+        "meta_profile_reference_absent": true,
+        "one_tool_at_a_time": true,
+        "openhands_agent": true,
+        "persona_override_absent": true,
+        "public_skill_selection_empty": false,
+        "secret_selection_empty": false,
+        "system_suffix_absent": true,
+        "terminal_spec_only": null
+      },
+      "counts": {
+        "matched_fields": 9,
+        "mismatched_fields": 5,
+        "unverified_fields": 1
+      },
+      "historical_effective_profile_verified": false,
+      "historical_settings_binding_verified": true,
+      "installed_public_files_matched": 25,
+      "narrow_observations": {
+        "all_skill_loading_disabled_verified": false,
+        "canonical_reference_matches_settings": true,
+        "effective_endpoint_qualified": false,
+        "llm_profile_body_read": false,
+        "no_discovered_skill_exclusions": true,
+        "public_catalog_disabled": false,
+        "reference_mapping_loads_project_skills": true,
+        "skill_catalog_read": false
+      },
+      "observed_end": "2026-11-20T09:37:29.708653+00:00",
+      "observed_start": "2026-11-20T09:36:49.520847+00:00",
+      "observer_source_sha256": "4d0941a3615adabc95d643921223736785b0bcb96123f4692e77790efb6c0807",
+      "publication_commit": "cfbcfa91107fccb17a2a258bfc29695cba4f701a",
+      "receipt_sha256": "72e4eff629ff71412c3aac3c47a9de4a894fe61f67bf69a96c96ed9ebda3d58c",
+      "saved_schema_version": 4,
+      "slice": "SAT-B01g",
+      "source_contract_id": "canvas-1.40.0-agent-profile-v1",
+      "source_contract_sha256": "0e3eb8eadf30b5aacc64c733f1345fba10cae5d6d94a8bdbb7c009ce200e001a"
+    },
+    "llm": {
+      "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+      "checkpoint_url": "https://github.com/MulattoTech/MTech-LocalAI/blob/5adfecbc708e53a04553a56960ab619e1a4d6f66/satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md",
+      "comparisons": {
+        "chat_api_explicit": false,
+        "direct_api_auth": true,
+        "extra_body_empty": true,
+        "extra_headers_empty": null,
+        "input_limit_matches": null,
+        "local_base_url_matches": true,
+        "local_model_matches": true,
+        "message_limit_matches": false,
+        "native_tool_calls_enabled": true,
+        "normal_retries_disabled": false,
+        "output_limit_matches": false,
+        "prompt_cache_disabled": false,
+        "provider_connection_absent": null,
+        "request_timeout_matches": false,
+        "streaming_disabled": true,
+        "subscription_disabled": true,
+        "subscription_vendor_absent": null
+      },
+      "counts": {
+        "matched_fields": 7,
+        "mismatched_fields": 6,
+        "unverified_fields": 4
+      },
+      "historical_effective_profile_verified": false,
+      "historical_settings_binding_verified": true,
+      "installed_public_files_matched": 19,
+      "narrow_observations": {
+        "connection_file_read": false,
+        "effective_endpoint_qualified": false,
+        "lookup_performed": false,
+        "reference_field_present": false,
+        "reference_present": false
+      },
+      "observed_end": "2026-11-20T09:09:38.316100+00:00",
+      "observed_start": "2026-11-20T09:09:01.013145+00:00",
+      "observer_source_sha256": "19e38544063c0bae5bebd231a6174ad1c8a6d130c1b6e288a10db1e48a6eefea",
+      "publication_commit": "5adfecbc708e53a04553a56960ab619e1a4d6f66",
+      "receipt_sha256": "1f08a4568c4b3bf2a86d8ff0d63d67eba2983fd190166fe626c77e71cca6b509",
+      "saved_schema_version": 1,
+      "slice": "SAT-B01f",
+      "source_contract_id": "canvas-1.40.0-llm-profile-v1",
+      "source_contract_sha256": "54604bf09e119e50d85410d1dc6c21598b3db5502b2bb38e30fd24eeb6879c5d"
+    }
+  }
+}

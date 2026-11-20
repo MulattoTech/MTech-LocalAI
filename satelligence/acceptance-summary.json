@@ -2956,5 +2956,358 @@
     },
     "next_task": "Prepare a joint non-executable LLM/agent policy preview and an explicit inline launch plan for an isolated pilot home, state and workspace. Qualify stored-memory and ambient plugin/skill/hook construction against installed sources before any application or startup.",
     "next_task_evidence_scope": "Additional immutable public-source research only; not among the 25 installed files matched by this observation."
+  },
+  "offline_joint_policy_20261120": {
+    "observed_at": "2026-11-20T09:59:06.719650+00:00",
+    "user_date": "2026-11-20",
+    "user_timezone": "America/Chicago",
+    "slice": "SAT-B01h",
+    "status": "implemented_and_verified_offline_joint_review_and_isolated_construction_specification",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-JOINT-POLICY.md",
+    "guide": "agent-canvas/JOINT-POLICY-PREVIEW.md",
+    "generated_preview": "agent-canvas/joint-policy-preview-20261120.json",
+    "construction_plan": "agent-canvas/isolated-pilot-plan.json",
+    "construction_guide": "agent-canvas/ISOLATED-PILOT-PLAN.md",
+    "development_branch": "satelligence/offline-joint-policy-20261120",
+    "published_parent": "cfbcfa91107fccb17a2a258bfc29695cba4f701a",
+    "parent_tree": "1fa4a8f36e36aaa9550ace8dcdd6866c9fb81b10",
+    "development_checkout": "C:\\Tools\\Dev\\MTech-LocalAI-JointPolicy-20261120",
+    "existing_execution_pin": "8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0",
+    "startup_admission": "BLOCKED",
+    "full_sat_b01_acceptance": "pending",
+    "full_offline_admission": "pending",
+    "historical_evidence": {
+      "scope": "two_dated_safe_receipts_projected_into_a_pinned_public_ledger",
+      "ledger": "satelligence/joint-policy-evidence-20261120.json",
+      "ledger_sha256": "d1938e0ac039d19b52b47e757f848ee4ac1e1fcdf10c2bdc894b9f3922bac8ff",
+      "ledger_bytes": 4516,
+      "receipt_binding_observed_at": "2026-11-20T09:54:08.231350+00:00",
+      "receipt_binding_sha256": "6021d71330d065b529344e0c86be551c21b97011b0465d52039903861e7a1948",
+      "sources": {
+        "llm": {
+          "slice": "SAT-B01f",
+          "receipt_sha256": "1f08a4568c4b3bf2a86d8ff0d63d67eba2983fd190166fe626c77e71cca6b509",
+          "publication_commit": "5adfecbc708e53a04553a56960ab619e1a4d6f66",
+          "source_contract_id": "canvas-1.40.0-llm-profile-v1",
+          "source_contract_sha256": "54604bf09e119e50d85410d1dc6c21598b3db5502b2bb38e30fd24eeb6879c5d",
+          "saved_schema_version": 1,
+          "observed_start": "2026-11-20T09:09:01.013145+00:00",
+          "observed_end": "2026-11-20T09:09:38.316100+00:00",
+          "checkpoint_url": "https://github.com/MulattoTech/MTech-LocalAI/blob/5adfecbc708e53a04553a56960ab619e1a4d6f66/satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md",
+          "observer_source_sha256": "19e38544063c0bae5bebd231a6174ad1c8a6d130c1b6e288a10db1e48a6eefea",
+          "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+          "installed_public_files_matched": 19,
+          "historical_settings_binding_verified": true,
+          "historical_effective_profile_verified": false,
+          "comparisons": {
+            "chat_api_explicit": false,
+            "direct_api_auth": true,
+            "extra_body_empty": true,
+            "extra_headers_empty": null,
+            "input_limit_matches": null,
+            "local_base_url_matches": true,
+            "local_model_matches": true,
+            "message_limit_matches": false,
+            "native_tool_calls_enabled": true,
+            "normal_retries_disabled": false,
+            "output_limit_matches": false,
+            "prompt_cache_disabled": false,
+            "provider_connection_absent": null,
+            "request_timeout_matches": false,
+            "streaming_disabled": true,
+            "subscription_disabled": true,
+            "subscription_vendor_absent": null
+          },
+          "counts": {
+            "matched_fields": 7,
+            "mismatched_fields": 6,
+            "unverified_fields": 4
+          },
+          "narrow_observations": {
+            "connection_file_read": false,
+            "effective_endpoint_qualified": false,
+            "lookup_performed": false,
+            "reference_field_present": false,
+            "reference_present": false
+          }
+        },
+        "agent": {
+          "slice": "SAT-B01g",
+          "receipt_sha256": "72e4eff629ff71412c3aac3c47a9de4a894fe61f67bf69a96c96ed9ebda3d58c",
+          "publication_commit": "cfbcfa91107fccb17a2a258bfc29695cba4f701a",
+          "source_contract_id": "canvas-1.40.0-agent-profile-v1",
+          "source_contract_sha256": "0e3eb8eadf30b5aacc64c733f1345fba10cae5d6d94a8bdbb7c009ce200e001a",
+          "saved_schema_version": 4,
+          "observed_start": "2026-11-20T09:36:49.520847+00:00",
+          "observed_end": "2026-11-20T09:37:29.708653+00:00",
+          "checkpoint_url": "https://github.com/MulattoTech/MTech-LocalAI/blob/cfbcfa91107fccb17a2a258bfc29695cba4f701a/satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md",
+          "observer_source_sha256": "4d0941a3615adabc95d643921223736785b0bcb96123f4692e77790efb6c0807",
+          "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+          "installed_public_files_matched": 25,
+          "historical_settings_binding_verified": true,
+          "historical_effective_profile_verified": false,
+          "comparisons": {
+            "classifier_disabled": true,
+            "condenser_has_no_llm_under_reference_mapping": false,
+            "critic_disabled": true,
+            "expected_agent_class": true,
+            "integration_selection_empty": false,
+            "iterative_refinement_disabled": true,
+            "mcp_server_selection_empty": false,
+            "meta_profile_reference_absent": true,
+            "one_tool_at_a_time": true,
+            "openhands_agent": true,
+            "persona_override_absent": true,
+            "public_skill_selection_empty": false,
+            "secret_selection_empty": false,
+            "system_suffix_absent": true,
+            "terminal_spec_only": null
+          },
+          "counts": {
+            "matched_fields": 9,
+            "mismatched_fields": 5,
+            "unverified_fields": 1
+          },
+          "narrow_observations": {
+            "canonical_reference_matches_settings": true,
+            "effective_endpoint_qualified": false,
+            "llm_profile_body_read": false,
+            "all_skill_loading_disabled_verified": false,
+            "no_discovered_skill_exclusions": true,
+            "public_catalog_disabled": false,
+            "reference_mapping_loads_project_skills": true,
+            "skill_catalog_read": false
+          }
+        }
+      },
+      "historical_total": {
+        "matched_fields": 16,
+        "mismatched_fields": 11,
+        "unverified_fields": 5
+      },
+      "runtime_freshness_verified": false,
+      "joint_snapshot_binding_verified": false,
+      "source_receipts_reobserved_as_runtime": false
+    },
+    "preview": {
+      "observed_start": "2026-11-20T09:59:06.654691+00:00",
+      "observed_end": "2026-11-20T09:59:06.719650+00:00",
+      "seconds": 0.062,
+      "receipt_sha256": "3f0171342ffa4d6e4bc08e81556bf520a7b4da28bab1c7e85183c06121ef9253",
+      "artifact_sha256": "46b41b9505716d0a3640f423f440d32e5c383329b7febba05c3ee8c82e8a01d7",
+      "windows_stdout_raw_sha256": "9640c1e6c319f1be2aa494c25840a16ab0f9ace7884151b8d4e63fc09f426883",
+      "platform_outputs_equal_after_newline_normalization": true,
+      "comparison_groups": 32,
+      "candidate_document_validated": false,
+      "simulated_after_score": null,
+      "settings_replacement_emitted": false,
+      "application_request_emitted": false,
+      "action_labels": [
+        "retain_policy_intent",
+        "propose_explicit_target",
+        "explicit_target_before_unknown"
+      ],
+      "saved_schema_targets_are_not_inline_request_fields": true,
+      "private_application_paths_requested": false,
+      "original_receipts_read_by_generator": false
+    },
+    "isolated_construction_specification": {
+      "status": "PREPARED_NOT_RELEASED_FOR_CONSTRUCTION",
+      "executable": false,
+      "runtime_constructed": false,
+      "source_route": "future_fresh_standalone_agent_server_with_inline_agent_settings",
+      "source_scope": "PUBLIC_REFERENCE_ONLY",
+      "public_reference_files": 16,
+      "public_reference_bytes": 607014,
+      "installed_factory_qualified": false,
+      "existing_canvas_acceptance_claimed": false,
+      "fresh_home_state_workspace_required_before_imports": true,
+      "source_derived_readonly_task_files": 4,
+      "task_corpus_bytes": 54404,
+      "task_corpus_created": false,
+      "bounded_next_step": "offline_builder_and_guarded_factory_qualification_no_start_or_submit_path",
+      "plan_sha256": "910f9be1a324eed6d726280aacf56697e62eaa960a1aa03f017f0693066f141f",
+      "guide_sha256": "1de42099144f606639d5b82b50ce86b7a710e51a884288154a5f66b78aea9618"
+    },
+    "validation": {
+      "source_review": "approved",
+      "new_python_cases": 28,
+      "linux": {
+        "schema_version": 1,
+        "observed_start": "2026-11-20T10:00:34.296001+00:00",
+        "observed_end": "2026-11-20T10:00:36.855595+00:00",
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "tests_run": 248,
+        "passed": 248,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "success": true,
+        "elapsed_seconds": 2.56,
+        "parsed_python_files": 53,
+        "files_unchanged": true,
+        "files": {
+          "satelligence/offline_joint_policy.py": {
+            "bytes": 17083,
+            "sha256": "f27f676f171e8a11aa5b1158d65b755e799819b73a5594ed63cad46904688a7a"
+          },
+          "satelligence/test_offline_joint_policy.py": {
+            "bytes": 30992,
+            "sha256": "de24cf53c51848fb5c383f0a096df8bb61f0436cd8058463254a1d278792f850"
+          },
+          "satelligence/joint-policy-evidence-20261120.json": {
+            "bytes": 4516,
+            "sha256": "d1938e0ac039d19b52b47e757f848ee4ac1e1fcdf10c2bdc894b9f3922bac8ff"
+          }
+        },
+        "log_sha256": "e8cda4fe74c6cba5c9025f1460a93a3964bcc88a3a05a19d297cd92f6b0c41d4",
+        "regression_classification": {
+          "initial_three_cases": "Genuine RED 2 failures and 1 error; all three unchanged methods now pass",
+          "overflow_numeric_scope": "Strict helper contract; public fixed pin plus schema already prevented hostile evidence acceptance",
+          "windows_identity_scope": "Synthetic same-file stat semantics plus separate root-reported native fixed-reader success",
+          "deep_array_case": "Rejected fixture expectation only; existing combined JSON/schema boundary already failed closed"
+        },
+        "runtime_admission": "BLOCKED",
+        "scope": "Deterministic offline fixtures only; no application/native-container/private-deployment access",
+        "receipt_sha256": "080105d3f923958d4a325ca79b012a4a13fff424583bd6ac383c96bfb5b9ac5c"
+      },
+      "windows": {
+        "schema_version": 1,
+        "observed_start": "2026-11-20T10:00:44.391113+00:00",
+        "observed_end": "2026-11-20T10:00:52.649719+00:00",
+        "scope": "deterministic_synthetic_offline_regression",
+        "python": "3.12.10",
+        "discovered": 248,
+        "passed": 246,
+        "skipped": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped_cases": [
+          {
+            "test": "test_offline_admission.CollectorLedgerTests.test_symlink_destination_never_runs_an_external_command",
+            "reason": "OS disallows fixture symlink creation: OSError"
+          },
+          {
+            "test": "test_offline_state.SnapshotIntegrityTests.test_symlink_member_and_snapshot_root_are_rejected",
+            "reason": "Symlinks unavailable in the fixture filesystem: OSError"
+          }
+        ],
+        "seconds": 8.266,
+        "exit_code": 0,
+        "parsed_python_files": 53,
+        "source_files": [
+          {
+            "path": "satelligence/offline_joint_policy.py",
+            "sha256": "f27f676f171e8a11aa5b1158d65b755e799819b73a5594ed63cad46904688a7a",
+            "bytes": 17083
+          },
+          {
+            "path": "satelligence/joint-policy-evidence-20261120.json",
+            "sha256": "d1938e0ac039d19b52b47e757f848ee4ac1e1fcdf10c2bdc894b9f3922bac8ff",
+            "bytes": 4516
+          },
+          {
+            "path": "agent-canvas/joint-policy-preview-20261120.json",
+            "sha256": "46b41b9505716d0a3640f423f440d32e5c383329b7febba05c3ee8c82e8a01d7",
+            "bytes": 13408
+          },
+          {
+            "path": "satelligence/test_offline_joint_policy.py",
+            "sha256": "de24cf53c51848fb5c383f0a096df8bb61f0436cd8058463254a1d278792f850",
+            "bytes": 30992
+          }
+        ],
+        "log_sha256": "3a10a1877bef02e615c69293fbafa0c0b091912fe72ca0c94ddc0c4e97cc06d8",
+        "receipt_sha256": "76e2d848106ea59d64dab31f8addd90cd53c45c2edda67dd395b5c429569bad5"
+      },
+      "powershell": {
+        "schema_version": 1,
+        "observed_start": "2026-11-20T09:59:45.050730+00:00",
+        "observed_end": "2026-11-20T09:59:45.374913+00:00",
+        "seconds": 0.329,
+        "scope": "parse_existing_powershell_sources_only",
+        "parse": {
+          "files": 16,
+          "errors": 0,
+          "version": "7.6.10"
+        },
+        "existing_fixture_suites_rerun": false,
+        "exit_code": 0,
+        "receipt_sha256": "38eb90e093c654dd49953f66921d4999bee845533fbcd59863c640d11e7072a7"
+      },
+      "initial_regressions": {
+        "source_sha256": "6f60d90fb7db5a81d2783badf4e3ee5ba9bb0d31a4a47931efac868b8edb4904",
+        "test_sha256": "b9eb597972954d7101c021c2f8f3b3ab54097178df8edc666571482f4c98504c",
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "cases": 3,
+        "failures": 2,
+        "errors": 1,
+        "skips": 0,
+        "elapsed_seconds": 0.002,
+        "classification": {
+          "condenser": "saved-schema target did not satisfy the existing frozen comparison",
+          "windows_stat": "synthetic regression reproduces previously observed Python3.12 cross-API stat semantics; no native test this iteration yet",
+          "overflow_float": "strict parser contract failure; the fixed public ledger pin and schema already prevent public acceptance of the hostile payload"
+        },
+        "receipt_sha256": "0b0cb4dd7653aeaf16dcd9cd8151fd7b6d96256f7669a0dc400f602d617da6bc"
+      },
+      "initial_regression_methods_preserved": true,
+      "corrected_source_sha256": "f27f676f171e8a11aa5b1158d65b755e799819b73a5594ed63cad46904688a7a",
+      "frozen_test_sha256": "de24cf53c51848fb5c383f0a096df8bb61f0436cd8058463254a1d278792f850",
+      "rejected_fixture_expectation": {
+        "classification": "REJECTED_TEST_EXPECTATION_NOT_PRODUCTION_DEFECT",
+        "first_full_result": {
+          "cases": 28,
+          "passed": 27,
+          "failures": 1
+        },
+        "reason": "A valid deeply nested array may decode; the combined JSON and ledger schema boundary already rejects it. No declared parser-specific nesting cap was violated. The corrected fixture checks that existing fail-closed boundary.",
+        "production_changed": false,
+        "initial_three_genuine_regression_methods_unchanged": true,
+        "receipt_sha256": "43c260eb2b32a24abe6ae522434252abf60fad0a310061a8e79161482c192fbb"
+      },
+      "hosted_ci": "separate_exact_commit_publication_readback_in_issue_2",
+      "plan_review": "approved",
+      "markdown_targets_checked": 139,
+      "missing_markdown_targets": 0
+    },
+    "preservation": {
+      "observed_at": "2026-11-20T10:01:16.576009+00:00",
+      "unchanged": {
+        "files": true,
+        "repositories": true,
+        "containers": true
+      },
+      "files_unchanged": 32,
+      "checkouts_unchanged": 14,
+      "container_records_unchanged": 4,
+      "receipt_sha256": "2fc6acdd6d852a51fe348745d792eff28b7820246876f4c03daaed7d6d9cb5e2",
+      "prior_acceptance_entries_preserved": 38,
+      "prior_entries_rewritten": false
+    },
+    "activity": {
+      "services_started": false,
+      "models_started": false,
+      "inference_submitted": false,
+      "container_exec_used": false,
+      "helper_container_started": false,
+      "live_settings_changed": false,
+      "live_database_opened_as_sqlite": false,
+      "jobs_cleared": false,
+      "new_private_profile_or_catalog_content_acquired": false,
+      "historical_safe_receipts_read_for_export": 2,
+      "generator_reads_only_pinned_public_ledger": true,
+      "pilot_directories_or_volumes_created": false,
+      "conversation_created": false,
+      "original_task_checkout_modified": false,
+      "loaded_model_state": "unknown_not_queried"
+    },
+    "gates": {
+      "historical_gates_0_to_2": "preserved",
+      "gate_3": "unqualified",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "Implement an offline isolated-pilot constructor and guarded factory-qualification harness: explicit schema translation, owned resource and source-derived task manifests, and refusal/effective-readback tests. No application startup, model load, inference or request submission."
   }
 }

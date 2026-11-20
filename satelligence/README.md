@@ -2,6 +2,19 @@
 
 ## Latest engineering checkpoint
 
+The [joint-policy checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-JOINT-POLICY.md)
+records SAT-B01h's reproducible public-evidence preview and isolated pilot
+construction specification. The [preview guide](../agent-canvas/JOINT-POLICY-PREVIEW.md)
+explains the 17 LLM and 15 agent comparisons, their original timestamps,
+fixed proposed values and five retained unknowns. The
+[isolated plan](../agent-canvas/ISOLATED-PILOT-PLAN.md) separates future inline
+settings from ambient memory/plugin/hook construction. No private observation
+is refreshed, no candidate document is validated, and startup remains **BLOCKED**.
+
+```powershell
+python -B satelligence/offline_joint_policy.py --json
+```
+
 The [saved agent-profile checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md)
 records SAT-B01g's bounded catalog observation and saved-UUID resolution.
 The [operator guide](../agent-canvas/AGENT-PROFILE-OBSERVATION.md) covers strict
