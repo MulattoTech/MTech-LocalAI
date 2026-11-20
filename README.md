@@ -2,14 +2,26 @@
 
 ## Current engineering state — November 20, 2026 (America/Chicago)
 
+SAT-B01j qualifies the [installed Python SDK route](agent-canvas/INSTALLED-RUNTIME-QUALIFICATION.md)
+in a separately owned CPU-only container. Real imports, full request validation,
+launch resolution, Agent construction and an empty LocalConversation with
+explicit close passed against 67 source/metadata pins. The probe observed the
+required kernel boundaries and the host confirmed exact container/input cleanup.
+The [actual report](agent-canvas/installed-runtime-qualification-20261120.json)
+records zero model requests, SDK tool executions and unexpected guard denials.
+The full server path, lazy tool initialization, inference and normal SDK shutdown
+remain unqualified. See the
+[installed-runtime checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md).
+Application admission remains **BLOCKED**.
+
 SAT-B01i implements the [offline pilot constructor and guarded reference-function
 harness](agent-canvas/OFFLINE-PILOT-BUILDER.md). It constructs explicit public
 inline settings and an owned four-file corpus, then exercises pinned upstream
 launch, constructor and selected lazy-discovery functions with named synthetic
 dependencies. It retains the terminal specification and built-in Finish control,
-rejects candidate drift and records bounded guard evidence. Full SDK validators,
-installed runtime behavior, actual tool materialization and platform isolation
-remain unqualified. See the
+rejects candidate drift and records bounded guard evidence. That historical
+reference-function evidence does not itself qualify installed validators,
+runtime behavior, actual tool materialization or platform isolation. See the
 [pilot-builder checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md).
 Startup admission remains **BLOCKED**.
 

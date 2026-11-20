@@ -4,12 +4,22 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 
 ## Current preflight — November 20, 2026 (America/Chicago)
 
+The [installed-runtime qualifier](INSTALLED-RUNTIME-QUALIFICATION.md) now imports
+the real pinned SDK, validates the fixed candidate and constructs/closes an empty
+LocalConversation in a new CPU-only container. Its
+[actual report](installed-runtime-qualification-20261120.json) confirms all 67
+source/metadata pins, scoped kernel boundaries and exact cleanup, with zero
+model requests or SDK tool executions. This route does not qualify the default
+Canvas entrypoint, full server startup, lazy tools or inference. See the
+[installed-runtime checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md).
+Application admission remains **BLOCKED**.
+
 The [offline pilot builder](OFFLINE-PILOT-BUILDER.md) now creates a fixed public
 inline-settings candidate and materializes the four-file source-derived corpus
 only in owned test storage. A fresh-process harness executes pinned upstream
 function bodies with explicit synthetic dependencies, including selected lazy
-plugin/file-agent paths. The complete installed SDK and operating-system
-isolation remain unqualified. The [corpus prompt](prompts/PILOT_CORPUS_READONLY.md)
+plugin/file-agent paths. That historical harness does not itself qualify the
+installed SDK or operating-system isolation. The [corpus prompt](prompts/PILOT_CORPUS_READONLY.md)
 accurately describes its fixture and has not been submitted to a model.
 See the [pilot-builder checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md).
 Startup admission remains **BLOCKED**.

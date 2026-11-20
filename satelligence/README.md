@@ -2,12 +2,30 @@
 
 ## Latest engineering checkpoint
 
+The [installed-runtime checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md)
+records SAT-B01j's actual SDK imports, full request validation, launch resolution,
+Agent construction and direct empty-conversation construction/close in an owned
+CPU-only container. The [guide](../agent-canvas/INSTALLED-RUNTIME-QUALIFICATION.md)
+describes the fixed image, 67 source/metadata pins, real container boundaries,
+source-bound import capability checks and exact cleanup. The
+[native report](../agent-canvas/installed-runtime-qualification-20261120.json)
+separates these passing stages from the unrun full server, lazy tools and
+inference. The full regression suite passed 336/336 on Linux and 332 with four
+platform-specific skips on Windows. Application admission remains **BLOCKED**.
+
+The following explicit command creates a disposable test container; it is not
+a status query:
+
+```powershell
+python -B satelligence/installed_runtime.py --json
+```
+
 The [pilot-builder checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md)
 records SAT-B01i's deterministic public candidate, exact four-file corpus and
 guarded execution of selected upstream factory functions. The
 [operator guide](../agent-canvas/OFFLINE-PILOT-BUILDER.md) explains the fixed
 candidate validator, fresh child process, source provenance, intentional
-synthetic boundaries and remaining installed-runtime qualification. The tools
+synthetic boundaries and the installed-runtime work that followed. The tools
 do not submit a conversation or start a model. Admission remains **BLOCKED**.
 
 ```powershell
