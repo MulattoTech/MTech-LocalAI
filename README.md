@@ -1,6 +1,30 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence - SAT-B01m2f-a (November 20, 2026)
+## Latest bounded runtime evidence - SAT-B01m2f-b (November 20, 2026)
+
+The [HTTP event-route and lease qualifier](agent-canvas/HTTP-ROUTE-LEASE-QUALIFICATION.md)
+executed the actual installed OpenHands event router and header-auth
+dependencies through a synthetic in-process FastAPI application attached
+to one genuinely started EventService. Missing, incorrect, cookie-only,
+and wrong-header-plus-cookie requests returned 401; the correct synthetic
+session header returned 200 and saved one durable user event, independently
+reloaded from disk. A competing lease owner was rejected while the
+original owner was active and could claim only after the original closed.
+The effective tools stayed finish and terminal, with zero agent runs,
+SDK tool actions, model requests or residual tmux resources.
+
+[Sanitized result](agent-canvas/http-event-route-lease-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-HTTP-LEASE.md)
+record the source pins and six preserved native refusals. Final Linux
+offline suite: 624/624 passed; Windows: 601 passed, 23 platform skips.
+
+**Application admission stays BLOCKED.** This is a synthetic FastAPI
+wrapper with a synthetic conversation lookup, not the full AgentServerApp
+or real ConversationService HTTP lifecycle. Saved-user authentication,
+browser/TLS, normal SDK-only terminal shutdown, approvals, inference
+accounting and unattended coding are not qualified. No deployment occurred.
+
+## Previous bounded runtime evidence - SAT-B01m2f-a (November 20, 2026)
 
 The [started-service qualifier](agent-canvas/STARTED-EVENT-SERVICE-QUALIFICATION.md)
 now proves real installed EventService.start(), a synthetic single-owner

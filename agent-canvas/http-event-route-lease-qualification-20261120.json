@@ -1,0 +1,116 @@
+{
+  "application_admission": "BLOCKED",
+  "compiled_canvas_qualified": false,
+  "cumulative_all_attempt_inference_accounting_qualified": false,
+  "exact_model_instance_release_qualified": false,
+  "full_AgentServerApp_http_route_qualified": false,
+  "gate3_qualified": false,
+  "http": {
+    "actual_AgentServerApp_lifespan_qualified": false,
+    "actual_installed_check_session_api_key_used": true,
+    "actual_installed_event_router_used": true,
+    "actual_installed_get_event_service_dependency_used": true,
+    "agent_runs": 0,
+    "authorized_route_service_lookups": 1,
+    "authorized_synthetic_events_written": 1,
+    "independent_event_file_readback": true,
+    "model_requests": 0,
+    "real_user_session_keys_tested": false,
+    "route": "POST /api/conversations/{conversation_id}/events",
+    "sdk_tool_actions": 0,
+    "synthetic_conversation_lookup_adapter_used": true,
+    "synthetic_http_status_matrix": [
+      [
+        "missing",
+        401
+      ],
+      [
+        "wrong",
+        401
+      ],
+      [
+        "cookie_only",
+        401
+      ],
+      [
+        "wrong_with_cookie",
+        401
+      ],
+      [
+        "header_valid",
+        200
+      ]
+    ],
+    "synthetic_in_process_FastAPI_app_used": true,
+    "unauthorized_request_event_mutations": 0,
+    "workspace_cookie_rejected_for_event_route": true
+  },
+  "lease": {
+    "competing_owner_claimed_after_original_release": true,
+    "competing_owner_refused_while_active": true,
+    "competing_owner_released_new_lease": true,
+    "lease_file_remaining": false,
+    "original_lease_bytes_unchanged_after_rejection": true,
+    "original_owner_lease_claimed": true,
+    "original_owner_lease_released_at_close": true,
+    "real_EventService_start_observed": true
+  },
+  "milestone": "SAT-B01m2f-b",
+  "next": "SAT-B01m2f-c: authenticated POST /events through the complete pinned AgentServerApp ASGI lifespan with a genuine ConversationService (no synthetic service lookup), verifying lease ownership/durable readback, with run=True, actions and model calls denied.",
+  "normal_SDK_interpreter_shutdown_qualified": false,
+  "normal_sdk_only_terminal_shutdown_qualified": false,
+  "parent_commit": "326458a8b4ef0f1dbf6c716b8c33d494f2c408f5",
+  "pinned_image": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "ready_for_unattended_coding": false,
+  "real_browser_tls_proxy_qualified": false,
+  "real_user_ambient_plugins_or_hooks_qualified": false,
+  "runtime": {
+    "actual_service_closed": true,
+    "asyncio_self_pipe_sockets_created_and_closed": 2,
+    "initialized_tool_names": [
+      "finish",
+      "terminal"
+    ],
+    "native_receipt_sha256": "4696b3098895f426a583a7bf15797015d1a444520094bf74ed6710b1f0688f64",
+    "native_source_sha256": "ef0080d05546dd96b60463bc5afe4594fce28a6e67d1f041961dc4bd30af2ddf",
+    "owned_container_removed": true,
+    "owned_tmux_recovery_succeeded": true,
+    "real_ambient_discovery_calls": 1,
+    "real_file_agent_discovery_calls": 1,
+    "remaining_tmux_processes_and_sockets": 0,
+    "server_run_branch_calls": 0,
+    "success_attempt": 7
+  },
+  "schema_version": 1,
+  "scope": "real_installed_event_router_header_auth_with_synthetic_FastAPI_wrapper_and_owned_started_EventService",
+  "session_cookie_key_revocation_qualified": false,
+  "source_review": {
+    "additional_installed_source_files": 7,
+    "source_manifest_sha256": "23c233d7429c28bb30aca367b3659e4b07212c7a8a3f7618e6363559ddb4d57f"
+  },
+  "tool_actions_or_approvals_qualified": false,
+  "validation": {
+    "blocked_native_attempts_retained": 6,
+    "existing_120ms_budget_test_flake_observed_in_initial_windows_run": true,
+    "final_validation_receipt_sha256": "d4e0d5637828f53b2a69f133c1d7e72fcf9d79cb3614967ab7da16aa9239f7af",
+    "full_windows_pass_recaptured_and_sha256": "66448d033b1ea75df46f6a9e7422fc90b7f279bfe1a1185734430a630ec3c19b",
+    "linux": {
+      "failures": 0,
+      "passed": 624,
+      "skipped": 0,
+      "total": 624
+    },
+    "python_ast_files": 88,
+    "tested_source_sha256": {
+      "satelligence/http-route-source-contract-20261120.json": "23c233d7429c28bb30aca367b3659e4b07212c7a8a3f7618e6363559ddb4d57f",
+      "satelligence/started_http_route_probe.py": "ef0080d05546dd96b60463bc5afe4594fce28a6e67d1f041961dc4bd30af2ddf",
+      "satelligence/test_started_http_route.py": "609e2efe5a4640e28b4cf4017341f71e0725bbdc0b7d9cf804d8edc2843fd049"
+    },
+    "windows": {
+      "failures": 0,
+      "passed": 601,
+      "skipped": 23,
+      "total": 624
+    }
+  }
+}

@@ -6182,5 +6182,103 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-b: competing-owner lease and authenticated HTTP run=False message in owned ASGI fixture with no agent runs or model/tool actions."
+  },
+  "synthetic_http_route_competing_lease_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-b",
+    "status": "REAL_EVENT_ROUTER_HEADER_AUTH_AND_COMPETING_LEASE_QUALIFIED_IN_SYNTHETIC_ASGI_ONLY",
+    "parent_commit": "326458a8b4ef0f1dbf6c716b8c33d494f2c408f5",
+    "branch": "satelligence/http-no-run-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-HTTP-LEASE.md",
+    "operator_guide": "agent-canvas/HTTP-ROUTE-LEASE-QUALIFICATION.md",
+    "public_result": "agent-canvas/http-event-route-lease-qualification-20261120.json",
+    "public_result_sha256": "4e855ecc0b7523a87a835c6cf598bb3ddf4b4595e8784a20420c647adc7507d8",
+    "source_contract": "satelligence/http-route-source-contract-20261120.json",
+    "source_contract_sha256": "23c233d7429c28bb30aca367b3659e4b07212c7a8a3f7618e6363559ddb4d57f",
+    "native": {
+      "successful_attempt": 7,
+      "receipt_sha256": "4696b3098895f426a583a7bf15797015d1a444520094bf74ed6710b1f0688f64",
+      "tested_probe_sha256": "ef0080d05546dd96b60463bc5afe4594fce28a6e67d1f041961dc4bd30af2ddf",
+      "failed_attempts_retained": 6,
+      "installed_event_router_used": true,
+      "installed_header_auth_dependency_used": true,
+      "synthetic_FastAPI_wrapper_used": true,
+      "synthetic_conversation_service_lookup_adapter_used": true,
+      "http_status_matrix": [
+        [
+          "missing",
+          401
+        ],
+        [
+          "wrong",
+          401
+        ],
+        [
+          "cookie_only",
+          401
+        ],
+        [
+          "wrong_with_cookie",
+          401
+        ],
+        [
+          "header_valid",
+          200
+        ]
+      ],
+      "unauthorized_user_event_mutations": 0,
+      "synthetic_user_events_written": 1,
+      "independent_disk_event_readback": true,
+      "competing_owner_refused_during_original_lease": true,
+      "original_lease_unchanged_by_competing_claim": true,
+      "original_lease_released": true,
+      "competing_owner_claim_and_release_after_original_close": true,
+      "remaining_lease_file": false,
+      "effective_tool_names": [
+        "finish",
+        "terminal"
+      ],
+      "sdk_tool_actions": 0,
+      "agent_runs": 0,
+      "model_requests": 0,
+      "remaining_tmux_processes_or_sockets": 0,
+      "native_container_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 624,
+        "passed": 624,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 624,
+        "passed": 601,
+        "skipped": 23,
+        "failures": 0
+      },
+      "python_ast_files": 88,
+      "ignored_final_receipt_sha256": "d4e0d5637828f53b2a69f133c1d7e72fcf9d79cb3614967ab7da16aa9239f7af",
+      "preexisting_timing_sensitive_windows_test_flake_observed": true
+    },
+    "readiness": {
+      "synthetic_installed_router_header_auth_and_competing_owner": true,
+      "full_AgentServerApp_startup_and_http_post": false,
+      "real_ConversationService_lookup": false,
+      "browser_TLS_proxy": false,
+      "remote_concurrent_lease_fencing": false,
+      "real_user_ambient_plugins_hooks": false,
+      "cookie_and_key_revocation": false,
+      "normal_sdk_only_terminal_shutdown": false,
+      "per_action_tool_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "normal_sdk_interpreter_shutdown": false,
+      "exact_model_instance_release": false,
+      "compiled_Canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-c actual AgentServerApp ASGI lifespan and ConversationService-backed authenticated run=False event POST, no model/tool actions."
   }
 }
