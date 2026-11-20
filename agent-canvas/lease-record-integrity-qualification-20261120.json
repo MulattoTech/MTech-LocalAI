@@ -1,0 +1,99 @@
+{
+  "application_admission": "BLOCKED",
+  "candidate": {
+    "additional_race_and_symlink_path_validation_needed": true,
+    "candidate_source_SHA256": "c4e51c46afe6f5937eb8f3bbaa579ef11d257516d6d1e41670d7e23170f587d3",
+    "deployed_to_live_runtime": false,
+    "installed_upstream_source_replaced": false,
+    "malformed_records_treated_as_absent": false,
+    "preserved_invalid_record_bytes": true,
+    "real_AgentServerApp_integration_tested": false,
+    "rejected_cases": [
+      "duplicate_owner_keys",
+      "empty_file",
+      "expiry_nan",
+      "expiry_string",
+      "generation_true",
+      "generation_zero",
+      "invalid_owner_pid",
+      "negative_expiry",
+      "oversized_record",
+      "owner_blank",
+      "owner_list",
+      "symlink",
+      "truncated_json",
+      "unknown_fields",
+      "wrong_root_type"
+    ],
+    "rejected_malformed_or_unsafe_record_cases": 15,
+    "type": "separate_undeployed_FailClosedConversationLease_subclass",
+    "valid_claim_renew_guard_release_passed": true
+  },
+  "compiled_canvas_qualified": false,
+  "cross_host_fencing_qualified": false,
+  "cumulative_all_attempt_inference_accounting_qualified": false,
+  "exact_model_release_qualified": false,
+  "full_AgentServerApp_multiple_process_instances_qualified": false,
+  "gate_3_qualified": false,
+  "immutable_image": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "individual_tool_action_approvals_qualified": false,
+  "milestone": "SAT-B01m2f-f",
+  "native": {
+    "agent_runs": 0,
+    "all_test_containers_removed": true,
+    "first_native_receipt_sha256": "5fdcd5d88f3f0af796a2eecb8ac616d15ad272a45ebd46f7d6aa935fd236c273",
+    "latest_15_case_trial_passed": true,
+    "latest_probe_source_sha256": "7957e2f30f683840fbe1e159d41da21cbea52291a012f0407943e93628ca2251",
+    "model_requests": 0,
+    "original_13_case_trial_retained": true,
+    "passing_native_log_sha256": "46f2eb1582889d5237cab3575b14c380a63c3e4dfaec4b1b1b54eebbc8409aa6",
+    "passing_native_receipt_sha256": "685077f8b37cafbc0d367f03c2c9dcaae580f6e4c41f1bcbce93b83a59e61cb8",
+    "qualifying_attempt": 2,
+    "sdk_tool_actions": 0
+  },
+  "next": "SAT-B01m2f-f-b: integrate fail-closed lease source in owned full AgentServerApp fixture and test independent full app instance contention; audit atomic write, path replacement, clock-skew and crash behavior; retain no-inference no-tool restrictions.",
+  "normal_SDK_only_terminal_shutdown_qualified": false,
+  "normal_interpreter_shutdown_qualified": false,
+  "parent_commit": "b7c3b4bf5f41fd67f6c30725c51cb2fa19eaffdd",
+  "production_malformed_record_fail_closed_qualified": false,
+  "ready_for_unattended_coding": false,
+  "real_user_ambient_plugins_hooks_qualified": false,
+  "schema_version": 1,
+  "scope": "standalone_installed_ConversationLease_malformed_record_security_bug_and_opt_in_candidate",
+  "security_finding": {
+    "different_owner_claimed_after_malformed_record": true,
+    "external_attack_or_production_exploit_demonstrated": false,
+    "installed_source_SHA256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43",
+    "original_lease_was_active_before_synthetic_corruption": true,
+    "original_owner_process_alive": true,
+    "original_parser_treats_malformed_as_absent": true,
+    "real_user_lease_modified": false,
+    "status": "CONFIRMED_IN_ISOLATED_SYNTHETIC_FIXTURE__PRODUCTION_FIX_NOT_APPLIED",
+    "unsafe_takeover_generation_observed": 1
+  },
+  "session_key_revocation_qualified": false,
+  "source_contract_sha256": "3fba76b81aa2250002b7596e677e6e48fb847f0d98eda96baeb338cb107e5d08",
+  "validation": {
+    "final_ignored_receipt_sha256": "2608dd6375a4143215346083d8b907c4c3deb5995c23da5e22242e3612a8606e",
+    "linux": {
+      "failures": 0,
+      "passed": 725,
+      "skipped": 0,
+      "total": 725
+    },
+    "owned_test_container_removed": true,
+    "python_AST_files": 98,
+    "tested_source_sha256": {
+      "satelligence/fail_closed_lease.py": "c4e51c46afe6f5937eb8f3bbaa579ef11d257516d6d1e41670d7e23170f587d3",
+      "satelligence/lease-integrity-source-contract-20261120.json": "3fba76b81aa2250002b7596e677e6e48fb847f0d98eda96baeb338cb107e5d08",
+      "satelligence/lease_malformed_probe.py": "7957e2f30f683840fbe1e159d41da21cbea52291a012f0407943e93628ca2251",
+      "satelligence/test_lease_record_integrity.py": "8db0b2274a428ad123fd3b117151f14555904d923edb73bc4c2bc91c8318185e"
+    },
+    "windows": {
+      "failures": 0,
+      "passed": 698,
+      "skipped": 27,
+      "total": 725
+    }
+  }
+}
