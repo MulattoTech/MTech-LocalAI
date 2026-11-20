@@ -2,6 +2,15 @@
 
 ## Current engineering state — November 20, 2026 (America/Chicago)
 
+SAT-B01g adds a [bounded saved agent-profile catalog observer](agent-canvas/AGENT-PROFILE-OBSERVATION.md).
+It validates the complete accepted catalog before resolving the settings UUID,
+compares the selected agent's LLM reference with the saved top-level selection,
+and projects fifteen saved controls without filling defaults. Paired in-memory
+directory captures preserve existing state; skill discovery and effective
+conversation policy remain unqualified. See the
+[agent-profile checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md).
+Startup admission remains **BLOCKED**.
+
 SAT-B01f adds a [bounded saved LLM-profile observation](agent-canvas/LLM-PROFILE-OBSERVATION.md).
 It derives one canonical filename from the verified settings snapshot, checks
 the fixed parent directories, and requires matching source/settings/profile
@@ -63,9 +72,9 @@ GET endpoints without starting services or loading a model. Exit 0 means a
 report was produced; it does not mean the deployment is ready. See the
 [runtime report guide](satelligence/RUNTIME-STATUS.md).
 
-Saved-profile development uses `satelligence/offline-llm-profile-20261120`
-on published policy commit `3cf94faa1786102c47143a5715d98d76219724c3`.
-The prior policy-proposal branch remains unchanged.
+Agent-profile development uses `satelligence/offline-agent-profile-20261120`
+on published LLM-profile commit `5adfecbc708e53a04553a56960ab619e1a4d6f66`.
+The prior profile and policy-proposal branches remain unchanged.
 The executable launch source remains pinned to verification commit
 `8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0` and its separate Windows checkout. Main and recovery remain at
 `6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463` and

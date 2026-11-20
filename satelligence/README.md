@@ -2,6 +2,15 @@
 
 ## Latest engineering checkpoint
 
+The [saved agent-profile checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md)
+records SAT-B01g's bounded catalog observation and saved-UUID resolution.
+The [operator guide](../agent-canvas/AGENT-PROFILE-OBSERVATION.md) covers strict
+archive framing, complete catalog identity checks, fifteen saved controls and
+comparison with the top-level LLM reference. Catalog bytes stay in memory;
+missing fields remain unknown and no application defaults are inserted.
+Skills and effective conversation policy require separate evidence. Startup
+admission remains **BLOCKED**.
+
 The [saved LLM-profile checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md)
 records SAT-B01f's observation of a single selected profile at the captured
 reference root. The [operator guide](../agent-canvas/LLM-PROFILE-OBSERVATION.md)

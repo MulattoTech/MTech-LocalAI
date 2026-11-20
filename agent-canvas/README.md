@@ -4,12 +4,20 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 
 ## Current preflight — November 20, 2026 (America/Chicago)
 
+The [saved agent-profile guide](AGENT-PROFILE-OBSERVATION.md) describes bounded
+in-memory catalog acquisition, complete identity validation and exact saved-UUID
+resolution. It compares the selected LLM reference and fifteen saved controls;
+an empty skill exclusion list does not disable skill discovery. The
+[agent-profile checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md)
+records the observation and validation evidence. Effective conversation policy
+and runtime loading remain unqualified; startup admission remains **BLOCKED**.
+
 The [saved LLM-profile guide](LLM-PROFILE-OBSERVATION.md) describes a bounded
 observation of one selected file at the captured state-volume root. It checks
 parent-directory metadata and repeated source/settings/profile evidence, then
 reports selected nonsecret comparisons. Runtime path resolution, credentials,
 agent-profile selection and effective conversation policy remain separate.
-The [latest checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md)
+The [LLM-profile checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md)
 records its actual results. Startup admission remains **BLOCKED**.
 
 The [policy proposal and background-control guide](POLICY-PROPOSAL.md) adds a

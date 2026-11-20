@@ -2600,5 +2600,361 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "Qualify bounded agent-profile catalog content inspection to resolve the saved UUID before proposing an effective pilot policy; preserve both references and existing live state."
+  },
+  "offline_agent_profile_20261120": {
+    "observed_at": "2026-11-20T09:37:29.708653+00:00",
+    "user_date": "2026-11-20",
+    "user_timezone": "America/Chicago",
+    "slice": "SAT-B01g",
+    "status": "implemented_and_verified_partial_saved_agent_profile_evidence",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md",
+    "guide": "agent-canvas/AGENT-PROFILE-OBSERVATION.md",
+    "development_branch": "satelligence/offline-agent-profile-20261120",
+    "published_parent": "5adfecbc708e53a04553a56960ab619e1a4d6f66",
+    "parent_tree": "4390a6ddffb35f605c4f98d800e3b38d884abbae",
+    "development_checkout": "C:\\Tools\\Dev\\MTech-LocalAI-AgentProfile-20261120",
+    "existing_execution_pin": "8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0",
+    "startup_admission": "BLOCKED",
+    "full_sat_b01_acceptance": "pending",
+    "full_offline_admission": "pending",
+    "agent_profile_source_contract": {
+      "id": "canvas-1.40.0-agent-profile-v1",
+      "canonical_sha256": "0e3eb8eadf30b5aacc64c733f1345fba10cae5d6d94a8bdbb7c009ce200e001a",
+      "additional_public_files": 6,
+      "additional_public_bytes": 89131,
+      "reused_public_files": 19,
+      "total_public_files_matched_twice": 25,
+      "immutable_sdk_reference": "504a88cab0fb48ee5226238ad7b8f1d865fa84a8",
+      "scope": "selected_saved_agent_fields_at_captured_reference_root",
+      "active_binary_semantics": "UNQUALIFIED"
+    },
+    "acquisition_limits": {
+      "json_profiles": 50,
+      "profile_bytes": 131072,
+      "aggregate_json_bytes_per_round": 2097152,
+      "raw_tar_bytes_per_round": 3145728,
+      "default_seconds": 120,
+      "maximum_seconds": 300,
+      "maximum_commands": 256,
+      "archive_scope": "fixed_recursive_agent_profiles_directory",
+      "unexpected_content_may_enter_stream_before_rejection": true,
+      "extraction_performed": false
+    },
+    "observation": {
+      "observed_start": "2026-11-20T09:36:49.520847+00:00",
+      "observed_end": "2026-11-20T09:37:29.708653+00:00",
+      "seconds": 40.187,
+      "receipt_sha256": "72e4eff629ff71412c3aac3c47a9de4a894fe61f67bf69a96c96ed9ebda3d58c",
+      "safe_command_counts": {
+        "metadata_context_inspect": 4,
+        "metadata_info_format": 4,
+        "metadata_version_format": 4,
+        "metadata_container_ls": 4,
+        "metadata_container_inspect": 50,
+        "metadata_volume_inspect": 4,
+        "public_source_head": 44,
+        "public_source_body": 50,
+        "agent_head_state_root": 4,
+        "agent_head_agent_profiles": 4,
+        "settings_head": 6,
+        "settings_body": 2,
+        "agent_catalog_body": 2
+      },
+      "fresh_private_scope": "settings_and_bounded_recursive_agent_catalog_archive",
+      "report": {
+        "schema_version": 1,
+        "mode": "stopped_agent_profile_observation",
+        "scope": "selected_saved_agent_fields_at_captured_reference_root",
+        "admission": "BLOCKED",
+        "executable": false,
+        "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+        "snapshot_integrity_verified": true,
+        "source_contract_supported": true,
+        "stopped_observation_complete": true,
+        "settings_binding_verified": true,
+        "installed_agent_sources_matched": true,
+        "configured_environment_observed": true,
+        "selected_reference_validated": true,
+        "agent_catalog_directory_present": true,
+        "catalog_contents_persisted": false,
+        "fresh_database_members_read": false,
+        "effective_profile_verified": false,
+        "command_count": 182,
+        "errors": [],
+        "components": {
+          "agent_catalog": {
+            "status": "verified",
+            "codes": [
+              "COMPLETE_SUPPORTED_AGENT_CATALOG_OBSERVED"
+            ],
+            "counts": {
+              "profile_files": 1,
+              "selected_id_matches": 1
+            },
+            "observations": {
+              "complete_catalog_validated": true,
+              "selected_id_found": true,
+              "selected_id_unique": true,
+              "lock_file_present": true,
+              "lock_ownership_verified": false
+            }
+          },
+          "saved_agent_profile": {
+            "status": "blocked",
+            "codes": [
+              "SAVED_AGENT_FIELDS_DIFFER_FROM_PILOT"
+            ],
+            "counts": {
+              "matched_fields": 9,
+              "mismatched_fields": 5,
+              "unverified_fields": 1
+            },
+            "observations": {
+              "openhands_agent": true,
+              "expected_agent_class": true,
+              "terminal_spec_only": null,
+              "one_tool_at_a_time": true,
+              "classifier_disabled": true,
+              "meta_profile_reference_absent": true,
+              "mcp_server_selection_empty": false,
+              "secret_selection_empty": false,
+              "integration_selection_empty": false,
+              "persona_override_absent": true,
+              "system_suffix_absent": true,
+              "condenser_has_no_llm_under_reference_mapping": false,
+              "critic_disabled": true,
+              "iterative_refinement_disabled": true,
+              "public_skill_selection_empty": false
+            }
+          },
+          "llm_selection": {
+            "status": "verified",
+            "codes": [
+              "SAVED_AGENT_LLM_REFERENCE_MATCHES_SETTINGS"
+            ],
+            "counts": {},
+            "observations": {
+              "canonical_reference_matches_settings": true,
+              "llm_profile_body_read": false,
+              "effective_endpoint_qualified": false
+            }
+          },
+          "profile_root": {
+            "status": "unknown",
+            "codes": [
+              "PROFILE_RUNTIME_BASE_UNQUALIFIED"
+            ],
+            "counts": {},
+            "observations": {
+              "configured_base_matches_reference_root": null,
+              "configured_home_present": false,
+              "configured_persistence_override_present": false,
+              "effective_runtime_base_attested": false,
+              "other_roots_searched": false
+            }
+          },
+          "skills": {
+            "status": "unknown",
+            "codes": [
+              "PROJECT_AND_USER_SKILLS_UNQUALIFIED"
+            ],
+            "counts": {},
+            "observations": {
+              "no_discovered_skill_exclusions": true,
+              "public_catalog_disabled": false,
+              "reference_mapping_loads_project_skills": true,
+              "all_skill_loading_disabled_verified": false,
+              "skill_catalog_read": false
+            }
+          },
+          "credentials": {
+            "status": "unknown",
+            "codes": [
+              "CREDENTIAL_STORES_UNINSPECTED"
+            ],
+            "counts": {},
+            "observations": {
+              "credential_stores_requested": false,
+              "secrets_decrypted": false,
+              "secret_validity_qualified": false,
+              "whole_profile_loadability_qualified": false
+            }
+          },
+          "effective_policy": {
+            "status": "unknown",
+            "codes": [
+              "EFFECTIVE_CONVERSATION_NOT_OBSERVED"
+            ],
+            "counts": {},
+            "observations": {}
+          },
+          "startup_effects": {
+            "status": "blocked",
+            "codes": [
+              "STARTUP_STILL_HAS_STATEFUL_EFFECTS"
+            ],
+            "counts": {},
+            "observations": {}
+          },
+          "runtime": {
+            "status": "unknown",
+            "codes": [
+              "ACTIVE_BINARY_AND_RUNTIME_CONSUMERS_UNQUALIFIED"
+            ],
+            "counts": {},
+            "observations": {}
+          }
+        },
+        "inventory_count": 174,
+        "shared_state_containers": 1,
+        "installed_public_files_matched": 25
+      }
+    },
+    "validation": {
+      "source_review": "approved",
+      "operator_guide_review": "approved",
+      "new_python_cases": 44,
+      "linux": {
+        "python": "3.12.14",
+        "cases": 220,
+        "passed": 220,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0,
+        "unittest_seconds": 3.057,
+        "process_seconds": 3.164,
+        "log_sha256": "71d5402963ad6be157c88b1dda6201ae77a8701fd493a66ca2dad6831c6e902e",
+        "receipt_sha256": "527b51d5262896f215b59766e964e6ece364e281dadeff91f743f43df059d97d",
+        "files_unchanged": true
+      },
+      "windows": {
+        "python": "3.12.10",
+        "cases": 220,
+        "passed": 218,
+        "skipped": 2,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0,
+        "seconds": 8.735,
+        "observed_start": "2026-11-20T09:36:11.334477+00:00",
+        "observed_end": "2026-11-20T09:36:20.068323+00:00",
+        "log_sha256": "011078b3cc257f2f0febac6cff34ef37f151bfbace8f09c365119468bf99c605",
+        "receipt_sha256": "cbac936f0aa2fa1c75f59ad8dac7ed00653d3b632c32a9ac37d303fd4082f12c",
+        "skips": [
+          {
+            "test": "test_offline_admission.CollectorLedgerTests.test_symlink_destination_never_runs_an_external_command",
+            "reason": "OS disallows fixture symlink creation: OSError"
+          },
+          {
+            "test": "test_offline_state.SnapshotIntegrityTests.test_symlink_member_and_snapshot_root_are_rejected",
+            "reason": "Symlinks unavailable in the fixture filesystem: OSError"
+          }
+        ]
+      },
+      "powershell": {
+        "version": "7.6.10",
+        "total": 131,
+        "passed": 131,
+        "existing_cases": 85,
+        "new_agent_profile_cases": 46,
+        "parsed_files": 16,
+        "parse_errors": 0,
+        "receipt_sha256": "ee4a2dfae77a9db5f88a67ae1dfb352090042ef0d3aedb062fdb39736caf0f0e"
+      },
+      "powershell_selector_regression": {
+        "classification": "VALIDATED_STRICT_SELECTOR_VALIDATION_DEFECT",
+        "reason": "Culture-sensitive kind comparisons accepted an actual NUL-suffixed fixed directory kind; no arbitrary path demonstrated.",
+        "initial_helper_sha256": "8c0c5d2effe90f20a85871b518e445be430032a2346891cde27161f84bcbdc2d",
+        "initial_fixture_sha256": "426f136bd899862f1bcfd4fc2c191f48543f46b9727cf50f14bc0f0a579c6b95",
+        "initial_validation": {
+          "schema_version": 1,
+          "scope": "offline_agent_profile_paths_headers_and_invalid_options",
+          "observed_at": "2026-11-20T09:28:59.3472442Z",
+          "helper_canonical_lf_sha256": "8c0c5d2effe90f20a85871b518e445be430032a2346891cde27161f84bcbdc2d",
+          "helper_raw_sha256": "8c0c5d2effe90f20a85871b518e445be430032a2346891cde27161f84bcbdc2d",
+          "line_ending_variants_verified": [
+            "LF",
+            "CRLF"
+          ],
+          "fixture_sha256": "426f136bd899862f1bcfd4fc2c191f48543f46b9727cf50f14bc0f0a579c6b95",
+          "powershell": "7.6.10",
+          "parse_errors": 0,
+          "total": 46,
+          "passed": 45,
+          "failed": 1,
+          "elapsed_ms": 80.8845,
+          "failures": [
+            "reject_nul"
+          ]
+        },
+        "corrected_helper_sha256": "4c5c50ec4d95d02a197202d94f49ae862fda79d9b9763f30af42d5d53a792319",
+        "corrected_fixture_sha256": "5744dd8666debf09b4ef35e326356a504d8ccdfa848afbaddcf87a566bac36e6",
+        "assertions_preserved": 46,
+        "receipt_sha256": "e2d184ded741acc6cebe23873228a5e0538b56403d0ef7a3d6ee41299fe13cb9"
+      },
+      "python_parsed_files": 51,
+      "source_files": [
+        {
+          "path": "satelligence/offline_agent_profile.py",
+          "sha256": "4d0941a3615adabc95d643921223736785b0bcb96123f4692e77790efb6c0807"
+        },
+        {
+          "path": "satelligence/test_offline_agent_profile.py",
+          "sha256": "2bb1dca689b9f4fdda81cea98b819bf4c70619f133e54f5c61689c07780fb360"
+        },
+        {
+          "path": "satelligence/offline-agent-profile-contract.json",
+          "sha256": "470066f163920d2e8c402b272dac9dc53c678f94cc546e06ce2857ed5b2439a1"
+        },
+        {
+          "path": "satelligence/Get-DockerAgentProfileMetadata.ps1",
+          "sha256": "4c5c50ec4d95d02a197202d94f49ae862fda79d9b9763f30af42d5d53a792319"
+        },
+        {
+          "path": "satelligence/Test-DockerAgentProfileMetadata.ps1",
+          "sha256": "5744dd8666debf09b4ef35e326356a504d8ccdfa848afbaddcf87a566bac36e6"
+        }
+      ],
+      "new_python_defects_observed": 0,
+      "hosted_ci": "separate_exact_commit_publication_readback_in_issue_2",
+      "markdown_targets_checked": 123,
+      "missing_markdown_targets": 0
+    },
+    "preservation": {
+      "observed_at": "2026-11-20T09:38:10.843199+00:00",
+      "receipt_sha256": "e0f5e2223efaf6927a517d769df4b2d47e4fe7758cd0599964b32b960099320a",
+      "protected_file_hashes_unchanged": 32,
+      "preexisting_checkout_records_unchanged": 13,
+      "stopped_container_records_unchanged": 4,
+      "original_snapshot_unchanged": true,
+      "prior_acceptance_entries_preserved": 37,
+      "prior_entries_rewritten": false
+    },
+    "activity": {
+      "services_started": false,
+      "models_started": false,
+      "inference_submitted": false,
+      "container_exec_used": false,
+      "helper_container_started": false,
+      "live_settings_changed": false,
+      "live_database_opened_as_sqlite": false,
+      "live_database_changed": false,
+      "jobs_cleared": false,
+      "agent_profile_catalog_read": true,
+      "private_catalog_bodies_persisted": false,
+      "llm_profile_body_read": false,
+      "credential_stores_requested": false,
+      "conversation_or_workspace_catalog_read": false,
+      "raw_private_values_published": false,
+      "loaded_model_state": "unknown_not_queried"
+    },
+    "gates": {
+      "historical_gates_0_to_2": "preserved",
+      "gate_3": "unqualified",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "Prepare a joint non-executable LLM/agent policy preview and an explicit inline launch plan for an isolated pilot home, state and workspace. Qualify stored-memory and ambient plugin/skill/hook construction against installed sources before any application or startup.",
+    "next_task_evidence_scope": "Additional immutable public-source research only; not among the 25 installed files matched by this observation."
   }
 }

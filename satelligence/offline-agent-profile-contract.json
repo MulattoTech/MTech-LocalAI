@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "canvas-1.40.0-agent-profile-v1",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "base_contract_id": "canvas-1.40.0-state-v1",
+  "base_contract_sha256": "884785b87149ea473bcaa30ef7032bc94a49273a27297eb08a8ceb65ee40a097",
+  "llm_profile_contract_id": "canvas-1.40.0-llm-profile-v1",
+  "llm_profile_contract_sha256": "54604bf09e119e50d85410d1dc6c21598b3db5502b2bb38e30fd24eeb6879c5d",
+  "files": [
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/profiles/agent_profile_store.py",
+      "sha256": "48150988ea7865648db54cc980a46b0db97bd0888b7f2c132924f69eb4054c05",
+      "bytes": 18121,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/profiles/agent_profile_store.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/profiles/agent_profile.py",
+      "sha256": "9f801462997f973fb3b21936e5d0653dd2e9800014ab582da4c335ffc7dfd7cb",
+      "bytes": 22679,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/profiles/agent_profile.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/profiles/resolver.py",
+      "sha256": "ff37072fd7ef34543f6b9a644219a9354e91bad49e51f65bc98bd2f1476f5a02",
+      "bytes": 15317,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/profiles/resolver.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/agent_profiles_router.py",
+      "sha256": "55170586f7fb7e82420ad15b7a462b0a12d55a65bf2a8c09bd1c1ca651a6be61",
+      "bytes": 24195,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/agent_profiles_router.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/spec.py",
+      "sha256": "3e0014f98a5bd694ecbd6760adaba20b85ef1d487a45ab5a7a9ffe0aa80d7b1d",
+      "bytes": 1835,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/spec.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/defaults.py",
+      "sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "bytes": 6984,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py"
+    }
+  ],
+  "coverage": "selected_saved_agent_fields_at_captured_reference_root",
+  "effective_runtime_profile": "UNQUALIFIED"
+}
