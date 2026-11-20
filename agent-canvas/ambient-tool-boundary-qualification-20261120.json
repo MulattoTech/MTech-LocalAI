@@ -1,0 +1,82 @@
+{
+  "additional_public_source_pins": 7,
+  "additional_source_review_sha256": "cebf229841b2e645394ed6f9e2c5e9f304b7aa6c765abceaea2b672191abdca5",
+  "agent_run_started": false,
+  "all_three_native_conversations_and_containers_cleaned": true,
+  "ambient_plugins_found_in_owned_state": 0,
+  "application_admission": "BLOCKED",
+  "effective_tool_map_qualified": false,
+  "file_agents_found_in_owned_state": 0,
+  "first_user_message_persisted": false,
+  "full_SAT_B01_complete": false,
+  "gate_3_qualified": false,
+  "installed_image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "milestone": "SAT-B01m2b",
+  "model_requests": 0,
+  "negative_ambient_attempts_preserved": 2,
+  "next_task": "Qualify an owned, source-bound terminal backend constructor and complete actual tool-map readback, with process/resource/cleanup guards, before allowing any message persistence or tool action. Separate server-level no-run, approval, accounting, and instance release gates remain blocked.",
+  "normal_interpreter_shutdown_qualified": false,
+  "operating_system_sandbox_entirely_attested": false,
+  "positive_native_stage_count": 3,
+  "previous_source_pins": 8,
+  "published_parent": "222b7d66c5451d9d1276d072b1170f268fe96d2d",
+  "ready_for_unattended_coding": false,
+  "real_ambient_plugin_discovery_executed": true,
+  "real_user_project_file_agent_discovery_executed": true,
+  "schema_version": 1,
+  "scope": "owned_actual_sdk_ambient_file_agent_and_terminal_constructor_pre_backend",
+  "sdk_tool_executions": 0,
+  "stages": [
+    {
+      "actual_result": "FIRST_MESSAGE_REAL_AMBIENT_DISCOVERY_OBSERVED",
+      "attempt": 3,
+      "native_receipt_sha256": "f4e1fa39e9200b06c993f8726e57487fd1dea4d367d9bfa8fce45829bd92d519",
+      "owned_container_removed": true,
+      "probe_source_sha256": "44c7b1df3c778f7219eb92f4811eaeb7f70c6933f66fac35b91bb18c27912537",
+      "stage": "ambient"
+    },
+    {
+      "actual_result": "FIRST_MESSAGE_AMBIENT_AND_FILE_AGENTS_PRE_TOOL_OBSERVED",
+      "attempt": 1,
+      "native_receipt_sha256": "c1ecfb8013089f7c0b6ad76e16695422f065d59b76fe5445ecb90bb69424b3b2",
+      "owned_container_removed": true,
+      "probe_source_sha256": "14f16416804b0e0323d5e13db9ac81b401e670916d4f2c3989dd74a815ffb549",
+      "stage": "file_agents"
+    },
+    {
+      "actual_result": "FIRST_MESSAGE_TERMINAL_BACKEND_TRAP_OBSERVED",
+      "attempt": 1,
+      "native_receipt_sha256": "15da4f1a4a99d5ed477be3e47553c43d2957ef25895eab5b355cefbce32f0c0c",
+      "owned_container_removed": true,
+      "probe_source_sha256": "3d7c559c62c48851bb4a105aae926e2b03d3151ce43a75c3087d2144cc779c4d",
+      "stage": "terminal_executor"
+    }
+  ],
+  "terminal_backend_initialized": false,
+  "terminal_commands_executed": 0,
+  "terminal_executor_constructor_trapped": true,
+  "terminal_tool_resolution_reached": true,
+  "unexpected_audited_process_or_network_effects": 0,
+  "validation": {
+    "ignored_final_validation_receipt_sha256": "9fa99728373fe3e40affa4f4d90522323cc90fcfa8eb21fdbafa390b7ea24292",
+    "linux": {
+      "failures": 0,
+      "passed": 519,
+      "platform_skips": 0,
+      "total": 519
+    },
+    "python_ast_parses": 74,
+    "source_hashes": {
+      "satelligence/first_message_ambient_probe.py": "44c7b1df3c778f7219eb92f4811eaeb7f70c6933f66fac35b91bb18c27912537",
+      "satelligence/first_message_file_agents_probe.py": "14f16416804b0e0323d5e13db9ac81b401e670916d4f2c3989dd74a815ffb549",
+      "satelligence/first_message_terminal_boundary_probe.py": "3d7c559c62c48851bb4a105aae926e2b03d3151ce43a75c3087d2144cc779c4d",
+      "satelligence/test_ambient_tool_boundaries.py": "0ab030b03a9d6bce4f109016bf7020b9d6d6e1a964361dbe51d6275ba7d1ecb0"
+    },
+    "windows": {
+      "failures": 0,
+      "passed": 504,
+      "platform_skips": 15,
+      "total": 519
+    }
+  }
+}

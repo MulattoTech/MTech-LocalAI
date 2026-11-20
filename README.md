@@ -1,6 +1,22 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence — SAT-B01m2a (November 20, 2026)
+## Latest bounded runtime evidence — SAT-B01m2b (November 20, 2026)
+
+Three genuine installed-SDK boundaries passed in fresh, isolated CPU-only
+containers: [ambient plugin discovery](agent-canvas/AMBIENT-TOOL-BOUNDARY.md),
+user/project file-agent registration, and actual terminal-tool resolution.
+The configured terminal executor was **trapped before creating a shell backend**.
+Its [fixed-field evidence](agent-canvas/ambient-tool-boundary-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AMBIENT-TOOL.md)
+record zero model requests, zero agent tool actions, no persisted user message,
+and exact container/conversation cleanup. Linux: 519/519 offline tests passed;
+Windows: 504 passed, 15 explicit platform skips.
+
+**Application admission remains BLOCKED.** The final initialized tool map,
+terminal backend, full first-message workflow, inference budgets, approvals,
+normal SDK shutdown and unattended coding are **not** qualified.
+
+## Previous bounded runtime evidence — SAT-B01m2a (November 20, 2026)
 
 The [guarded first-message entry check](agent-canvas/FIRST-MESSAGE-ENTRY-BOUNDARY.md)
 called the real installed SDK `LocalConversation.send_message` in a new owned,
