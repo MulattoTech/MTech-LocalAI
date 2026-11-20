@@ -2,7 +2,22 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current guarded discovery/tool boundary — SAT-B01m2b (November 20, 2026)
+## Current tmux lifecycle qualification — SAT-B01m2c (November 20, 2026)
+
+The [real terminal-backend trial](TERMINAL-BACKEND-QUALIFICATION.md) verified
+pinned installed tmux, a true terminal pool initialization, SDK session
+close, and an explicit owned-server/socket recovery. The SDK-only cleanup
+was **insufficient** in the container, so the normal shutdown gate stays false.
+The [fixed-field public result](terminal-backend-owned-lifecycle-20261120.json)
+and [engineering checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-TERMINAL-BACKEND.md)
+record source hashes and 11 earlier blocked native attempts. Linux:
+541/541 tests passed; Windows: 525 passes plus 16 platform skips.
+
+This is a synthetic, network-disabled and nonprivileged test. No agent
+terminal commands, model inference, live listener or production deployment
+change occurred. Effective tool-map admission and unattended work are BLOCKED.
+
+## Previous guarded discovery/tool boundary — SAT-B01m2b (November 20, 2026)
 
 The [native ambient/tool boundary qualifier](AMBIENT-TOOL-BOUNDARY.md) now
 executes real installed ambient plugin discovery and file-agent registration
