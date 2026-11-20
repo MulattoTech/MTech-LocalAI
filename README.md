@@ -1,6 +1,25 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence - SAT-B01m2d (November 20, 2026)
+## Latest bounded runtime evidence - SAT-B01m2e (November 20, 2026)
+
+The [server no-run message qualifier](agent-canvas/SERVER-NO-RUN-QUALIFICATION.md)
+executed the installed EventService.send_message(run=False) method on a
+genuine initialized OpenHands LocalConversation in a new, owned,
+network-disabled container. It persisted one synthetic user event and a
+separate EventLog independently read the event from disk. The run branch
+remained uncalled, with zero agent runs, SDK tool actions or model requests.
+The effective tool map remained **finish** and **terminal**, and exact tmux
+cleanup left no surviving owned processes or sockets. See the
+[public result](agent-canvas/server-no-run-message-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-SERVER-NO-RUN.md).
+Linux offline: 589/589 passed; Windows: 567 passes plus 22 platform skips.
+
+**Application admission stays BLOCKED.** This qualified a real server method
+attached to synthetic state, not EventService.start(), an authenticated HTTP
+request, a real-user profile, tool execution or model inference. Nothing
+was deployed, and normal SDK-only terminal cleanup remains unqualified.
+
+## Previous bounded runtime evidence - SAT-B01m2d (November 20, 2026)
 
 The [owned terminal/tool-map qualifier](agent-canvas/OWNED-TERMINAL-TOOLMAP.md)
 verified a reusable, fixture-scoped tmux cleanup policy and the real

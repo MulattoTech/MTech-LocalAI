@@ -1,0 +1,47 @@
+{
+  "agent_tool_actions_allowed": false,
+  "compiled_canvas_or_browser_qualified": false,
+  "files": [
+    {
+      "bytes": 114277,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/event_service.py",
+      "sha256": "9a846bdbc87c109696aaf1ed18c1594d8b22aab2dadf925d275b40b429e7b14e"
+    },
+    {
+      "bytes": 27073,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/models.py",
+      "sha256": "10c182a6b87b47a31e37e4a5e859ba9b616ac97478a998d3a6de9f0b8d9e966b"
+    },
+    {
+      "bytes": 35014,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/state.py",
+      "sha256": "c991e774d7feb46d5b269314ca75dd927db0db71d6740b17cfb451739f5875d1"
+    },
+    {
+      "bytes": 20357,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/event_store.py",
+      "sha256": "40e707b3f45aaba90f6e67e3c7f070b21b6cd259a8befe66b688c31a55e94ec5"
+    },
+    {
+      "bytes": 156560,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/impl/local_conversation.py",
+      "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854"
+    },
+    {
+      "bytes": 24114,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/message.py",
+      "sha256": "1b9f06939e5e265c35dd2fca4921da1276c1e5e262bc5b2cc8bb1dc1674904c6"
+    }
+  ],
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "live_application_admission": false,
+  "milestone": "SAT-B01m2e",
+  "model_requests_allowed": false,
+  "no_run_only": true,
+  "parent_commit": "ea5429931e8a33388bbeb426ae012e043566bd2d",
+  "purpose": "Fixed installed public agent-server no-run message route and SDK durable event-store source identity; not an HTTP or live deployment release",
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "upstream_first_message_contract_sha256": "f61efc62c4643c4e778b7f950afbecfd30219301e0855a882362cd4f8cfda584",
+  "upstream_terminal_contract_sha256": "1dc1d9dd972b25f13a3719e80871d448459c361d53c586803d1ac8d2f17664f9"
+}

@@ -2,7 +2,22 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current owned terminal and tool-map qualification - SAT-B01m2d (November 20, 2026)
+## Current server no-run persistence qualification - SAT-B01m2e (November 20, 2026)
+
+The [server-method fixture](SERVER-NO-RUN-QUALIFICATION.md) ran the real
+installed EventService.send_message with run=False on a genuine
+initialized LocalConversation, persisted one synthetic user event and
+verified its identity through an independently constructed on-disk
+EventLog. The server run branch was never called. The [sanitized result](server-no-run-message-qualification-20261120.json)
+and [engineering checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-SERVER-NO-RUN.md)
+preserve the three negative attempts, source hashes and exact cleanup.
+Linux 589/589 passed; Windows 567 passed with 22 explicit platform skips.
+
+Full EventService.start(), ASGI/HTTP authentication, saved-user ambient
+configuration, approvals, LLM requests and unattended coding are
+**not** qualified. Application admission remains BLOCKED.
+
+## Previous owned terminal and tool-map qualification - SAT-B01m2d (November 20, 2026)
 
 The [reusable tmux cleanup qualifier](OWNED-TERMINAL-TOOLMAP.md) verified
 source-pinned server/socket identity and confirmed process/socket cleanup.
