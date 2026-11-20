@@ -2,14 +2,28 @@
 
 ## Latest engineering checkpoint
 
-The [November 19, 2026 engineering checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
-records the latest repository and runtime inspection; the
+The [runtime diagnostics checkpoint](ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md)
+records SAT-A02 and its verification. The
+[previous controller-status checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
+retains SAT-A01's saved-state evidence, and the
 [engineering backlog](ENGINEERING-BACKLOG.md) orders the remaining work.
-At that inspection, LM Studio, supervised Canvas and the hardened management
-endpoint refused connections, and all four Satelligence containers were stopped.
-The historical Gate 2 continuity qualification remains accepted. Gate 3 remains
+Historical Gate 2 continuity acceptance is retained. Gate 3 remains
 `blocked_isolation`, and unattended coding remains unqualified. Runtime
 observations are dated snapshots, not a standing readiness guarantee.
+
+For an independent read-only runtime report from the repository root:
+
+```powershell
+python -B satelligence/runtime_status.py
+python -B satelligence/runtime_status.py --json
+```
+
+This checks five fixed loopback GET endpoints with per-probe and shared network
+deadlines. It separates native LM Studio loaded-instance evidence from Canvas
+route availability and OpenHands startup signals. It does not inspect or modify
+controller state, launch services, load models, submit inference or perform a
+browser workflow. Exit 0 means reporting completed, including unavailable or
+unknown components. See [report fields, limits and interpretation](RUNTIME-STATUS.md).
 
 This deployment keeps local Qwen inference, the model worker, the management endpoint and the host controller separate. Read [the first Gate 3 fixed coding preflight](GATE3-FIRST-CODING-PREFLIGHT-2026-11-16.md), [the independently verified Gate 2 PASS](GATE2-RELEASE-EVIDENCE-PASS-2026-11-16.md), [the CPU-only Gate 2 tool-selection repair](GATE2-CPU-ONLY-TOOL-SELECTION-2026-11-16.md), [the gated Qwen chat-template compatibility repair](GATE2-SYSTEM-TEMPLATE-COMPATIBILITY-2026-11-16.md), [the gated attestor compatibility repair](GATED-ATTESTATION-2026-11-16.md), [the offline-verified checkpoint-barrier implementation](CHECKPOINT-BARRIER-2026-11-16.md), [the post-observation API blocker](GATE2-POST-OBSERVATION-API-BLOCKER-2026-11-16.md), [the latest failed live Gate 2 qualification](GATE2-LIVE-QUALIFICATION-2026-11-16.md), [the Gate 2 successor-feedback repair](PROGRESS-SUCCESSOR-RECOVERY-2026-11-16.md), [the current contract-gate recovery evidence](CONTRACT-GATE-RECOVERY-2026-11-16.md), [the previous progress recovery](PROGRESS-RECOVERY-2026-11-15.md), [historical recovery](RECOVERY-2026-11-15.md), [the controller contract](controller/README.md) and [the isolation contract](isolation/README.md) before changing its limits. **Status: NOT READY for unattended coding.** The original npm coding tasks and the later Gate 3 pilot remain blocked; leave the worker stopped while inspecting their saved status.
 

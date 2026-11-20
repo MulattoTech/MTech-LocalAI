@@ -2,20 +2,30 @@
 
 ## Current engineering state — November 19, 2026 (America/Chicago)
 
-Live reconciliation found `main` at `6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463`
-and the clean recovery branch at `e8e552c2a9f424eda4f6cee58b185704aa01529b`.
-PR #1 remains open and draft. The existing recovery checkout and unpublished
-files in the primary checkout are preserved; development uses the isolated
-`satelligence/readonly-status-20261119` branch based on recovery.
+SAT-A02 adds a bounded, read-only report for LM Studio, supervised Canvas and
+hardened management:
 
-LM Studio (`1234`), supervised Canvas (`18330`), and hardened management
-(`18331`) refused connections. Canvas, relay, and ingress containers were
-stopped with exit code 255; the worker was stopped with exit code 0. This
-reconciliation did not load a model or run inference. Historical
-Gates 0–2 remain recorded; Gate 3 is **not certified**. The dated setup sections
-below describe prior delivery and tests, not current service readiness.
+```powershell
+python -B satelligence/runtime_status.py --json
+```
 
-See the [current checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19.md)
+The report distinguishes loaded-instance evidence, route availability, server
+startup signals and checks that remain untested. It contacts five fixed loopback
+GET endpoints without starting services or loading a model. Exit 0 means a
+report was produced; it does not mean the deployment is ready. See the
+[runtime report guide](satelligence/RUNTIME-STATUS.md).
+
+Development uses the isolated `satelligence/runtime-readiness-20261119` branch
+on the published read-only controller-status change
+`6dabe31c665aa954134e6f664d11322a4e8f9305`. Main and recovery remain at
+`6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463` and
+`e8e552c2a9f424eda4f6cee58b185704aa01529b`; PR #1 stays draft and unmerged.
+Historical Gates 0–2 remain recorded; Gate 3 is **not certified**.
+The dated setup sections below describe prior delivery and tests, not current
+service readiness.
+
+See the [runtime diagnostics checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md),
+[previous controller-status checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19.md)
 and [prioritized engineering backlog](satelligence/ENGINEERING-BACKLOG.md).
 
 ## Satelligence supervised local prompt interface (November 16, 2026)
