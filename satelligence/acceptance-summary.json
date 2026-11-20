@@ -6818,5 +6818,84 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-e source-pin and enforce separate controller vs untrusted-tool UID, then test two real full AgentServerApp instances under verified trusted state without relaxing baseline source and no-inference guards."
+  },
+  "controller_tool_UID_mount_isolation_fixture_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-e",
+    "status": "SYNTHETIC_CONTROLLER_AND_UNTRUSTED_TOOL_ROLE_UID_MOUNT_ISOLATION_CONCURRENT_QUALIFIED",
+    "parent_commit": "0379653b42802b9fc8371f0d9841e2d70ed185a4",
+    "branch": "satelligence/controller-tool-uid-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-CONTROLLER-TOOL-UID.md",
+    "operator_guide": "agent-canvas/CONTROLLER-TOOL-UID-ISOLATION.md",
+    "public_result": "agent-canvas/controller-tool-uid-isolation-qualification-20261120.json",
+    "public_result_sha256": "edac04a62e937ce00e21937d3ff973367ccb1fb09a3bd27280af59dad5c931ee",
+    "source_contract": "satelligence/uid-isolation-source-contract-20261120.json",
+    "source_contract_sha256": "caa855c059a28f96af9d88f8919ee5eeb5f9c17efae3d678f6025be6e8b59b9a",
+    "native": {
+      "passing_attempt": 5,
+      "passing_native_receipt_sha256": "c51435c4af3db6a57d9093f7f46dd411d3749b16414045709e69d1e7e8fda265",
+      "policy_source_sha256": "7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b",
+      "worker_source_sha256": "e9dd12cd6c53baf55d38a3d71f8a04d0661752ede53936a9ab177e4e2235d2a4",
+      "previous_refused_attempts_retained": 3,
+      "previous_passing_attempt_retained": 4,
+      "controller_UID": 10001,
+      "synthetic_untrusted_tool_UID": 10002,
+      "controller_real_strict_native_lease": true,
+      "controller_alive_during_tool_role_and_outsider": true,
+      "tool_private_volume_distinct_from_controller": true,
+      "tool_cannot_see_controller_private_path": true,
+      "readonly_negative_outsider_UID_DAC_denied_four_ops": true,
+      "controller_lease_released": true,
+      "image_declarations_anonymous_volume_issue_found": true,
+      "implicit_anonymous_volumes_overridden_by_private_tmpfs": true,
+      "actual_controller_Docker_mount_and_UID_inspection": true,
+      "all_created_named_volumes_removed": true,
+      "all_created_containers_removed": true,
+      "sdk_terminal_tool_actually_invoked": false,
+      "two_actual_AgentServerApp_processes_qualified": false,
+      "model_requests": 0,
+      "sdk_tool_actions": 0,
+      "agent_runs": 0
+    },
+    "validation": {
+      "linux": {
+        "total": 825,
+        "passed": 825,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 825,
+        "passed": 786,
+        "skipped": 39,
+        "failures": 0
+      },
+      "focused_new_regressions": 28,
+      "python_ast_files": 110,
+      "final_ignored_receipt_sha256": "ac771745ad3a6c8713a9f549566f829eb6e75f372bb62e6a54c8d2718c0399a5",
+      "prior_hash_verified_ignored_fixture_files": 286
+    },
+    "readiness": {
+      "source_pinned_synthetic_controller_tool_UID_isolation": true,
+      "actual_OpenHands_TerminalExecutor_separate_UID": false,
+      "live_controller_tool_UID_split_deployed": false,
+      "live_implicit_Docker_volumes_fixed": false,
+      "two_full_AgentServerApp_instances": false,
+      "same_UID_hostile_writer_fencing": false,
+      "cross_host_or_distributed_fencing": false,
+      "installed_lease_parser_and_writer_repaired": false,
+      "credential_session_key_revocation": false,
+      "real_user_ambient_plugins_hooks": false,
+      "individual_action_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "normal_sdk_only_terminal_cleanup": false,
+      "normal_interpreter_shutdown": false,
+      "exact_model_instance_release": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-f: inspect and test actual initialized SDK terminal backend UID/mount behavior, then gated two-process full AgentServerApp under trusted controller lease and no-inference policy."
   }
 }
