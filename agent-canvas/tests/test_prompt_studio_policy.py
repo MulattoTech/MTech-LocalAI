@@ -1,7 +1,8 @@
-"""Non-networked source contract for the supervised local Prompt Studio."""
+"""Non-networked configuration and offline behavior checks for Prompt Studio."""
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import unittest
 
@@ -31,20 +32,18 @@ class PromptStudioPolicyTests(unittest.TestCase):
         self.assertEqual(canvas["cpus"],2)
         self.assertEqual(canvas["mem_limit"],"4294967296")
 
-    def test_start_script_fails_closed_if_parent_host_bind_appears(self):
-        script=(ROOT/"Start-Qwen-Agent.ps1").read_text()
-        self.assertIn("$binds.Count -ne 1",script)
-        self.assertIn("$binds[0].Destination -ne '/projects/MTerm-CLI'",script)
-        self.assertIn("docker compose -f $compose -p mtech-qwen-agent stop canvas",script)
-        self.assertIn("$ports[0].HostIp -ne '127.0.0.1'",script)
-        self.assertIn('$i -lt 120',script)
-
-    def test_verifier_checks_one_bind_but_allows_image_scratch_volume(self):
-        script=(ROOT/"Verify-Qwen-Agent.ps1").read_text()
-        self.assertIn("$projectBinds.Count -ne 1",script)
-        self.assertIn("$projectBinds[0].Destination -ne '/projects/MTerm-CLI'",script)
-        self.assertIn("SUPERVISED_PROMPT_STUDIO_SINGLE_CHECKOUT_PASS",script)
-        self.assertNotIn('docker volume rm',script)
+    @unittest.skipUnless(shutil.which("pwsh"), "PowerShell 7 is required for the offline behavioral guard suite")
+    def test_start_and_verify_behavior_under_intercepted_operations(self):
+        result=subprocess.run(
+            [shutil.which("pwsh"),"-NoProfile","-File",str(ROOT/"test_startup_guards.ps1")],
+            capture_output=True,text=True,encoding="utf-8",timeout=60)
+        self.assertEqual(result.returncode,0,(result.stdout+result.stderr)[-5000:])
+        receipt=json.loads(result.stdout)
+        self.assertTrue(receipt["offline"])
+        self.assertGreater(receipt["total"],0)
+        self.assertEqual(receipt["passed"],receipt["total"])
+        failures=[case["name"] for case in receipt["cases"] if not case["passed"]]
+        self.assertEqual(failures,[])
 
     def test_named_shortcuts_and_starter_prompt_present(self):
         shortcuts=(ROOT/"Create-Shortcuts.ps1").read_text()

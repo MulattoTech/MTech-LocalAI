@@ -1377,5 +1377,165 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "SAT-B01b truthful supervised startup and verification checks without runtime activation"
+  },
+  "supervised_verification_20261120": {
+    "observed_at": "2026-11-20T06:49:38.1320559Z",
+    "user_date": "2026-11-20",
+    "user_timezone": "America/Chicago",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md",
+    "guide": "agent-canvas/PREFLIGHT.md",
+    "tracking_issue": "https://github.com/MulattoTech/MTech-LocalAI/issues/2",
+    "development_branch": "satelligence/supervised-verification-20261120",
+    "source_baseline": "936909f64af1dc86bc38cf47176cdc3622ab2ed2",
+    "slice": "SAT-B01b truthful supervised runtime, verification and readiness checks",
+    "status": "IMPLEMENTED_INDEPENDENTLY_REVIEWED_AND_VERIFIED",
+    "full_sat_b01_acceptance": "PENDING",
+    "integration_status": "PENDING_FOCUSED_DRAFT_PR_SHORTCUTS_STILL_POINT_TO_OLDER_CHECKOUTS",
+    "source_sha256": {
+      "agent-canvas/PromptStudio.Common.psm1": "a695a288b63afb643ed68fb3bafc74dd78a2c8c532f4d613578e1621c4dad2a0",
+      "agent-canvas/Start-Qwen-Agent.ps1": "92a924c99cde436af044afb76ce655ca6dfecffdc1b71f238377e4b23b0d2784",
+      "agent-canvas/Verify-Qwen-Agent.ps1": "ea6b1d2d0cb26e0b679eb234f76737b4215879d5981dd7c58ee0efbb216b6bf2",
+      "agent-canvas/test_startup_guards.ps1": "f47ca2b787e30465527cceff2004d5f4fe39d26f31ec630056e263f83263d9b5",
+      "agent-canvas/tests/PromptStudio-Fixture.ps1": "ef0b021a3ffac2310fee2bcab88cfd1c22d986007200f2f91df316cb5630aea9",
+      "agent-canvas/tests/prompt_studio_fixture.json": "b7349774eb3f36959ae2922889d5d21e01b0cd8266b5e30dfc1d7e913c3dacae",
+      "agent-canvas/tests/test_prompt_studio_policy.py": "a10d8ebcfa23b5b9630d92ef1a52ff876315c11e01585ad049cbd413c8844131",
+      "agent-canvas/tests/test_prompt_studio_http.py": "dbfc6a6458df8764f86e6f3a49420a2a771d0563e76f08c80a5f84b80ae96d5d"
+    },
+    "hash_convention": "SHA256 of tested working-file bytes; fixture approval normalizes UTF-8 CRLF to LF; published canonical Git tree recorded in issue #2.",
+    "verification": {
+      "powershell_guards": {
+        "version": "7.6.10",
+        "offline": true,
+        "red_passed": 4,
+        "red_total": 142,
+        "red_failures": 138,
+        "red_exit": 1,
+        "red_process_seconds": 2.375,
+        "red_log_sha256": "83c8fdaa85282e77d113fb0be53bf5a43ee62971bd4bf1383dba24a64665c474",
+        "green_passed": 142,
+        "green_total": 142,
+        "green_exit": 0,
+        "green_process_seconds": 3.313,
+        "green_log_sha256": "e0eb1071e4864c46c8684e378946f8425737746b4c12dda2211b2dbe968954f5",
+        "unexpected_fixture_operations": 0,
+        "source_approval": "EXPLICIT_REVIEWED_BUNDLES"
+      },
+      "windows_policy": {
+        "python": "3.12.10",
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "suite_seconds": 4.018,
+        "includes_offline_guard_fixture": true,
+        "log_sha256": "1fc7f3e82b7cfa0e85e8bfcc19ce65d36e4195acee2d6f688e9081372ac10469"
+      },
+      "native_http": {
+        "platform": "windows",
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "exit_code": 0,
+        "suite_seconds": 3.064,
+        "fixture_endpoint": "TEMPORARY_EPHEMERAL_LOOPBACK_ONLY",
+        "redirect_followup_requests": 0,
+        "oversized_body_and_headers_rejected": true,
+        "configured_timeout_ms": 200,
+        "trickled_body_elapsed_ms": 226.0824,
+        "trickled_headers_elapsed_ms": 222.5524,
+        "deadline_test_ceiling_ms": 1000,
+        "fixture_threads_and_temporary_files_cleaned": true,
+        "log_sha256": "dad42b94bf5acdb1b3ef07e13a39d29942279dedac7f28e2c5d37fbfea991f34"
+      },
+      "linux_native_http": {
+        "status": "UNQUALIFIED_PWSH_UNAVAILABLE",
+        "exit_code": 77,
+        "qualified": false
+      },
+      "python_compilation": {
+        "files_each_platform": 39,
+        "windows_python": "3.12.10",
+        "linux_python": "3.12.14",
+        "errors": 0,
+        "bytecode_written": false
+      },
+      "powershell_parsing": {
+        "files": 10,
+        "errors": 0
+      },
+      "real_stopped_verify": {
+        "observed_at": "2026-11-20T06:45:01.583817Z",
+        "exit_code": 1,
+        "result": "EXPECTED_STOPPED_RUNTIME_REJECTION",
+        "elapsed_seconds": 0.828,
+        "stdout_empty": true,
+        "pass_marker_emitted": false,
+        "http_or_container_exec_reached": false,
+        "log_sha256": "2986f555bb773e333a4c158640c0ad7ae3a971ebef0625e27742b80528a8d1aa"
+      },
+      "independent_review": "APPROVED_EXACT_EIGHT_SOURCE_AND_TEST_HASHES",
+      "preliminary_native_failure": {
+        "module_sha256": "14b79fe20e4a5204f3cbd2473ce55e6d7ce506e5ea8d843ca7cfb72f60a04a9a",
+        "result": "SINGLETON_IMAGE_ARRAY_REJECTED",
+        "repair": "PRESERVE_ROOT_ARRAY_WITH_CONVERTFROM_JSON_NOENUMERATE",
+        "retained_as_failure": true
+      }
+    },
+    "stopped_configuration": {
+      "observed_at": "2026-11-20T06:38:17.9616251Z",
+      "compose_policy": "PASS",
+      "pinned_image": "PASS",
+      "named_state_volume": "PASS",
+      "stopped_runtime_policy": "PASS",
+      "effective_image_and_compose_environment_matched": true,
+      "image_environment_names": 21,
+      "compose_overrides": 8,
+      "runtime_environment_names": 29,
+      "private_environment_values_printed": false,
+      "running_attestation": false
+    },
+    "preservation": {
+      "baseline_observed_at": "2026-11-20T06:28:01.534789Z",
+      "post_tests_observed_at": "2026-11-20T06:48:03.360785Z",
+      "protected_files_checked": 32,
+      "changed_protected_files": 0,
+      "container_records_preserved": 4,
+      "other_checkouts_preserved": 8,
+      "existing_acceptance_entries_preserved": 32,
+      "shortcut_targets_rechecked": 4,
+      "shortcut_targets_match_prior_scripts": true,
+      "shortcuts_retargeted": false,
+      "primary_untracked_entries_preserved": 2,
+      "mterm_fleet_dirty_entries_preserved": 12
+    },
+    "runtime": {
+      "satelligence_started_by_iteration": false,
+      "model_loaded_by_iteration": false,
+      "actual_loaded_model_state": "UNKNOWN",
+      "inference": "NOT_TESTED",
+      "browser_workflow": "NOT_TESTED",
+      "live_supervised_task": "NOT_TESTED",
+      "private_settings_or_conversations_read": false,
+      "deployment_activated": false
+    },
+    "operational_limits": {
+      "readiness_poll_budget_ms": 120000,
+      "configured_readiness_request_timeout_ms": 3000,
+      "configured_other_host_request_timeout_ms": 8000,
+      "host_header_limit_bytes": 16384,
+      "host_body_limit_bytes": 65536,
+      "whole_native_command_deadline": false,
+      "cancellation_and_scheduling_overhead_applies": true,
+      "readiness_failure_may_leave_canvas_and_model_running": true,
+      "missing_native_parallel_reporting_blocks_managed_start": true
+    },
+    "gates": {
+      "gate0_and_gate1": "HISTORICAL_RECORDS_RETAINED",
+      "gate2": "HISTORICAL_INDEPENDENT_LIVE_READONLY_CONTINUITY_PASS_RETAINED",
+      "gate3": "ORIGINAL_TASK_BLOCKED_ISOLATION_NEW_PILOT_REQUIRED",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "SAT-B01c prepare precise bounded live supervised qualification plan before approved GPU workload execution"
   }
 }

@@ -5,13 +5,14 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 ## Current preflight — November 20, 2026 (America/Chicago)
 
 Read the [supervised preflight guide](PREFLIGHT.md) and
-[dated engineering checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md)
-before a workload. Read-only inspection found the expected stopped container,
-workspace, image and persistent volume; it did not start services, load a model,
-read private settings or qualify a supervised coding task. SAT-B01 remains open.
-The development launcher now requires the exact managed model and reported load
-profile before Canvas startup; existing desktop shortcuts still target the older
-recovery/primary checkouts and do not activate this repair.
+[verification checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md)
+before a workload. The development scripts now check exact runtime configuration,
+individual command results and `/ready` initialization. Start also requires the
+managed model and reported load profile. A read-only helper inspection matched
+the stopped metadata at 00:38:17 CST; it did not launch services, load a model,
+read private settings or qualify a supervised coding task. Full SAT-B01 remains
+open. Existing desktop shortcuts still target older recovery/primary checkouts
+and do not activate these repairs.
 
 ## Satelligence Prompt Studio (supervised, locally hosted)
 
@@ -59,9 +60,19 @@ Keep confirmations on and never supply a real OpenAI billing key.
 - UI: http://127.0.0.1:18330/canvas (accessible on this Windows computer only)
 - Desktop: **Start Qwen Engineering Agent** (launch/opens UI)
 - Desktop: **Stop Qwen Engineering Agent** (stops only this Docker container)
-- Legacy verification: `Verify-Qwen-Agent.ps1` requires a running container and has [known acceptance gaps](PREFLIGHT.md#remaining-supervised-workflow-gates); its PASS strings are not full qualification.
+- Read-only verification from the reviewed checkout: `pwsh -NoProfile -File .\agent-canvas\Verify-Qwen-Agent.ps1`. It requires the existing container to be running, validates its exact configuration before HTTP or container commands, and checks repository access, inventory routes, Canvas HTML and backend initialization. Its scoped PASS marker does not certify a loaded model, inference or browser interaction; see [the limits](PREFLIGHT.md#verification-and-readiness-limits).
 - Approved manual start from the reviewed checkout: `pwsh -NoProfile -File .\agent-canvas\Start-Qwen-Agent.ps1 -OpenBrowser`
 - Use **Local AI - Release GPU** separately to unload the Qwen model before gaming.
+
+The current reviewed worktree is
+`C:\Tools\Dev\MTech-LocalAI-Verification-20261120`; confirm its published commit
+against the checkpoint before use. Start refuses unsupported Compose settings
+or an unsafe existing container before invoking the model launcher. It uses the
+existing pinned image with no build or pull, then waits for `/ready` before
+opening a browser. The 120-second readiness polling budget permits normal
+cancellation/scheduling overhead and does not bound Docker or Python execution.
+A readiness failure can leave Canvas and the model running;
+inspect the dedicated service and use explicit stop/release actions.
 
 ## Configured components and dated observations
 
@@ -87,7 +98,7 @@ The small initial prompt is `prompts/00_READ_ONLY_PRECHECK.md`. For later phases
 6. Avoid automatically starting multiple Qwen workers. GPU inference is shared with the gaming PC and other local applications.
 
 ## Networking
-Docker's automatic subnet pool was exhausted by existing Docker networks. The Compose service therefore reuses Docker's existing default `bridge` rather than creating or pruning networks. The Windows Docker host's `host.docker.internal:1234` path was tested successfully (HTTP 200) with LM Studio still bound to 127.0.0.1. The Agent Canvas web UI is likewise published to loopback only; do not expose it through Cloudflare without a separate authentication and isolation review.
+Docker's automatic subnet pool was exhausted by existing Docker networks. The Compose service therefore reuses Docker's existing default `bridge` rather than creating or pruning networks. A historical Windows test reached `host.docker.internal:1234` with HTTP 200 while LM Studio was bound to 127.0.0.1; that result does not establish current route availability. The Agent Canvas web UI is likewise published to loopback only; do not expose it through Cloudflare without a separate authentication and isolation review.
 
 ## Operational status and limits
 

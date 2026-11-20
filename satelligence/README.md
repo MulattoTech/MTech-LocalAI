@@ -2,11 +2,15 @@
 
 ## Latest engineering checkpoint
 
-The [supervised preflight checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md)
-records the SAT-B01a managed-model startup repair and a fresh stopped-container
-inspection. The [operator preflight guide](../agent-canvas/PREFLIGHT.md) separates
-the verified development code from unchanged desktop shortcut targets and the
-remaining live acceptance work. The
+The [supervised verification checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md)
+records SAT-B01b's shared runtime guard, checked command results and initialization
+readiness. All 142 offline cases passed on Windows; actual stopped metadata
+matched the guard and the real verifier refused a stopped service. The
+[managed-model preflight checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md)
+retains SAT-B01a's model/profile repair. The
+[operator preflight guide](../agent-canvas/PREFLIGHT.md) separates verified
+development code from unchanged desktop shortcut targets, HTTP readiness from
+inference, and remaining live task/recovery/release acceptance. The
 [runtime diagnostics checkpoint](ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md)
 retains SAT-A02's verification. The
 [previous controller-status checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
@@ -37,8 +41,11 @@ The 2026-11-16 UTC repair adds independent host review of quarantined generated 
 ## Local prompt-driven improvement (supervised)
 
 For hands-on Qwen software improvements, the separate local OpenHands UI is
-configured at http://127.0.0.1:18330/canvas. Start it using the
-**Satelligence - Prompt Studio** desktop shortcut and paste
+configured at http://127.0.0.1:18330/canvas. The historical
+**Satelligence - Prompt Studio** shortcut still invokes the older recovery
+checkout. For the repaired workflow, use the exact reviewed worktree and startup
+command in the [preflight guide](../agent-canvas/PREFLIGHT.md) during an approved
+workload window, then paste
 [the versioned local iteration prompt](../agent-canvas/prompts/SATELLIGENCE_LOCAL_ITERATION.md).
 It is confined to a clean MTerm-CLI clone, requires manual tool approvals,
 and does NOT write the hardened Satelligence controller worktree. See

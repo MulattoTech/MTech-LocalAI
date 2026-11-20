@@ -1,7 +1,9 @@
 # Satelligence engineering backlog
 
 Reconciled November 20, 2026 (America/Chicago). Source of current observations:
-[supervised preflight checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md).
+[supervised verification checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md).
+The [managed-model preflight checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md)
+retains SAT-B01a's evidence.
 The [runtime diagnostics checkpoint](ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md)
 retains SAT-A02's evidence; the
 [prior controller-status checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
@@ -26,14 +28,15 @@ independent acceptance, and release must be reported separately.
 - **Acceptance:** Bounded probes classify refusal, timeout, malformed responses, and usable endpoints; failures identify an actionable next step without exposing credentials. HTTP health is never reported as inference acceptance.
 - **Implementation:** Standalone `runtime_status.py`, five fixed loopback GETs, finite per-probe/shared deadlines, bounded wire/body/configuration reads, native loaded-instance identity checks, and safe next steps. Independent review and all 28 fixtures passed on Windows and Linux. The ten-second live report recorded five timeouts and unknown model state; protected files and stopped containers were unchanged. See [the report guide](RUNTIME-STATUS.md) and runtime diagnostics checkpoint for exact tested hashes and results. No automatic startup, loading, or state repair.
 
-### SAT-B01 — Recover the supervised development workflow — preflight repair verified; live acceptance pending
+### SAT-B01 — Recover the supervised development workflow — startup and verification repairs verified; live acceptance pending
 
 - **Problem / outcome:** Prior inspections found unreachable endpoints and stopped containers; establish the on-demand startup prerequisites and restore a usable supervised local session during an approved workload window. A stopped service alone does not establish a defect.
 - **Acceptance:** Scoped mounts and local-only model configuration verified; start/stop and conversation recovery checked; one authorized supervised task completes with receipts and manual tool approvals.
 - **Dependencies:** SAT-A02, observed runtime diagnostics, available GPU and approved inference workload. Preserve existing conversations and unrelated containers.
 - **SAT-B01a completed:** Native model key/type/unique alias and reported context/parallel settings now gate reuse and post-load success. PowerShell delegates once before Compose. Thirty Python tests passed on Windows and Linux; two offline PowerShell guard cases passed after reproducing the old bypass. Fresh stopped-container configuration, exact supervised workspace, local image and shortcut targets were inspected. Existing shortcuts still point to older code; no runtime was started. See [the preflight guide](../agent-canvas/PREFLIGHT.md).
-- **SAT-B01b next:** Make startup and verification evidence truthful: enforce exact runtime mount/volume/image/port/resource constraints, propagate every verification command failure and HTTP error, and distinguish initialization from liveness. Add focused failure fixtures before relying on PASS output. Current stopped configuration matches the intended values; these are automation-enforcement gaps.
-- **Later live acceptance:** After those checks are repaired, identify the exact reviewed launch path, verify a fresh GPU/workload window, and run one bounded supervised task with browser, conversation-recovery, stop and model-release receipts. Preserve manual tool approvals and all old terminal tasks.
+- **SAT-B01b completed:** Shared checks enforce the full allowed host path, exact volumes/ports, pinned local image, effective environment and configured security/resource constraints. Startup validates before model/Compose mutation, forbids image build/pull, and waits for initialization. Verify checks each captured-ID Git/curl result and HTTP response before its scoped PASS. All 142 offline Windows guard cases passed; the original source failed 138 of those cases. Four Windows policy checks passed. The reviewed helper matched actual stopped metadata; real Verify exited 1 without a PASS because Canvas was stopped. These results do not qualify live inference or a supervised task.
+- **SAT-B01c next:** Prepare a precise bounded live qualification plan: exact reviewed launch commit/path, clean workspace and allowed task scope, finite inference/iteration/time budgets, manual tool approvals, evidence requirements, and explicit stop/model-release criteria. Reconcile saved profile and automation settings before activation. Verify a fresh available GPU/workload window and approval for that concrete workload before execution; no activation occurred in SAT-B01b.
+- **Later live acceptance:** Execute the reviewed plan with real model/profile readback, browser interaction, one supervised development task, preserved conversation recovery, clean stop and model-release receipts. Preserve manual tool approvals and all old terminal tasks; full SAT-B01 remains pending until those observations exist.
 
 ## Capability acceptance
 
