@@ -4,12 +4,19 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 
 ## Current preflight — November 20, 2026 (America/Chicago)
 
+The [offline admission diagnostic](OFFLINE-ADMISSION.md) now provides bounded
+exact-file capture and conditional saved-state projection from the stopped
+container. It always reports admission as BLOCKED. Read the
+[current checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md)
+for actual observations and unresolved conversation, retention, runtime-policy,
+accounting and cleanup prerequisites.
+
 The first proposed live probe now has a [reviewed runbook](LIVE-QUALIFICATION.md),
 [explicit scope/budgets](qualification-plan.json), and a
 [read-only task prompt](prompts/SUPERVISED_QUALIFICATION_READONLY.md).
 Saved-state admission, effective confirmations, cumulative inference accounting
 and exact-instance cleanup remain unresolved release prerequisites. No runtime
-was activated by this preparation. Use that plan's gates and exact source path
+was activated by the plan or offline inspection. Use that plan's gates and exact source path
 for qualification; the dated desktop workflow below is not the pilot procedure.
 
 Read the [supervised preflight guide](PREFLIGHT.md) and
@@ -85,7 +92,7 @@ inspect the dedicated service and use explicit stop/release actions.
 ## Configured components and dated observations
 
 - Expected model: Qwen3.8-27B Q4_K_M, key `qwen3.8-27b`, alias `mtech-local` on LM Studio localhost:1234; context **24,576**, parallel capacity **1**, no idle timeout. Loaded state and active settings require fresh observations.
-- Expected OpenHands provider: `openai/mtech-local`, base URL `http://host.docker.internal:1234/v1`, nonsecret placeholder key `local-llm`. Historical profile readback established these values; current private settings and per-conversation selection were not read during preflight.
+- Expected OpenHands provider: `openai/mtech-local`, base URL `http://host.docker.internal:1234/v1`, nonsecret placeholder key `local-llm`. Historical profile readback established these values. SAT-B01a/b preflight did not read private settings or per-conversation selection; SAT-B01d now projects selected saved fields, while effective conversation settings remain unqualified.
 - Dedicated container `mtech-qwen-agent-canvas` on Docker's default bridge, host port **127.0.0.1:18330**, CPU cap 2, memory cap 4 GiB; no Docker socket, privileged mode, or host production source mount.
 - The only writable HOST project bind is the clean `MTerm-CLI` checkout at `/projects/MTerm-CLI`; the image-managed anonymous scratch volume at `/projects` is not a Windows host bind.
 - Persistent Docker volume `mtech-qwen-agent-state` holds OpenHands settings and conversations; do not commit or publish this volume.
@@ -110,7 +117,7 @@ Docker's automatic subnet pool was exhausted by existing Docker networks. The Co
 
 ## Operational status and limits
 
-- The initial 12-iteration default and six-step pilot are historical. The tracked corrected profile in `satelligence/apply_profile.py` sets **8 iterations**, confirmations enabled, input **24,576**, output **4,096**, a 12,000-token condenser threshold and one tool at a time. Current saved settings remain unverified; do not apply a profile merely to resume a conversation.
+- The initial 12-iteration default and six-step pilot are historical. The tracked corrected profile in `satelligence/apply_profile.py` sets **8 iterations**, confirmations enabled, input **24,576**, output **4,096**, a 12,000-token condenser threshold and one tool at a time. The offline diagnostic compared selected saved fields and found eight pilot mismatches; effective runtime settings remain unqualified. See the [current checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md). Do not apply a profile merely to resume a conversation.
 - The separate LM Studio desktop preset uses a 3,072-token output cap and a 1,024-token thinking budget. OpenHands supplies its own request settings; these two configuration layers must not be presented as one freshly observed active profile.
 - OpenHands can issue shell/editor tool calls, but this **does not** prove it can reliably complete the entire 1,190-line Astra Pro engineering mission.
 - No agent training/fine-tuning, automatic GitHub publishing, production MTerm source edits, CI schedule, autonomous unattended fleet, or Cloudflare deployment has been performed.

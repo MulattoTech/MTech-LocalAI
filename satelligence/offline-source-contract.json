@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "canvas-1.40.0-state-v1",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "files": [
+    {
+      "path": "/opt/agent-canvas/entrypoint.sh",
+      "sha256": "e9fc9b19336dfb9368bceb8147fed30e27193625792fc9249767a5852f9eeea0",
+      "bytes": 43966
+    },
+    {
+      "path": "/opt/agent-canvas/defaults.env",
+      "sha256": "fc25b26e311ddcf283fdb507c4cd5a1cfaa4152419f28d0b76bc4b488eb0e08d",
+      "bytes": 460
+    },
+    {
+      "path": "/usr/local/bin/uvicorn",
+      "sha256": "3793ba4d0cd0821865f6461831e21bda5b592aebf6a7ac4d80dc3d1820ae5770",
+      "bytes": 299
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands_agent_server-1.62.0.dist-info/METADATA",
+      "sha256": "96954a5c46ae429d2b0ff5481457bbbd088ade9056445edc8beaec35c1d8ba50",
+      "bytes": 941
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands_sdk-1.62.0.dist-info/METADATA",
+      "sha256": "1f5ba86dff043f3ead223ec1305796d7e2ac9a4bc55e25eac067eb0b8e6e5265",
+      "bytes": 1351
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands_automation-1.32.1.dist-info/METADATA",
+      "sha256": "ae6f4def098c416dfb7d3a2af2ee5d224123ba869e7abea43f14a8e8e26100dc",
+      "bytes": 5206
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/models.py",
+      "sha256": "0a8bfe33135221fb7562d81872056682287c0c5cd4f76598ebf55e0888753862",
+      "bytes": 40164
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/db.py",
+      "sha256": "30afc1b40dd0ce48e15c37ebd982b1721845c65bddad2238413a1f4f8d9aec10",
+      "bytes": 11093
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/app.py",
+      "sha256": "6633cc5085a328dfb5fee06a65ec058b1741bd7d915124d6de6ff0178597285e",
+      "bytes": 14006
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/persistence/models.py",
+      "sha256": "9096e6a5f810d6fbe07c89d02e3396ea6370eafe09337b0f76a7aee5e3db1786",
+      "bytes": 28863
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/settings/model.py",
+      "sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "bytes": 106899
+    }
+  ],
+  "projection_scope": [
+    "settings",
+    "automation"
+  ],
+  "coverage": {
+    "settings": "conditional_schema_projection",
+    "automation": "conditional_selected_table_projection",
+    "active_agent_binary": "UNQUALIFIED"
+  }
+}

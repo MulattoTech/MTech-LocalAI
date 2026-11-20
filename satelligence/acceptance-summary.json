@@ -1672,5 +1672,317 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "SAT-B01d implement and independently qualify read-only offline admission evidence and cumulative accounting/cleanup prerequisites before any live release"
+  },
+  "offline_admission_20261120": {
+    "observed_at": "2026-11-20T08:04:32.898563+00:00",
+    "user_date": "2026-11-20",
+    "user_timezone": "America/Chicago",
+    "slice": "SAT-B01d bounded offline saved-state evidence",
+    "status": "OFFLINE_COLLECTOR_QUALIFIED_PARTIAL_STATE_OBSERVED_STARTUP_BLOCKED",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md",
+    "guide": "agent-canvas/OFFLINE-ADMISSION.md",
+    "development_branch": "satelligence/offline-admission-20261120",
+    "published_parent": "932ba9b10046deb2940dc1679d44dbbed60342e0",
+    "parent_tree": "448e06bf13448f7b0ed336acabf4e4cce2476ca3",
+    "development_checkout": "C:\\Tools\\Dev\\MTech-LocalAI-Admission-20261120",
+    "existing_execution_pin": "8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0",
+    "full_sat_b01d_acceptance": "PENDING_COMPLETE_OFFLINE_RECONCILIATION_ACCOUNTING_AND_CLEANUP",
+    "full_sat_b01_acceptance": "PENDING",
+    "startup_admission": "BLOCKED",
+    "implementation_scope": "BOUNDED_KNOWN_FILE_CAPTURE_AND_CONDITIONAL_SELECTED_FIELD_TABLE_PROJECTION",
+    "source_contract": {
+      "id": "canvas-1.40.0-state-v1",
+      "canonical_sha256": "884785b87149ea473bcaa30ef7032bc94a49273a27297eb08a8ceb65ee40a097",
+      "public_file_pins": 11,
+      "installed_versions": {
+        "canvas": "1.40.0",
+        "agent_server_package": "1.62.0",
+        "sdk_package": "1.62.0",
+        "automation_package": "1.32.1"
+      },
+      "installed_python_files_matching_immutable_upstream": 5,
+      "active_agent_binary": {
+        "bytes": 139536384,
+        "body_copied": false,
+        "attestation": "UNQUALIFIED"
+      },
+      "helper_canonical_lf_sha256": "517f554802712d66ab57ccd516b0eacd70e7952b27788afbe7bcabbf394a8e98"
+    },
+    "capture": {
+      "observed_start": "2026-11-20T08:02:36.816043+00:00",
+      "observed_end": "2026-11-20T08:03:11.742704+00:00",
+      "elapsed_seconds": 34.922,
+      "command_count": 160,
+      "inventory_count": 174,
+      "shared_state_containers": 1,
+      "capture_complete": true,
+      "matching_content_captures": 2,
+      "stability_guards": 4,
+      "coherence": "two_matching_captures_and_quiescent_docker_observations",
+      "atomic_filesystem_snapshot": false,
+      "unknown_host_writers_excluded": false,
+      "files": {
+        "settings.json": {
+          "state": "present"
+        },
+        "automations.db": {
+          "state": "present"
+        },
+        "automations.db-wal": {
+          "state": "present"
+        },
+        "automations.db-shm": {
+          "state": "present"
+        },
+        "automations.db-journal": {
+          "state": "absent"
+        }
+      },
+      "errors": [],
+      "safe_report_receipt_sha256": "4a3c5738fb17c22fc539d9a1e4866c87e7bcfa6272e420c485a98df24e5f1747"
+    },
+    "projection": {
+      "schema_version": 1,
+      "mode": "offline_projection",
+      "admission": "BLOCKED",
+      "capture_evidence": "caller_supplied_not_runtime_attested",
+      "file_integrity_verified": true,
+      "source_contract_supported": true,
+      "errors": [],
+      "components": {
+        "settings": {
+          "status": "blocked",
+          "codes": [
+            "SAVED_PROFILE_DIFFERS_FROM_PILOT"
+          ],
+          "counts": {
+            "matched_fields": 37,
+            "mismatched_fields": 8,
+            "unverified_fields": 0
+          },
+          "observations": {
+            "openhands_agent": true,
+            "expected_agent_class": true,
+            "local_model_matches": true,
+            "local_base_url_matches": true,
+            "chat_api_explicit": true,
+            "direct_api_auth": true,
+            "provider_connection_absent": true,
+            "subscription_vendor_absent": true,
+            "subscription_disabled": true,
+            "input_limit_matches": true,
+            "output_limit_matches": true,
+            "message_limit_matches": true,
+            "normal_retries_disabled": false,
+            "request_timeout_matches": false,
+            "streaming_disabled": true,
+            "prompt_cache_disabled": false,
+            "native_tool_calls_enabled": true,
+            "extra_headers_empty": true,
+            "extra_body_empty": true,
+            "terminal_spec_only": false,
+            "one_tool_at_a_time": true,
+            "classifier_disabled": true,
+            "agent_meta_profile_absent": true,
+            "inline_meta_profile_absent": true,
+            "meta_profile_llms_empty": true,
+            "mcp_servers_empty": true,
+            "persona_override_absent": true,
+            "condenser_has_no_llm_under_reference_mapping": false,
+            "critic_disabled": true,
+            "iterative_refinement_disabled": true,
+            "explicit_skills_empty": true,
+            "marketplaces_empty": true,
+            "context_secrets_empty": true,
+            "system_suffix_absent": true,
+            "user_suffix_absent": true,
+            "iterations_setting_matches": true,
+            "always_confirm_under_reference_mapping": false,
+            "local_workspace_runtime": true,
+            "active_profile_indirection_absent": false,
+            "agent_profile_indirection_absent": false,
+            "envelope_meta_profile_absent": true,
+            "load_user_skills_disabled": true,
+            "load_public_skills_disabled": true,
+            "load_project_skills_disabled": true,
+            "load_memory_disabled": true
+          },
+          "scope": "selected_saved_fields_conditional_on_reference_schema"
+        },
+        "automation": {
+          "status": "unknown",
+          "codes": [
+            "AUTOMATION_EFFECTIVE_CONFIG_OR_RETENTION_UNQUALIFIED"
+          ],
+          "counts": {
+            "definition_rows": 0,
+            "active_definition_rows": 0,
+            "deleted_definition_rows": 0,
+            "inconsistent_definition_rows": 0,
+            "run_rows": 0,
+            "pending_run_rows": 0,
+            "running_run_rows": 0,
+            "manual_pending_run_rows": 0,
+            "manual_pending_under_inactive_rows": 0,
+            "scheduled_cleanup_rows": 0,
+            "git_sync_rows": 1,
+            "git_sync_override_rows": 1,
+            "git_sync_lease_rows": 0,
+            "integration_event_rows": 0
+          },
+          "observations": {
+            "event_retention_applicable": false,
+            "workspace_retention_verified": false,
+            "effective_integrations_verified": false,
+            "override_contents_inspected": false
+          },
+          "scope": "selected_table_counts_conditional_on_reference_schema"
+        },
+        "conversations": {
+          "status": "unknown",
+          "codes": [
+            "CONVERSATION_ADAPTER_UNQUALIFIED"
+          ],
+          "counts": {},
+          "observations": {}
+        },
+        "retention": {
+          "status": "unknown",
+          "codes": [
+            "RETENTION_ADAPTER_UNQUALIFIED"
+          ],
+          "counts": {},
+          "observations": {}
+        },
+        "accounting": {
+          "status": "unknown",
+          "codes": [
+            "INFERENCE_ACCOUNTING_UNQUALIFIED"
+          ],
+          "counts": {},
+          "observations": {}
+        },
+        "active_binary_semantics": {
+          "status": "unknown",
+          "codes": [
+            "ACTIVE_BINARY_NOT_ATTESTED"
+          ],
+          "counts": {},
+          "observations": {}
+        },
+        "effective_policy": {
+          "status": "unknown",
+          "codes": [
+            "EFFECTIVE_CONVERSATION_NOT_OBSERVED"
+          ],
+          "counts": {},
+          "observations": {}
+        },
+        "runtime_features": {
+          "status": "unknown",
+          "codes": [
+            "RUNTIME_HOOKS_TOOLS_FALLBACKS_UNQUALIFIED"
+          ],
+          "counts": {},
+          "observations": {}
+        },
+        "cleanup": {
+          "status": "unknown",
+          "codes": [
+            "SCOPED_CLEANUP_NOT_QUALIFIED"
+          ],
+          "counts": {},
+          "observations": {}
+        }
+      }
+    },
+    "validation": {
+      "linux": {
+        "cases": 97,
+        "passed": 97,
+        "skipped": 0,
+        "exit_code": 0,
+        "seconds": 1.064,
+        "log_sha256": "2367dcd40f4ee3a11cdfe19579e857baa82d245a064d6eeedd759aff1c25db26"
+      },
+      "windows": {
+        "observed_at": "2026-11-20T08:02:27.572276+00:00",
+        "python": "3.12.10",
+        "cases": 97,
+        "passed": 95,
+        "skipped": 2,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0,
+        "seconds": 2.937,
+        "skip_reason": "Two real symlink-creation fixtures require unavailable Windows privilege; both pass on Linux. Windows reparse-attribute and other file-identity cases separately exercised.",
+        "receipt_sha256": "a9e50d9bfe273cde9f924a65698a33b983bcdd8a06910f6e686ac95be5a8b4a6",
+        "log_sha256": "729d7512129b752b0e88bbd784662bd3ffb42bb6c5f99b0477f720d43f31aa90"
+      },
+      "powershell": {
+        "version": "7.6.10",
+        "cases": 28,
+        "passed": 28,
+        "exit_code": 0,
+        "receipt_sha256": "2eaba871a88c22864598004c26b6c9c23dea75102dc1f1e870c968b3a7773eae"
+      },
+      "python_files_parsed": 43,
+      "powershell_files_parsed": 12,
+      "independent_review": "APPROVED_FOR_BOUNDED_OFFLINE_CAPTURE_ONLY",
+      "source_hashes": {
+        "satelligence/offline_admission.py": "6fb0b2b42b15961d0bb8d4566768551540df854157d0be09ea1c5c9abbe498bc",
+        "satelligence/offline_admission_state.py": "c971694e5b3f2e64bc7f573263a05084d3db53f493413b880deec1bab20419c5",
+        "satelligence/test_offline_admission.py": "93c06257b8588a89e0bd2cda4a6b696d25edcbf9a2c2fc6a9bdd5446236997ad",
+        "satelligence/test_offline_state.py": "f419d6ca4990ac5e01b82e24db1632363aad85c0ddde0e51ef6d500383c0aa55",
+        "satelligence/Get-DockerArchiveMetadata.ps1": "517f554802712d66ab57ccd516b0eacd70e7952b27788afbe7bcabbf394a8e98",
+        "satelligence/Test-DockerArchiveMetadata.ps1": "e10d7a660ec23b666ffabc8db3257d3916ff87991df7a3e47bfd3501ec6504b2",
+        "satelligence/offline-source-contract.json": "288cdf282ad36fa66ad6e8c8586e533f73e9dad07f0e8dbc3555e98f2d34d1ae"
+      },
+      "retained_defects_and_corrections": [
+        "GNU archive acceptance rejected under the exact USTAR contract",
+        "PowerShell async return values suppressed to preserve one JSON object",
+        "SQLite COUNT(*) callback narrowly admitted by authorizer",
+        "Malformed WAL silently ignored by SQLite now rejected before workcopy query",
+        "Windows path/handle ctime disagreement handled without dropping same-API identity checks",
+        "Native inventory bounded at 256 after the observed 174 exceeded initial 64"
+      ],
+      "fixture_corrections": [
+        "Explicit SQLite connection closing before Windows file deletion",
+        "Controlled live-writer main/WAL fixture omits the locked transient SHM",
+        "CRLF-only canonical PowerShell source pin"
+      ],
+      "hosted_ci": "PUBLICATION_READBACK_RECORDED_SEPARATELY_IN_ISSUE_2_NO_PASS_INFERRED"
+    },
+    "preservation": {
+      "observed_at": "2026-11-20T08:04:32.898563+00:00",
+      "protected_files_unchanged": 32,
+      "existing_checkout_head_branch_status_unchanged": 10,
+      "captured_stopped_container_records_unchanged": 4,
+      "receipt_sha256": "e9d0337f5e65158bde073bf19ce55ec905bf1321e43105fcea63fd31ef9d2df2",
+      "prior_acceptance_entries_preserved": 34,
+      "main_and_recovery_heads_unchanged": true,
+      "desktop_shortcuts_retargeted": false
+    },
+    "activity": {
+      "runtime_started": false,
+      "model_loaded_by_iteration": false,
+      "actual_loaded_model_state": "UNKNOWN_NOT_QUERIED",
+      "inference_requests": 0,
+      "container_exec_calls": 0,
+      "private_settings_and_database_files_copied": true,
+      "separate_conversation_or_event_files_requested": false,
+      "git_sync_override_text_selected": false,
+      "private_raw_file_contents_published": false,
+      "live_database_migrations": 0,
+      "saved_settings_changes": 0,
+      "jobs_cleared": 0
+    },
+    "gates": {
+      "gate0_and_gate1": "HISTORICAL_RECORDS_RETAINED",
+      "gate2": "HISTORICAL_INDEPENDENT_LIVE_READONLY_CONTINUITY_PASS_RETAINED",
+      "gate3": "ORIGINAL_TASK_BLOCKED_ISOLATION_NEW_PILOT_REQUIRED",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "Continue SAT-B01d with a concrete saved-policy alignment proposal, qualified effective background configuration and conversation/retention evidence, cumulative all-request accounting and exact-instance cleanup; preserve stopped state until separate live release."
   }
 }

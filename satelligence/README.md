@@ -2,6 +2,15 @@
 
 ## Latest engineering checkpoint
 
+The [offline admission checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md)
+records SAT-B01d's bounded collector and conditional settings/automation
+projection. It checks installed public code, observed shared-volume writers,
+two matching private captures and SQLite sidecars without starting the service.
+Its [operator guide](../agent-canvas/OFFLINE-ADMISSION.md) explains the private
+snapshot boundary and remaining unknowns. The report always keeps startup
+admission blocked; complete offline reconciliation and the accounting/cleanup
+prerequisites remain open.
+
 The [qualification-plan checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-QUALIFICATION-PLAN.md)
 records SAT-B01c's preparation of one bounded, supervised, read-only development
 probe. Its [runbook](../agent-canvas/LIVE-QUALIFICATION.md),
@@ -9,8 +18,7 @@ probe. Its [runbook](../agent-canvas/LIVE-QUALIFICATION.md),
 [task prompt](../agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md)
 pin execution to published verification commit
 `8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0`. They grant no live release or source-editing
-acceptance. The next task is SAT-B01d: qualify offline saved-state admission and
-the remaining accounting/cleanup prerequisites before activation.
+acceptance. The partial SAT-B01d evidence does not release activation.
 
 The [supervised verification checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md)
 records SAT-B01b's shared runtime guard, checked command results and initialization
