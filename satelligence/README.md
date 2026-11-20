@@ -2,19 +2,43 @@
 
 ## Latest engineering checkpoint
 
-The [installed-runtime checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md)
-records SAT-B01j's actual SDK imports, full request validation, launch resolution,
+The [server-workspace checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-SERVER-WORKSPACE.md)
+records SAT-B01k's first guarded native trial: the actual installed
+`ConversationService` entered, created one fresh conversation without a message,
+and completed explicit service, executor and event-loop cleanup in 35.781
+seconds. The [guide](../agent-canvas/SERVER-WORKSPACE-QUALIFICATION.md) explains
+the owned four-file workspace, minimal real Git repository, 80 pins, one checked
+Git subprocess and bounded Unix socketpair. The
+[native report](../agent-canvas/server-workspace-qualification-20261120.json)
+records zero model requests, SDK tool executions or unexpected guard denials and
+confirmed owned-container/input cleanup. The full offline suite passed 364/364
+on Linux; Windows recorded 352 passes and 12 explicit platform skips.
+
+This direct dataclass factory does not qualify `get_instance`, FastAPI, HTTP
+authentication, lease lifecycle, lazy tool initialization, first-message
+behavior, inference, compiled Canvas or normal SDK shutdown. Application
+admission remains **BLOCKED**.
+
+The following explicit command creates a disposable test container; it is not
+a status query:
+
+```powershell
+python -B satelligence/server_workspace.py --json
+```
+
+The earlier [installed-runtime checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md)
+retains SAT-B01j's actual SDK imports, full request validation, launch resolution,
 Agent construction and direct empty-conversation construction/close in an owned
 CPU-only container. The [guide](../agent-canvas/INSTALLED-RUNTIME-QUALIFICATION.md)
 describes the fixed image, 67 source/metadata pins, real container boundaries,
 source-bound import capability checks and exact cleanup. The
 [native report](../agent-canvas/installed-runtime-qualification-20261120.json)
-separates these passing stages from the unrun full server, lazy tools and
-inference. The full regression suite passed 336/336 on Linux and 332 with four
-platform-specific skips on Windows. Application admission remains **BLOCKED**.
+separates those passing stages from its unrun server stage, lazy tools and
+inference. Its historical regression suite passed 336/336 on Linux and 332 with
+four platform-specific skips on Windows. Application admission remains **BLOCKED**.
 
-The following explicit command creates a disposable test container; it is not
-a status query:
+That independent default command preserves the original direct-conversation
+qualification scope and also creates a disposable test container:
 
 ```powershell
 python -B satelligence/installed_runtime.py --json

@@ -4519,5 +4519,1111 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "Resolve the full-server Git/workspace prerequisite in a separately owned route, qualify no-message server creation, fresh authentication, lazy tool/first-message behavior and cumulative accounting/approval/abort controls before any live model request."
+  },
+  "server_workspace_qualification_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01k",
+    "status": "SERVER_FACTORY_NO_MESSAGE_QUALIFIED_APPLICATION_ADMISSION_BLOCKED",
+    "observed_at": "2026-11-20T12:26:02.927349+00:00",
+    "published_parent": "87d8ab0b2adb7188e0f007c056c7f3d8ba4cc16d",
+    "parent_tree": "ac2654e6d1c660f1301f0c5df8ef2cc5ad6c7510",
+    "branch": "satelligence/server-workspace-20261120",
+    "scope": "Actual direct ConversationService construction, async entry, no-message start_conversation and explicit service/event-loop cleanup in a separately owned CPU-only container with a fresh public-corpus Git workspace. Application/API startup and inference remain unqualified.",
+    "guide": "agent-canvas/SERVER-WORKSPACE-QUALIFICATION.md",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-SERVER-WORKSPACE.md",
+    "artifacts": {
+      "satelligence/installed_runtime.py": {
+        "bytes": 52897,
+        "sha256": "07c96186ce6c8dea2316d727309a8b4ede7a220926ffec8f22690e7e9f252244"
+      },
+      "satelligence/installed_runtime_probe.py": {
+        "bytes": 61742,
+        "sha256": "ce1cb77961a10f73ec972ce0035280409bd642f1e278923af8d4646ef3f89990"
+      },
+      "satelligence/server_workspace.py": {
+        "bytes": 26442,
+        "sha256": "00b1d97e8e22a95524d18d7497a8ef2c243f6d2ec4675fbf5bc9b4ac131c9ba9"
+      },
+      "satelligence/server_workspace_probe.py": {
+        "bytes": 47858,
+        "sha256": "4e596397918b8eca248621340ca9e9e4fd459fbe0b824a9a68a9d95ccf2ce3de"
+      },
+      "satelligence/server-workspace-contract.json": {
+        "bytes": 17284,
+        "sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8"
+      },
+      "satelligence/test_server_workspace.py": {
+        "bytes": 44848,
+        "sha256": "9c6fca975e1490d8c18c45f81bd3d14d18d27ba9e53335af0fe2f2891771350e"
+      },
+      "agent-canvas/server-workspace-qualification-20261120.json": {
+        "bytes": 144452,
+        "sha256": "a55c7368b7608203346c2554d4015fce222442524ccf1576b979c90699c85640"
+      }
+    },
+    "source_contract": {
+      "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+      "sdk_server_commit": "504a88cab0fb48ee5226238ad7b8f1d865fa84a8",
+      "cpython_commit": "4061bc4c35f7c26f25264666d4ba083b93d2f6f9",
+      "baseline_contract_sha256": "8b93570bc72936d3a7f7373857a5a8aa102075be507c80d934b5191747ebd688",
+      "extension_contract_sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8",
+      "baseline_files": 67,
+      "baseline_bytes": 1417442,
+      "additional_files": 13,
+      "additional_bytes": 4378339,
+      "combined_unique_files": 80,
+      "combined_bytes": 5795781,
+      "immutable_text_sources": 72,
+      "generated_metadata_files": 5,
+      "generated_version_files": 2,
+      "image_binary_files": 1,
+      "binary_upstream_reproducibility_qualified": false,
+      "complete_native_library_or_os_closure_qualified": false,
+      "baseline_source_pins": {
+        "compiled_server_binary_qualified": false,
+        "contract_sha256": "8b93570bc72936d3a7f7373857a5a8aa102075be507c80d934b5191747ebd688",
+        "fresh_pycache_prefix": true,
+        "image_file_policy": "REGULAR_STABLE_IDENTITY_ON_LONGEST_OBSERVED_READONLY_MOUNT",
+        "image_hardlink_roots": [
+          "/usr/local/lib/python3.13"
+        ],
+        "input_and_corpus_single_link_required": true,
+        "matched_bytes": 1417442,
+        "matched_files": 67,
+        "maximum_source_link_count": 2,
+        "observed_manifest_sha256": "214b6e5fb66c82fa8783699c552b31297d15fc5848d9aa83bff1613d9d1d8459",
+        "source_files_with_multiple_links": 67
+      },
+      "extension_source_pins": {
+        "contract_sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8",
+        "files": [
+          {
+            "bytes": 4712,
+            "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/pub_sub.py",
+            "sha256": "e31445a25784143a524fa797003accb78c170327057b81640261c27b3aee7c37"
+          },
+          {
+            "bytes": 6283,
+            "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/managed_llm_key.py",
+            "sha256": "311942c67257bf2891ddf94340c9b00a7d32c9c8cc6bde40538b1a187f79cba3"
+          },
+          {
+            "bytes": 2688,
+            "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/telemetry/__init__.py",
+            "sha256": "83c8d91a2055afe45ec7f440b18499769e949973491e5e6a15c070c1bb401ef6"
+          },
+          {
+            "bytes": 7939,
+            "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/telemetry/service.py",
+            "sha256": "1245d1bfd8414c4f46267732b5fd5ea5f09258bb1cd935e510f25551a975511e"
+          },
+          {
+            "bytes": 11253,
+            "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/telemetry/sink.py",
+            "sha256": "fd7423b047435c82441e4c160e417979d63083a98efa3855023a3f448eaedee5"
+          },
+          {
+            "bytes": 2394,
+            "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/async_utils.py",
+            "sha256": "d1dfd9f21c7415a3dc524a097d8336aa84e4fdc9da36717a16680aa2fbc48cef"
+          },
+          {
+            "bytes": 48551,
+            "path": "/usr/local/lib/python3.13/asyncio/selector_events.py",
+            "sha256": "1938ac8e095741b3c1237c6d7b72ede732b9dcbbe7452d81c171e2e9e48bb259"
+          },
+          {
+            "bytes": 81336,
+            "path": "/usr/local/lib/python3.13/asyncio/base_events.py",
+            "sha256": "8bde9b41993d4d903675fd6b74593568aa0e0d695c62138ce26fe4a2fa32234e"
+          },
+          {
+            "bytes": 7234,
+            "path": "/usr/local/lib/python3.13/asyncio/runners.py",
+            "sha256": "6b95ce20871b9e39c260c95d51a5f21153bbf8ca8cfe2b53156b6261620652da"
+          },
+          {
+            "bytes": 29810,
+            "path": "/usr/local/lib/python3.13/asyncio/events.py",
+            "sha256": "c017571fec58a3f291da00ad160cd015612f90b1bc76407ed7ac1e36dc7a3110"
+          },
+          {
+            "bytes": 55153,
+            "path": "/usr/local/lib/python3.13/asyncio/unix_events.py",
+            "sha256": "64b1574995db94abc82553b12e271f4de179b1563fd2aa798ee2810755792b2d"
+          },
+          {
+            "bytes": 38218,
+            "path": "/usr/local/lib/python3.13/socket.py",
+            "sha256": "382289c864b6a74abf0f411ec254a1dea596a45463746b05a590f9547db19d03"
+          },
+          {
+            "bytes": 4082768,
+            "path": "/usr/bin/git",
+            "sha256": "356db14e102d68a1a37d8a1ac577dfd678d45d46e92f468bef8b7154e7bfdc60"
+          }
+        ],
+        "full_native_library_closure_qualified": false,
+        "manifest_sha256": "58a4b6b2369e11399a5a569f9c855d85bc16d01fa712e6ce6b8f47f1b8b0172b",
+        "matched_bytes": 4378339,
+        "matched_files": 13
+      },
+      "fresh_pycache_prefix_set_before_entry_imports": true
+    },
+    "actual_native_qualification": {
+      "report_path": "agent-canvas/server-workspace-qualification-20261120.json",
+      "report_sha256": "a55c7368b7608203346c2554d4015fce222442524ccf1576b979c90699c85640",
+      "attempt": 1,
+      "failed_native_attempts": 0,
+      "observed_start": "2026-11-20T12:25:27.154543+00:00",
+      "observed_end": "2026-11-20T12:26:02.927349+00:00",
+      "host_seconds": 35.781,
+      "probe_elapsed_ms": 33966.925,
+      "interpreter": {
+        "implementation": "cpython",
+        "version": "3.13.15"
+      },
+      "qualification_result": "SERVER_FACTORY_NO_MESSAGE_QUALIFIED",
+      "baseline_stages": [
+        {
+          "code": "COMPLETED",
+          "name": "input_and_environment",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "kernel_boundary",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "source_pins",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "distribution_inventory",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "installed_imports",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "request_validation",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "launch_source",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "agent_construction",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "direct_local_conversation",
+          "status": "PASS"
+        },
+        {
+          "code": "PINNED_SERVER_START_REQUIRES_FORBIDDEN_GIT",
+          "name": "server_no_message_creation",
+          "status": "NOT_RUN"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "imported_module_inventory",
+          "status": "PASS"
+        }
+      ],
+      "server_stages": [
+        {
+          "code": "COMPLETED",
+          "name": "extra_source_pins",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "owned_workspace",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "server_imports",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "derived_request",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "event_loop_creation",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "server_factory",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "server_cleanup",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "event_loop_cleanup",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "imported_module_inventory",
+          "status": "PASS"
+        }
+      ],
+      "baseline_server_NOT_RUN_is_historical_route_marker": true,
+      "qualifications": {
+        "compiled_canvas_server_qualified": false,
+        "conversation_lease_lifecycle_qualified": false,
+        "derived_request_validated": true,
+        "event_loop_cleanup_qualified": true,
+        "extra_source_pins_matched": true,
+        "first_message_ambient_paths_qualified": false,
+        "full_agent_tool_initialization_qualified": false,
+        "full_fastapi_application_qualified": false,
+        "http_authentication_qualified": false,
+        "live_application_admission_qualified": false,
+        "model_or_inference_qualified": false,
+        "no_message_service_factory_qualified": true,
+        "normal_interpreter_and_sdk_shutdown_qualified": false,
+        "owned_workspace_verified": true,
+        "service_cleanup_qualified": true
+      },
+      "effective_controls": {
+        "cleanup": {
+          "central_renewal_task_cancelled": true,
+          "credential_map_cleared": true,
+          "event_service_closed": true,
+          "idle_eviction_task_absent": true,
+          "local_conversation_closed": true,
+          "normal_sdk_or_interpreter_shutdown_qualified": false,
+          "record_map_cleared": true,
+          "run_executor_released": true,
+          "service_fully_entered": true,
+          "service_map_cleared": true
+        },
+        "event_loop_cleanup": {
+          "all_sdk_threads_or_normal_shutdown_qualified": false,
+          "async_generators_shutdown_observed": true,
+          "default_executor_thread_count": 1,
+          "default_executor_threads_observed_joined": true,
+          "other_asyncio_tasks_absent": true
+        },
+        "factory": {
+          "agent_not_ready": true,
+          "always_confirm": true,
+          "autotitle_disabled": true,
+          "bash_service_absent": true,
+          "browser_disabled": true,
+          "candidate_llm_retained": true,
+          "central_renewal_task_created": true,
+          "condenser_and_critic_disabled": true,
+          "conversation_id_matches": true,
+          "conversation_lease_lifecycle_qualified": false,
+          "created_new_conversation": true,
+          "event_log_empty": true,
+          "explicit_skills_and_context_secrets_empty": true,
+          "final_materialized_tool_map_qualified": false,
+          "finish_only_default_control": true,
+          "goal_task_absent": true,
+          "hook_processor_not_created": true,
+          "idle_eviction_disabled": true,
+          "initial_state_subscription_activity_expected": true,
+          "lease_disabled_by_explicit_configuration": true,
+          "max_iterations_eight": true,
+          "mcp_empty": true,
+          "no_credentials_or_mcp_provider": true,
+          "one_owned_conversation": true,
+          "one_terminal_spec": true,
+          "plugins_not_loaded": true,
+          "real_conversation_service": true,
+          "real_event_service": true,
+          "real_local_conversation": true,
+          "returned_id_matches": true,
+          "run_task_absent": true,
+          "security_analyzer_none": true,
+          "single_concurrent_run": true,
+          "skill_loading_flags_and_memory_disabled": true,
+          "stuck_detection_enabled": true,
+          "tool_concurrency_one": true,
+          "tools_not_initialized": true,
+          "webhooks_empty": true,
+          "workspace_matches_owned_copy": true
+        },
+        "fresh_state": {
+          "default_memory_disabled": true,
+          "process_telemetry_disabled": true,
+          "settings_file_absent_after": true,
+          "settings_file_absent_before": true,
+          "settings_store_empty": true
+        },
+        "persistence": {
+          "base_state_json_present": true,
+          "contents_emitted": false,
+          "fresh_owned_conversation_only": true,
+          "meta_json_present": true
+        }
+      },
+      "derived_request": {
+        "base_candidate_sha256": "0de9932bec1d5a1d726348272e60840e9f8c04140be5b136b622e472b7c2dd26",
+        "changed_fields": [
+          "workspace.working_dir"
+        ],
+        "conversation_id_preserved": true,
+        "derived_request_sha256": "509709c194acc642018e0b67ef7b02d58e9910d3882854b0a19e74cd740837f5"
+      },
+      "owned_workspace": {
+        "directories": [
+          ".git",
+          ".git/objects",
+          ".git/refs",
+          ".git/refs/heads",
+          "docs"
+        ],
+        "files": [
+          {
+            "bytes": 22,
+            "path": ".git/HEAD",
+            "sha256": "2362c787ce59983d07046f8ceb04d708313e73db3483fda145cc8f0af7bfd727"
+          },
+          {
+            "bytes": 50,
+            "path": ".git/config",
+            "sha256": "850b95ebbbb9dc7827cb07d1099222cebf6e0d98f7294879fbdbb49c1fc6de64"
+          },
+          {
+            "bytes": 5783,
+            "path": "AGENTS.md",
+            "sha256": "90c21b15d0aaebb27003b6196d642eb6f40d30505c33abf28f8a193ed535f226"
+          },
+          {
+            "bytes": 17123,
+            "path": "README.md",
+            "sha256": "85828daafc970b269e0d8194fdd582115b79a780a6f83dcef3a771dcf13a81bd"
+          },
+          {
+            "bytes": 4331,
+            "path": "docs/OWNER_AUTHORIZATION.md",
+            "sha256": "dc9af35a0eb2cd4933721d9cc4b4a1aeeca2ba8bf71ec32381df95064c2e003a"
+          },
+          {
+            "bytes": 27167,
+            "path": "docs/TESTING.md",
+            "sha256": "8213709309891922c45c595d8a1e98000fdbab35365f46ca2cffe31a0a04a40c"
+          }
+        ],
+        "git_commits_or_remotes_created": false,
+        "git_metadata_files": 2,
+        "manifest_sha256": "a429c17ba25d0b8292f2eaa4f20b5d8bbdceef19f04f17133a579fde709d9447",
+        "public_corpus_files": 4,
+        "source_checkout_or_private_state_copied": false
+      },
+      "kernel_boundary": {
+        "cpu_quota_cores": 2,
+        "disposable_tmpfs_roots": true,
+        "docker_host_configuration_attested_by_probe": false,
+        "effective_and_permitted_capabilities_zero": true,
+        "gid": 10001,
+        "memory_bytes": 4294967296,
+        "network_connection_attempted": false,
+        "network_interfaces_loopback_only": true,
+        "no_new_privileges": true,
+        "pids_max": 256,
+        "read_only_root_and_input_mounts": true,
+        "readonly_write_refusals": 2,
+        "seccomp_filter_present": true,
+        "uid": 10001
+      },
+      "baseline_guard": {
+        "all_filesystem_metadata_calls_intercepted": false,
+        "application_methods_stubbed_to_success": false,
+        "bootstrap_filelock_link": {
+          "capability_result": true,
+          "completed": true,
+          "helper_calls": 1,
+          "link_attempts": 1,
+          "source_sha256": "41564e8e8253a0ac0ed146fdaebdbed94afa3f7d604bd6b0ce25410f8dc436df",
+          "source_verified": true,
+          "temporary_directory_attempts": 1,
+          "temporary_directory_removed": true,
+          "window_closed": true
+        },
+        "bootstrap_ipv6": {
+          "bind_attempts": 1,
+          "capability_result": true,
+          "closed_or_never_opened": true,
+          "completed": true,
+          "helper_calls": 1,
+          "socket_creation_attempts": 1,
+          "source_sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+          "source_verified": true,
+          "window_closed": true
+        },
+        "counts": {},
+        "process_attempts": [],
+        "python_interception_is_os_sandbox": false,
+        "sdk_effectful_call_tripwires": true,
+        "unexpected_denials": 0
+      },
+      "server_guard": {
+        "all_subprocess_internals_intercepted": false,
+        "application_methods_stubbed_to_success": false,
+        "asyncio_self_pipe": {
+          "closed_or_never_opened": true,
+          "completed": true,
+          "loop_creations": 1,
+          "raw_socketpair_attempts": 1,
+          "socket_creation_attempts": 2,
+          "socket_pair_observed": true,
+          "source_verified": true,
+          "wakeup_bytes_received": 11,
+          "wakeup_bytes_sent": 11,
+          "wakeup_read_attempts": 22,
+          "wakeup_send_attempts": 11,
+          "window_closed": true
+        },
+        "counts": {},
+        "denied_process_attempts": [],
+        "git_validation": {
+          "binary_verified": true,
+          "completed": true,
+          "environment_rechecked": true,
+          "expected_output_observed": true,
+          "process_attempts": 1,
+          "returncode": 0,
+          "source_verified": true,
+          "validation_calls": 1,
+          "window_closed": true
+        },
+        "python_interception_is_os_sandbox": false,
+        "unexpected_denials": 0
+      },
+      "captured_output": {
+        "baseline": {
+          "hashed_prefix_bytes": 0,
+          "observed_bytes": 0,
+          "overflow": false,
+          "raw_content_emitted": false,
+          "scope": "python_stdout_and_stderr_streams",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "server": {
+          "hashed_prefix_bytes": 0,
+          "observed_bytes": 0,
+          "overflow": false,
+          "raw_content_emitted": false,
+          "scope": "python_stdout_and_stderr_streams",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "module_inventory": {
+        "baseline": {
+          "file_backed_module_count": 3894,
+          "hashed_bytes": 103576529,
+          "manifest_sha256": "cf12cef309fcf78b50e498c44323011501d3960c22cf0e8c3b18dee851cea962",
+          "native_library_and_frozen_module_closure_qualified": false,
+          "normal_site_and_pth_startup_executed": false,
+          "other_module_records_emitted": false,
+          "unique_hashed_files": 3838
+        },
+        "server": {
+          "baseline_module_records_retained": true,
+          "file_backed_module_count": 4030,
+          "hashed_bytes": 105464080,
+          "manifest_sha256": "6bf515781152f45c313cab8fbc2b8a9161ddf2bc8b2f612918bdc9e607369340",
+          "native_library_and_frozen_module_closure_qualified": false,
+          "normal_site_and_pth_startup_executed": false,
+          "other_module_records_emitted": false,
+          "unique_hashed_files": 3974
+        },
+        "baseline_sdk_server_tools_records": 313,
+        "additional_sdk_server_tools_records": 78
+      },
+      "probe_stdout_bytes": 95014,
+      "probe_stdout_sha256": "4e69e501f841374b5e59d23a4f4ab7d9f339db6f03c14dc25af1b519affa30d0",
+      "cleanup_confirmed": true,
+      "input_cleanup_confirmed": true,
+      "normal_sdk_or_interpreter_shutdown_qualified": false
+    },
+    "validation": {
+      "linux": {
+        "receipt_sha256": "2ca8092e1062bb1ab145f44878f80817ebf44287b87a2bbab4bbf91e8f46bba9",
+        "result": {
+          "actual_docker_or_sdk_calls": false,
+          "discovered": 364,
+          "errors": 0,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "37a0c693beeea18e29b40149227a709ded45ea9d1d2bcf90a287b6d9ca89e980",
+          "observed_end": "2026-11-20T12:31:01.886741+00:00",
+          "observed_start": "2026-11-20T12:30:57.818586+00:00",
+          "parsed_python_files": 63,
+          "passed": 364,
+          "python": "3.12.14",
+          "schema_version": 1,
+          "scope": "offline_synthetic_policy_and_host_regression_with_owned_local_ipc_fixtures",
+          "seconds": 4.067565,
+          "skipped": 0,
+          "skipped_cases": [],
+          "source_files": [
+            {
+              "bytes": 52897,
+              "path": "satelligence/installed_runtime.py",
+              "sha256": "07c96186ce6c8dea2316d727309a8b4ede7a220926ffec8f22690e7e9f252244"
+            },
+            {
+              "bytes": 61742,
+              "path": "satelligence/installed_runtime_probe.py",
+              "sha256": "ce1cb77961a10f73ec972ce0035280409bd642f1e278923af8d4646ef3f89990"
+            },
+            {
+              "bytes": 26442,
+              "path": "satelligence/server_workspace.py",
+              "sha256": "00b1d97e8e22a95524d18d7497a8ef2c243f6d2ec4675fbf5bc9b4ac131c9ba9"
+            },
+            {
+              "bytes": 47858,
+              "path": "satelligence/server_workspace_probe.py",
+              "sha256": "4e596397918b8eca248621340ca9e9e4fd459fbe0b824a9a68a9d95ccf2ce3de"
+            },
+            {
+              "bytes": 17284,
+              "path": "satelligence/server-workspace-contract.json",
+              "sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8"
+            },
+            {
+              "bytes": 44848,
+              "path": "satelligence/test_server_workspace.py",
+              "sha256": "9c6fca975e1490d8c18c45f81bd3d14d18d27ba9e53335af0fe2f2891771350e"
+            }
+          ]
+        }
+      },
+      "windows": {
+        "receipt_sha256": "9749f16b1471973b984c3e8906a362c792ba3081554338129ac6a09c3f67e7b8",
+        "result": {
+          "actual_docker_or_sdk_calls": false,
+          "discovered": 364,
+          "errors": 0,
+          "exit_code": 0,
+          "failures": 0,
+          "log_sha256": "580e1519616ade7a5c35ef18761dcedfd04e1348c0a2ed1a7604cef85a8ba458",
+          "observed_end": "2026-11-20T12:31:58.488267+00:00",
+          "observed_start": "2026-11-20T12:31:48.162892+00:00",
+          "parsed_python_files": 63,
+          "passed": 352,
+          "python": "3.12.10",
+          "schema_version": 1,
+          "scope": "offline_synthetic_policy_and_host_regression_with_owned_local_ipc_fixtures",
+          "seconds": 10.328,
+          "skipped": 12,
+          "skipped_cases": [
+            {
+              "reason": "OS disallows fixture symlink creation: OSError",
+              "test": "test_offline_admission.CollectorLedgerTests.test_symlink_destination_never_runs_an_external_command"
+            },
+            {
+              "reason": "OS disallows the real symlink fixture: OSError",
+              "test": "test_offline_pilot_builder.CorpusBoundaryTests.test_symlink_root_and_member_are_refused_without_following_them"
+            },
+            {
+              "reason": "Symlinks unavailable in the fixture filesystem: OSError",
+              "test": "test_offline_state.SnapshotIntegrityTests.test_symlink_member_and_snapshot_root_are_rejected"
+            },
+            {
+              "reason": "actual POSIX mode/UID capability fixture requires Linux",
+              "test": "test_installed_runtime.FilelockBootstrapTests.test_exact_helper_real_hardlink_and_cleanup_are_observed"
+            },
+            {
+              "reason": "actual POSIX Git-file metadata fixture requires Linux",
+              "test": "test_server_workspace.InitialBoundaryRegressions.test_git_image_requires_exact_reviewed_mode"
+            },
+            {
+              "reason": "actual POSIX Git-file metadata fixture requires Linux",
+              "test": "test_server_workspace.InitialBoundaryRegressions.test_git_reader_accepts_real_readonly_mount_dictionary_shape"
+            },
+            {
+              "reason": "real AF_UNIX primitive/descriptor fixture requires Linux",
+              "test": "test_server_workspace.SelfPipeTests.test_actual_owned_unix_wakeup_round_trip_and_descriptor_cleanup"
+            },
+            {
+              "reason": "real AF_UNIX primitive/descriptor fixture requires Linux",
+              "test": "test_server_workspace.SelfPipeTests.test_nonzero_received_payload_is_latched_and_never_reported"
+            },
+            {
+              "reason": "real AF_UNIX primitive/descriptor fixture requires Linux",
+              "test": "test_server_workspace.SelfPipeTests.test_wrong_caller_payload_endpoint_counts_and_open_descriptors_refuse"
+            },
+            {
+              "reason": "actual POSIX workspace identity/mode fixture requires Linux",
+              "test": "test_server_workspace.WorkspaceTests.test_extra_workspace_content_writable_member_and_byte_drift_refuse"
+            },
+            {
+              "reason": "actual POSIX workspace identity/mode fixture requires Linux",
+              "test": "test_server_workspace.WorkspaceTests.test_owned_copy_is_exact_and_source_corpus_remains_unchanged"
+            },
+            {
+              "reason": "actual POSIX workspace identity/mode fixture requires Linux",
+              "test": "test_server_workspace.WorkspaceTests.test_symlink_member_is_not_accepted_as_matching_corpus"
+            }
+          ],
+          "source_files": [
+            {
+              "bytes": 52897,
+              "path": "satelligence/installed_runtime.py",
+              "sha256": "07c96186ce6c8dea2316d727309a8b4ede7a220926ffec8f22690e7e9f252244"
+            },
+            {
+              "bytes": 61742,
+              "path": "satelligence/installed_runtime_probe.py",
+              "sha256": "ce1cb77961a10f73ec972ce0035280409bd642f1e278923af8d4646ef3f89990"
+            },
+            {
+              "bytes": 26442,
+              "path": "satelligence/server_workspace.py",
+              "sha256": "00b1d97e8e22a95524d18d7497a8ef2c243f6d2ec4675fbf5bc9b4ac131c9ba9"
+            },
+            {
+              "bytes": 47858,
+              "path": "satelligence/server_workspace_probe.py",
+              "sha256": "4e596397918b8eca248621340ca9e9e4fd459fbe0b824a9a68a9d95ccf2ce3de"
+            },
+            {
+              "bytes": 17284,
+              "path": "satelligence/server-workspace-contract.json",
+              "sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8"
+            },
+            {
+              "bytes": 44848,
+              "path": "satelligence/test_server_workspace.py",
+              "sha256": "9c6fca975e1490d8c18c45f81bd3d14d18d27ba9e53335af0fe2f2891771350e"
+            }
+          ]
+        }
+      },
+      "powershell_parse": {
+        "receipt_sha256": "4033dce7c9a7832aa46b7cf3b657263cc6dfbf6fcfb715aeda5a7085f2dc6ca9",
+        "result": {
+          "schema_version": 1,
+          "observed_start": "2026-11-20T12:29:04.7213792+00:00",
+          "observed_end": "2026-11-20T12:29:04.8144351+00:00",
+          "powershell": "7.6.10",
+          "scope": "parse_only_no_script_invocation",
+          "parsed_files": 16,
+          "parse_errors": 0,
+          "seconds": 0.0864934,
+          "files": [
+            {
+              "path": "agent-canvas/Create-Shortcuts.ps1",
+              "sha256": "310f9b688ab0dc36ead7ca490c19aa361dc603499cd9700bac6fa28a60bb93d3",
+              "parse_errors": 0
+            },
+            {
+              "path": "agent-canvas/PromptStudio.Common.psm1",
+              "sha256": "a695a288b63afb643ed68fb3bafc74dd78a2c8c532f4d613578e1621c4dad2a0",
+              "parse_errors": 0
+            },
+            {
+              "path": "agent-canvas/Start-Qwen-Agent.ps1",
+              "sha256": "422ff73c05da706bf0f032a4d05e9f23836b2c386bc0cc1712b35bea558ce0d3",
+              "parse_errors": 0
+            },
+            {
+              "path": "agent-canvas/Stop-Qwen-Agent.ps1",
+              "sha256": "40ac6e459cf77dd3732190d4810994e009f2a9a21ce0713295885565848b61da",
+              "parse_errors": 0
+            },
+            {
+              "path": "agent-canvas/Verify-Qwen-Agent.ps1",
+              "sha256": "956119d12a5cbb6c52f3ff69a26d315a87c1410ee885876548cb7d9af531e5f5",
+              "parse_errors": 0
+            },
+            {
+              "path": "agent-canvas/test_startup_guards.ps1",
+              "sha256": "f47ca2b787e30465527cceff2004d5f4fe39d26f31ec630056e263f83263d9b5",
+              "parse_errors": 0
+            },
+            {
+              "path": "agent-canvas/tests/PromptStudio-Fixture.ps1",
+              "sha256": "ef0b021a3ffac2310fee2bcab88cfd1c22d986007200f2f91df316cb5630aea9",
+              "parse_errors": 0
+            },
+            {
+              "path": "satelligence/Get-DockerAgentProfileMetadata.ps1",
+              "sha256": "4c5c50ec4d95d02a197202d94f49ae862fda79d9b9763f30af42d5d53a792319",
+              "parse_errors": 0
+            },
+            {
+              "path": "satelligence/Get-DockerArchiveMetadata.ps1",
+              "sha256": "517f554802712d66ab57ccd516b0eacd70e7952b27788afbe7bcabbf394a8e98",
+              "parse_errors": 0
+            },
+            {
+              "path": "satelligence/Get-DockerProfileMetadata.ps1",
+              "sha256": "d206241a3145c9162a150b92b9cc88623d0b60908315b79975924c4a3774798c",
+              "parse_errors": 0
+            },
+            {
+              "path": "satelligence/Test-DockerAgentProfileMetadata.ps1",
+              "sha256": "5744dd8666debf09b4ef35e326356a504d8ccdfa848afbaddcf87a566bac36e6",
+              "parse_errors": 0
+            },
+            {
+              "path": "satelligence/Test-DockerArchiveMetadata.ps1",
+              "sha256": "e10d7a660ec23b666ffabc8db3257d3916ff87991df7a3e47bfd3501ec6504b2",
+              "parse_errors": 0
+            },
+            {
+              "path": "satelligence/Test-DockerProfileMetadata.ps1",
+              "sha256": "c77b1c63fe85513e07900aafa3be4885dce62d5c95e0b416290d66056519f6bf",
+              "parse_errors": 0
+            },
+            {
+              "path": "scripts/Apply-Configuration.ps1",
+              "sha256": "9fcffe666336d05e21a507e5dda4439d3b32ed14cc95224958415e672b922026",
+              "parse_errors": 0
+            },
+            {
+              "path": "scripts/Create-Shortcuts.ps1",
+              "sha256": "d1f5522730e700bb4f515e60b4c03a11a0747f3c47930b663c927e117dc64bf2",
+              "parse_errors": 0
+            },
+            {
+              "path": "scripts/Download-Model.ps1",
+              "sha256": "220b58a17b3e391a272b39e79ceb20df45421886a55ae105ac2cd56e3c22019f",
+              "parse_errors": 0
+            }
+          ]
+        }
+      },
+      "focused_gate": {
+        "receipt_sha256": "98e9b9e4c09c9623aa7e159e082cd0f887a94e17c663ac0c2aab6ec0989360ee",
+        "result": {
+          "observed_start": "2026-11-20T12:24:49.748244+00:00",
+          "observed_end": "2026-11-20T12:24:49.914835+00:00",
+          "tests_run": 28,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "success": true,
+          "files": {
+            "installed_runtime.py": "07c96186ce6c8dea2316d727309a8b4ede7a220926ffec8f22690e7e9f252244",
+            "installed_runtime_probe.py": "ce1cb77961a10f73ec972ce0035280409bd642f1e278923af8d4646ef3f89990",
+            "server_workspace.py": "00b1d97e8e22a95524d18d7497a8ef2c243f6d2ec4675fbf5bc9b4ac131c9ba9",
+            "server_workspace_probe.py": "4e596397918b8eca248621340ca9e9e4fd459fbe0b824a9a68a9d95ccf2ce3de",
+            "test_server_workspace.py": "be8e085a3e774b7a48db02d7ee4b4cf1f114b3e37a32b891f61820a48a15850f",
+            "server-workspace-contract.json": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8"
+          },
+          "log_sha256": "fea2ceb854b77cc32ef3289c3c4b84166298978784492499fd70d8a12dad6cfb"
+        }
+      },
+      "focused_methods_are_included_in_full_suite_count": true,
+      "initial_windows_fixture_failure": {
+        "receipt_sha256": "e097eac2b5dbe6d873bb68715ba60bce6b8b0f811078a472f5428c538c5730e2",
+        "result": {
+          "actual_docker_or_sdk_calls": false,
+          "discovered": 364,
+          "errors": 4,
+          "exit_code": 1,
+          "failures": 0,
+          "log_sha256": "26d3f99c0259a8d307ae961a0efaf7f2f2139a72abdad2979f98cc132b81ae98",
+          "observed_end": "2026-11-20T12:29:18.630663+00:00",
+          "observed_start": "2026-11-20T12:29:07.872648+00:00",
+          "parsed_python_files": 63,
+          "passed": 351,
+          "python": "3.12.10",
+          "schema_version": 1,
+          "scope": "offline_synthetic_policy_and_host_regression_with_owned_local_ipc_fixtures",
+          "seconds": 10.766,
+          "skipped": 9,
+          "skipped_cases": [
+            {
+              "reason": "OS disallows fixture symlink creation: OSError",
+              "test": "test_offline_admission.CollectorLedgerTests.test_symlink_destination_never_runs_an_external_command"
+            },
+            {
+              "reason": "OS disallows the real symlink fixture: OSError",
+              "test": "test_offline_pilot_builder.CorpusBoundaryTests.test_symlink_root_and_member_are_refused_without_following_them"
+            },
+            {
+              "reason": "Symlinks unavailable in the fixture filesystem: OSError",
+              "test": "test_offline_state.SnapshotIntegrityTests.test_symlink_member_and_snapshot_root_are_rejected"
+            },
+            {
+              "reason": "actual POSIX mode/UID capability fixture requires Linux",
+              "test": "test_installed_runtime.FilelockBootstrapTests.test_exact_helper_real_hardlink_and_cleanup_are_observed"
+            },
+            {
+              "reason": "actual POSIX Git-file metadata fixture requires Linux",
+              "test": "test_server_workspace.InitialBoundaryRegressions.test_git_image_requires_exact_reviewed_mode"
+            },
+            {
+              "reason": "actual POSIX Git-file metadata fixture requires Linux",
+              "test": "test_server_workspace.InitialBoundaryRegressions.test_git_reader_accepts_real_readonly_mount_dictionary_shape"
+            },
+            {
+              "reason": "real AF_UNIX primitive/descriptor fixture requires Linux",
+              "test": "test_server_workspace.SelfPipeTests.test_actual_owned_unix_wakeup_round_trip_and_descriptor_cleanup"
+            },
+            {
+              "reason": "real AF_UNIX primitive/descriptor fixture requires Linux",
+              "test": "test_server_workspace.SelfPipeTests.test_nonzero_received_payload_is_latched_and_never_reported"
+            },
+            {
+              "reason": "real AF_UNIX primitive/descriptor fixture requires Linux",
+              "test": "test_server_workspace.SelfPipeTests.test_wrong_caller_payload_endpoint_counts_and_open_descriptors_refuse"
+            }
+          ],
+          "source_files": [
+            {
+              "bytes": 52897,
+              "path": "satelligence/installed_runtime.py",
+              "sha256": "07c96186ce6c8dea2316d727309a8b4ede7a220926ffec8f22690e7e9f252244"
+            },
+            {
+              "bytes": 61742,
+              "path": "satelligence/installed_runtime_probe.py",
+              "sha256": "ce1cb77961a10f73ec972ce0035280409bd642f1e278923af8d4646ef3f89990"
+            },
+            {
+              "bytes": 26442,
+              "path": "satelligence/server_workspace.py",
+              "sha256": "00b1d97e8e22a95524d18d7497a8ef2c243f6d2ec4675fbf5bc9b4ac131c9ba9"
+            },
+            {
+              "bytes": 47858,
+              "path": "satelligence/server_workspace_probe.py",
+              "sha256": "4e596397918b8eca248621340ca9e9e4fd459fbe0b824a9a68a9d95ccf2ce3de"
+            },
+            {
+              "bytes": 17284,
+              "path": "satelligence/server-workspace-contract.json",
+              "sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8"
+            },
+            {
+              "bytes": 43963,
+              "path": "satelligence/test_server_workspace.py",
+              "sha256": "9880cdb13d35aca0de8cbc801aed815fed2338f2ffbf26563e2f0f136e33b542"
+            }
+          ]
+        }
+      },
+      "windows_fixture_correction_changed_production_sources": false,
+      "existing_powershell_guard_fixtures_rerun": false
+    },
+    "preservation": {
+      "baseline_observed_at": "2026-11-20T12:11:43.701698+00:00",
+      "baseline_sha256": "a4b86f0dffbee9599b96dfa3ef68867b95f7bdd3ba1442ed3dfd070c714b4aca",
+      "observed_at": "2026-11-20T12:32:27.098659+00:00",
+      "receipt_sha256": "f13f32e484e7985ee94bd74a17cb571e932dee0edde1881e41362104a970f69f",
+      "protected_file_records_unchanged": 45,
+      "existing_checkout_records_unchanged": 17,
+      "existing_stopped_container_records_unchanged": 4,
+      "owned_source_container_never_started_and_removed": true,
+      "owned_probe_container_started_and_removed": true,
+      "existing_deployment_container_started_or_exec_requested": false,
+      "loaded_model_state": "NOT_QUERIED",
+      "model_load_or_unload_requested": false
+    },
+    "durable_evidence": {
+      "native_directory": ".state/server-workspace-20261120",
+      "native_tests_directory": ".state/server-workspace-tests-20261120",
+      "copied_collection_directory": ".state/server-workspace-20261120/linux",
+      "copied_collection_files": 66,
+      "copied_collection_bytes": 1271074,
+      "copied_collection_receipt_sha256": "32d5e70c3a9c0f5ca8afd6bd7c5a3b4e650089d6b43f6e2c01277344bb44ec50",
+      "archive_sha256": "ab93fda8ebf1b1b3901750916db70e0b20568c8ba90e9e5640ae6416ff3c1dd9",
+      "manifest_sha256": "28fb8be930d61f5370a5d7fec735c358f0a2c4385998f8520c56d04b855939ab",
+      "copies_read_back_and_hash_verified": true,
+      "raw_private_application_values_emitted": false
+    },
+    "retained_regressions": [
+      {
+        "finding": "Git helper unpacked the real mount dictionary incorrectly and did not recheck inherited process environment.",
+        "red": {
+          "receipt_sha256": "f20c5bb278bfd872e65c1f7e53836c270928a7d7f718569be0b30ddd80cad2dc",
+          "result": {
+            "observed_start": "2026-11-20T12:15:53.672721+00:00",
+            "observed_end": "2026-11-20T12:15:53.681362+00:00",
+            "elapsed_seconds": 0.008635698999569286,
+            "python": "3.12.14",
+            "tests_run": 4,
+            "failures": 5,
+            "errors": 5,
+            "skips": 0,
+            "success": false,
+            "files": {
+              "installed_runtime.py": {
+                "bytes": 52443,
+                "sha256": "076ac8e78b1010564f0d3c90a2255a9d2c85e35d2b51c8849023497f646aae57"
+              },
+              "installed_runtime_probe.py": {
+                "bytes": 61742,
+                "sha256": "ce1cb77961a10f73ec972ce0035280409bd642f1e278923af8d4646ef3f89990"
+              },
+              "server_workspace.py": {
+                "bytes": 4271,
+                "sha256": "cc7642d58009ebc7a27ffa2bb136228848e11d70c3e256b7c69e28f8945cda21"
+              },
+              "server_workspace_probe.py": {
+                "bytes": 43632,
+                "sha256": "27b9d8d4e693ac7010463e691465dec7ab2f0afc7841a532ce3c056659852bcb"
+              },
+              "test_server_workspace.py": {
+                "bytes": 3868,
+                "sha256": "d74f44e665d9d2e92898716456ecfe01fceb00389c4ac3470feabf15729985be"
+              }
+            },
+            "files_unchanged": true,
+            "log_sha256": "975273ab6996aea9ce81ce7c85ee5a2e413171b3ba8d0e9d070b147346ad75ae",
+            "classification": "None sentinel already fixed and expected green; mount dictionary and inherited process environment are targeted current-source regressions; exact-mode assertions may be blocked by mount-shape failure. No Docker/SDK/process/network execution."
+          }
+        },
+        "green": {
+          "receipt_sha256": "58ca709845ccf8d60e15d260876c7c9884e081d4a19758681c7664eb2f377663",
+          "result": {
+            "observed_start": "2026-11-20T12:17:36.883235+00:00",
+            "observed_end": "2026-11-20T12:17:36.888402+00:00",
+            "elapsed_seconds": 0.005163771998923039,
+            "tests_run": 4,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "success": true,
+            "test_method_asts_unchanged": true,
+            "fixture_correction": "Synthetic root-image UID/GID modeled as0 because scratch files belong to1000. Actual mode/inode/nlink/hash/read identity unchanged; intermediate failure is fixture-only.",
+            "source_sha256": "b615edead07b3738e7a86978f8bbabe00afd336f72852d982dd9fbdf8e265635",
+            "test_sha256": "15e7b02fef0c8dd006c65e6f423e24822835768795dbda6e954179079eb6f50c",
+            "log_sha256": "43ea7c5c7dacf90aa98568df9e6daab43c4ce30e3a9336d5789823f6ffbb94f9"
+          }
+        },
+        "classification": "Genuine RED: five environment-drift assertions and five mount-shape errors in four methods. None-ancestor check already passed; exact-mode negatives were initially masked, so those are not separate demonstrated REDs."
+      },
+      {
+        "finding": "Arbitrary exception .code values leaked canaries or broke JSON serialization.",
+        "red": {
+          "receipt_sha256": "4d27079c2c85b0bc15979d2eeb18f6ae0b2027c3c566cdf96b9646d854cc517a",
+          "result": {
+            "observed_start": "2026-11-20T12:18:16.746578+00:00",
+            "observed_end": "2026-11-20T12:18:16.751890+00:00",
+            "tests_run": 1,
+            "failures": 2,
+            "errors": 1,
+            "skips": 0,
+            "source_sha256": "b615edead07b3738e7a86978f8bbabe00afd336f72852d982dd9fbdf8e265635",
+            "test_sha256": "6f820c61ab416186e1c85a4f53d9d6d2fcaf4591d753f6225c544d18df369ec9",
+            "source_unchanged": true,
+            "log_sha256": "91049c1223f58dc4a63c0effb33074546bb23dc41daab880eaa02b5efd9adbfd",
+            "scope": "Pure main() with mocked run_server_probe; public canary only; no application imports/process/network/Docker calls."
+          }
+        },
+        "green": {
+          "receipt_sha256": "2174e39e97ee7254e366d5c8a7219e00a2250cb5b87836689aefb57b512b438c",
+          "result": {
+            "observed_start": "2026-11-20T12:19:03.210712+00:00",
+            "observed_end": "2026-11-20T12:19:03.213029+00:00",
+            "tests_run": 1,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "success": true,
+            "fixture_bytes_unchanged": true,
+            "source_sha256": "eb7eb01bcf1894177c671df1ba559abfedd9acc9b1cf49a3cb6cfa0638908e16",
+            "source_unchanged": true,
+            "test_sha256": "6f820c61ab416186e1c85a4f53d9d6d2fcaf4591d753f6225c544d18df369ec9",
+            "log_sha256": "0c98cbd31c4311935360efff1eb1da2a6cbb0b5580467230f8739677e6dcec6f"
+          }
+        },
+        "classification": "One unchanged method with two canary failures and one serialization error; all three subcases pass after fixed-code normalization."
+      },
+      {
+        "finding": "Host validator accepted inconsistent combined capture counts and prefix lengths.",
+        "red": {
+          "receipt_sha256": "62dbd8779e8ccfa647b86a4c71574163dd1908be7f213b774229660f2cb64b71",
+          "result": {
+            "observed_start": "2026-11-20T12:22:49.124560+00:00",
+            "observed_end": "2026-11-20T12:22:49.144908+00:00",
+            "tests_run": 2,
+            "failures": 4,
+            "errors": 0,
+            "skips": 0,
+            "success": false,
+            "source_sha256": "4007b53c42367f47191d4f5e1b1316aa1488d16e8076f0d412c8a22cd2a08cd2",
+            "source_execution": "exact root-preserved pre-fix bytes; __file__ points at checkout for public input binding; production not rolled back",
+            "test_sha256": "bd2637b98a82ecb12d2baa5a1ca9d58a9083ef6b76080d2c054e620acb3ef73c",
+            "log_sha256": "36f005a86b7ac43a767724c02f7b525ad5b43a137b4b5fb4aa9c839c7be8d3dc",
+            "current_green": "capture-budget-valid-red.json is an honestly successful current-source run, despite filename chosen before noticing root fix"
+          }
+        },
+        "green": {
+          "receipt_sha256": "dba75d0fc717e9d4f79db8571ae20079725909ec8e5d18357f3c07bd94f34698",
+          "result": {
+            "observed_start": "2026-11-20T12:22:38.796053+00:00",
+            "observed_end": "2026-11-20T12:22:38.814546+00:00",
+            "tests_run": 2,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "success": true,
+            "source_sha256": "00b1d97e8e22a95524d18d7497a8ef2c243f6d2ec4675fbf5bc9b4ac131c9ba9",
+            "test_sha256": "bd2637b98a82ecb12d2baa5a1ca9d58a9083ef6b76080d2c054e620acb3ef73c",
+            "log_sha256": "272631ce04abf94d85ce79bce48b7744c6acb5bcd125a73bfff0e019f099e064",
+            "prior_setup_attempt": "capture-budget-red.json: zero tests; fixture missing base-contract lookup; not product RED"
+          }
+        },
+        "classification": "Preserved exact pre-fix host source accepts four malformed claims while the valid baseline passes. The green filename was chosen before noticing the fix and does not indicate a failure. Private captured-content hashes cannot be recomputed from the public report."
+      }
+    ],
+    "separate_fixture_and_setup_corrections": [
+      "New owned worktree checkout and git archive applied line-ending conversions. Raw Git-blob copying and an owned-index stat refresh restored exact published bytes without changing the parent tree or any existing checkout.",
+      "The first transfer guard refused the new checkout before writes because its index stat cache still reported differences; the canonical-tree/index reconciliation resolved this setup condition.",
+      "A source-lookup fixture failed before starting any method; this is not product RED evidence.",
+      "Fixture-only expectations were corrected for image-root ownership, equivalent Docker network argv forms and retained inner-probe evidence after host cleanup failure.",
+      "The initial Windows run had 351 passes, nine skips and four fixture errors. Canonical Windows paths and three explicit POSIX workspace skips yielded 352 passes and twelve skips. All twelve skipped cases passed on Linux; no production runtime code changed."
+    ],
+    "readiness": {
+      "admission": "BLOCKED",
+      "activation_released": false,
+      "model_requests": 0,
+      "sdk_tool_execution": 0,
+      "application_listener_started": false,
+      "no_message_service_factory_qualified": true,
+      "owned_git_workspace_prerequisite_resolved": true,
+      "full_application_get_instance_wiring_qualified": false,
+      "fastapi_lifespan_qualified": false,
+      "fresh_http_session_authentication_qualified": false,
+      "conversation_lease_lifecycle_qualified": false,
+      "full_lazy_tool_initialization_qualified": false,
+      "first_message_ambient_behavior_qualified": false,
+      "cumulative_all_attempt_inference_accounting_qualified": false,
+      "individual_live_tool_approval_flow_qualified": false,
+      "compiled_canvas_binary_qualified": false,
+      "normal_sdk_shutdown_qualified": false,
+      "live_model_or_inference_qualified": false
+    },
+    "gates": {
+      "historical_gates_0_to_2": "preserved",
+      "SAT_B01_complete": false,
+      "gate_3": "unqualified",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "Qualify the actual application-entry/session-authentication boundary, then initialized-tool and first-message behavior; establish cumulative all-attempt inference accounting, individual approvals and exact-instance abort/cleanup before a live model request."
   }
 }

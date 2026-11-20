@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 from contextlib import contextmanager
+from dataclasses import dataclass
 import hashlib
 import json
 import math
@@ -72,6 +73,23 @@ class QualificationError(RuntimeError):
     def __init__(self, code):
         self.code = code
         super().__init__(code)
+
+
+@dataclass(frozen=True)
+class QualificationRecipe:
+    """Internal fixed-fixture extension of the same owned-container lifecycle.
+
+    Recipes are constructed by repository launchers, never by CLI input. The
+    default launcher continues to use its original input and report contract.
+    A recipe validates all of its own report/input bindings before its predicate
+    may promote that specific qualification result.
+    """
+    scope: str
+    stage_inputs: object
+    build_plan: object
+    validate_probe_report: object
+    probe_succeeded: object
+    qualified_result: str
 
 
 def _require(ok, code):
@@ -249,7 +267,9 @@ def _owned(metadata, plan, container_id=None):
     _require(type(metadata) is dict and HEX64.fullmatch(metadata.get("Id", "") or ""), "CONTAINER_ID_INVALID")
     _require(container_id is None or metadata["Id"] == container_id, "CONTAINER_ID_CHANGED")
     labels = metadata.get("Config", {}).get("Labels") or {}
-    _require(metadata.get("Name") == "/" + plan["name"] and labels.get(LABEL) == "b01j"
+    qualifier = plan.get("qualifier", "b01j")
+    _require(qualifier in ("b01j", "b01k"), "CONTAINER_QUALIFIER_INVALID")
+    _require(metadata.get("Name") == "/" + plan["name"] and labels.get(LABEL) == qualifier
              and labels.get(RUN_LABEL) == plan["run_id"], "CONTAINER_OWNERSHIP_UNPROVEN")
 
 
@@ -644,9 +664,10 @@ def _owned_input_directory(report):
                 report["error_code"] = "INPUT_CLEANUP_UNCONFIRMED"
 
 
-def run_qualification(*, timeout_seconds=120.0, runner=bounded_command):
+def run_qualification(*, timeout_seconds=120.0, runner=bounded_command, _recipe=None):
     _require(type(timeout_seconds) in (int, float) and math.isfinite(timeout_seconds)
              and 30 <= timeout_seconds <= 180, "INVALID_TIMEOUT")
+    _require(_recipe is None or isinstance(_recipe, QualificationRecipe), "RECIPE_INVALID")
     started = time.monotonic()
     deadline = started + timeout_seconds
     report = {"schema_version": 1, "scope": "installed_python_route_cpu_only",
@@ -654,6 +675,8 @@ def run_qualification(*, timeout_seconds=120.0, runner=bounded_command):
               "model_requests": None, "sdk_tool_execution": None, "application_listener_started": None,
               "container_created": False, "container_started": False, "cleanup_confirmed": False,
               "probe": None, "error_code": None, "phase": "input_preparation"}
+    if _recipe is not None:
+        report["scope"] = _recipe.scope
     def execute(argv, cap=262144, *, cleanup=False):
         remaining = (cleanup_deadline if cleanup else deadline) - time.monotonic()
         _require(remaining > 0, "CLEANUP_TIMEOUT" if cleanup else "QUALIFICATION_TIMEOUT")
@@ -661,7 +684,7 @@ def run_qualification(*, timeout_seconds=120.0, runner=bounded_command):
     with _owned_input_directory(report) as temp:
         root = Path(temp)
         inputs = root / "inputs"
-        manifest = _stage_inputs(inputs)
+        manifest = (_stage_inputs if _recipe is None else _recipe.stage_inputs)(inputs)
         config = root / "docker-client"
         config.mkdir()
         (config / "config.json").write_bytes(b"{}\n")
@@ -697,7 +720,8 @@ def run_qualification(*, timeout_seconds=120.0, runner=bounded_command):
                      and image[0].get("Os") == "linux" and image[0].get("Architecture") == "amd64", "LOCAL_IMAGE_MISMATCH")
             image = image[0]
             _require(set(image.get("Config", {}).get("Volumes") or {}) == {"/projects", "/home/openhands/.openhands"}, "IMAGE_VOLUMES_DRIFT")
-            plan = build_plan(inputs, run_id, image["Config"].get("Env"))
+            plan = (build_plan if _recipe is None else _recipe.build_plan)(
+                inputs, run_id, image["Config"].get("Env"))
             _require(owned_lookup() is None, "OWNED_NAME_ALREADY_EXISTS")
             report["phase"] = "create"
             create_attempted = True
@@ -734,13 +758,22 @@ def run_qualification(*, timeout_seconds=120.0, runner=bounded_command):
             raw = execute([*docker, "container", "logs", container_id], 262144)
             report["probe_stdout_sha256"] = hashlib.sha256(raw).hexdigest()
             report["probe_stdout_bytes"] = len(raw)
-            report["probe"] = validate_probe_report(_json(raw))
+            report["probe"] = (validate_probe_report(_json(raw)) if _recipe is None else
+                               _recipe.validate_probe_report(_json(raw), manifest))
             if report["probe"].get("completed"):
-                _require(report["probe"]["contract_sha256"] == next(x["sha256"] for x in manifest
-                         if x["name"] == "public-source-pins.json"), "PROBE_CONTRACT_BINDING_MISMATCH")
-                qualified = report["probe"]["qualifications"]["direct_local_conversation_qualified"]
-                report["qualification_result"] = "DIRECT_CONVERSATION_QUALIFIED" if qualified else "CONSTRUCTION_BLOCKED"
-                if qualified and report["probe"]["guard"]["unexpected_denials"] == 0:
+                if _recipe is None:
+                    _require(report["probe"]["contract_sha256"] == next(x["sha256"] for x in manifest
+                             if x["name"] == "public-source-pins.json"), "PROBE_CONTRACT_BINDING_MISMATCH")
+                    qualified = report["probe"]["qualifications"]["direct_local_conversation_qualified"]
+                    result_name = "DIRECT_CONVERSATION_QUALIFIED"
+                    effects_confirmed = report["probe"]["guard"]["unexpected_denials"] == 0
+                else:
+                    qualified = _recipe.probe_succeeded(report["probe"])
+                    _require(type(qualified) is bool, "RECIPE_RESULT_INVALID")
+                    result_name = _recipe.qualified_result
+                    effects_confirmed = qualified
+                report["qualification_result"] = result_name if qualified else "CONSTRUCTION_BLOCKED"
+                if qualified and effects_confirmed:
                     report["model_requests"] = 0
                     report["sdk_tool_execution"] = False
                     report["application_listener_started"] = False
@@ -787,6 +820,13 @@ def run_qualification(*, timeout_seconds=120.0, runner=bounded_command):
                 report["cleanup_confirmed"] = True
             if report["probe"] is None:
                 report["completed"] = False
+    if _recipe is not None and not (
+            report.get("completed") is True and report.get("error_code") is None
+            and report.get("cleanup_confirmed") is True
+            and report.get("input_cleanup_confirmed") is True):
+        # Keep the inner probe's observations, but never expose final host
+        # qualification when a later lifecycle or preservation check failed.
+        report["qualification_result"] = "CONSTRUCTION_BLOCKED"
     report["seconds"] = round(time.monotonic() - started, 3)
     return report
 

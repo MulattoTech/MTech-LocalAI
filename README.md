@@ -2,15 +2,33 @@
 
 ## Current engineering state — November 20, 2026 (America/Chicago)
 
-SAT-B01j qualifies the [installed Python SDK route](agent-canvas/INSTALLED-RUNTIME-QUALIFICATION.md)
+SAT-B01k qualifies the [real installed service factory](agent-canvas/SERVER-WORKSPACE-QUALIFICATION.md)
+in a separately owned CPU-only container. The actual `ConversationService`
+entered, created one fresh conversation without a message, and completed explicit
+service, executor and event-loop cleanup. The first guarded native trial passed
+in 35.781 seconds against 80 source/metadata/executable pins, with one genuine
+Git repository check and a bounded Unix socketpair. The
+[actual report](agent-canvas/server-workspace-qualification-20261120.json)
+records zero model requests, SDK tool executions and unexpected guard denials,
+plus confirmed owned-container and input cleanup. The full offline suite passed
+364/364 on Linux; Windows recorded 352 passes and 12 explicit platform skips.
+See the [server-workspace checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-SERVER-WORKSPACE.md).
+
+Application admission remains **BLOCKED**. This is the direct dataclass service
+factory, not qualification of `get_instance`, FastAPI, HTTP authentication, lease
+lifecycle, lazy tool initialization, first-message behavior, inference or normal
+SDK shutdown. The compiled Canvas route and unattended operation remain
+unqualified.
+
+SAT-B01j retains the earlier [installed Python SDK evidence](agent-canvas/INSTALLED-RUNTIME-QUALIFICATION.md)
 in a separately owned CPU-only container. Real imports, full request validation,
 launch resolution, Agent construction and an empty LocalConversation with
 explicit close passed against 67 source/metadata pins. The probe observed the
 required kernel boundaries and the host confirmed exact container/input cleanup.
 The [actual report](agent-canvas/installed-runtime-qualification-20261120.json)
 records zero model requests, SDK tool executions and unexpected guard denials.
-The full server path, lazy tool initialization, inference and normal SDK shutdown
-remain unqualified. See the
+Its independent default launcher retains the original direct-conversation scope
+and unrun server stage. See the
 [installed-runtime checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md).
 Application admission remains **BLOCKED**.
 
@@ -105,9 +123,9 @@ GET endpoints without starting services or loading a model. Exit 0 means a
 report was produced; it does not mean the deployment is ready. See the
 [runtime report guide](satelligence/RUNTIME-STATUS.md).
 
-Joint-policy development uses `satelligence/offline-joint-policy-20261120`
-on published agent-profile commit `cfbcfa91107fccb17a2a258bfc29695cba4f701a`.
-The prior agent-profile, LLM-profile and policy-proposal branches remain unchanged.
+Server-workspace development uses `satelligence/server-workspace-20261120`
+on published installed-runtime commit `87d8ab0b2adb7188e0f007c056c7f3d8ba4cc16d`.
+The earlier development branches and historical evidence remain separate.
 The executable launch source remains pinned to verification commit
 `8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0` and its separate Windows checkout. Main and recovery remain at
 `6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463` and

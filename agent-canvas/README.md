@@ -4,13 +4,29 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 
 ## Current preflight — November 20, 2026 (America/Chicago)
 
-The [installed-runtime qualifier](INSTALLED-RUNTIME-QUALIFICATION.md) now imports
+SAT-B01k's [server-workspace qualifier](SERVER-WORKSPACE-QUALIFICATION.md) now
+exercises the real `ConversationService` dataclass factory in an owned CPU-only
+container. Its first guarded native trial created one conversation without a
+message and completed explicit service, executor and event-loop cleanup in
+35.781 seconds. The [actual report](server-workspace-qualification-20261120.json)
+confirms all 80 pins, one real Git repository check, a bounded Unix socketpair,
+zero model requests or SDK tool executions, and exact container/input cleanup.
+The full offline suite passed 364/364 on Linux; Windows recorded 352 passes and
+12 explicit platform skips. See the
+[server-workspace checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-SERVER-WORKSPACE.md).
+
+Application admission remains **BLOCKED**. The direct service factory does not
+qualify `get_instance`, FastAPI, HTTP authentication, lease lifecycle, lazy tool
+initialization, first-message behavior, inference, compiled Canvas or normal SDK
+shutdown. No desktop shortcut or live-workload release follows from this result.
+
+The earlier SAT-B01j [installed-runtime qualifier](INSTALLED-RUNTIME-QUALIFICATION.md) imports
 the real pinned SDK, validates the fixed candidate and constructs/closes an empty
 LocalConversation in a new CPU-only container. Its
 [actual report](installed-runtime-qualification-20261120.json) confirms all 67
 source/metadata pins, scoped kernel boundaries and exact cleanup, with zero
-model requests or SDK tool executions. This route does not qualify the default
-Canvas entrypoint, full server startup, lazy tools or inference. See the
+model requests or SDK tool executions. Its default launcher remains independent
+and retains the original direct-conversation scope and unrun server stage. See the
 [installed-runtime checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md).
 Application admission remains **BLOCKED**.
 

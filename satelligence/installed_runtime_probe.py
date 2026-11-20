@@ -853,6 +853,10 @@ class EffectGuard:
                 "all_filesystem_metadata_calls_intercepted": False,
                 "bootstrap_ipv6": dict(self._ipv6), "bootstrap_filelock_link": dict(self._link)}
 
+    def additional_module_origins(self):
+        """No extension entry point is admitted by the original probe."""
+        return {}
+
 
 def _safe_failure(exc):
     name = type(exc).__name__
@@ -998,7 +1002,13 @@ def _local_conversation(request, launched, modules):
             conversation.close()
 
 
-def _module_inventory():
+def _module_inventory(additional_origins=None):
+    additional_origins = {} if additional_origins is None else additional_origins
+    _require(type(additional_origins) is dict and len(additional_origins) <= 1
+             and all(path == "/opt/pilot/server_workspace_probe.py"
+                     and type(digest) is str and HEX64.fullmatch(digest)
+                     for path, digest in additional_origins.items()),
+             "ADDITIONAL_MODULE_ORIGIN_INVALID")
     records, exposed, cache, total = [], [], {}, 0
     for name, module in sorted(list(sys.modules.items())):
         origin = getattr(module, "__file__", None)
@@ -1021,6 +1031,10 @@ def _module_inventory():
             public_origin = "stdlib/" + path.relative_to(Path("/usr/local/lib/python3.13")).as_posix()
         elif path == Path("/opt/pilot/installed_runtime_probe.py"):
             public_origin = "probe/installed_runtime_probe.py"
+        elif str(path) in additional_origins:
+            _require(value["sha256"] == additional_origins[str(path)],
+                     "ADDITIONAL_MODULE_ORIGIN_CHANGED")
+            public_origin = "probe/server_workspace_probe.py"
         else:
             raise ProbeError("IMPORTED_MODULE_ORIGIN_UNQUALIFIED")
         record = {"module": name, "origin": public_origin, **value}
@@ -1035,7 +1049,7 @@ def _module_inventory():
             "normal_site_and_pth_startup_executed": False}
 
 
-def run_probe():
+def run_probe(*, guard=None):
     """Run only the fixed in-container route; partial staged evidence is valid."""
     global _IMAGE_MOUNTS
     _IMAGE_MOUNTS = None
@@ -1063,7 +1077,9 @@ def run_probe():
         "error_code": None,
     }
     stages = {stage["name"]: stage for stage in report["stages"]}
-    guard, capture = EffectGuard(), BoundedCapture()
+    guard = EffectGuard() if guard is None else guard
+    _require(isinstance(guard, EffectGuard), "PROBE_GUARD_INVALID")
+    capture = BoundedCapture()
 
     def stage(name, function):
         item = stages[name]
@@ -1130,7 +1146,8 @@ def run_probe():
                 stages["server_no_message_creation"].update(
                     status="NOT_RUN", code="PINNED_SERVER_START_REQUIRES_FORBIDDEN_GIT")
                 # No fresh imports are introduced merely to gather this inventory.
-                inventory_ok, inventory = stage("imported_module_inventory", _module_inventory)
+                inventory_ok, inventory = stage("imported_module_inventory",
+                                                lambda: _module_inventory(guard.additional_module_origins()))
                 if inventory_ok:
                     report["provenance"]["imported_modules"] = inventory
                 else:
