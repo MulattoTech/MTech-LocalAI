@@ -1,8 +1,26 @@
 # M-TechLabs Local AI
 
+## Current engineering state — November 19, 2026 (America/Chicago)
+
+Live reconciliation found `main` at `6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463`
+and the clean recovery branch at `e8e552c2a9f424eda4f6cee58b185704aa01529b`.
+PR #1 remains open and draft. The existing recovery checkout and unpublished
+files in the primary checkout are preserved; development uses the isolated
+`satelligence/readonly-status-20261119` branch based on recovery.
+
+LM Studio (`1234`), supervised Canvas (`18330`), and hardened management
+(`18331`) refused connections. Canvas, relay, and ingress containers were
+stopped with exit code 255; the worker was stopped with exit code 0. This
+reconciliation did not load a model or run inference. Historical
+Gates 0–2 remain recorded; Gate 3 is **not certified**. The dated setup sections
+below describe prior delivery and tests, not current service readiness.
+
+See the [current checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19.md)
+and [prioritized engineering backlog](satelligence/ENGINEERING-BACKLOG.md).
+
 ## Satelligence supervised local prompt interface (November 16, 2026)
 
-For **local prompt-driven development right now**, open
+For the **supervised workflow delivered November 16**, open
 http://127.0.0.1:18330/canvas using the **Satelligence - Prompt Studio**
 desktop shortcut. The pinned OpenHands frontend uses local LM Studio Qwen and
 now mounts only the clean development MTerm-CLI clone, not the parent folder
@@ -117,4 +135,14 @@ The explicitly authorized Satelligence recovery is documented in [the November 1
 
 The [progress recovery record](satelligence/PROGRESS-RECOVERY-2026-11-15.md) adds host-owned milestone receipts and approval decisions that survive conversation condensation and controller interruption. A live read-only qualification completed four inspections, crossed two actual condensations, survived a killed controller process and reached FINISHED after recorded development corrections.
 
-**Satelligence remains NOT READY for unattended coding.** The separately released smaller helper task failed its first GREEN check and then hit the persistent repeated-inspection guard in its second attempt. Both coding tasks remain blocked with their histories and budgets preserved. The isolated MTerm clone has no source-content changes; no MTerm commit or PR was produced. The dedicated worker is stopped. No production deployment, automatic merge, unrestricted host execution or Windows startup task was added.
+**Satelligence remains NOT READY for unattended coding.** In the November 15
+recovery record, the separately released smaller helper task failed its first
+GREEN check and then hit the repeated-inspection guard in its second attempt.
+Those two coding task records remain blocked, with their histories and budgets
+preserved; that checkpoint produced no MTerm source commit or PR. The later
+[November 16 verifier recovery](satelligence/GATE3-VERIFIER-RECOVERY-2026-11-16.md)
+separately preserved the reviewed credential-filter edit as local MTerm commit
+`6df495494a6f7b3ef6cfec5093f9d3344e86b9e7`, while leaving its original Gate 3
+task blocked. That salvage does not certify the autonomous coding loop. No
+production deployment, automatic merge, unrestricted host execution or Windows
+startup task was added by these recovery steps.

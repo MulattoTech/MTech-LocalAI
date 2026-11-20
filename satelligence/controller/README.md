@@ -9,7 +9,7 @@ The supervisor addresses the model worker `satelligence-worker`, its Canvas endp
 The automated suite includes a local fake HTTP server, separate-process queue persistence, saved-conversation resumption, ambiguous POST readback, local commit reconciliation, and failure paths. Run it with:
 
 ```powershell
-python -m unittest -v test_controller.py test_progress_actions.py test_progress.py test_qualify_progress.py test_contract_gate.py test_contract_progress.py
+python -B -m unittest discover -v -p 'test_*.py'
 ```
 
 These tests establish controller behavior against controlled fixtures. They do not establish live Qwen reliability, actual Windows reboot recovery, host auto-start, or a verified sandbox. Those require deployment evidence. No Windows startup task is installed by this component.
@@ -37,6 +37,29 @@ From this directory:
 ```powershell
 python .\satelligence_controller.py --state C:\Tools\Dev\MTech-LocalAI\.state\satelligence-20261114-recovery\controller\state status
 ```
+
+`status` opens an **existing** `tasks.sqlite3` read-only. It does not create a
+state directory, initialize or migrate a database, acquire the controller's
+ownership lock, contact Docker/Canvas, or resume a task. It can inspect saved
+state while the worker is stopped or the controller is running. The JSON array
+retains task insertion order and the existing summary fields: `status`, `branch`,
+`head`, `commit`, `conversation_id`, `usage_total`, `last_error`, `id`, and the
+number of `attempts`. Optional absent fields remain `null`; a valid empty queue
+returns `[]` with exit 0.
+
+Missing state, an unreadable/corrupt database or unexpected task schema, and an
+invalid stored task record return exit 2 with a bounded JSON error on stderr
+(`status_missing`, `status_database`, or `status_record`). No partial summary is
+printed, and status does not repair those failures. Check the selected state
+directory and inspect preserved evidence before taking a separate recovery action.
+
+The query uses normal SQLite snapshot isolation, including committed WAL data;
+an uncommitted writer transaction is excluded. Task rows, schema, histories and
+budgets are not changed. SQLite may maintain WAL/SHM coordination files while
+reading a live database, so this is not a promise that every sidecar byte remains
+unchanged. Do not substitute an `immutable` connection or copy only the main
+database file to obtain live status: either can omit committed WAL records.
+Run the focused non-inference regressions with `python -B -m unittest -v test_status`.
 
 All newly created conversations use `AlwaysConfirm`. Without an explicit progress plan, a pending action produces durable `blocked_approval` state and requires supervised review. An unattended task without a supported reviewed progress plan is refused. With a plan, the host can automatically approve only the exact pending batch admitted by the next milestone after revalidating the sandbox, task identity, files and budget. This does not grant host execution.
 
@@ -111,7 +134,7 @@ The controller does not generate its own passing attestation. Signature validati
 
 ## Durable progress and action admission
 
-Version 1 supports two reviewed plan kinds: a read-only `inspection_probe` and the narrowly scoped `npm_metadata_helper`. The task contains a root-reviewed base revision, file hashes and bounded policy summary. Its authoritative SQLite `progress_state` records inspected ranges, original content, expected hashes, ordered receipts, action/observation IDs, approval decisions, conversation generations and condensation links. Model prose cannot mark a milestone complete.
+Version 1 supports the read-only `inspection_probe`, the narrowly scoped `npm_metadata_helper`, and the fixed `gate3_env_pilot` plan. The later pilot is documented in [the Gate 3 verifier recovery record](../GATE3-VERIFIER-RECOVERY-2026-11-16.md); its blocked task remains immutable. A supported plan kind does not authorize replaying a failed task. The task contains a root-reviewed base revision, file hashes and bounded policy summary. Its authoritative SQLite `progress_state` records inspected ranges, original content, expected hashes, ordered receipts, action/observation IDs, approval decisions, conversation generations and condensation links. Model prose cannot mark a milestone complete.
 
 The retained helper plan's sequence is fixed: inspect source/tests once, append and quarantine proposed tests, record independent host `contract_review`, observe RED, append the helper, observe GREEN on the same tests, create exact metadata and prepend the handoff, execute the exact roadmap sequence, then finish. Each stage verifies real observations and file bytes before admitting the next one. The historical failure showed why the separate review is necessary: a missing export made contradictory tests fail in RED without exposing their invalid expectations. The later frozen-candidate `npm_metadata_contract` oracle remains an additional implementation check before a commit; it does not replace the earlier test-contract gate.
 

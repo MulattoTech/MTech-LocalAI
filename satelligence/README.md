@@ -1,13 +1,24 @@
 # Satelligence operations
 
-This deployment keeps local Qwen inference, the model worker, the management endpoint and the host controller separate. Read [the first Gate 3 fixed coding preflight](GATE3-FIRST-CODING-PREFLIGHT-2026-11-16.md), [the independently verified Gate 2 PASS](GATE2-RELEASE-EVIDENCE-PASS-2026-11-16.md), [the CPU-only Gate 2 tool-selection repair](GATE2-CPU-ONLY-TOOL-SELECTION-2026-11-16.md), [the gated Qwen chat-template compatibility repair](GATE2-SYSTEM-TEMPLATE-COMPATIBILITY-2026-11-16.md), [the gated attestor compatibility repair](GATED-ATTESTATION-2026-11-16.md), [the offline-verified checkpoint-barrier implementation](CHECKPOINT-BARRIER-2026-11-16.md), [the post-observation API blocker](GATE2-POST-OBSERVATION-API-BLOCKER-2026-11-16.md), [the latest failed live Gate 2 qualification](GATE2-LIVE-QUALIFICATION-2026-11-16.md), [the Gate 2 successor-feedback repair](PROGRESS-SUCCESSOR-RECOVERY-2026-11-16.md), [the current contract-gate recovery evidence](CONTRACT-GATE-RECOVERY-2026-11-16.md), [the previous progress recovery](PROGRESS-RECOVERY-2026-11-15.md), [historical recovery](RECOVERY-2026-11-15.md), [the controller contract](controller/README.md) and [the isolation contract](isolation/README.md) before changing its limits. **Status: NOT READY for unattended coding.** Both coding tasks are blocked; leave the worker stopped while inspecting their saved status.
+## Latest engineering checkpoint
+
+The [November 19, 2026 engineering checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
+records the latest repository and runtime inspection; the
+[engineering backlog](ENGINEERING-BACKLOG.md) orders the remaining work.
+At that inspection, LM Studio, supervised Canvas and the hardened management
+endpoint refused connections, and all four Satelligence containers were stopped.
+The historical Gate 2 continuity qualification remains accepted. Gate 3 remains
+`blocked_isolation`, and unattended coding remains unqualified. Runtime
+observations are dated snapshots, not a standing readiness guarantee.
+
+This deployment keeps local Qwen inference, the model worker, the management endpoint and the host controller separate. Read [the first Gate 3 fixed coding preflight](GATE3-FIRST-CODING-PREFLIGHT-2026-11-16.md), [the independently verified Gate 2 PASS](GATE2-RELEASE-EVIDENCE-PASS-2026-11-16.md), [the CPU-only Gate 2 tool-selection repair](GATE2-CPU-ONLY-TOOL-SELECTION-2026-11-16.md), [the gated Qwen chat-template compatibility repair](GATE2-SYSTEM-TEMPLATE-COMPATIBILITY-2026-11-16.md), [the gated attestor compatibility repair](GATED-ATTESTATION-2026-11-16.md), [the offline-verified checkpoint-barrier implementation](CHECKPOINT-BARRIER-2026-11-16.md), [the post-observation API blocker](GATE2-POST-OBSERVATION-API-BLOCKER-2026-11-16.md), [the latest failed live Gate 2 qualification](GATE2-LIVE-QUALIFICATION-2026-11-16.md), [the Gate 2 successor-feedback repair](PROGRESS-SUCCESSOR-RECOVERY-2026-11-16.md), [the current contract-gate recovery evidence](CONTRACT-GATE-RECOVERY-2026-11-16.md), [the previous progress recovery](PROGRESS-RECOVERY-2026-11-15.md), [historical recovery](RECOVERY-2026-11-15.md), [the controller contract](controller/README.md) and [the isolation contract](isolation/README.md) before changing its limits. **Status: NOT READY for unattended coding.** The original npm coding tasks and the later Gate 3 pilot remain blocked; leave the worker stopped while inspecting their saved status.
 
 The 2026-11-16 UTC repair adds independent host review of quarantined generated tests before RED. It does not release a new coding task. LM Studio's Windows-host endpoint `127.0.0.1:1234` refused connections during the inspection, so no new task, live qualification or model worker was started. Current deterministic results and the remaining live gates are recorded in the linked contract-gate recovery report; the earlier 122-test result belongs to the 2026-11-15 UTC checkpoint.
 
 ## Local prompt-driven improvement (supervised)
 
 For hands-on Qwen software improvements, the separate local OpenHands UI is
-running at http://127.0.0.1:18330/canvas. Start it using the
+configured at http://127.0.0.1:18330/canvas. Start it using the
 **Satelligence - Prompt Studio** desktop shortcut and paste
 [the versioned local iteration prompt](../agent-canvas/prompts/SATELLIGENCE_LOCAL_ITERATION.md).
 It is confined to a clean MTerm-CLI clone, requires manual tool approvals,
@@ -22,7 +33,7 @@ local MTerm commit `6df495494a6f7b3ef6cfec5093f9d3344e86b9e7`
 on `satelligence/gate3-credential-env-v1`, without changing the failed
 task record. Unattended coding and autonomous publishing remain unqualified.
 
-## Current deployment
+## Configured deployment
 
 | Component | Address / location |
 |---|---|
@@ -84,10 +95,17 @@ The queue exists outside the model conversation. A completed task returns its st
 ```powershell
 $SatelligenceController = Join-Path $SatelligenceRoot 'satelligence\controller\satelligence_controller.py'
 $SatelligenceState = Join-Path $SatelligenceEvidence 'controller\state'
-python $SatelligenceController --state $SatelligenceState status
+$SatelligenceStatusController = 'C:\Tools\Dev\MTech-LocalAI-Status-20261119\satelligence\controller\satelligence_controller.py'
+python $SatelligenceStatusController --state $SatelligenceState status
 ```
 
-The controller uses a single-worker OS lock; a second controller must not run concurrently against the same state directory.
+Mutating controller commands use a single-worker OS lock; a second writer must
+not run concurrently against the same state directory. The repaired `status`
+command reads the existing database without taking that controller lock or
+initializing state. It fails explicitly for missing or invalid state. See the
+[status contract](controller/README.md#queue-status-and-supervised-execution)
+for SQLite WAL coordination limits. Use the repaired development checkout until
+the change is integrated; the older recovery checkout retains its original CLI.
 
 For a supervised task, omit `--unattended`. Automatic routine approval also requires an explicit supported progress plan, a fresh trusted sandbox attestation and its host-only signing key. `AlwaysConfirm` remains enabled; the host reviews each exact action batch against the next milestone. The following is a placeholder invocation for an already reviewed nonterminal task, not either blocked coding task:
 
@@ -135,10 +153,10 @@ No Windows startup task is installed. Startup after a reboot currently requires 
 
 ```powershell
 Push-Location "$SatelligenceRoot\satelligence\controller"
-python -m unittest test_controller.py test_progress_actions.py test_progress.py test_qualify_progress.py test_contract_gate.py test_contract_progress.py
+python -m unittest discover -s . -p "test_*.py"
 Pop-Location
 Push-Location "$SatelligenceRoot\satelligence\isolation"
-python -m unittest test_relay.py test_boundaries.py test_attestation.py
+python -m unittest discover -s . -p "test_*.py"
 Pop-Location
 ```
 
@@ -154,7 +172,7 @@ This checker deliberately supports a finite data contract, not arbitrary JavaScr
 
 ## Current acceptance and trusted attestation
 
-`npm12-bootstrap-v1` is blocked after its third and final counted attempt; its exact stored task and relay hashes remain unchanged. `progress-condensation-v1` is COMPLETE/FINISHED after the documented supervised repairs, with four real inspections and two condensations. `npm-metadata-helper-v1` is `blocked_progress_repeated` after two attempts: failed GREEN on inconsistent new tests, followed by a repeated completed-inspection proposal. Both coding tasks retain their original deadlines, counters, conversations and private evidence. Do not rerun them, extend their deadlines or issue replacement relay IDs to evade those limits. The exact dedicated model worker is stopped.
+`npm12-bootstrap-v1` is blocked after its third and final counted attempt; its exact stored task and relay hashes remain unchanged. `progress-condensation-v1` is COMPLETE/FINISHED after the documented supervised repairs, with four real inspections and two condensations. `npm-metadata-helper-v1` is `blocked_progress_repeated` after two attempts: failed GREEN on inconsistent new tests, followed by a repeated completed-inspection proposal. Those two historical coding tasks retain their original deadlines, counters, conversations and private evidence. The later `gate3-credential-env-v1` task also remains `blocked_isolation`, despite its independently verified source salvage. Do not rerun them, extend their deadlines or issue replacement relay IDs to evade those limits. The exact dedicated model worker is stopped.
 
 Before an authorized future task, run the trusted host attestor while the controller is idle and all three isolated services are running:
 
@@ -164,7 +182,7 @@ python "$SatelligenceRoot\satelligence\isolation\attest_boundaries.py" --state-r
 
 This performs real negative-access probes, validates both gateways and exact network membership, checks the reviewed source manifest, and writes a fresh short-lived proof. It neither starts a task nor disables confirmation settings. Modified gateway code/configuration requires restarting only the affected owned gateway before reattestation. Review source changes before updating `reviewed-code.json`; a hash mismatch is not fixed by blindly regenerating the manifest.
 
-The coding release gate remains closed. Neither `npm12-bootstrap-v1` nor `npm-metadata-helper-v1`, including renamed or lightly rephrased versions, is an eligible next task. First verify the local model and sandbox, then demonstrate the required genuine condensation, interruption/resume, duplicate-inspection protection and normal FINISHED behavior within the authorized finite qualification limits. Only after those live gates pass may one genuinely distinct MTerm coding task be released with a separately reviewed functional contract, source baseline, file/command allowlist, ordered milestones and finite budget. The controller currently supports only the inspection probe and retained helper plan; a different coding task requires a narrowly tested supported-contract extension before queueing. No free-form bypass is authorized.
+The coding release gate remains closed. Neither `npm12-bootstrap-v1` nor `npm-metadata-helper-v1`, including renamed or lightly rephrased versions, is an eligible next task. Gate 2 already demonstrated bounded read-only condensation, interruption/resume, duplicate-inspection protection and normal FINISHED behavior in its dated independent qualification. Verify the local model and obtain fresh sandbox evidence before releasing one genuinely distinct MTerm coding task with a separately reviewed functional contract, source baseline, file/command allowlist, ordered milestones and finite budget. The controller supports `inspection_probe`, the retained `npm_metadata_helper`, and the fixed `gate3_env_pilot` plan. Their presence does not authorize replaying blocked tasks. A new coding behavior requires a separately reviewed, narrowly tested contract before queueing. No free-form bypass is authorized.
 
 The contract-gate repair started no task or worker and produced no new live coding acceptance. A complete, genuinely distinct MTerm iteration with independent acceptance and a verified local development commit is still required before changing `ready_for_unattended_coding` to true.
 

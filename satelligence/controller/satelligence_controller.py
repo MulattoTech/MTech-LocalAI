@@ -206,6 +206,42 @@ def validate_task(raw):
     return task
 
 
+def read_status(directory):
+    """Read one committed task snapshot without creating or migrating state."""
+    unavailable = ("Cannot read the existing task database or its tasks schema. "
+                   "Check --state, database access and integrity; status does not initialize or repair state.")
+    try:
+        database = Path(directory).resolve() / "tasks.sqlite3"
+        if not database.is_file():
+            raise Stop("status_missing", "Status requires an existing tasks.sqlite3 in --state; no state was created.")
+        uri = database.as_uri() + "?mode=ro"
+    except (OSError, ValueError):
+        raise Stop("status_database", unavailable) from None
+    # Normal SQLite locking is essential: immutable/nolock can omit committed
+    # WAL records or break snapshot isolation while the controller is running.
+    try:
+        with contextlib.closing(sqlite3.connect(uri, uri=True, timeout=5)) as db:
+            db.execute("PRAGMA query_only=ON")
+            result = []
+            for task_id, value in db.execute("SELECT id, value FROM tasks ORDER BY rowid"):
+                try:
+                    task = json.loads(value)
+                    if (not isinstance(task, dict) or not isinstance(task.get("spec"), dict)
+                            or not isinstance(task["spec"].get("id"), str) or not task["spec"]["id"]
+                            or task["spec"]["id"] != task_id or not isinstance(task.get("attempts"), list)):
+                        raise ValueError("Invalid task structure")
+                    result.append({k: task.get(k) for k in
+                                   ("status", "branch", "head", "commit", "conversation_id", "usage_total", "last_error")}
+                                  | {"id": task_id, "attempts": len(task["attempts"])})
+                except (ValueError, TypeError, KeyError, RecursionError):
+                    raise Stop("status_record", "Stored task record is invalid; status did not change it. "
+                               "Inspect the saved database using the recovery procedure.") from None
+            return result
+    except sqlite3.Error:
+        # SQLite/schema errors can contain private identifiers or stored data.
+        raise Stop("status_database", unavailable) from None
+
+
 class Store:
     def __init__(self, directory):
         self.directory = Path(directory).resolve()
@@ -1435,7 +1471,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     add = sub.add_parser("queue")
     add.add_argument("task_json")
-    sub.add_parser("status")
+    sub.add_parser("status", help="Read the existing task database without initializing state or acquiring the controller lock")
     run = sub.add_parser("run")
     run.add_argument("task_id")
     run.add_argument("--unattended", action="store_true")
@@ -1446,14 +1482,14 @@ def main(argv=None):
     run.add_argument("--checkpoint-relay-config", help="Active attested relay configuration; must enable host_file mode")
     sub.add_parser("fingerprint", help="Print current worker digest for a separate trusted attestor")
     args = parser.parse_args(argv)
+    if args.command == "status":
+        print(json.dumps(read_status(args.state), indent=2))
+        return 0
     with single_worker(args.state):
         store = Store(args.state)
         try:
             if args.command == "queue":
                 result = store.add(json.loads(Path(args.task_json).read_text(encoding="utf-8")))
-            elif args.command == "status":
-                result = [{k: t.get(k) for k in ("status", "branch", "head", "commit", "conversation_id", "usage_total", "last_error")}
-                          | {"id": t["spec"]["id"], "attempts": len(t["attempts"])} for t in store.all()]
             else:
                 docker = Docker(store)
                 if args.command == "fingerprint":

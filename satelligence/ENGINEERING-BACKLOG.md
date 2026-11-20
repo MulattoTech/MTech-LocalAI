@@ -1,0 +1,78 @@
+# Satelligence engineering backlog
+
+Reconciled November 19, 2026 (America/Chicago). Source of current observations:
+[engineering checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md). Satelligence /
+MTech-LocalAI is the primary project; MTerm is an integration dependency.
+GitHub tracker: [issue #2](https://github.com/MulattoTech/MTech-LocalAI/issues/2).
+Historical Gates 0–2 remain recorded; Gate 3 is not certified. Recovery PR #1
+remains draft. Implementation, deterministic tests, real sandbox/model tests,
+independent acceptance, and release must be reported separately.
+
+## Immediate work
+
+### SAT-A01 — Make controller status read-only — implemented and verified; integration pending
+
+- **Problem / outcome:** The prior status command initialized missing state and took the controller execution lock. The repair reads existing task state without task, schema, or budget mutation; SQLite coordination sidecars may be maintained.
+- **Acceptance:** Existing state is inspected without that lock; missing state does not create directories or a database; focused regression tests prove both behaviors and preserve mutation-command protection.
+- **Dependencies:** Existing recovery branch; CPU-only implementation and independent review. Final controller suites passed 216/216 on Windows and Linux, with independent review and a preserved-state live read. See the checkpoint for source hashes and integration state.
+
+### SAT-A02 — Bounded runtime readiness diagnostics — next
+
+- **Problem / outcome:** Stopped or unreachable components make availability unclear; provide a read-only report distinguishing LM Studio, supervised Canvas, and hardened management.
+- **Acceptance:** Bounded probes classify refusal, timeout, malformed responses, and usable endpoints; failures identify an actionable next step without exposing credentials. HTTP health is never reported as inference acceptance.
+- **Dependencies:** Review existing launchers and status interfaces; deterministic fixtures first. No automatic startup, loading, or state repair.
+
+### SAT-B01 — Recover the supervised development workflow — pending
+
+- **Problem / outcome:** All three probed endpoints refused connections; establish the on-demand startup prerequisites and restore a usable supervised local session during an approved workload window. A stopped service alone does not establish a defect.
+- **Acceptance:** Scoped mounts and local-only model configuration verified; start/stop and conversation recovery checked; one authorized supervised task completes with receipts and manual tool approvals.
+- **Dependencies:** SAT-A02, observed runtime diagnostics, available GPU and approved inference workload. Preserve existing conversations and unrelated containers.
+
+## Capability acceptance
+
+### SAT-C01 — Prove actual read-only Qwen/OpenHands MCP integration — pending
+
+- **Problem / outcome:** SDK-client compatibility does not establish local-model interoperability; connect the installed OpenHands MCP client to scoped MTerm tools.
+- **Acceptance:** A real Qwen session discovers tools, completes an allowed read, receives an outside-root denial, and records truthful tool/error receipts without source changes.
+- **Dependencies:** SAT-B01, installed-client transport verification, a qualifying MTerm version and clean allowed root. Writes and execution remain separately controlled.
+
+### SAT-D01 — Certify a distinct complete Gate 3 pilot — pending
+
+- **Problem / outcome:** The prior model edit was salvaged after `blocked_isolation`; the complete autonomous verification/commit path remains unproven.
+- **Acceptance:** A new independently reviewed task on a pinned baseline demonstrates RED, bounded model edit, external GREEN, independent diff review, host-controlled local commit, and restart handling without duplicate commits or reset budgets.
+- **Dependencies:** Fresh sandbox attestation, exact edit scope, finite time/inference budgets, authorized GPU availability. Preserve all old terminal task records; do not reuse the credential-filter task as proof.
+
+### SAT-E01 — Extend bounded autonomy and then self-improvement — pending
+
+- **Problem / outcome:** Broader unattended work needs reliable task ownership, persistence, interruption, and acceptance before Satelligence edits its own source.
+- **Acceptance:** Queue/checkpoint/retry behavior survives bounded failure tests; a later non-critical self-improvement runs in a separate clean clone, passes external review, and never gains access to trusted live controller state or credentials.
+- **Dependencies:** SAT-D01 and sufficient distinct pilot evidence. Independent review is required for controller, isolation, relay, and authorization changes.
+
+## Independent preparation and later deployment
+
+### SAT-G01 — Reproducible model and tool-calling benchmarks — pending
+
+- **Problem / outcome:** Performance and quality comparisons need repeatable evidence on this hardware.
+- **Acceptance:** Offline fixtures define coding, tool-call, arithmetic, retention, latency, and token-throughput measurements; live results name model, runtime, settings, resource use, and limitations.
+- **Dependencies:** Offline preparation can proceed now; measurements require available GPU and approved workload. No silent model replacement, large download, or cloud fallback.
+
+### SAT-H01 — Truthful read-only observability — pending
+
+- **Problem / outcome:** Operators need component readiness, task phase, budgets, stale workers, and real tool activity in one understandable view.
+- **Acceptance:** Every displayed metric identifies its source and freshness; unknown usage stays unavailable; MCP calls are not presented as tokens, cost, GPU use, or task completion.
+- **Dependencies:** SAT-A01/A02 and supported controller interfaces. Reuse MTerm fleet work only after verifying its current source and qualification; keep the interface local and read-only.
+
+### SAT-J01 — Authenticated remote access — deferred
+
+- **Problem / outcome:** Remote status and bounded approvals need a separate, scoped control plane.
+- **Acceptance:** Reviewed authentication, authorization, revocation, origin protection, auditability, and bounded operations; explicit release decision before activation.
+- **Dependencies:** Reliable local operation and verified current Cloudflare capabilities. Never directly publish ports 1234, 18330, 18331, or 18735.
+
+### SAT-K01 — Reproducible homelab migration — deferred
+
+- **Problem / outcome:** A dedicated host needs portable configuration, durable storage, recovery, and resource planning.
+- **Acceptance:** A reviewed migration/rollback plan and tested backup restoration support a separate deployment without disrupting existing M-TechLabs services.
+- **Dependencies:** Stable local baseline, suitable target hardware, and an explicit deployment decision. Documentation and offline recovery fixtures may advance earlier.
+
+Advance independent deterministic work when a live-model dependency is blocked.
+Do not convert backlog entries or historical test passes into fresh acceptance.
