@@ -6110,5 +6110,77 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f bounded actual service startup, ownership and authenticated HTTP message delivery with run=False in owned state; leave inference/actions disabled."
+  },
+  "started_event_service_lease_no_run_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-a",
+    "status": "REAL_STARTED_EVENT_SERVICE_OWNED_LEASE_AND_DURABLE_NO_RUN_MESSAGE_QUALIFIED_IN_SYNTHETIC_FIXTURE",
+    "parent_commit": "f6d0137ed561ff7c0c164b3c0c29ed1100f4f5c2",
+    "branch": "satelligence/started-event-service-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-STARTED-SERVICE.md",
+    "guide": "agent-canvas/STARTED-EVENT-SERVICE-QUALIFICATION.md",
+    "public_result": "agent-canvas/started-event-service-qualification-20261120.json",
+    "public_result_sha256": "7b41747b1da84fabef5c386878efd7278d9cf0b9b0fd0403d38f073f9c8919a2",
+    "source_contract": "satelligence/started-event-service-source-contract-20261120.json",
+    "source_contract_sha256": "e7e0120e3171a4feecf6b699f1d310dbfb6016658759fe1f06fb3528c1bba1b3",
+    "native": {
+      "successful_attempt": 6,
+      "passing_receipt_sha256": "2f7025863382198a2d3bdc193409d43aa65eb084ebf66643cf1ab57c887e8ad9",
+      "probe_source_sha256": "c853c9816ca8701c03cb40d0fbbe78704aafce6179f2bbc0844b731f97473baf",
+      "failed_attempts_retained": 5,
+      "genuine_event_service_started": true,
+      "owned_lease_claimed": true,
+      "owned_write_guard_observed": true,
+      "owned_lease_released": true,
+      "read_only_git_validation_calls": 1,
+      "git_posix_spawn_events_observed": 0,
+      "durable_synthetic_user_message": 1,
+      "event_log_cold_readback": true,
+      "initialized_tool_names": [
+        "finish",
+        "terminal"
+      ],
+      "agent_runs": 0,
+      "sdk_tool_actions": 0,
+      "model_requests": 0,
+      "run_branch_calls": 0,
+      "terminal_resources_left": 0,
+      "owned_container_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 607,
+        "passed": 607,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 607,
+        "passed": 584,
+        "skipped": 23,
+        "failures": 0
+      },
+      "python_ast_parsed": 86,
+      "ignored_final_receipt_sha256": "099f71604d2b7468f6f1f6dc890622d6cba8f62ac721e710cf894f81bdf76dae",
+      "intermittent_timing_failure_prior_run_retained": true
+    },
+    "readiness": {
+      "synthetic_single_owner_lease_claim_and_release": true,
+      "competing_lease_owner_rejection": false,
+      "authenticated_http_run_false_message": false,
+      "full_browser_app_lifespan": false,
+      "nonempty_real_user_ambient_resources": false,
+      "normal_sdk_only_terminal_cleanup": false,
+      "live_owned_cleanup_deployed": false,
+      "individual_tool_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "exact_model_instance_release": false,
+      "normal_interpreter_shutdown": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-b: competing-owner lease and authenticated HTTP run=False message in owned ASGI fixture with no agent runs or model/tool actions."
   }
 }

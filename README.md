@@ -1,6 +1,27 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence - SAT-B01m2e (November 20, 2026)
+## Latest bounded runtime evidence - SAT-B01m2f-a (November 20, 2026)
+
+The [started-service qualifier](agent-canvas/STARTED-EVENT-SERVICE-QUALIFICATION.md)
+now proves real installed EventService.start(), a synthetic single-owner
+lease claim/guarded write/release, and genuine EventService.send_message(run=False)
+with independent durable user-event readback. The effective tools were
+finish and terminal. The source-bounded Git validation used one read-only
+git rev-parse --git-dir call against a fresh synthetic repository. Zero
+agent runs, SDK tool actions, or model requests occurred; the
+owned tmux policy left no residual processes or sockets. The
+[public record](agent-canvas/started-event-service-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-STARTED-SERVICE.md)
+record exact native and validation hashes. Linux: 607/607 tests passed;
+Windows: 584 passes plus 23 explicit platform skips.
+
+**Application admission remains BLOCKED.** This is a started service in
+synthetic isolated state, not an authenticated HTTP message route or
+competing-owner lease test. Normal SDK-only terminal shutdown, live
+profiles, approvals, inference accounting and unattended coding remain
+unqualified. No deployment or model was activated.
+
+## Previous bounded runtime evidence - SAT-B01m2e (November 20, 2026)
 
 The [server no-run message qualifier](agent-canvas/SERVER-NO-RUN-QUALIFICATION.md)
 executed the installed EventService.send_message(run=False) method on a

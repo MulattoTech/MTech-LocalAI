@@ -1,0 +1,83 @@
+{
+  "additional_installed_sources_pinned": 5,
+  "application_admission": "BLOCKED",
+  "approval_and_inference_budgets_qualified": false,
+  "authenticated_HTTP_no_run_message_qualified": false,
+  "competing_lease_owner_qualified": false,
+  "exact_model_release_qualified": false,
+  "failed_native_attempts_retained": 5,
+  "full_ASGI_browser_route_qualified": false,
+  "gate_3_qualified": false,
+  "git_binary_sha256": "356db14e102d68a1a37d8a1ac577dfd678d45d46e92f468bef8b7154e7bfdc60",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "milestone": "SAT-B01m2f-a",
+  "native": {
+    "agent_runs": 0,
+    "ambient_discovery_calls": 1,
+    "attempt": 6,
+    "container_removed": true,
+    "effective_tool_names": [
+      "finish",
+      "terminal"
+    ],
+    "file_agent_discovery_calls": 1,
+    "independent_durable_user_event_readback": true,
+    "lease_guarded_write_observed": true,
+    "lease_released_on_close": true,
+    "low_level_git_posix_spawn_events": 0,
+    "model_requests": 0,
+    "native_receipt_sha256": "2f7025863382198a2d3bdc193409d43aa65eb084ebf66643cf1ab57c887e8ad9",
+    "owned_asyncio_self_pipes_created_and_closed": 2,
+    "owned_tmux_recovery_completed": true,
+    "probe_source_sha256": "c853c9816ca8701c03cb40d0fbbe78704aafce6179f2bbc0844b731f97473baf",
+    "read_only_git_validation_calls": 1,
+    "real_EventService_started": true,
+    "real_method_send_message_run_false": true,
+    "residual_tmux_processes_and_sockets": 0,
+    "result": "REAL_STARTED_EVENT_SERVICE_LEASE_NO_RUN_QUALIFIED",
+    "sdk_tool_actions": 0,
+    "server_run_branch_calls": 0,
+    "service_closed": true,
+    "single_owner_lease_claimed": true,
+    "synthetic_user_events": 1
+  },
+  "next": "SAT-B01m2f-b source-bounded competing lease owner and authenticated HTTP run=False message route in the owned ASGI fixture, no model or tool actions.",
+  "nonempty_real_user_ambient_qualified": false,
+  "normal_SDK_only_tmux_cleanup_qualified": false,
+  "normal_interpreter_shutdown_qualified": false,
+  "parent_commit": "f6d0137ed561ff7c0c164b3c0c29ed1100f4f5c2",
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "scope": "real_started_EventService_single_owner_lease_no_run_synthetic_message",
+  "source_contract_sha256": "e7e0120e3171a4feecf6b699f1d310dbfb6016658759fe1f06fb3528c1bba1b3",
+  "validation": {
+    "blocked_native_receipt_hashes": [
+      "ef136a3257e7a150f2e08307c694d334380dca2f58bd4babbf9af80a37adc6a0",
+      "7c1b7b047b58cb599d692603e0c132705dcbfe21490e6df832fb1b984c75d739",
+      "36190bd67777539474298af62ec3860c6516a3caa8260fb940efd6b6d3521f7c",
+      "d776eff4ff5355183831715e22d65ceacf475e759d4f37a678bb09492666a6fb",
+      "a61d7cd48641320b7cfb2488763aeff2ffae92726192d5aad2d3025cce58364a"
+    ],
+    "earlier_timing_failure_log_sha256": "0ffea52a36267f2e4c665b59297cc72e42f35c5a04c3e58898a5a33ec83adc10",
+    "earlier_timing_sensitive_windows_test_failure_preserved": true,
+    "final_ignored_receipt_sha256": "099f71604d2b7468f6f1f6dc890622d6cba8f62ac721e710cf894f81bdf76dae",
+    "linux": {
+      "failures": 0,
+      "passed": 607,
+      "platform_skips": 0,
+      "total": 607
+    },
+    "python_ast_files": 86,
+    "source_sha256": {
+      "satelligence/started-event-service-source-contract-20261120.json": "e7e0120e3171a4feecf6b699f1d310dbfb6016658759fe1f06fb3528c1bba1b3",
+      "satelligence/started_event_service_probe.py": "c853c9816ca8701c03cb40d0fbbe78704aafce6179f2bbc0844b731f97473baf",
+      "satelligence/test_started_event_service.py": "a72698c237b47ef82763c2fe440878afce4c1d1a8b20c2bc73e61f56f3a8897e"
+    },
+    "windows": {
+      "failures": 0,
+      "passed": 584,
+      "platform_skips": 23,
+      "total": 607
+    }
+  }
+}
