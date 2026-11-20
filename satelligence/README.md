@@ -2,6 +2,14 @@
 
 ## Latest engineering checkpoint
 
+The [saved LLM-profile checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md)
+records SAT-B01f's observation of a single selected profile at the captured
+reference root. The [operator guide](../agent-canvas/LLM-PROFILE-OBSERVATION.md)
+covers strict filename handling, parent-directory checks, the flat saved schema
+and conditional nonsecret comparisons. Missing selected fields remain unknown;
+provider/credential resolution and effective runtime policy are not established.
+No private profile artifact is written, and startup admission remains **BLOCKED**.
+
 The [policy-proposal checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-POLICY-PROPOSAL.md)
 records SAT-B01e's six-group policy review and selected background-control
 qualification. The [operator guide](../agent-canvas/POLICY-PROPOSAL.md) covers

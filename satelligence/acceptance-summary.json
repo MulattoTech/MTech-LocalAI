@@ -2306,5 +2306,299 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "Prepare a bounded saved-profile adapter starting with the named LLM profile, with exact source/file qualification before one additional private profile read. Keep provider connections and runtime launch composition unresolved. Design bounded agent-profile/catalog content inspection and any finite metadata-helper execution separately; retain accounting and exact-instance cleanup gates."
+  },
+  "offline_llm_profile_20261120": {
+    "observed_at": "2026-11-20T09:09:38.316100+00:00",
+    "user_date": "2026-11-20",
+    "user_timezone": "America/Chicago",
+    "slice": "SAT-B01f",
+    "status": "implemented_and_verified_partial_saved_profile_evidence",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md",
+    "guide": "agent-canvas/LLM-PROFILE-OBSERVATION.md",
+    "development_branch": "satelligence/offline-llm-profile-20261120",
+    "published_parent": "3cf94faa1786102c47143a5715d98d76219724c3",
+    "parent_tree": "7d5eb66e4dbb4a77550bb4b262cf83b8bbef4029",
+    "development_checkout": "C:\\Tools\\Dev\\MTech-LocalAI-Profile-20261120",
+    "existing_execution_pin": "8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0",
+    "startup_admission": "BLOCKED",
+    "full_sat_b01_acceptance": "pending",
+    "full_offline_admission": "pending",
+    "profile_source_contract": {
+      "id": "canvas-1.40.0-llm-profile-v1",
+      "canonical_sha256": "54604bf09e119e50d85410d1dc6c21598b3db5502b2bb38e30fd24eeb6879c5d",
+      "additional_public_files": 8,
+      "additional_public_bytes": 243264,
+      "original_public_files": 11,
+      "total_public_files_matched_twice": 19,
+      "immutable_sdk_reference": "504a88cab0fb48ee5226238ad7b8f1d865fa84a8",
+      "scope": "selected_saved_llm_fields_at_captured_reference_root",
+      "active_binary_semantics": "UNQUALIFIED"
+    },
+    "observation": {
+      "observed_start": "2026-11-20T09:09:01.013145+00:00",
+      "observed_end": "2026-11-20T09:09:38.316100+00:00",
+      "seconds": 37.297,
+      "receipt_sha256": "1f08a4568c4b3bf2a86d8ff0d63d67eba2983fd190166fe626c77e71cca6b509",
+      "safe_command_counts": {
+        "metadata_context_inspect": 4,
+        "metadata_info_format": 4,
+        "metadata_version_format": 4,
+        "metadata_container_ls": 4,
+        "metadata_container_inspect": 50,
+        "metadata_volume_inspect": 4,
+        "public_source_head": 44,
+        "public_source_body": 38,
+        "profile_head_state_root": 4,
+        "profile_head_profiles": 4,
+        "settings_head": 6,
+        "settings_body": 2,
+        "profile_head_profile": 4,
+        "selected_profile_body": 2
+      },
+      "selected_profile_names_used": 1,
+      "report": {
+        "schema_version": 1,
+        "mode": "stopped_llm_profile_observation",
+        "admission": "BLOCKED",
+        "executable": false,
+        "scope": "selected_saved_llm_fields_at_captured_reference_root",
+        "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+        "snapshot_integrity_verified": true,
+        "source_contract_supported": true,
+        "stopped_observation_complete": true,
+        "settings_binding_verified": true,
+        "installed_profile_sources_matched": true,
+        "configured_environment_observed": true,
+        "selected_reference_validated": true,
+        "profile_directory_present": true,
+        "profile_file_present": true,
+        "profile_contents_persisted": false,
+        "effective_profile_verified": false,
+        "fresh_database_members_read": false,
+        "command_count": 174,
+        "errors": [],
+        "components": {
+          "saved_llm_profile": {
+            "status": "blocked",
+            "codes": [
+              "SAVED_LLM_FIELDS_DIFFER_FROM_PILOT"
+            ],
+            "counts": {
+              "matched_fields": 7,
+              "mismatched_fields": 6,
+              "unverified_fields": 4
+            },
+            "observations": {
+              "local_model_matches": true,
+              "local_base_url_matches": true,
+              "chat_api_explicit": false,
+              "direct_api_auth": true,
+              "subscription_disabled": true,
+              "input_limit_matches": null,
+              "output_limit_matches": false,
+              "message_limit_matches": false,
+              "normal_retries_disabled": false,
+              "request_timeout_matches": false,
+              "streaming_disabled": true,
+              "prompt_cache_disabled": false,
+              "native_tool_calls_enabled": true,
+              "provider_connection_absent": null,
+              "subscription_vendor_absent": null,
+              "extra_headers_empty": null,
+              "extra_body_empty": true
+            }
+          },
+          "profile_root": {
+            "status": "unknown",
+            "codes": [
+              "PROFILE_RUNTIME_BASE_UNQUALIFIED"
+            ],
+            "counts": {},
+            "observations": {
+              "configured_base_matches_reference_root": null,
+              "configured_home_present": false,
+              "configured_persistence_override_present": false,
+              "effective_runtime_base_attested": false,
+              "other_roots_searched": false
+            }
+          },
+          "provider_connection": {
+            "status": "verified",
+            "codes": [
+              "PROVIDER_REFERENCE_ABSENT_FROM_SAVED_FILE"
+            ],
+            "counts": {},
+            "observations": {
+              "reference_present": false,
+              "reference_field_present": false,
+              "connection_file_read": false,
+              "lookup_performed": false,
+              "effective_endpoint_qualified": false
+            }
+          },
+          "credentials": {
+            "status": "unknown",
+            "codes": [
+              "CREDENTIALS_NOT_DECRYPTED_OR_VALIDATED"
+            ],
+            "counts": {},
+            "observations": {
+              "secrets_decrypted": false,
+              "secret_validity_qualified": false,
+              "whole_profile_loadability_qualified": false
+            }
+          },
+          "agent_profile": {
+            "status": "unknown",
+            "codes": [
+              "AGENT_PROFILE_CATALOG_UNINSPECTED"
+            ],
+            "counts": {},
+            "observations": {}
+          },
+          "effective_policy": {
+            "status": "unknown",
+            "codes": [
+              "EFFECTIVE_CONVERSATION_NOT_OBSERVED"
+            ],
+            "counts": {},
+            "observations": {}
+          },
+          "startup_effects": {
+            "status": "blocked",
+            "codes": [
+              "STARTUP_STILL_HAS_STATEFUL_EFFECTS"
+            ],
+            "counts": {},
+            "observations": {}
+          },
+          "runtime": {
+            "status": "unknown",
+            "codes": [
+              "ACTIVE_BINARY_AND_RUNTIME_CONSUMERS_UNQUALIFIED"
+            ],
+            "counts": {},
+            "observations": {}
+          }
+        },
+        "inventory_count": 174,
+        "shared_state_containers": 1,
+        "installed_public_files_matched": 19
+      }
+    },
+    "validation": {
+      "source_review": "approved",
+      "operator_guide_review": "approved",
+      "new_python_cases": 30,
+      "linux": {
+        "python": "3.12.14",
+        "cases": 176,
+        "passed": 176,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0,
+        "seconds": 2.091,
+        "observed_start": "2026-11-20T09:07:05.158117+00:00",
+        "observed_end": "2026-11-20T09:07:07.513550+00:00",
+        "log_sha256": "15594b854ca58757baa6dc9cb459db98fbb0271bd3236756bbeb76e3b5e9baa1",
+        "receipt_sha256": "d33a3be564ead49dd688905ebf6465146d085d2dda1899779f292edc1261285b"
+      },
+      "windows": {
+        "python": "3.12.10",
+        "cases": 176,
+        "passed": 174,
+        "skipped": 2,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0,
+        "seconds": 6.625,
+        "observed_start": "2026-11-20T09:08:02.867720+00:00",
+        "observed_end": "2026-11-20T09:08:09.493471+00:00",
+        "log_sha256": "44e820792623d61fbb05e95ab721505b09449b1941f792341601a9d243acedd6",
+        "receipt_sha256": "35d0f730cc8a75bf3bf455e50a39f736b9b435b59b57857ee3f969f57ff887d8",
+        "skips": [
+          {
+            "test": "test_offline_admission.CollectorLedgerTests.test_symlink_destination_never_runs_an_external_command",
+            "reason": "OS disallows fixture symlink creation: OSError"
+          },
+          {
+            "test": "test_offline_state.SnapshotIntegrityTests.test_symlink_member_and_snapshot_root_are_rejected",
+            "reason": "Symlinks unavailable in the fixture filesystem: OSError"
+          }
+        ]
+      },
+      "powershell": {
+        "version": "7.6.10",
+        "total": 85,
+        "passed": 85,
+        "existing_cases": 28,
+        "new_profile_cases": 57,
+        "parsed_files": 14,
+        "parse_errors": 0,
+        "receipt_sha256": "95f79e9dea2e503c30c365bed7cc43d335254c60591fe1591f361207b52686cc"
+      },
+      "python_parsed_files": 49,
+      "source_files": [
+        {
+          "path": "satelligence/offline_llm_profile.py",
+          "sha256": "19e38544063c0bae5bebd231a6174ad1c8a6d130c1b6e288a10db1e48a6eefea"
+        },
+        {
+          "path": "satelligence/test_offline_llm_profile.py",
+          "sha256": "3e0f7c0eb99ede0c388b3f7c9166f23eaa12ead12f7ccbfff1b36d3f4d3b666f"
+        },
+        {
+          "path": "satelligence/offline-llm-profile-contract.json",
+          "sha256": "a2433be57250026d7d6232cbf42ab1c2f6eec01958564ecd1070ec2e1f4afa4b"
+        },
+        {
+          "path": "satelligence/Get-DockerProfileMetadata.ps1",
+          "sha256": "d206241a3145c9162a150b92b9cc88623d0b60908315b79975924c4a3774798c"
+        },
+        {
+          "path": "satelligence/Test-DockerProfileMetadata.ps1",
+          "sha256": "c77b1c63fe85513e07900aafa3be4885dce62d5c95e0b416290d66056519f6bf"
+        }
+      ],
+      "initial_provider_test": "Rejected test expectation after pinned-source review; not a validated production defect or production RED.",
+      "expectation_review_sha256": "6eb5cbaab6599d2d946d79187353ebecc50a8117692446ebfd0320ae53cff5f9",
+      "hosted_ci": "separate_exact_commit_publication_readback_in_issue_2",
+      "markdown_targets_checked": 114,
+      "missing_markdown_targets": 0
+    },
+    "preservation": {
+      "observed_at": "2026-11-20T09:10:22.526536+00:00",
+      "receipt_sha256": "1d1f4e26848809b095e6ca9e8496b9c59795a8a62425379671a6c43a5881028a",
+      "protected_file_hashes_unchanged": 32,
+      "preexisting_checkout_records_unchanged": 12,
+      "stopped_container_records_unchanged": 4,
+      "original_snapshot_unchanged": true,
+      "prior_acceptance_entries_preserved": 36,
+      "prior_entries_rewritten": false
+    },
+    "activity": {
+      "services_started": false,
+      "models_started": false,
+      "inference_submitted": false,
+      "container_exec_used": false,
+      "helper_container_started": false,
+      "live_settings_changed": false,
+      "live_database_opened": false,
+      "live_database_changed": false,
+      "jobs_cleared": false,
+      "profile_bodies_persisted": false,
+      "provider_connection_file_read": false,
+      "agent_profile_catalog_read": false,
+      "conversation_or_workspace_catalog_read": false,
+      "raw_private_values_published": false,
+      "loaded_model_state": "unknown_not_queried"
+    },
+    "gates": {
+      "historical_gates_0_to_2": "preserved",
+      "gate_3": "unqualified",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "Qualify bounded agent-profile catalog content inspection to resolve the saved UUID before proposing an effective pilot policy; preserve both references and existing live state."
   }
 }

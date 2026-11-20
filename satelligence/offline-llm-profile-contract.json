@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "canvas-1.40.0-llm-profile-v1",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "base_contract_id": "canvas-1.40.0-state-v1",
+  "base_contract_sha256": "884785b87149ea473bcaa30ef7032bc94a49273a27297eb08a8ceb65ee40a097",
+  "files": [
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/persistence/store.py",
+      "sha256": "c8e8930c4bdd64c8ee56b08189cca80ad72b1cfbe9086ba11eb14a6e3c859ff2",
+      "bytes": 41768,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/persistence/store.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/path.py",
+      "sha256": "d86e03bdfbe559a82e55745132b835d6a5908138158ae753e6b88ebbb4c6f933",
+      "bytes": 4580,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/path.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/llm_profile_store.py",
+      "sha256": "2c50d552324070391519a10499980f2fd4ab3bc6193add9c42652ee14245e7e2",
+      "bytes": 22630,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/llm_profile_store.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/llm.py",
+      "sha256": "70c73e52325504252d95b131bef95b06ab4f1b7fc70125db4a4069725deb6673",
+      "bytes": 143711,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/llm.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/provider_connection_store.py",
+      "sha256": "d215d73680887f7f945313b3e5b16a54f7e6cc1b2dc03aee64ca8f8dc528c49d",
+      "bytes": 12296,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/provider_connection_store.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/pydantic_secrets.py",
+      "sha256": "62938c8ac39d60445222b14fd804c4b5c642cdbf3d936045345ca3e13f8a98dc",
+      "bytes": 8982,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/pydantic_secrets.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/cipher.py",
+      "sha256": "211ce28c7fc690f9899edb09b49ea99c7b40b71e67eb1a5f91a2c821c8f89f1d",
+      "bytes": 4969,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/cipher.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/utils/openhands_provider.py",
+      "sha256": "52110989e2f6f42cfb2e0d79a62ae15eaae15f034195774e6f6115c0fdc38979",
+      "bytes": 4328,
+      "reference_url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/utils/openhands_provider.py"
+    }
+  ],
+  "coverage": "selected_saved_llm_fields_at_captured_reference_root",
+  "effective_runtime_profile": "UNQUALIFIED"
+}
