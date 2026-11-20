@@ -2,6 +2,16 @@
 
 ## Latest engineering checkpoint
 
+The [qualification-plan checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-QUALIFICATION-PLAN.md)
+records SAT-B01c's preparation of one bounded, supervised, read-only development
+probe. Its [runbook](../agent-canvas/LIVE-QUALIFICATION.md),
+[structured plan](../agent-canvas/qualification-plan.json), and
+[task prompt](../agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md)
+pin execution to published verification commit
+`8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0`. They grant no live release or source-editing
+acceptance. The next task is SAT-B01d: qualify offline saved-state admission and
+the remaining accounting/cleanup prerequisites before activation.
+
 The [supervised verification checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md)
 records SAT-B01b's shared runtime guard, checked command results and initialization
 readiness. All 142 offline cases passed on Windows; actual stopped metadata
@@ -43,12 +53,15 @@ The 2026-11-16 UTC repair adds independent host review of quarantined generated 
 For hands-on Qwen software improvements, the separate local OpenHands UI is
 configured at http://127.0.0.1:18330/canvas. The historical
 **Satelligence - Prompt Studio** shortcut still invokes the older recovery
-checkout. For the repaired workflow, use the exact reviewed worktree and startup
-command in the [preflight guide](../agent-canvas/PREFLIGHT.md) during an approved
-workload window, then paste
-[the versioned local iteration prompt](../agent-canvas/prompts/SATELLIGENCE_LOCAL_ITERATION.md).
-It is confined to a clean MTerm-CLI clone, requires manual tool approvals,
-and does NOT write the hardened Satelligence controller worktree. See
+checkout. For the first repaired-workflow qualification, resolve the gates and
+use the exact source/startup procedure in the
+[qualification runbook](../agent-canvas/LIVE-QUALIFICATION.md), then submit its
+[read-only qualification prompt](../agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md)
+once during the released workload window. The
+[general local iteration prompt](../agent-canvas/prompts/SATELLIGENCE_LOCAL_ITERATION.md)
+remains for later separately scoped work after applicable editing prerequisites
+are satisfied; it is not the first probe's prompt. The supervised workspace is
+a separate MTerm-CLI clone and does not contain the hardened controller state. See
 [Canvas operations](../agent-canvas/README.md) and [Prompt Studio delivery evidence](../agent-canvas/PROMPT-STUDIO-DELIVERY-2026-11-16.md).
 
 Gate 2's bounded read-only progress test is PASS. The first Gate 3 coding

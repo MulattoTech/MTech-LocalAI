@@ -4,6 +4,14 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 
 ## Current preflight — November 20, 2026 (America/Chicago)
 
+The first proposed live probe now has a [reviewed runbook](LIVE-QUALIFICATION.md),
+[explicit scope/budgets](qualification-plan.json), and a
+[read-only task prompt](prompts/SUPERVISED_QUALIFICATION_READONLY.md).
+Saved-state admission, effective confirmations, cumulative inference accounting
+and exact-instance cleanup remain unresolved release prerequisites. No runtime
+was activated by this preparation. Use that plan's gates and exact source path
+for qualification; the dated desktop workflow below is not the pilot procedure.
+
 Read the [supervised preflight guide](PREFLIGHT.md) and
 [verification checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md)
 before a workload. The development scripts now check exact runtime configuration,
@@ -61,15 +69,15 @@ Keep confirmations on and never supply a real OpenAI billing key.
 - Desktop: **Start Qwen Engineering Agent** (launch/opens UI)
 - Desktop: **Stop Qwen Engineering Agent** (stops only this Docker container)
 - Read-only verification from the reviewed checkout: `pwsh -NoProfile -File .\agent-canvas\Verify-Qwen-Agent.ps1`. It requires the existing container to be running, validates its exact configuration before HTTP or container commands, and checks repository access, inventory routes, Canvas HTML and backend initialization. Its scoped PASS marker does not certify a loaded model, inference or browser interaction; see [the limits](PREFLIGHT.md#verification-and-readiness-limits).
-- Approved manual start from the reviewed checkout: `pwsh -NoProfile -File .\agent-canvas\Start-Qwen-Agent.ps1 -OpenBrowser`
-- Use **Local AI - Release GPU** separately to unload the Qwen model before gaming.
+- Qualification startup: satisfy the [runbook's release gates](LIVE-QUALIFICATION.md), then use its exact reviewed Start command once without automatic browser opening.
+- Qualification cleanup: use captured-container stopped readback and the verified exact-instance release procedure in that runbook. The existing Release GPU shortcut can unload every instance matching the managed model path and is outside this pilot's narrowly owned cleanup.
 
 The current reviewed worktree is
 `C:\Tools\Dev\MTech-LocalAI-Verification-20261120`; confirm its published commit
 against the checkpoint before use. Start refuses unsupported Compose settings
 or an unsafe existing container before invoking the model launcher. It uses the
 existing pinned image with no build or pull, then waits for `/ready` before
-opening a browser. The 120-second readiness polling budget permits normal
+opening a browser when explicitly requested. The 120-second readiness polling budget permits normal
 cancellation/scheduling overhead and does not bound Docker or Python execution.
 A readiness failure can leave Canvas and the model running;
 inspect the dedicated service and use explicit stop/release actions.

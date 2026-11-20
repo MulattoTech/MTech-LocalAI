@@ -1537,5 +1537,140 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "SAT-B01c prepare precise bounded live supervised qualification plan before approved GPU workload execution"
+  },
+  "supervised_qualification_plan_20261120": {
+    "observed_at": "2026-11-20T07:17:59.344777+00:00",
+    "user_date": "2026-11-20",
+    "user_timezone": "America/Chicago",
+    "slice": "SAT-B01c bounded live qualification plan preparation",
+    "status": "PLAN_INDEPENDENTLY_REVIEWED_AND_PREPARED_LIVE_RELEASE_BLOCKED",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-QUALIFICATION-PLAN.md",
+    "runbook": "agent-canvas/LIVE-QUALIFICATION.md",
+    "plan": "agent-canvas/qualification-plan.json",
+    "prompt": "agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md",
+    "development_branch": "satelligence/supervised-qualification-plan-20261120",
+    "published_parent_and_execution_source": "8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0",
+    "parent_tree": "47bb3fa79e97b5eedd834f38c29de2cfe1e05fcf",
+    "execution_checkout": "C:\\Tools\\Dev\\MTech-LocalAI-Verification-20261120",
+    "plan_checkout": "C:\\Tools\\Dev\\MTech-LocalAI-Qualification-20261120",
+    "full_sat_b01_acceptance": "PENDING",
+    "live_execution_release": "NOT_GRANTED_BY_PLAN",
+    "implementation_scope": "DOCUMENTATION_AND_PLAN_DATA_ONLY",
+    "proposed_probe": "READ_ONLY_DEVELOPMENT_REVIEW_AND_UNAPPLIED_README_LINK_PROPOSAL",
+    "actual_task_edit_performed": false,
+    "proposed_budgets": {
+      "enforcement": "Operator-supervised ceilings; not yet qualified runtime enforcement. Missing observability or inability to interrupt blocks release.",
+      "maximum_agent_iterations": 8,
+      "maximum_total_inference_requests": 10,
+      "count_includes": [
+        "main_agent",
+        "transport_retry",
+        "condenser",
+        "security_analyzer",
+        "classifier",
+        "other_model_request"
+      ],
+      "maximum_output_tokens_per_request": 4096,
+      "aggregate_generated_token_ceiling": null,
+      "aggregate_generated_token_note": "No aggregate token ceiling is certified. Per-request settings and iteration counts are not proof of aggregate generated-token usage.",
+      "maximum_tool_approvals": 6,
+      "expected_task_tool_approvals_maximum": 4,
+      "maximum_live_window_seconds": 1200,
+      "maximum_active_seconds": 900,
+      "cleanup_reserve_seconds": 300,
+      "start_poll_budget_seconds": 120,
+      "normal_native_command_whole_deadline": false,
+      "automatic_task_retry_allowed": false,
+      "new_attempt_requires_new_review": true,
+      "expiry_action": "Begin captured-identity cleanup; if cleanup cannot be confirmed, record CLEANUP_UNCONFIRMED and hand off visibly. Never extend, reset or silently retry.",
+      "agent_iteration_scope": "Operator cumulative steps across the entire attempt, including all run and approval continuations; the configured SDK max_iterations=8 applies per run and is not this cumulative counter.",
+      "maximum_approved_external_actions": 4,
+      "approval_unit": "One exact reviewed external tool action per manual approval; reject a pending multi-action batch. Fixed compound read commands in the prompt are one reviewed tool action, with every contained read explicitly allowlisted.",
+      "manual_approval_scope": "At most six model/interface approvals including any Finish/control action; the external read-action ceiling remains four and cannot be expanded by spare approvals."
+    },
+    "unresolved_gates": [
+      {
+        "id": "R01",
+        "state": "RECHECK_REQUIRED_AT_LIVE_WINDOW"
+      },
+      {
+        "id": "R02",
+        "state": "BLOCKED_UNQUALIFIED_OFFLINE_RECONCILIATION"
+      },
+      {
+        "id": "R03",
+        "state": "BLOCKED_EFFECTIVE_POLICY_NOT_READ_BACK"
+      },
+      {
+        "id": "R04",
+        "state": "BLOCKED_INFERENCE_ACCOUNTING_NOT_QUALIFIED"
+      },
+      {
+        "id": "R05",
+        "state": "PENDING_FRESH_RESOURCE_AND_WORKLOAD_RELEASE"
+      },
+      {
+        "id": "R06",
+        "state": "PENDING_LIVE_MODEL_READBACK"
+      },
+      {
+        "id": "R07",
+        "state": "BLOCKED_SCOPED_CLEANUP_SUPPORT_NOT_QUALIFIED"
+      },
+      {
+        "id": "R08",
+        "state": "PENDING_PASSIVE_REOPEN_AND_PENDING_ACTION_PROOF"
+      }
+    ],
+    "preparation_evidence": {
+      "protected_files_unchanged": 32,
+      "stopped_container_records_unchanged": 4,
+      "existing_checkouts_unchanged": 9,
+      "published_b01b_files_matched": 15,
+      "execution_files_fingerprinted": 11,
+      "task_files_fingerprinted": 4,
+      "prior_acceptance_entries_preserved": 33,
+      "initial_observed_at": "2026-11-20T07:01:39.284102+00:00",
+      "live_application_endpoints_called": false,
+      "inference_requests": 0,
+      "container_exec_calls": 0,
+      "syntax_or_production_suites_rerun": false,
+      "new_tests_written": false,
+      "runtime_started_by_iteration": false,
+      "model_loaded_by_iteration": false,
+      "actual_loaded_model_state": "UNKNOWN",
+      "private_settings_or_conversation_content_inspected": false,
+      "final_preservation_observed_at": "2026-11-20T07:16:54.867986+00:00",
+      "changed_protected_files": 0,
+      "preservation_receipt_sha256": "f57eecde26508ae87f74a5ebada6a89787430b319fffc93a3770c6aa47a1281f"
+    },
+    "final_validation": {
+      "plan_json": "VALID",
+      "independent_plan_and_source_review": "APPROVED",
+      "independent_document_and_policy_review": "APPROVED",
+      "reviewed_core_sha256": {
+        "agent-canvas/LIVE-QUALIFICATION.md": "24cd73e57c2db837e090d075229a1ab563a3a62e05fc7dcb3c853ba63833da21",
+        "agent-canvas/qualification-plan.json": "91e795958189e0fef90c5a8352f072ce4ce6c3fc5ce9031734c03a1c7404894a",
+        "agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md": "705122d6d43769c89a25bf0f4daa6120ddec44a51685d2122437b2e234bdf8bd"
+      },
+      "prompt_commands_parsed_not_executed": 4,
+      "local_markdown_links_checked": 103,
+      "missing_links": 0,
+      "whitespace": "PASS",
+      "execution_source_hashes_matched": 11,
+      "existing_acceptance_entries_preserved": 33,
+      "document_validation_receipt_sha256": "d89b2704838a09500c73ecc877d77bf5cf67ccbdab73506d7353bbe28db05ef2",
+      "preliminary_link_checker_correction": "Fenced proposed-diff examples initially counted as document links; scanner corrected to exclude fenced code. No actual document link was repaired to obtain the pass.",
+      "new_tests_written": 0,
+      "production_tests_rerun": false,
+      "ci": "PUBLICATION_OBSERVATION_TO_BE_RECORDED_IN_ISSUE_2_NO_PASS_CLAIM"
+    },
+    "gates": {
+      "gate0_and_gate1": "HISTORICAL_RECORDS_RETAINED",
+      "gate2": "HISTORICAL_INDEPENDENT_LIVE_READONLY_CONTINUITY_PASS_RETAINED",
+      "gate3": "ORIGINAL_TASK_BLOCKED_ISOLATION_NEW_PILOT_REQUIRED",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "SAT-B01d implement and independently qualify read-only offline admission evidence and cumulative accounting/cleanup prerequisites before any live release"
   }
 }

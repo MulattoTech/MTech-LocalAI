@@ -8,6 +8,33 @@ for exact source, test and publication receipts, and the
 [earlier preflight](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md)
 for the model-start repair. No live startup or inference was performed here.
 
+## Qualification plan and release prerequisites
+
+SAT-B01c adds the [live qualification runbook](LIVE-QUALIFICATION.md) and
+[machine-readable plan](qualification-plan.json). The first probe is a supervised
+read-only review with an unapplied README diff proposal. It does not qualify
+source editing or complete SAT-B01. Use its release gates before the startup
+procedure below; the plan is not a live execution approval.
+
+Source review found that the Canvas entry point starts automation services before
+the UI can be inspected, that saved manual jobs may be eligible even under disabled
+automation definitions, and that maintenance/recovery can alter persisted state.
+The installed state and component schemas have not been inspected. A qualified
+offline admission collector is the next prerequisite; booting the service to
+inspect it does not satisfy that gate.
+
+Also verify the actual all-action confirmation policy and cumulative request/step
+accounting. In the examined upstream SDK, `max_iterations` resets across run and
+approval continuations; `confirmation_mode=true` can select a risk-based policy
+when an LLM security analyzer is configured. The runbook cites exact source and
+keeps these contracts separate from installed-build and saved-state evidence.
+
+The legacy Stop script checks Compose success without a captured-ID stopped
+readback, and `local_ai.py stop` matches all loaded instances of the configured
+model path. The qualification plan instead requires independently confirmed
+captured-container stop and a qualified exact-instance unload operation. No
+stop/unload behavior was changed or exercised by this planning work.
+
 ## Read-only inspection
 
 From the reviewed `C:\Tools\Dev\MTech-LocalAI-Verification-20261120` checkout,
@@ -175,34 +202,39 @@ This Linux environment lacked `pwsh`; direct transport execution exited 77 and
 is **not qualified** there. Windows evidence must not be reported as a Linux
 transport pass. These suites do not qualify an actual model or supervised task.
 
-## Shortcuts, later startup, stop and recovery
+## Historical shortcut targets and the qualification procedure
 
-The inspected **Satelligence - Prompt Studio** shortcut still points to
+The **Satelligence - Prompt Studio** shortcut last inspected during SAT-B01b
+at 00:49:38 CST points to
 `C:\Tools\Dev\MTech-LocalAI-Satelligence-20261114\agent-canvas\Start-Qwen-Agent.ps1`.
 **M-TechLabs Local AI** and **Local AI - Release GPU** still invoke the primary
 `C:\Tools\Dev\MTech-LocalAI\scripts\local_ai.py`. Therefore the repair in the
 isolated development branch is **not active through these existing shortcuts**.
 No shortcut was retargeted and no real startup was exercised this iteration.
 
-Prepare a precise, bounded qualification task before an approved GPU/workload
-window. Its reviewed launch path is the worktree above, using
-`pwsh -NoProfile -File .\agent-canvas\Start-Qwen-Agent.ps1 -OpenBrowser`.
-Startup can load the managed model and start Canvas; it is not a read-only
-diagnostic. Retain manual tool approvals and review the real diff and test
-receipts before any commit decision. Live execution is a later qualification.
+The [SAT-B01c runbook](LIVE-QUALIFICATION.md) now specifies the future procedure:
+resolve its offline release gates, use its exact pinned Start command once
+without automatic browser opening, create one qualified idle conversation,
+and submit only the read-only proposal task. Startup can load the managed model
+and start Canvas; it is not a read-only diagnostic. Preparation of the plan
+does not release that workload.
 
-Stop Prompt Studio only stops its Compose container; model release is a separate
-**Local AI - Release GPU** action. Preserve `mtech-qwen-agent-state` and the
-workspace. Resume a saved conversation only after reviewing its current pending
-action and source state; do not reset settings, delete volumes, or replay an old
-blocked hardened task to make recovery appear successful.
+The legacy Stop shortcut requests Compose stop, and the Release GPU shortcut
+uses the model-path-matching Python stop routine. Those historical shortcut
+semantics are not this probe's cleanup procedure. Follow the runbook's
+captured-container stopped readback and qualified exact-instance model release.
+Preserve `mtech-qwen-agent-state` and the workspace. Recovery in this first probe
+is only a qualified passive reopening of the same terminal conversation, with
+no Run/Resume, new message or additional tool action. Server-restart recovery
+and applied editing remain separate later acceptance work.
 
 ## Remaining supervised workflow gates
 
-1. **Activate only reviewed code:** Confirm the published commit and exact launch path; existing shortcuts still invoke older scripts. Do not treat fixture passes or stopped metadata as live startup acceptance.
-2. **Qualify the real model and UI:** In an approved workload window, obtain actual managed-model/profile readback, review the selected conversation's local routing and limits, and complete one bounded supervised task with browser and manual tool-action receipts.
-3. **Prove recovery and release:** Preserve the conversation and source state through recovery, then record clean Canvas stop and explicit model/GPU release. No settings reset, volume deletion or old blocked-task replay substitutes for those receipts.
+1. **Qualify offline admission first:** Match installed source/schema, inspect saved automatic-work and preservation conditions through a reviewed collector, and qualify accounting/cleanup support. Unknown pre-start evidence blocks activation.
+2. **Activate only reviewed code:** During a concrete approved resource window, confirm the exact source and launch path. Complete actual model/profile, all-action confirmation and accounting readbacks before inference; existing shortcuts are not the pilot entry point.
+3. **Qualify the bounded read-only probe:** Record approved reads, the unapplied proposal, passive same-conversation reopening, unchanged source and captured-identity stop/release. This does not certify applied editing or server-restart recovery.
 
 Gate 2's historical scope is retained. Gate 3 remains blocked and unattended
 coding remains unqualified. Follow the [engineering backlog](../satelligence/ENGINEERING-BACKLOG.md)
-for the next bounded qualification plan. These repairs do not complete the coding loop.
+for SAT-B01d's offline admission work and the later live release. These repairs
+and this plan do not complete the coding loop.

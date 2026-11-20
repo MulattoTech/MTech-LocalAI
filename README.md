@@ -2,6 +2,15 @@
 
 ## Current engineering state — November 20, 2026 (America/Chicago)
 
+SAT-B01c prepares a [bounded live qualification plan](agent-canvas/LIVE-QUALIFICATION.md),
+a [machine-readable scope and budget](agent-canvas/qualification-plan.json), and
+a [read-only development prompt](agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md).
+The first proposed task reads contributor guidance and proposes one README link
+improvement in the conversation; it applies no edit. The plan is not released
+for execution. Offline saved-state admission, effective all-action confirmations,
+cumulative inference accounting and scoped cleanup still need qualification.
+See the [plan checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-QUALIFICATION-PLAN.md).
+
 SAT-B01b makes supervised startup and verification report checked evidence.
 A shared guard validates the exact Compose and runtime configuration before
 model startup or commands inside the container. Native command failures stop
@@ -28,9 +37,10 @@ GET endpoints without starting services or loading a model. Exit 0 means a
 report was produced; it does not mean the deployment is ready. See the
 [runtime report guide](satelligence/RUNTIME-STATUS.md).
 
-Development uses the isolated `satelligence/supervised-verification-20261120` branch
-on the published managed-model preflight change
-`936909f64af1dc86bc38cf47176cdc3622ab2ed2`. Main and recovery remain at
+Plan development uses `satelligence/supervised-qualification-plan-20261120`
+on the published verification commit
+`8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0`. The executable launch source remains
+pinned to that verification commit and its separate Windows checkout. Main and recovery remain at
 `6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463` and
 `e8e552c2a9f424eda4f6cee58b185704aa01529b`; PR #1 stays draft and unmerged.
 Historical Gates 0–2 remain recorded; Gate 3 is **not certified**.
