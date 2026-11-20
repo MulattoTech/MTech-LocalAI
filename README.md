@@ -1,6 +1,30 @@
 # M-TechLabs Local AI
 
-## Latest bounded FileLock security qualification - SAT-B01m2f-f-c (November 20, 2026)
+## Latest bounded controller UID boundary qualification - SAT-B01m2f-f-d (November 20, 2026)
+
+The [trusted lease-directory qualification](agent-canvas/TRUSTED-LEASE-UID-BOUNDARY.md)
+verified a real 0700 Linux directory hierarchy owned by controller
+UID 10001 with the source-pinned strict native lease. A separate
+container under UID 10002 was denied six attempts to access, read,
+write, rename, create inside or stat the protected lease state.
+A third independently running container using the **same controller
+UID 10001** could replace the synthetic lock inode after the original
+controller process exited. Directory modes and one-time inode checks
+are therefore **not sufficient** against same-UID untrusted writers.
+
+The [public evidence](agent-canvas/trusted-lease-uid-boundary-qualification-20261120.json)
+and [engineering checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-TRUSTED-UID.md)
+preserve the first refused native attempt and a passing three-container
+test with all owned volumes/containers removed. Linux offline
+**797/797 passed**; Windows **758 passes + 39 platform skips**.
+
+**Application admission stays BLOCKED.** This is not two real
+AgentServerApp processes or deployed tool UID segregation.
+Untrusted tool processes must be isolated from the controller's
+filesystem UID before the full-app ownership gate can be attempted
+safely. No model requests, agent tool actions or deployments occurred.
+
+## Previous bounded FileLock security qualification - SAT-B01m2f-f-c (November 20, 2026)
 
 The [strict native FileLock investigation](agent-canvas/STRICT-FILELOCK-QUALIFICATION.md)
 inspected the installed Unix filelock source and tested a separate,
