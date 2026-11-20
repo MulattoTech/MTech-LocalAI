@@ -2,6 +2,17 @@
 
 ## Current engineering state — November 20, 2026 (America/Chicago)
 
+SAT-B01i implements the [offline pilot constructor and guarded reference-function
+harness](agent-canvas/OFFLINE-PILOT-BUILDER.md). It constructs explicit public
+inline settings and an owned four-file corpus, then exercises pinned upstream
+launch, constructor and selected lazy-discovery functions with named synthetic
+dependencies. It retains the terminal specification and built-in Finish control,
+rejects candidate drift and records bounded guard evidence. Full SDK validators,
+installed runtime behavior, actual tool materialization and platform isolation
+remain unqualified. See the
+[pilot-builder checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md).
+Startup admission remains **BLOCKED**.
+
 SAT-B01h adds a [joint saved-policy preview](agent-canvas/JOINT-POLICY-PREVIEW.md)
 and an [isolated pilot construction plan](agent-canvas/ISOLATED-PILOT-PLAN.md).
 The preview combines 32 dated Boolean/null comparisons into 16 historical

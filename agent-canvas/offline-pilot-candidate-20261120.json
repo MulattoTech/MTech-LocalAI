@@ -1,0 +1,274 @@
+{
+  "activation_released": false,
+  "admission": "BLOCKED",
+  "budgets": {
+    "aggregate_generated_token_ceiling": null,
+    "attempts": 1,
+    "automatic_retry": false,
+    "cleanup_reserve_seconds": 300,
+    "conversations": 1,
+    "enforcement_qualified": false,
+    "inference_slots": 1,
+    "maximum_active_seconds": 900,
+    "maximum_cumulative_agent_iterations": 8,
+    "maximum_external_read_approvals": 4,
+    "maximum_output_tokens_per_request": 4096,
+    "maximum_total_inference_requests": 10,
+    "maximum_total_tool_or_control_approvals": 6
+  },
+  "candidate_id": "sat-b01i-offline-pilot-fixture-v1",
+  "corpus": {
+    "files": [
+      {
+        "bytes": 5783,
+        "path": "AGENTS.md",
+        "sha256": "90c21b15d0aaebb27003b6196d642eb6f40d30505c33abf28f8a193ed535f226"
+      },
+      {
+        "bytes": 4331,
+        "path": "docs/OWNER_AUTHORIZATION.md",
+        "sha256": "dc9af35a0eb2cd4933721d9cc4b4a1aeeca2ba8bf71ec32381df95064c2e003a"
+      },
+      {
+        "bytes": 17123,
+        "path": "README.md",
+        "sha256": "85828daafc970b269e0d8194fdd582115b79a780a6f83dcef3a771dcf13a81bd"
+      },
+      {
+        "bytes": 27167,
+        "path": "docs/TESTING.md",
+        "sha256": "8213709309891922c45c595d8a1e98000fdbab35365f46ca2cffe31a0a04a40c"
+      }
+    ],
+    "kind": "source_derived_four_file_readonly_fixture_not_a_full_checkout",
+    "logical_root": "/projects/MTerm-CLI",
+    "model_task_submitted": false,
+    "original_checkout_mounted": false,
+    "prompt": "agent-canvas/prompts/PILOT_CORPUS_READONLY.md",
+    "source_commit": "15dd5de8387507774f6471e4b34d108a492393dc",
+    "source_repository": "MulattoTech/MTerm-CLI",
+    "total_file_bytes": 54404
+  },
+  "environment": {
+    "HOME": "/pilot/home",
+    "OH_PERSISTENCE_DIR": "/pilot/state",
+    "TEMP": "/pilot/tmp",
+    "TMP": "/pilot/tmp",
+    "TMPDIR": "/pilot/tmp",
+    "XDG_CACHE_HOME": "/pilot/cache"
+  },
+  "executable": false,
+  "identity": {
+    "conversation_id": "00000000-0000-4000-8000-000000000001",
+    "fresh_live_identity_required": true,
+    "kind": "fixed_synthetic_fixture_never_submit",
+    "model_instance_id": null,
+    "runtime_id": null,
+    "session_authentication": "UNRESOLVED_FRESH_PRIVATE_MATERIAL_REQUIRED"
+  },
+  "installed_factory_qualified": false,
+  "provenance": {
+    "installed_source_binding_verified": false,
+    "parent_tree": "56b1bc022479d9da019f0bd7c951e699e9212b46",
+    "published_parent": "25b287b9265fd712ae9c0534098ae7720b31a7cb",
+    "reference_bundle_sha256": "acbd33ec409e5e3a8a1225c070215e81796fb28ed7003cd1d77696f9b4e824b0",
+    "reference_source_commit": "504a88cab0fb48ee5226238ad7b8f1d865fa84a8",
+    "specification_sha256": "910f9be1a324eed6d726280aacf56697e62eaa960a1aa03f017f0693066f141f",
+    "task_corpus_bundle_sha256": "3a765e82021c46253d0a7259effd9f48488e8876866feb09038338ba88eef307"
+  },
+  "purpose": "offline_reference_function_fixture",
+  "request": {
+    "agent": null,
+    "agent_definitions": [],
+    "agent_launch_additions": null,
+    "agent_profile_id": null,
+    "agent_settings": {
+      "active_meta_profile": null,
+      "agent": "CodeActAgent",
+      "agent_context": {
+        "current_datetime": null,
+        "disabled_skills": [],
+        "load_memory": false,
+        "load_project_skills": false,
+        "load_public_skills": false,
+        "load_user_skills": false,
+        "marketplace_path": null,
+        "memory_context": null,
+        "registered_marketplaces": [],
+        "secrets": {},
+        "skills": [],
+        "system_message_suffix": null,
+        "user_message_suffix": null
+      },
+      "agent_kind": "openhands",
+      "condenser": {
+        "condenser_kind": "no_op",
+        "enabled": false
+      },
+      "enable_classify_and_switch_llm_tool": false,
+      "llm": {
+        "api_key": "local-llm",
+        "api_mode": "chat",
+        "api_version": null,
+        "auth_type": "api_key",
+        "aws_access_key_id": null,
+        "aws_bedrock_runtime_endpoint": null,
+        "aws_profile_name": null,
+        "aws_region_name": null,
+        "aws_role_name": null,
+        "aws_secret_access_key": null,
+        "aws_session_name": null,
+        "aws_session_token": null,
+        "base_url": "http://host.docker.internal:1234/v1",
+        "caching_prompt": false,
+        "capability_overrides": {
+          "supports_reasoning_effort": true,
+          "supports_sampling_params": true
+        },
+        "custom_tokenizer": null,
+        "disable_stop_word": false,
+        "disable_vision": true,
+        "drop_params": true,
+        "enable_encrypted_reasoning": false,
+        "extended_thinking_budget": null,
+        "extra_headers": {},
+        "fallback_strategy": null,
+        "force_string_serializer": null,
+        "inline_image_urls": false,
+        "input_cost_per_token": null,
+        "litellm_extra_body": {},
+        "log_completions": false,
+        "log_completions_folder": "/pilot/state/completions",
+        "max_input_tokens": 24576,
+        "max_message_chars": 8000,
+        "max_output_tokens": 4096,
+        "model": "openai/mtech-local",
+        "model_canonical_name": null,
+        "native_tool_calling": true,
+        "num_retries": 0,
+        "ollama_base_url": null,
+        "openrouter_app_name": "",
+        "openrouter_site_url": "",
+        "output_cost_per_token": null,
+        "prompt_cache_retention": null,
+        "provider_connection_id": null,
+        "reasoning_effort": "low",
+        "reasoning_summary": null,
+        "retry_listener": null,
+        "retry_max_wait": 64,
+        "retry_min_wait": 8,
+        "retry_multiplier": 8.0,
+        "seed": null,
+        "stream": false,
+        "stream_idle_timeout": 180.0,
+        "subscription_vendor": null,
+        "temperature": 0,
+        "timeout": 180,
+        "top_k": null,
+        "top_p": null,
+        "usage_id": "sat-b01i-offline-fixture"
+      },
+      "mcp_config": {},
+      "meta_profile": null,
+      "meta_profile_llms": {},
+      "persona": null,
+      "schema_version": 10,
+      "tool_concurrency_limit": 1,
+      "tools": [
+        {
+          "name": "terminal",
+          "params": {}
+        }
+      ],
+      "verification": {
+        "critic_api_key": null,
+        "critic_enabled": false,
+        "critic_mode": "finish_and_message",
+        "critic_model_name": null,
+        "critic_server_url": null,
+        "critic_threshold": 0.6,
+        "enable_iterative_refinement": false,
+        "max_refinement_iterations": 1
+      }
+    },
+    "autotitle": false,
+    "client_tools": [],
+    "confirmation_policy": {
+      "kind": "AlwaysConfirm"
+    },
+    "container": null,
+    "conversation_id": "00000000-0000-4000-8000-000000000001",
+    "conversation_runtime": "local",
+    "hook_config": null,
+    "initial_message": null,
+    "max_budget_per_run": null,
+    "max_iterations": 8,
+    "observability_metadata": {},
+    "observability_parent_span_context": null,
+    "observability_span_name": "conversation",
+    "observability_tags": [],
+    "parent_conversation_id": null,
+    "plugins": [],
+    "prompt": null,
+    "secrets": {},
+    "secrets_encrypted": false,
+    "security_analyzer": null,
+    "stuck_detection": true,
+    "tags": {},
+    "title_llm_profile": null,
+    "tool_module_qualnames": {},
+    "user_id": null,
+    "workspace": {
+      "kind": "LocalWorkspace",
+      "working_dir": "/projects/MTerm-CLI"
+    },
+    "worktree": false,
+    "worktree_options": null
+  },
+  "resources": {
+    "cap_drop": [
+      "ALL"
+    ],
+    "cpus": 2,
+    "docker_socket": false,
+    "memory_bytes": 4294967296,
+    "nonroot": true,
+    "pids": 256,
+    "platform_enforcement_qualified": false,
+    "privileged": false,
+    "read_only_task_input": true,
+    "restart": "no"
+  },
+  "roots": {
+    "bash_events": "/pilot/state/bash-events",
+    "cache": "/pilot/cache",
+    "conversations": "/pilot/state/conversations",
+    "home": "/pilot/home",
+    "persistence": "/pilot/state",
+    "process_cwd": "/pilot/service",
+    "temporary": "/pilot/tmp",
+    "working_directory": "/projects/MTerm-CLI",
+    "worktrees": "/pilot/state/worktrees"
+  },
+  "schema_version": 1,
+  "server": {
+    "bash_events_dir": "/pilot/state/bash-events",
+    "conversation_runtime": "local",
+    "conversation_runtime_selectable": false,
+    "conversation_worktree_root": "/pilot/state/worktrees",
+    "conversations_path": "/pilot/state/conversations",
+    "enable_browser": false,
+    "enable_vscode": false,
+    "max_concurrent_runs": 1,
+    "preload_tools": false,
+    "registered_marketplaces": [],
+    "telemetry": {
+      "exporter": "none"
+    },
+    "webhooks": [],
+    "workspace_path": "/projects/MTerm-CLI"
+  },
+  "server_settings": {
+    "load_memory": false
+  }
+}

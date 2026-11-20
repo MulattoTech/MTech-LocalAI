@@ -4,6 +4,16 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 
 ## Current preflight — November 20, 2026 (America/Chicago)
 
+The [offline pilot builder](OFFLINE-PILOT-BUILDER.md) now creates a fixed public
+inline-settings candidate and materializes the four-file source-derived corpus
+only in owned test storage. A fresh-process harness executes pinned upstream
+function bodies with explicit synthetic dependencies, including selected lazy
+plugin/file-agent paths. The complete installed SDK and operating-system
+isolation remain unqualified. The [corpus prompt](prompts/PILOT_CORPUS_READONLY.md)
+accurately describes its fixture and has not been submitted to a model.
+See the [pilot-builder checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md).
+Startup admission remains **BLOCKED**.
+
 The [joint-policy preview](JOINT-POLICY-PREVIEW.md) combines the dated saved LLM
 and agent observations with explicit public policy intentions. Its 32
 comparisons retain 16 matches, 11 mismatches and 5 unknowns; they do not represent

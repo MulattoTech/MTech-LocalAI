@@ -2,6 +2,19 @@
 
 ## Latest engineering checkpoint
 
+The [pilot-builder checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md)
+records SAT-B01i's deterministic public candidate, exact four-file corpus and
+guarded execution of selected upstream factory functions. The
+[operator guide](../agent-canvas/OFFLINE-PILOT-BUILDER.md) explains the fixed
+candidate validator, fresh child process, source provenance, intentional
+synthetic boundaries and remaining installed-runtime qualification. The tools
+do not submit a conversation or start a model. Admission remains **BLOCKED**.
+
+```powershell
+python -B satelligence/offline_pilot_builder.py --json
+python -B satelligence/offline_pilot_harness.py --json
+```
+
 The [joint-policy checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-JOINT-POLICY.md)
 records SAT-B01h's reproducible public-evidence preview and isolated pilot
 construction specification. The [preview guide](../agent-canvas/JOINT-POLICY-PREVIEW.md)

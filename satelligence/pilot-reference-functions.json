@@ -1,0 +1,3089 @@
+{
+  "schema_version": 1,
+  "bundle_id": "sat-b01i-pinned-factory-functions-v1",
+  "repository": "OpenHands/software-agent-sdk",
+  "commit": "504a88cab0fb48ee5226238ad7b8f1d865fa84a8",
+  "qualification": "EXACT_PUBLIC_SOURCE_BODIES_WITH_EXPLICIT_SYNTHETIC_DEPENDENCIES",
+  "installed_sdk_imported": false,
+  "full_sdk_validation_qualified": false,
+  "effective_runtime_qualified": false,
+  "license": {
+    "path": "PILOT-REFERENCE-LICENSE.txt",
+    "upstream_path": "LICENSE",
+    "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/LICENSE",
+    "bytes": 1079,
+    "sha256": "14a9b631c658eee682c6c2973525fbdf808c3457176bc47513052c559cc5ce86",
+    "git_blob_sha1": "b0bd86a6335a564bd3766666bebbf014fd6a8013"
+  },
+  "extraction_contract": {
+    "source": "Complete definition text from the verified full source, retaining comments, docstrings, decorators, annotations and statement bodies. Only common method indentation is removed from the stored definition.",
+    "line_numbers": "1-based inclusive upstream source lines.",
+    "compilation": "Parse the stored definition and compile with future annotations. Do not rewrite its body. All selected definitions have no decorators, so none are removed.",
+    "scope": "Selected functions are exercised under explicit synthetic dependencies; this is neither an SDK import nor full application/factory/validator/installed-runtime qualification."
+  },
+  "functions": [
+    {
+      "id": "server.launch_source",
+      "module": "openhands.agent_server.launch",
+      "qualified_name": "launch_source",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/launch.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/launch.py",
+      "full_file_bytes": 10116,
+      "full_file_sha256": "0241f62d86b953846f31311e7bb9370a8b844f3474b229c18a56ed31d600494b",
+      "full_file_git_blob_sha1": "1e54c8794e119b99def06ff257fadc363f1d0378",
+      "git_blob_verified": true,
+      "start_line": 137,
+      "end_line": 164,
+      "source": "def launch_source(\n    request: StartConversationRequest,\n    stores: Callable[[], LaunchStores],\n    cipher: Cipher | None,\n) -> LaunchSource:\n    \"\"\"Turn the request's agent source into a launch source (blocking).\"\"\"\n    context = _decryption_context(request, cipher)\n    additions = request.agent_launch_additions\n    llm_profile_ref = additions.llm_profile_ref if additions else None\n    if request.agent_profile_id is not None:\n        return resolve(\n            request.agent_profile_id, stores(), llm_profile_ref=llm_profile_ref\n        )\n    agent: AgentBase | None = request.agent\n    if agent is not None:\n        if context is None:\n            return agent\n        return type(agent).model_validate(\n            agent.model_dump(mode=\"json\", context={\"expose_secrets\": True}),\n            context=context,\n        )\n    if request.agent_settings is None:\n        raise AgentLaunchError(\"The start request has no agent source\")\n    try:\n        settings = validate_agent_settings(request.agent_settings, context=context)\n    except (TypeError, ValueError) as exc:\n        raise AgentLaunchError(f\"Invalid agent_settings: {exc}\") from exc\n    return ResolvedLaunch(settings=settings)\n",
+      "source_sha256": "77fe3bc588d1577cacd9a8c4e95e0c3baa36ee2840a1c657300391742675327d",
+      "verbatim_source_sha256": "77fe3bc588d1577cacd9a8c4e95e0c3baa36ee2840a1c657300391742675327d",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "server._decryption_context",
+      "module": "openhands.agent_server.launch",
+      "qualified_name": "_decryption_context",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/launch.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/launch.py",
+      "full_file_bytes": 10116,
+      "full_file_sha256": "0241f62d86b953846f31311e7bb9370a8b844f3474b229c18a56ed31d600494b",
+      "full_file_git_blob_sha1": "1e54c8794e119b99def06ff257fadc363f1d0378",
+      "git_blob_verified": true,
+      "start_line": 182,
+      "end_line": 192,
+      "source": "def _decryption_context(\n    request: StartConversationRequest, cipher: Cipher | None\n) -> dict[str, Any] | None:\n    if not request.secrets_encrypted:\n        return None\n    if cipher is None:\n        raise ValueError(\n            \"Cannot decrypt secrets: cipher not configured. \"\n            \"Set OH_SECRET_KEY environment variable.\"\n        )\n    return {\"cipher\": cipher}\n",
+      "source_sha256": "c39fbcf8b165444d59c72229d8c04420187a14c503bf071007367bfc73dae140",
+      "verbatim_source_sha256": "c39fbcf8b165444d59c72229d8c04420187a14c503bf071007367bfc73dae140",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch.finalize",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "finalize",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 64,
+      "end_line": 107,
+      "source": "def finalize(\n    source: LaunchSource,\n    runtime: LaunchRuntime,\n    *,\n    additions: AgentLaunchAdditions | None = None,\n    extra_suffixes: Sequence[str] = (),\n    client_tools: Sequence[Tool] = (),\n    load_memory: bool = False,\n    managed_secrets: Collection[str] = (),\n    launched_at: datetime | None = None,\n) -> LaunchedAgent:\n    \"\"\"Build the launch agent for ``source`` in the process that will run it.\n\n    Owns every launch-time field: the tool set (with browser only when the\n    runtime can run it), ``current_datetime``, ``load_memory``, ACP skill\n    sourcing, launch additions, client tools and credentials the runtime\n    manages itself.\n    \"\"\"\n    if isinstance(source, ResolvedLaunch):\n        settings = _settings_for_runtime(source.settings, runtime)\n        try:\n            agent: AgentBase = settings.create_agent()\n        except (TypeError, ValueError) as exc:\n            raise AgentLaunchError(str(exc)) from exc\n        profile = source.profile\n    else:\n        agent = source\n        profile = None\n\n    agent = _with_current_datetime(agent, launched_at)\n    if load_memory:\n        agent = _with_load_memory(agent)\n    appended = (additions.system_message_suffix_append or \"\") if additions else \"\"\n    for suffix in (appended, *extra_suffixes):\n        if suffix.strip():\n            agent = _append_system_message_suffix(agent, suffix.strip())\n    agent = _apply_acp_skill_sourcing(agent, runtime.acp_skill_sourcing)\n    if additions and additions.skills:\n        agent = _with_launch_skills(agent, additions.skills)\n    if managed_secrets:\n        agent = _without_context_secrets(agent, managed_secrets)\n    if client_tools:\n        agent = _with_client_tools(agent, client_tools)\n    return LaunchedAgent(agent=agent, profile=profile, _token=_FINALIZE_TOKEN)\n",
+      "source_sha256": "0dcc3bf6a56d7865a399a06f2ee5ec38f2c585acebc3957fa6ff28f57601330a",
+      "verbatim_source_sha256": "0dcc3bf6a56d7865a399a06f2ee5ec38f2c585acebc3957fa6ff28f57601330a",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._settings_for_runtime",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_settings_for_runtime",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 110,
+      "end_line": 118,
+      "source": "def _settings_for_runtime(\n    settings: OpenHandsAgentSettings | ACPAgentSettings, runtime: LaunchRuntime\n) -> OpenHandsAgentSettings | ACPAgentSettings:\n    if not isinstance(settings, OpenHandsAgentSettings):\n        return settings\n    tools = launch_tool_specs(\n        settings.tools, browser_available=runtime.browser_available\n    )\n    return settings.model_copy(update={\"tools\": tools})\n",
+      "source_sha256": "8a99bfd210129c8b745e3930269897030bd5f44bed315360eabb42521fd17f83",
+      "verbatim_source_sha256": "8a99bfd210129c8b745e3930269897030bd5f44bed315360eabb42521fd17f83",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._with_current_datetime",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_with_current_datetime",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 121,
+      "end_line": 134,
+      "source": "def _with_current_datetime(agent: AgentBase, launched_at: datetime | None) -> AgentBase:\n    context = agent.agent_context\n    if context is None or context.current_datetime is None:\n        return agent\n    now = _now_in_timezone_of(context.current_datetime)\n    if now is None:\n        return agent\n    return agent.model_copy(\n        update={\n            \"agent_context\": context.model_copy(\n                update={\"current_datetime\": launched_at or now}\n            )\n        }\n    )\n",
+      "source_sha256": "008480e4382417bb65b96b19c116a7e3e03058b809002d59d62ed319c905674e",
+      "verbatim_source_sha256": "008480e4382417bb65b96b19c116a7e3e03058b809002d59d62ed319c905674e",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._now_in_timezone_of",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_now_in_timezone_of",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 137,
+      "end_line": 146,
+      "source": "def _now_in_timezone_of(value: datetime | str) -> datetime | None:\n    \"\"\"Now, in ``value``'s timezone; None when ``value`` is pre-formatted text.\"\"\"\n    if isinstance(value, str):\n        try:\n            value = datetime.fromisoformat(value)\n        except ValueError:\n            return None\n    if value.tzinfo is None:\n        return datetime.now().astimezone()\n    return datetime.now(value.tzinfo)\n",
+      "source_sha256": "acd683d798f7e5062459d03a577f3da12167fbb4b590167b26291314fd15d96f",
+      "verbatim_source_sha256": "acd683d798f7e5062459d03a577f3da12167fbb4b590167b26291314fd15d96f",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._context_of",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_context_of",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 149,
+      "end_line": 152,
+      "source": "def _context_of(agent: AgentBase) -> AgentContext:\n    # A null agent_context means \"no prompt context\"; ACP relies on that to keep\n    # a timestamp out of its prompt, so a synthesized context carries none.\n    return agent.agent_context or AgentContext(current_datetime=None)\n",
+      "source_sha256": "86c21721d3f0143d89da7cfb4e5df8bf76a489d204f52173995f5d8fe11e6aa8",
+      "verbatim_source_sha256": "86c21721d3f0143d89da7cfb4e5df8bf76a489d204f52173995f5d8fe11e6aa8",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._with_load_memory",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_with_load_memory",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 155,
+      "end_line": 159,
+      "source": "def _with_load_memory(agent: AgentBase) -> AgentBase:\n    context = _context_of(agent)\n    return agent.model_copy(\n        update={\"agent_context\": context.model_copy(update={\"load_memory\": True})}\n    )\n",
+      "source_sha256": "b226cb6cb00d333666c0cccb10b863c41392384fda3ec6c6e14d5369b88fe2d3",
+      "verbatim_source_sha256": "b226cb6cb00d333666c0cccb10b863c41392384fda3ec6c6e14d5369b88fe2d3",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._apply_acp_skill_sourcing",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_apply_acp_skill_sourcing",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 162,
+      "end_line": 186,
+      "source": "def _apply_acp_skill_sourcing(\n    agent: AgentBase, sourcing: ACPSkillSourcing\n) -> AgentBase:\n    if sourcing != \"native\" or not isinstance(agent, ACPAgent):\n        return agent\n    context = agent.agent_context\n    if context is None or not (\n        context.skills\n        or context.load_user_skills\n        or context.load_public_skills\n        or context.registered_marketplaces\n    ):\n        return agent\n    return agent.model_copy(\n        update={\n            \"agent_context\": context.model_copy(\n                update={\n                    \"skills\": [],\n                    \"load_user_skills\": False,\n                    \"load_public_skills\": False,\n                    \"registered_marketplaces\": [],\n                }\n            )\n        }\n    )\n",
+      "source_sha256": "fdb01c37b79a93842ed297f97ae00ce1ed941bbc2af1abe514bb54d288eeb119",
+      "verbatim_source_sha256": "fdb01c37b79a93842ed297f97ae00ce1ed941bbc2af1abe514bb54d288eeb119",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._append_system_message_suffix",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_append_system_message_suffix",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 189,
+      "end_line": 199,
+      "source": "def _append_system_message_suffix(agent: AgentBase, addition: str) -> AgentBase:\n    context = _context_of(agent)\n    existing = (context.system_message_suffix or \"\").strip()\n    suffix = f\"{existing}\\n\\n{addition}\" if existing else addition\n    return agent.model_copy(\n        update={\n            \"agent_context\": context.model_copy(\n                update={\"system_message_suffix\": suffix}\n            )\n        }\n    )\n",
+      "source_sha256": "38c43a161b5b1cb95f9d8ce2744c6712bf589bf5e2870e18653471b92af1766b",
+      "verbatim_source_sha256": "38c43a161b5b1cb95f9d8ce2744c6712bf589bf5e2870e18653471b92af1766b",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._with_launch_skills",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_with_launch_skills",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 202,
+      "end_line": 219,
+      "source": "def _with_launch_skills(agent: AgentBase, skills: Sequence[Skill]) -> AgentBase:\n    \"\"\"Add launch-supplied skills; the agent's own skills and deny-list win.\"\"\"\n    context = _context_of(agent)\n    taken = {skill.name for skill in context.skills} | set(context.disabled_skills)\n    added: list[Skill] = []\n    for skill in skills:\n        if skill.name not in taken:\n            added.append(skill)\n            taken.add(skill.name)\n    if not added:\n        return agent\n    return agent.model_copy(\n        update={\n            \"agent_context\": context.model_copy(\n                update={\"skills\": [*context.skills, *added]}\n            )\n        }\n    )\n",
+      "source_sha256": "266dfb5d4c7035a1a4a781ddca58b5b24ed5f7c392bfebaa506b39938eaca1cd",
+      "verbatim_source_sha256": "266dfb5d4c7035a1a4a781ddca58b5b24ed5f7c392bfebaa506b39938eaca1cd",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._without_context_secrets",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_without_context_secrets",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 222,
+      "end_line": 231,
+      "source": "def _without_context_secrets(agent: AgentBase, names: Collection[str]) -> AgentBase:\n    context = agent.agent_context\n    if context is None or not context.secrets:\n        return agent\n    secrets = {k: v for k, v in context.secrets.items() if k not in names}\n    if len(secrets) == len(context.secrets):\n        return agent\n    return agent.model_copy(\n        update={\"agent_context\": context.model_copy(update={\"secrets\": secrets})}\n    )\n",
+      "source_sha256": "9e04f6ffdf8d2720c18e8f99038a6fb352bd4155dae95821860297bcdeaed617",
+      "verbatim_source_sha256": "9e04f6ffdf8d2720c18e8f99038a6fb352bd4155dae95821860297bcdeaed617",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "launch._with_client_tools",
+      "module": "openhands.sdk.launch.finalize",
+      "qualified_name": "_with_client_tools",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true,
+      "start_line": 234,
+      "end_line": 239,
+      "source": "def _with_client_tools(agent: AgentBase, client_tools: Sequence[Tool]) -> AgentBase:\n    existing = {tool.name for tool in agent.tools}\n    added = [tool for tool in client_tools if tool.name not in existing]\n    if not added:\n        return agent\n    return agent.model_copy(update={\"tools\": [*agent.tools, *added]})\n",
+      "source_sha256": "cf8c3758f5989836ba3209aee050b52a416c993c932c3edeaf459685623aa3d0",
+      "verbatim_source_sha256": "cf8c3758f5989836ba3209aee050b52a416c993c932c3edeaf459685623aa3d0",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "settings.create_agent",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "OpenHandsAgentSettings.create_agent",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 1690,
+      "end_line": 1749,
+      "source": "def create_agent(self) -> Agent:\n    \"\"\"Build an :class:`Agent` purely from these settings.\n\n    Example::\n\n        settings = OpenHandsAgentSettings(\n            llm=LLM(model=\"m\", api_key=\"k\"),\n            tools=[Tool(name=\"TerminalTool\")],\n        )\n        agent = settings.create_agent()\n    \"\"\"\n    from openhands.sdk.agent import Agent\n    from openhands.sdk.llm.auth.openai import create_subscription_llm_from_config\n\n    specs = merge_duplicate_tools(resolve_tool_specs(self.tools))\n    include_default_tools = [tool.__name__ for tool in BUILT_IN_TOOLS]\n    tools: list[Tool] = []\n    for spec in specs:\n        builtin = effective_builtin_class(spec.name)\n        if builtin is None:\n            tools.append(spec)\n        elif spec.params:\n            tools.append(Tool(name=builtin.__name__, params=spec.params))\n            if builtin.__name__ in include_default_tools:\n                include_default_tools.remove(builtin.__name__)\n        elif builtin.__name__ not in include_default_tools:\n            include_default_tools.append(builtin.__name__)\n\n    # The routing tool needs the active meta-profile name, which the\n    # name-only ``include_default_tools`` path cannot pass, so add it as a\n    # ``Tool`` spec carrying the param. When no meta-profile is active, the\n    # tool falls back to the first available one, so we still wire it.\n    if self.enable_classify_and_switch_llm_tool:\n        params: dict[str, Any] = {}\n        if self.active_meta_profile:\n            params[\"active_meta_profile\"] = self.active_meta_profile\n        if self.meta_profile:\n            params[\"meta_profile\"] = self.meta_profile.model_dump(mode=\"json\")\n        if self.meta_profile_llms:\n            params[\"meta_profile_llms\"] = self.meta_profile_llms\n        if ClassifyAndSwitchLLMTool.__name__ in include_default_tools:\n            include_default_tools.remove(ClassifyAndSwitchLLMTool.__name__)\n        tools = [\n            spec for spec in tools if spec.name != ClassifyAndSwitchLLMTool.__name__\n        ]\n        tools.append(Tool(name=ClassifyAndSwitchLLMTool.__name__, params=params))\n\n    llm = create_subscription_llm_from_config(self.llm)\n    condenser = self.build_condenser(llm)\n    return Agent(\n        llm=llm,\n        tools=tools,\n        mcp_config=self.mcp_config,\n        include_default_tools=include_default_tools,\n        agent_context=self.agent_context,\n        persona=self.persona,\n        condenser=condenser,\n        critic=self.build_critic(),\n        tool_concurrency_limit=self.tool_concurrency_limit,\n    )\n",
+      "source_sha256": "a505912acdce19bf7d243a83e4b7eb54c3182273068e3336593ba20c11a759b4",
+      "verbatim_source_sha256": "933418a5bc6a31fc6ae11efe57ec10f379e98e8270a46537a870dc442523d4cb",
+      "compile_transformations": [
+        "dedent_method_definition",
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "settings.build_condenser",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "OpenHandsAgentSettings.build_condenser",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 1751,
+      "end_line": 1753,
+      "source": "def build_condenser(self, llm: LLM) -> CondenserBase | None:\n    \"\"\"Create a condenser from these settings, or ``None`` if disabled.\"\"\"\n    return self.condenser.build_condenser(llm)\n",
+      "source_sha256": "ca17a6af40ca5f3adac91fdd4de6d1b7eee7318c92ba27848c0668608f1314b3",
+      "verbatim_source_sha256": "5e04e445080175d97fb41e6b29bfa36183683bc3d28be0c739da2f5288512869",
+      "compile_transformations": [
+        "dedent_method_definition",
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "settings.build_critic",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "OpenHandsAgentSettings.build_critic",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 1755,
+      "end_line": 1801,
+      "source": "def build_critic(self) -> CriticBase | None:\n    \"\"\"Create an :class:`APIBasedCritic` from these settings.\n\n    Returns ``None`` when the critic is disabled or when no API key\n    is available (the critic service requires authentication).\n\n    If ``verification.critic_api_key`` is set it is used to\n    authenticate with the critic service; otherwise the LLM's\n    ``api_key`` is reused. This preserves the existing\n    auto-configuration path for the All-Hands LLM proxy while\n    letting deployments route the critic through a different\n    provider (e.g. an LLM proxy with its own credential).\n\n    If ``verification.critic_server_url`` or\n    ``verification.critic_model_name`` are set they override the\n    ``APIBasedCritic`` defaults, allowing deployments to route\n    through a custom endpoint (e.g. an LLM proxy).\n    \"\"\"\n    if not self.verification.critic_enabled:\n        return None\n\n    api_key = self.verification.critic_api_key or self.llm.api_key\n    if api_key is None:\n        return None\n\n    from openhands.sdk.critic.base import IterativeRefinementConfig\n    from openhands.sdk.critic.impl.api import APIBasedCritic\n\n    iterative_refinement = None\n    if self.verification.enable_iterative_refinement:\n        iterative_refinement = IterativeRefinementConfig(\n            success_threshold=self.verification.critic_threshold,\n            max_iterations=self.verification.max_refinement_iterations,\n        )\n\n    overrides: dict[str, Any] = {}\n    if self.verification.critic_server_url is not None:\n        overrides[\"server_url\"] = self.verification.critic_server_url\n    if self.verification.critic_model_name is not None:\n        overrides[\"model_name\"] = self.verification.critic_model_name\n\n    return APIBasedCritic(\n        api_key=api_key,\n        mode=self.verification.critic_mode,\n        iterative_refinement=iterative_refinement,\n        **overrides,\n    )\n",
+      "source_sha256": "570fdd123b2f90652d98f744e8a9e95217e4cbdb77172e6618003951629cae71",
+      "verbatim_source_sha256": "47ebfd56b6091f8ce18c8d9b2e90b921e933df2450b7c01bcf8f924da41422d0",
+      "compile_transformations": [
+        "dedent_method_definition",
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "settings.noop_build_condenser",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "NoOpCondenserSettings.build_condenser",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 349,
+      "end_line": 356,
+      "source": "def build_condenser(self, llm: LLM) -> CondenserBase | None:  # noqa: ARG002\n    \"\"\"Create a condenser from these settings, or ``None`` if disabled.\"\"\"\n    if not self.enabled:\n        return None\n\n    from openhands.sdk.context.condenser import NoOpCondenser\n\n    return NoOpCondenser()\n",
+      "source_sha256": "71c777630be13bed034b2c1c4b20f4bd12bd6701a9ae3cfa7cf9da4548e6ab03",
+      "verbatim_source_sha256": "6321e0da09cbb4e85435a8729f38570d97dd323e3b644049ba1210ce2b324e0a",
+      "compile_transformations": [
+        "dedent_method_definition",
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "auth.create_subscription_llm_from_config",
+      "module": "openhands.sdk.llm.auth.openai",
+      "qualified_name": "create_subscription_llm_from_config",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/auth/openai.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/auth/openai.py",
+      "full_file_bytes": 36274,
+      "full_file_sha256": "b97376c195458103dd1dd9bd2d2645e13a7eb80bd7310c6cef913af3cb8cbdd1",
+      "full_file_git_blob_sha1": "9c8a576f2817746eff405b936afd6392c2ca84de",
+      "git_blob_verified": true,
+      "start_line": 905,
+      "end_line": 948,
+      "source": "def create_subscription_llm_from_config(llm: LLM) -> LLM:\n    \"\"\"Create a runtime subscription LLM from a serialized LLM config.\"\"\"\n    if llm.auth_type != \"subscription\":\n        return llm\n    # Serialized configs restore the flag but not runtime-only credentials.\n    if llm.is_subscription and llm._subscription_credentials is not None:\n        return llm\n\n    vendor = llm.subscription_vendor or \"openai\"\n    if vendor != \"openai\":\n        raise ValueError(f\"Unsupported subscription vendor: {vendor}\")\n\n    model = llm.model\n    if model.startswith(\"openai/\"):\n        model = model.removeprefix(\"openai/\")\n\n    auth = OpenAISubscriptionAuth()\n    credentials = auth.refresh_if_needed_sync()\n    if credentials is None:\n        raise ValueError(\"OpenAI subscription login is required\")\n\n    llm_kwargs = llm.model_dump(\n        exclude_none=True,\n        exclude_defaults=True,\n        exclude={\n            \"model\",\n            \"api_key\",\n            \"base_url\",\n            \"auth_type\",\n            \"subscription_vendor\",\n            \"extra_headers\",\n            \"max_output_tokens\",\n            \"stream\",\n            \"temperature\",\n            \"is_subscription\",\n        },\n    )\n    llm_kwargs[\"usage_id\"] = llm.usage_id\n\n    return auth.create_llm(\n        model=model,\n        credentials=credentials,\n        **llm_kwargs,\n    )\n",
+      "source_sha256": "20389815ba6d0dd0092590c5d5db2d35b18cd9687ba0a43f28194755760fd64c",
+      "verbatim_source_sha256": "20389815ba6d0dd0092590c5d5db2d35b18cd9687ba0a43f28194755760fd64c",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "conversation.ensure_plugins_loaded",
+      "module": "openhands.sdk.conversation.impl.local_conversation",
+      "qualified_name": "LocalConversation._ensure_plugins_loaded",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "full_file_bytes": 156560,
+      "full_file_sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854",
+      "full_file_git_blob_sha1": "52b99e0238576b18de6c9b14b9297fd9f5afeeed",
+      "git_blob_verified": true,
+      "start_line": 1024,
+      "end_line": 1396,
+      "source": "def _ensure_plugins_loaded(self) -> None:\n    \"\"\"Lazy load plugins and set up hooks on first use.\n\n    This method is called automatically before run() and send_message().\n    It handles both plugin loading and hook initialization in one place\n    for consistency.\n\n    The method:\n    1. Fetches plugins from their sources (network IO for remote sources)\n    2. Resolves refs to commit SHAs for deterministic resume\n    3. Loads plugin contents (skills, MCP config, hooks)\n    4. Merges plugin contents into the agent\n    5. Sets up hook processor with combined hooks (explicit + plugin)\n    6. Runs session_start hooks\n    \"\"\"\n    if self._plugins_loaded:\n        return\n\n    all_plugin_hooks: list[HookConfig] = []\n    all_plugin_agents: list[AgentDefinition] = []\n    # Names of explicitly-attached plugins (populated in the loop below). Used\n    # to keep explicit attach authoritative over ambient installed/local\n    # plugins (and to avoid double-registering their hooks/agents).\n    explicit_plugin_names: set[str] = set()\n\n    merged_context = self.agent.agent_context\n    merged_mcp = dict(self.agent.mcp_config) if self.agent.mcp_config else {}\n\n    # Track whether we have plugins or MCP config to process\n    has_mcp_config = bool(merged_mcp)\n    marketplace_skills_loaded = False\n\n    plugins_to_load: list[tuple[PluginSource, bool]] = []\n    if merged_context is not None and merged_context.registered_marketplaces:\n        registrations = [\n            registration.model_copy(\n                update={\n                    \"source\": self._expand_plugin_source(registration.source),\n                    \"ref\": self._expand_plugin_source_ref(registration.ref)\n                    if registration.ref\n                    else None,\n                }\n            )\n            for registration in merged_context.registered_marketplaces\n        ]\n        registry = MarketplaceRegistry(registrations)\n        marketplace_skills: list[Skill] = []\n        for registration in registry.get_auto_load_registrations():\n            try:\n                marketplace, marketplace_path = registry.get_marketplace(\n                    registration.name\n                )\n            except Exception as exc:\n                logger.warning(\n                    \"Failed to load marketplace '%s'; continuing without it\",\n                    registration.name,\n                    exc_info=True,\n                )\n                self._emit_auto_load_error(\n                    \"MarketplaceLoadError\",\n                    f\"Marketplace '{registration.name}' \"\n                    f\"({redact_url_credentials(registration.source)}) could \"\n                    \"not be loaded, so its plugin skills, agents and hooks \"\n                    f\"are unavailable: {exc}\",\n                )\n                continue\n            for entry in marketplace.plugins:\n                if not registration.auto_loads_plugin(entry.name):\n                    continue\n                try:\n                    source, ref, repo_path = marketplace.resolve_plugin_source(\n                        entry\n                    )\n                    plugin_source = PluginSource(\n                        source=source, ref=ref, repo_path=repo_path\n                    )\n                except ValueError:\n                    logger.warning(\n                        \"Failed to load plugin '%s' from marketplace '%s'; \"\n                        \"continuing without it\",\n                        entry.name,\n                        registration.name,\n                        exc_info=True,\n                    )\n                    continue\n                plugins_to_load.append((plugin_source, True))\n            # Standalone skills. Merged below as low precedence; plugins\n            # loaded afterwards override same-named skills, matching the\n            # catalog.\n            marketplace_skills.extend(\n                load_marketplace_standalone_skills(\n                    marketplace, marketplace_path, registration\n                )\n            )\n        if marketplace_skills:\n            merged_context = merged_context.model_copy(\n                update={\n                    \"skills\": merge_skills_by_name(\n                        merged_context.skills, marketplace_skills\n                    )\n                }\n            )\n            marketplace_skills_loaded = True\n\n    if self._plugin_specs:\n        plugins_to_load.extend((spec, False) for spec in self._plugin_specs)\n\n    # Load plugins if specified or registered for auto-load\n    if plugins_to_load:\n        logger.info(f\"Loading {len(plugins_to_load)} plugin(s)...\")\n        self._resolved_plugins = []\n\n        for spec, auto_loaded in plugins_to_load:\n            if auto_loaded:\n                fetch_source = spec.source\n                fetch_ref = spec.ref\n            else:\n                fetch_source = self._expand_plugin_source(spec.source)\n                fetch_ref = (\n                    self._expand_plugin_source_ref(spec.ref)\n                    if spec.ref\n                    else spec.ref\n                )\n\n            try:\n                path, resolved_ref = fetch_plugin_with_resolution(\n                    source=fetch_source,\n                    ref=fetch_ref,\n                    repo_path=spec.repo_path,\n                )\n                plugin = Plugin.load(path)\n            except Exception as exc:\n                # Attaching a plugin that cannot load is an error, but an\n                # auto-loaded one must not prevent the conversation from\n                # starting.\n                if not auto_loaded:\n                    raise\n                logger.warning(\n                    \"Failed to load plugin '%s'; continuing without it\",\n                    redact_url_credentials(spec.source),\n                    exc_info=True,\n                )\n                self._emit_auto_load_error(\n                    \"PluginLoadError\",\n                    f\"Plugin {redact_url_credentials(spec.source)} could not \"\n                    \"be loaded, so its skills, agents and hooks are \"\n                    f\"unavailable: {exc}\",\n                )\n                continue\n\n            # Store resolved ref for persistence. Build this from the\n            # ORIGINAL spec (not the expanded values) so the persisted\n            # record keeps the ${VAR} placeholder rather than the raw\n            # secret. from_plugin_source() additionally redacts any inline\n            # credentials. Resume re-fetches via the resolved commit SHA.\n            resolved = ResolvedPluginSource.from_plugin_source(spec, resolved_ref)\n            self._resolved_plugins.append(resolved)\n            logger.debug(\n                f\"Loaded plugin '{plugin.manifest.name}'\"\n                + (f\" @ {resolved_ref[:8]}\" if resolved_ref else \"\")\n            )\n            explicit_plugin_names.add(plugin.name)\n\n            # Merge plugin contents\n            merged_context = plugin.add_skills_to(merged_context)\n            merged_mcp = plugin.add_mcp_config_to(merged_mcp)\n            has_mcp_config = has_mcp_config or bool(merged_mcp)\n\n            # Collect hooks\n            if plugin.hooks and not plugin.hooks.is_empty():\n                all_plugin_hooks.append(plugin.hooks)\n\n            # Collect agent definitions\n            if plugin.agents:\n                all_plugin_agents.extend(plugin.agents)\n\n        logger.info(\n            f\"Loaded {len(self._resolved_plugins)} plugin(s) via Conversation\"\n        )\n\n    # Ambient plugins: enabled installed plugins plus local user/project\n    # plugins, mirroring how installed/local skills already auto-load. These\n    # are additive to the explicit plugins above, de-duplicated by plugin\n    # name. Explicit attach wins: an ambient plugin whose name was already\n    # attached above is skipped (this also avoids double-registering its\n    # hooks/agents). Best-effort \u2014 a failure here must not prevent the\n    # conversation from starting.\n    #\n    # Ambient plugins have no pinned commit SHA, so (unlike explicit attach)\n    # they are intentionally NOT recorded in self._resolved_plugins. On\n    # resume they are re-discovered from disk / current enabled state, just\n    # like project skills. Automation/sandbox runs lack the user's installed\n    # and home directories, so discovery naturally yields nothing there.\n    ambient_plugins_loaded = False\n    try:\n        ambient_plugins = load_available_plugins(\n            work_dir=self.workspace.working_dir,\n            include_user=True,\n            include_project=True,\n        )\n    except Exception:\n        logger.warning(\n            \"Failed to load ambient (installed/local) plugins; \"\n            \"continuing without them\",\n            exc_info=True,\n        )\n        ambient_plugins = {}\n\n    for plugin in ambient_plugins.values():\n        if plugin.name in explicit_plugin_names:\n            logger.debug(\n                f\"Skipping ambient plugin '{plugin.name}' \"\n                \"(explicitly attached to this conversation)\"\n            )\n            continue\n\n        merged_context = plugin.add_skills_to(merged_context)\n        merged_mcp = plugin.add_mcp_config_to(merged_mcp)\n        has_mcp_config = has_mcp_config or bool(merged_mcp)\n\n        if plugin.hooks and not plugin.hooks.is_empty():\n            all_plugin_hooks.append(plugin.hooks)\n        if plugin.agents:\n            all_plugin_agents.extend(plugin.agents)\n\n        ambient_plugins_loaded = True\n        logger.debug(f\"Loaded ambient plugin '{plugin.name}'\")\n\n    # Resolve project skills from the workspace. AgentContext can't do this\n    # itself (the workspace path is unknown at validation time), so it is done\n    # here, where the path is known. Project skills take precedence over\n    # same-named skills already on the context.\n    project_skills_loaded = False\n    if merged_context is not None and merged_context.load_project_skills:\n        # Best-effort: a failure to load project skills must not prevent the\n        # conversation from starting. (load_available_skills already guards\n        # the project source internally; this is belt-and-suspenders.)\n        try:\n            project_skills = load_available_skills(\n                work_dir=self.workspace.working_dir,\n                include_user=False,\n                include_project=True,\n                include_public=False,\n            )\n        except Exception:\n            logger.warning(\n                \"Failed to load project skills; continuing without them\",\n                exc_info=True,\n            )\n            project_skills = {}\n        if project_skills:\n            # Project skills are authoritative over same-named context skills.\n            merged_skills = merge_skills_by_name(\n                project_skills.values(), merged_context.skills\n            )\n            # Honor the context deny-list here too: model_copy below bypasses\n            # AgentContext's validator, and a project skill can match a\n            # disabled name (absent name => harmless no-op).\n            if merged_context.disabled_skills:\n                disabled = set(merged_context.disabled_skills)\n                merged_skills = [s for s in merged_skills if s.name not in disabled]\n            merged_context = merged_context.model_copy(\n                update={\"skills\": merged_skills}\n            )\n            project_skills_loaded = True\n\n    # Resolve persistent memory from disk. Like project skills, AgentContext\n    # cannot do this itself (the workspace path is unknown at validation\n    # time).\n    memory_loaded = False\n    if merged_context is not None and merged_context.load_memory:\n        # Best-effort: a failure to read memory must not prevent startup.\n        try:\n            memory_context = load_memory(self.workspace.working_dir)\n        except Exception:\n            logger.warning(\n                \"Failed to load memory; continuing without it\",\n                exc_info=True,\n            )\n            memory_context = None\n        if memory_context:\n            merged_context = merged_context.model_copy(\n                update={\"memory_context\": memory_context}\n            )\n            memory_loaded = True\n\n    # Expand MCP config variables with per-conversation secrets\n    # This handles ${VAR} and ${VAR:-default} placeholders:\n    # - Variables referencing secrets injected via API are expanded to secret values\n    # - Variables with defaults that don't have secrets fall back to their defaults\n    # - This is the ONLY place where defaults are applied (plugin loading preserves\n    #   placeholders with expand_defaults=False to avoid double-expansion)\n    # Agent Plugins servers are left literal (see expand_mcp_servers).\n    if self._mcp_config_from_parent:\n        merged_mcp = dict(self.agent.mcp_config)\n    elif merged_mcp:\n        # Pass the registry's lookup method as a callback - secrets are retrieved\n        # lazily, one at a time, only when actually referenced in the config\n        merged_mcp = expand_mcp_servers(\n            merged_mcp, self._state.secret_registry.get_secret_value\n        )\n        logger.debug(\"Expanded MCP config variables\")\n\n    # Update agent with merged content only if something changed.\n    # Skip update otherwise to avoid unnecessary agent state mutations.\n    if (\n        plugins_to_load\n        or has_mcp_config\n        or project_skills_loaded\n        or ambient_plugins_loaded\n        or marketplace_skills_loaded\n        or memory_loaded\n    ):\n        self.agent = self.agent.model_copy(\n            update={\n                \"agent_context\": merged_context,\n                \"mcp_config\": merged_mcp,\n            }\n        )\n\n        # Also update the agent in _state so API responses reflect loaded plugins\n        with self._state:\n            self._state.agent = self.agent\n\n    # Register file-based agents defined in plugins\n    if all_plugin_agents:\n        register_plugin_agents(\n            agents=all_plugin_agents,\n            work_dir=self.workspace.working_dir,\n            cipher=self._cipher,\n        )\n\n    # Combine explicit hook_config with plugin hooks\n    # Explicit hooks run first (before plugin hooks)\n    final_hook_config = self._pending_hook_config\n    if all_plugin_hooks:\n        plugin_hooks = HookConfig.merge(all_plugin_hooks)\n        if plugin_hooks is not None:\n            if final_hook_config is not None:\n                final_hook_config = HookConfig.merge(\n                    [final_hook_config, plugin_hooks]\n                )\n            else:\n                final_hook_config = plugin_hooks\n\n    # Set up hook processor with the combined config\n    if final_hook_config is not None:\n        # Store final hook_config in state for observability\n        self._state.hook_config = final_hook_config\n        hook_persistence_dir = (\n            str(Path(self._state.persistence_dir).parent)\n            if self._state.persistence_dir is not None\n            else None\n        )\n\n        self._hook_processor, raw_on_event = create_hook_callback(\n            hook_config=final_hook_config,\n            working_dir=str(self.workspace.working_dir),\n            session_id=str(self._state.id),\n            original_callback=self._base_callback,\n            # Resolve lazily: switch_llm()/switch_profile() rebind self.agent,\n            # so agent hooks must read the current LLM at execution time.\n            llm_getter=lambda: self.agent.llm,\n            llm_call_context=self._llm_call_context,\n            persistence_dir=hook_persistence_dir,\n            visualizer=self._visualizer,\n            conversation_stats=self._state.stats,\n        )\n        self._on_event = self._tree_stamping(self._rules_injecting(raw_on_event))\n        self._hook_processor.set_conversation_state(self._state)\n        self._hook_processor.run_session_start()\n\n    self._plugins_loaded = True\n",
+      "source_sha256": "950591627953a400eef9903f66a5d5d1c877cb9464655038d34b951e8c4fa3df",
+      "verbatim_source_sha256": "4f14f38b8389a1dbcea4baf96406a2c0c5548cf4d516f384c7ede4a5efd2694c",
+      "compile_transformations": [
+        "dedent_method_definition",
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "conversation.register_file_based_agents",
+      "module": "openhands.sdk.conversation.impl.local_conversation",
+      "qualified_name": "LocalConversation._register_file_based_agents",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "full_file_bytes": 156560,
+      "full_file_sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854",
+      "full_file_git_blob_sha1": "52b99e0238576b18de6c9b14b9297fd9f5afeeed",
+      "git_blob_verified": true,
+      "start_line": 1670,
+      "end_line": 1687,
+      "source": "def _register_file_based_agents(self) -> None:\n    \"\"\"Discover and register file-based agents into the agent registry.\n\n    Agents are loaded from Markdown definition files and registered via\n    `register_agent_if_absent`, so they never overwrite agents that were\n    already registered programmatically or by plugins.\n\n    Registration order (highest to lowest priority):\n      1. Programmatic `register_agent()` calls (already in the registry)\n      2. Plugin agents (registered during plugin loading, i.e.,\n            in _ensure_plugins_loaded())\n      3. Project-level file agents (`{project}/.agents/agents/*.md`,\n            then `{project}/.openhands/agents/*.md`)\n      4. User-level file agents (`~/.agents/agents/*.md`,\n            then `~/.openhands/agents/*.md`)\n    \"\"\"\n    # register project-level and then user-level file-based agents\n    register_file_agents(self.workspace.working_dir, cipher=self._cipher)\n",
+      "source_sha256": "fcef811aaa618f4119816e486549e1386dbabc4cf7e2ac7d651465abf0c634af",
+      "verbatim_source_sha256": "445fef56ad7a5e57c24d14d52da0d088a6bdef02e9e345e71e0a2ad446e8a6b9",
+      "compile_transformations": [
+        "dedent_method_definition",
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "tools.resolve_tool_specs",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "resolve_tool_specs",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 43,
+      "end_line": 54,
+      "source": "def resolve_tool_specs(\n    tools: Sequence[Tool] | None,\n    *,\n    enable_browser: bool = False,\n) -> list[Tool]:\n    \"\"\"Resolve ``tools`` to specs: ``None`` is the standard set, a list is kept.\"\"\"\n    if tools is not None:\n        return list(tools)\n    return [\n        *_preset_specs(enable_browser=enable_browser),\n        Tool(name=SWITCH_LLM_TOOL_NAME),\n    ]\n",
+      "source_sha256": "b592784158a7559e387773c5cbf896f9268067ec5b588dd91d90b0ad9151eeee",
+      "verbatim_source_sha256": "b592784158a7559e387773c5cbf896f9268067ec5b588dd91d90b0ad9151eeee",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "tools.launch_tool_specs",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "launch_tool_specs",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 57,
+      "end_line": 64,
+      "source": "def launch_tool_specs(\n    tools: Sequence[Tool] | None, *, browser_available: bool\n) -> list[Tool]:\n    \"\"\"Resolve ``tools`` for a runtime, leaving out a browser it cannot run.\"\"\"\n    resolved = resolve_tool_specs(tools, enable_browser=browser_available)\n    if browser_available:\n        return resolved\n    return [tool for tool in resolved if tool.name != BROWSER_TOOL_NAME]\n",
+      "source_sha256": "8fd22c85f76d58bd5f4164506c71794752e68aa8a69b5328a41f6a5d147e00e2",
+      "verbatim_source_sha256": "8fd22c85f76d58bd5f4164506c71794752e68aa8a69b5328a41f6a5d147e00e2",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "tools.effective_builtin_class",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "effective_builtin_class",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 67,
+      "end_line": 75,
+      "source": "def effective_builtin_class(name: str) -> \"type[ToolDefinition] | None\":\n    \"\"\"Return the built-in ``name`` resolves to, unless another tool holds it.\"\"\"\n    from openhands.sdk.tool.builtins import builtin_tool_class\n    from openhands.sdk.tool.registry import registered_tool_class\n\n    builtin = builtin_tool_class(name)\n    if builtin is None or registered_tool_class(name) not in (None, builtin):\n        return None\n    return builtin\n",
+      "source_sha256": "862a138519ad9e84d596314498cd8130d814d02cde5f7494bbc5c3c3627ab9df",
+      "verbatim_source_sha256": "862a138519ad9e84d596314498cd8130d814d02cde5f7494bbc5c3c3627ab9df",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "tools.canonical_tool_name",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "canonical_tool_name",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 78,
+      "end_line": 83,
+      "source": "def canonical_tool_name(name: str) -> str:\n    \"\"\"Return the tool name a spec resolves to, collapsing built-in class names.\"\"\"\n    builtin = effective_builtin_class(name)\n    if builtin is None or effective_builtin_class(builtin.name) is not builtin:\n        return name\n    return builtin.name\n",
+      "source_sha256": "ca233d5f18e1dd6bfe9d7d9106c832d154f59a734d0422cdc8ec550e36cbe263",
+      "verbatim_source_sha256": "ca233d5f18e1dd6bfe9d7d9106c832d154f59a734d0422cdc8ec550e36cbe263",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "tools.merge_duplicate_tools",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "merge_duplicate_tools",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 90,
+      "end_line": 98,
+      "source": "def merge_duplicate_tools(tools: Sequence[Tool]) -> list[Tool]:\n    \"\"\"Collapse specs that name the same tool, keeping the first one with params.\"\"\"\n    by_name: dict[str, Tool] = {}\n    for tool in tools:\n        name = canonical_tool_name(tool.name)\n        kept = by_name.get(name)\n        if kept is None or (tool.params and not kept.params):\n            by_name[name] = Tool(name=name, params=tool.params)\n    return list(by_name.values())\n",
+      "source_sha256": "2887ac0c1ce00fe16c00e1dab80eef4c1623d5a78d9f19d65972924270aa8599",
+      "verbatim_source_sha256": "2887ac0c1ce00fe16c00e1dab80eef4c1623d5a78d9f19d65972924270aa8599",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "tools._preset_specs",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "_preset_specs",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 115,
+      "end_line": 119,
+      "source": "def _preset_specs(*, enable_browser: bool) -> list[Tool]:\n    specs = [Tool(name=name) for name in DEFAULT_EXEC_TOOL_NAMES]\n    if enable_browser:\n        specs.append(Tool(name=BROWSER_TOOL_NAME))\n    return specs\n",
+      "source_sha256": "1aec9a1c547d3d955c85fcbd93dad543b874c5c118241152a0895de1e10e49c2",
+      "verbatim_source_sha256": "1aec9a1c547d3d955c85fcbd93dad543b874c5c118241152a0895de1e10e49c2",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "builtins.builtin_tool_class",
+      "module": "openhands.sdk.tool.builtins",
+      "qualified_name": "builtin_tool_class",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "full_file_bytes": 3460,
+      "full_file_sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1",
+      "full_file_git_blob_sha1": "dc0eabae64e9db0b5cd4f579e08b98964904dba8",
+      "git_blob_verified": true,
+      "start_line": 72,
+      "end_line": 78,
+      "source": "def builtin_tool_class(name: str) -> type[ToolDefinition] | None:\n    \"\"\"Return the built-in tool class named by its class name or its tool name.\"\"\"\n    if name in BUILT_IN_TOOL_CLASSES:\n        return BUILT_IN_TOOL_CLASSES[name]\n    return next(\n        (tool for tool in BUILT_IN_TOOL_CLASSES.values() if tool.name == name), None\n    )\n",
+      "source_sha256": "f828113112022daf2bd18c72f376d1c5ed30a006456b25668c2fd8bcf5144742",
+      "verbatim_source_sha256": "f828113112022daf2bd18c72f376d1c5ed30a006456b25668c2fd8bcf5144742",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "context.resolve_auto_skills",
+      "module": "openhands.sdk.context.agent_context",
+      "qualified_name": "AgentContext.resolve_auto_skills",
+      "upstream_path": "openhands-sdk/openhands/sdk/context/agent_context.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/context/agent_context.py",
+      "full_file_bytes": 27798,
+      "full_file_sha256": "ef1b145b0d30e3dbe74917bd6191fd5ceeae75fa3bb5b9bafbcc1f623c9dcb09",
+      "full_file_git_blob_sha1": "f7fd5215372a2fd4ae662e1a62902fcc7e30bf59",
+      "git_blob_verified": true,
+      "start_line": 265,
+      "end_line": 297,
+      "source": "def resolve_auto_skills(self) -> AgentContext:\n    \"\"\"Resolve ``load_*_skills`` into ``skills`` and apply ``disabled_skills``.\n\n    Exposed because ``model_copy`` skips validators: callers that rebuild a\n    context that way must re-run this or the deny-list silently won't apply.\n    \"\"\"\n    include_public = self.load_public_skills\n    if self.load_user_skills or include_public:\n        auto_skills = load_available_skills(\n            work_dir=None,\n            include_user=self.load_user_skills,\n            include_project=False,\n            include_public=include_public,\n            marketplace_path=self.marketplace_path,\n        )\n\n        # Explicit skills are authoritative; auto-loaded skills only fill gaps.\n        explicit_names = {skill.name for skill in self.skills}\n        for name in auto_skills:\n            if name in explicit_names:\n                logger.debug(\n                    f\"Skipping auto-loaded skill '{name}' \"\n                    \"(already in explicit skills)\"\n                )\n        self.skills = merge_skills_by_name(self.skills, auto_skills.values())\n\n    # Deny-list: drop disabled skills from whatever ended up loaded (explicit\n    # + auto). A disabled name that isn't present is a harmless no-op \u2014 this\n    # is the drift-tolerant selection model that replaced allow-list refs.\n    if self.disabled_skills:\n        disabled = set(self.disabled_skills)\n        self.skills = [s for s in self.skills if s.name not in disabled]\n    return self\n",
+      "source_sha256": "7687f852103a4000662a93bd4162eb0c4fe47f3e8a78b1f9245ba4bcf3a4ac97",
+      "verbatim_source_sha256": "d76167242203c667fccbd8abb689e0bfcbbb3c94d63277c8c7b39c851146d4e9",
+      "compile_transformations": [
+        "dedent_method_definition",
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "confirmation.should_confirm",
+      "module": "openhands.sdk.security.confirmation_policy",
+      "qualified_name": "AlwaysConfirm.should_confirm",
+      "upstream_path": "openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "full_file_bytes": 2145,
+      "full_file_sha256": "6ecac839fa3740e5cdc8aae6515cd0cf4ef4177c5b27bb99a7d593af844c765f",
+      "full_file_git_blob_sha1": "ea1d65f01624793082e237f1feaa557d7e101493",
+      "git_blob_verified": true,
+      "start_line": 28,
+      "end_line": 32,
+      "source": "def should_confirm(\n    self,\n    risk: SecurityRisk = SecurityRisk.UNKNOWN,  # noqa: ARG002\n) -> bool:\n    return True\n",
+      "source_sha256": "d05ebbb6ca8e4f330b7bbc88926979e02c9aaeeaf0d5c3a937a41b1df1925ecc",
+      "verbatim_source_sha256": "433f52287aaab1320ec229f1c1952b5d36b582621f113fa227bc8e1498ff166c",
+      "compile_transformations": [
+        "dedent_method_definition",
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "plugins._load_plugins_from_dir",
+      "module": "openhands.sdk.plugin.discovery",
+      "qualified_name": "_load_plugins_from_dir",
+      "upstream_path": "openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "full_file_bytes": 7416,
+      "full_file_sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "full_file_git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "git_blob_verified": true,
+      "start_line": 44,
+      "end_line": 67,
+      "source": "def _load_plugins_from_dir(plugins_dir: Path, skip_dirs: set[Path]) -> list[Plugin]:\n    \"\"\"Load every plugin subdirectory in ``plugins_dir``.\n\n    Mirrors ``Plugin.load_all`` but skips any directory in ``skip_dirs``. This is\n    needed because the installed-plugins store lives at\n    ``~/.openhands/plugins/installed`` \u2014 a child of ``~/.openhands/plugins`` \u2014 and\n    must not be loaded as if it were a plugin (it has no manifest, so it would be\n    mis-loaded as a bogus plugin named \"installed\"). Failures to load an\n    individual plugin are logged and skipped.\n    \"\"\"\n    if not plugins_dir.is_dir():\n        return []\n\n    plugins: list[Plugin] = []\n    for item in sorted(plugins_dir.iterdir()):\n        if not item.is_dir():\n            continue\n        if item.resolve() in skip_dirs:\n            continue\n        try:\n            plugins.append(Plugin.load(item))\n        except Exception as e:\n            logger.warning(f\"Failed to load plugin from {item}: {e}\")\n    return plugins\n",
+      "source_sha256": "b2779bc6458eefed89d700808f55e5b4e293c566d325bc0a6489f4e2550344a3",
+      "verbatim_source_sha256": "b2779bc6458eefed89d700808f55e5b4e293c566d325bc0a6489f4e2550344a3",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "plugins._merge_plugins_by_name",
+      "module": "openhands.sdk.plugin.discovery",
+      "qualified_name": "_merge_plugins_by_name",
+      "upstream_path": "openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "full_file_bytes": 7416,
+      "full_file_sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "full_file_git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "git_blob_verified": true,
+      "start_line": 70,
+      "end_line": 88,
+      "source": "def _merge_plugins_by_name(\n    new_plugins: list[Plugin],\n    seen_names: set[str],\n    out: list[Plugin],\n    source_label: str,\n) -> None:\n    \"\"\"Append ``new_plugins`` to ``out``, skipping names already in ``seen_names``.\n\n    Earlier callers take precedence for duplicate names (mutates ``seen_names``\n    and ``out`` in place).\n    \"\"\"\n    for plugin in new_plugins:\n        if plugin.name in seen_names:\n            logger.warning(\n                f\"Skipping duplicate plugin '{plugin.name}' from {source_label}\"\n            )\n            continue\n        seen_names.add(plugin.name)\n        out.append(plugin)\n",
+      "source_sha256": "7f3db34f7c3c525ed86aa8674f32327efeabcf79d99318a5b183a4deceaa32c4",
+      "verbatim_source_sha256": "7f3db34f7c3c525ed86aa8674f32327efeabcf79d99318a5b183a4deceaa32c4",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "plugins.load_user_plugins",
+      "module": "openhands.sdk.plugin.discovery",
+      "qualified_name": "load_user_plugins",
+      "upstream_path": "openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "full_file_bytes": 7416,
+      "full_file_sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "full_file_git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "git_blob_verified": true,
+      "start_line": 91,
+      "end_line": 125,
+      "source": "def load_user_plugins() -> list[Plugin]:\n    \"\"\"Load plugins from the user's home directories plus enabled installed plugins.\n\n    Scans ``~/.agents/plugins`` then ``~/.openhands/plugins`` (earlier wins on a\n    name conflict), then appends enabled installed plugins from\n    ``~/.openhands/plugins/installed`` (lower precedence than directory plugins).\n    The installed store is excluded from the directory scan so it is not loaded\n    as a plugin itself.\n\n    Mirrors ``load_user_skills``. Returns an empty list if nothing is found or\n    loading fails.\n    \"\"\"\n    all_plugins: list[Plugin] = []\n    seen_names: set[str] = set()\n    # Resolve via get_installed_plugins_dir() (not a captured constant) so the\n    # skip tracks the same install store that load_installed_plugins() reads.\n    installed_dir = get_installed_plugins_dir().resolve()\n\n    for plugins_dir in USER_PLUGINS_DIRS:\n        found = _load_plugins_from_dir(plugins_dir, skip_dirs={installed_dir})\n        _merge_plugins_by_name(found, seen_names, all_plugins, str(plugins_dir))\n\n    # Enabled installed plugins (lower precedence than directory plugins).\n    try:\n        for plugin in load_installed_plugins():\n            if plugin.name not in seen_names:\n                seen_names.add(plugin.name)\n                all_plugins.append(plugin)\n    except Exception as e:\n        logger.warning(f\"Failed to load installed plugins: {e}\")\n\n    logger.debug(\n        f\"Loaded {len(all_plugins)} user plugins: {[p.name for p in all_plugins]}\"\n    )\n    return all_plugins\n",
+      "source_sha256": "76508547bf5579b250726e5342f393fda76907d8af06435f6dc9ffe0fe10f958",
+      "verbatim_source_sha256": "76508547bf5579b250726e5342f393fda76907d8af06435f6dc9ffe0fe10f958",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "plugins.load_project_plugins",
+      "module": "openhands.sdk.plugin.discovery",
+      "qualified_name": "load_project_plugins",
+      "upstream_path": "openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "full_file_bytes": 7416,
+      "full_file_sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "full_file_git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "git_blob_verified": true,
+      "start_line": 128,
+      "end_line": 159,
+      "source": "def load_project_plugins(work_dir: str | Path) -> list[Plugin]:\n    \"\"\"Load plugins from project-specific directories.\n\n    Scans ``{root}/.agents/plugins`` and ``{root}/.openhands/plugins`` for the\n    working directory and (if different) the enclosing Git repository root, with\n    the working directory taking precedence on a name conflict.\n\n    Mirrors ``load_project_skills``. Returns an empty list if nothing is found or\n    loading fails.\n    \"\"\"\n    work_dir = Path(work_dir)\n\n    all_plugins: list[Plugin] = []\n    seen_names: set[str] = set()\n\n    git_root = _find_git_repo_root(work_dir)\n\n    # Working dir takes precedence (more local rules override repo-root rules).\n    search_roots: list[Path] = [work_dir]\n    if git_root is not None and git_root != work_dir:\n        search_roots.append(git_root)\n\n    for root in search_roots:\n        for subdir in PROJECT_PLUGINS_SUBDIRS:\n            plugins_dir = root / subdir\n            found = _load_plugins_from_dir(plugins_dir, skip_dirs=set())\n            _merge_plugins_by_name(found, seen_names, all_plugins, str(plugins_dir))\n\n    logger.debug(\n        f\"Loaded {len(all_plugins)} project plugins: {[p.name for p in all_plugins]}\"\n    )\n    return all_plugins\n",
+      "source_sha256": "e4d3fdfb7a4837ef876921779647f3700c750cc8b6578c7c278f186e84b00c88",
+      "verbatim_source_sha256": "e4d3fdfb7a4837ef876921779647f3700c750cc8b6578c7c278f186e84b00c88",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "plugins.load_available_plugins",
+      "module": "openhands.sdk.plugin.discovery",
+      "qualified_name": "load_available_plugins",
+      "upstream_path": "openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "full_file_bytes": 7416,
+      "full_file_sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "full_file_git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "git_blob_verified": true,
+      "start_line": 162,
+      "end_line": 204,
+      "source": "def load_available_plugins(\n    work_dir: str | Path | None = None,\n    *,\n    include_user: bool = False,\n    include_project: bool = False,\n) -> dict[str, Plugin]:\n    \"\"\"Load and merge locally-available plugins with consistent precedence.\n\n    Precedence (later overrides earlier via dict updates):\n        user (lowest) \u2192 project (highest)\n\n    The user set already folds in enabled installed plugins (lowest within the\n    user set). This is the single entry-point for building the *ambient* plugin\n    set merged into a conversation, mirroring ``load_available_skills``.\n\n    Args:\n        work_dir: Project/working directory for project plugins. When None,\n            project plugins are skipped regardless of ``include_project``.\n        include_user: Load user-level plugins (``~/.agents/plugins`` etc.) and\n            enabled installed plugins.\n        include_project: Load project-level plugins (requires ``work_dir``).\n\n    Returns:\n        Dict mapping plugin name \u2192 Plugin, with higher-precedence sources\n        overriding lower ones.\n    \"\"\"\n    available: dict[str, Plugin] = {}\n\n    if include_user:\n        try:\n            for plugin in load_user_plugins():\n                available[plugin.name] = plugin\n        except Exception as e:\n            logger.warning(f\"Failed to load user plugins: {e}\")\n\n    if include_project and work_dir:\n        try:\n            for plugin in load_project_plugins(work_dir):\n                available[plugin.name] = plugin\n        except Exception as e:\n            logger.warning(f\"Failed to load project plugins: {e}\")\n\n    return available\n",
+      "source_sha256": "cafd11a5ce2c1cd4a7cc9bbe5f29fea3d91955ae7f391e0f77d455abb6560341",
+      "verbatim_source_sha256": "cafd11a5ce2c1cd4a7cc9bbe5f29fea3d91955ae7f391e0f77d455abb6560341",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "skills._find_git_repo_root",
+      "module": "openhands.sdk.skills.skill",
+      "qualified_name": "_find_git_repo_root",
+      "upstream_path": "openhands-sdk/openhands/sdk/skills/skill.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/skills/skill.py",
+      "full_file_bytes": 60895,
+      "full_file_sha256": "362d38917cf77ea45c3ae6173008dd501871b458c44bf6733e85cd8ae356b411",
+      "full_file_git_blob_sha1": "0b51a1e9695b3a0f116a9bedaeec39c43fc43120",
+      "git_blob_verified": true,
+      "start_line": 1006,
+      "end_line": 1017,
+      "source": "def _find_git_repo_root(path: Path) -> Path | None:\n    \"\"\"Find the nearest ancestor directory that looks like a Git repository root.\n\n    We intentionally don't shell out to `git`, so this works even when git isn't\n    installed. A directory is considered a git root if it contains a `.git`\n    entry (directory *or* file, to support worktrees/submodules).\n    \"\"\"\n\n    for candidate in (path, *path.parents):\n        if (candidate / \".git\").exists():\n            return candidate\n    return None\n",
+      "source_sha256": "d9d9a43b10b8f9d262ad51f6e7d34b97d8c9089241e56cf5c6b3f2ac3eb2b359",
+      "verbatim_source_sha256": "d9d9a43b10b8f9d262ad51f6e7d34b97d8c9089241e56cf5c6b3f2ac3eb2b359",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "subagent.load_project_agents",
+      "module": "openhands.sdk.subagent.load",
+      "qualified_name": "load_project_agents",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true,
+      "start_line": 59,
+      "end_line": 78,
+      "source": "def load_project_agents(project_dir: str | Path) -> list[AgentDefinition]:\n    \"\"\"Load agent definitions from project-level directories.\n\n    Searches for\n        - project_dir/.agents/agents and\n        - project_dir/.openhands/agents (in that order).\n    Note that `.agents/agents` definitions take precedence for duplicate names.\n\n    Only reads top-level `.md` files; subdirectories (like `skills/`) are\n    skipped. `README.md` files are also skipped.\n\n    Args:\n        project_dir: project directory\n\n    Returns:\n        A list of ``AgentDefinition`` objects, or an empty list if no\n        directories exist.\n    \"\"\"\n    project_dir = Path(project_dir)\n    return _load_agents_from_dirs([project_dir / d for d in _FILE_BASED_AGENTS_DIR])\n",
+      "source_sha256": "ae6e80c9468930f417259a07d7e7c76ece7764ae3d608a5e77012e536286cea6",
+      "verbatim_source_sha256": "ae6e80c9468930f417259a07d7e7c76ece7764ae3d608a5e77012e536286cea6",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "subagent.load_user_agents",
+      "module": "openhands.sdk.subagent.load",
+      "qualified_name": "load_user_agents",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true,
+      "start_line": 81,
+      "end_line": 95,
+      "source": "def load_user_agents() -> list[AgentDefinition]:\n    \"\"\"Load agent definitions from user-level directories.\n\n    Searches for\n        - ~/.agents/agents and\n        - ~/.openhands/agents (in that order).\n    Note that `.agents/agents` definitions take precedence for duplicate names.\n\n    Same file-level rules as `load_project_agents`.\n\n    Returns:\n        A list of ``AgentDefinition`` objects, or an empty list if no\n        directories exist.\n    \"\"\"\n    return _load_agents_from_dirs([_user_agents_dir(d) for d in _FILE_BASED_AGENTS_DIR])\n",
+      "source_sha256": "a14d02ccb2e01c9ae08d4491c6b4391ee1f1e3184eb167022e72fd1ed3e46fb2",
+      "verbatim_source_sha256": "a14d02ccb2e01c9ae08d4491c6b4391ee1f1e3184eb167022e72fd1ed3e46fb2",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "subagent._user_agents_dir",
+      "module": "openhands.sdk.subagent.load",
+      "qualified_name": "_user_agents_dir",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true,
+      "start_line": 98,
+      "end_line": 107,
+      "source": "def _user_agents_dir(relative: str) -> Path:\n    \"\"\"Map a file-based agents dir onto its user-level base.\n\n    ``.openhands/agents`` goes under the persistence dir, which replaces the\n    ``~/.openhands`` base; every other entry stays home-relative.\n    \"\"\"\n    base, _, rest = relative.partition(\"/\")\n    if base == \".openhands\":\n        return get_user_persistence_dir() / rest\n    return Path.home() / relative\n",
+      "source_sha256": "3b7dffbf75f90ca428b12970e2b6cac4387a5c35ae41b92d1e4657471de5da93",
+      "verbatim_source_sha256": "3b7dffbf75f90ca428b12970e2b6cac4387a5c35ae41b92d1e4657471de5da93",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "subagent._load_agents_from_dirs",
+      "module": "openhands.sdk.subagent.load",
+      "qualified_name": "_load_agents_from_dirs",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true,
+      "start_line": 110,
+      "end_line": 127,
+      "source": "def _load_agents_from_dirs(dirs: list[Path]) -> list[AgentDefinition]:\n    \"\"\"Load agents from multiple directories with first-wins deduplication.\n\n    Directories are scanned in order; if the same agent name appears in a\n    later directory it is silently skipped.\n    \"\"\"\n    seen_names: set[str] = set()\n    result: list[AgentDefinition] = []\n    for agents_dir in dirs:\n        for agent_def in load_agents_from_dir(agents_dir):\n            if agent_def.name not in seen_names:\n                seen_names.add(agent_def.name)\n                result.append(agent_def)\n            else:\n                logger.debug(\n                    f\"Skipping duplicate agent '{agent_def.name}' from {agents_dir}\"\n                )\n    return result\n",
+      "source_sha256": "304cff4c868c577f49fba58a2e27cb0c6a70267f9d7af1e974dbb93ed2e9342d",
+      "verbatim_source_sha256": "304cff4c868c577f49fba58a2e27cb0c6a70267f9d7af1e974dbb93ed2e9342d",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "subagent.discover_agents",
+      "module": "openhands.sdk.subagent.load",
+      "qualified_name": "discover_agents",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true,
+      "start_line": 130,
+      "end_line": 172,
+      "source": "def discover_agents(\n    project_dir: str | Path | None,\n    *,\n    include_project: bool = True,\n    include_user: bool = True,\n) -> list[AgentDefinition]:\n    \"\"\"Discover project/user file-based agents without registering them.\n\n    Non-mutating counterpart to ``register_file_agents``: returns the discovered\n    definitions with ``level``/``source`` set, leaving the global registry\n    untouched (registry mutation stays conversation-scoped). Built-ins live in\n    ``openhands-tools`` (not an SDK dependency), so callers wanting them add\n    ``discover_builtin_agents`` separately.\n\n    Precedence matches ``register_file_agents``: project wins over user.\n\n    Args:\n        project_dir: Project directory to scan, or None to skip project agents.\n        include_project: Include project-level agents.\n        include_user: Include user-level agents.\n\n    Returns:\n        Definitions de-duplicated by name (first wins).\n    \"\"\"\n    discovered: list[AgentDefinition] = []\n    if include_project and project_dir is not None:\n        discovered.extend(\n            agent_def.model_copy(update={\"level\": \"project\"})\n            for agent_def in load_project_agents(project_dir)\n        )\n    if include_user:\n        discovered.extend(\n            agent_def.model_copy(update={\"level\": \"user\"})\n            for agent_def in load_user_agents()\n        )\n\n    seen_names: set[str] = set()\n    result: list[AgentDefinition] = []\n    for agent_def in discovered:\n        if agent_def.name not in seen_names:\n            seen_names.add(agent_def.name)\n            result.append(agent_def)\n    return result\n",
+      "source_sha256": "450a025e50af218ed840772ea03d357ed8dc042088ed712bcfa2756b356004c9",
+      "verbatim_source_sha256": "450a025e50af218ed840772ea03d357ed8dc042088ed712bcfa2756b356004c9",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "subagent.load_agents_from_dir",
+      "module": "openhands.sdk.subagent.load",
+      "qualified_name": "load_agents_from_dir",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true,
+      "start_line": 175,
+      "end_line": 222,
+      "source": "def load_agents_from_dir(\n    agents_dir: Path, root: Path | None = None\n) -> list[AgentDefinition]:\n    \"\"\"Scans a directory for Markdown-based agent definitions.\n\n    Iterates through the top-level of the provided directory, attempting to load\n    any `.md` files as AgentDefinitions. Note that README.md files are skipped\n    by default.\n\n    Args:\n        agents_dir: The filesystem path to the directory containing agent files.\n        root: If given, files that resolve outside this directory (e.g. through\n            a symlink) are skipped. Plugins pass their root here.\n\n    Returns:\n        A list of successfully instantiated AgentDefinition objects.\n        Returns an empty list if the directory does not exist or contains\n        no valid agents.\n\n    Note:\n        Failures to load individual files are logged as warnings with stack traces\n        but do not halt the overall loading process.\n    \"\"\"\n    if not agents_dir.is_dir():\n        return []\n\n    definitions: list[AgentDefinition] = []\n    for md_file in sorted(agents_dir.iterdir()):\n        # Only top-level .md files; skip subdirectories and README\n        if (\n            md_file.is_dir()\n            or md_file.suffix.lower() != \".md\"\n            or md_file.name in _SKIP_FILES\n        ):\n            continue\n        if root is not None and not resolves_within(md_file, root):\n            continue\n\n        try:\n            agent_def = AgentDefinition.load(md_file)\n            definitions.append(agent_def)\n            logger.debug(f\"Loaded agent definition '{agent_def.name}' from {md_file}\")\n        except Exception:\n            logger.warning(\n                f\"Failed to load agent definition from {md_file}\", exc_info=True\n            )\n\n    return definitions\n",
+      "source_sha256": "236abfffe58bb5468281d4662fe099406ae74b95786e0927d48111209eec6f21",
+      "verbatim_source_sha256": "236abfffe58bb5468281d4662fe099406ae74b95786e0927d48111209eec6f21",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    },
+    {
+      "id": "subagent.register_file_agents",
+      "module": "openhands.sdk.subagent.registry",
+      "qualified_name": "register_file_agents",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/registry.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/registry.py",
+      "full_file_bytes": 17107,
+      "full_file_sha256": "c83d46eb715d6f13e50ecd539ba4360f049fffb322ca43ebeea5b7fa867a6915",
+      "full_file_git_blob_sha1": "0f0c99fa2d14247584a925fd2a23d47493772c98",
+      "git_blob_verified": true,
+      "start_line": 292,
+      "end_line": 335,
+      "source": "def register_file_agents(\n    work_dir: str | Path,\n    *,\n    cipher: \"Cipher | None\" = None,\n) -> list[str]:\n    \"\"\"Load and register file-based agents from project-level `.agents/agents` and\n    `.openhands/agents`, and user-level `~/.agents/agents` and `~/.openhands/agents`\n    directories.\n\n    Project-level definitions take priority over user-level ones, and within\n    each level `.agents/` takes priority over `.openhands/`.\n\n    Does not overwrite agents already registered programmatically or by plugins.\n\n    Args:\n        work_dir: Project directory used to discover agent definitions.\n        cipher: Cipher for decrypting secrets in selected LLM profiles.\n\n    Returns:\n        List of agent names that were actually registered.\n    \"\"\"\n    project_agents = load_project_agents(work_dir)\n    user_agents = load_user_agents()\n\n    # Deduplicate: project wins over user\n    seen_names: set[str] = set()\n    deduplicated: list[AgentDefinition] = []\n\n    for agent_def in project_agents:\n        if agent_def.name not in seen_names:\n            seen_names.add(agent_def.name)\n            deduplicated.append(agent_def)\n\n    for agent_def in user_agents:\n        if agent_def.name not in seen_names:\n            seen_names.add(agent_def.name)\n            deduplicated.append(agent_def)\n\n    registered: list[str] = []\n    for agent_def in deduplicated:\n        if _register_definition(agent_def, work_dir, kind=\"file-based\", cipher=cipher):\n            registered.append(agent_def.name)\n\n    return registered\n",
+      "source_sha256": "2296f293cf5e763048bfcbe03df9c6c145405ebc2774956da0e663c74e38b6af",
+      "verbatim_source_sha256": "2296f293cf5e763048bfcbe03df9c6c145405ebc2774956da0e663c74e38b6af",
+      "compile_transformations": [
+        "enable_future_annotations"
+      ],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false
+    }
+  ],
+  "constants": [
+    {
+      "id": "tools.DEFAULT_EXEC_TOOL_NAMES",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "DEFAULT_EXEC_TOOL_NAMES",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 26,
+      "end_line": 30,
+      "source": "DEFAULT_EXEC_TOOL_NAMES: tuple[str, ...] = (\n    \"terminal\",\n    \"file_editor\",\n    \"task_tracker\",\n)\n",
+      "source_sha256": "705acc698dcad740fb86fe1fd6d78093083e2237ae459072bd9783ac6c0a0b52",
+      "verbatim_source_sha256": "705acc698dcad740fb86fe1fd6d78093083e2237ae459072bd9783ac6c0a0b52",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "tools.BROWSER_TOOL_NAME",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "BROWSER_TOOL_NAME",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 33,
+      "end_line": 33,
+      "source": "BROWSER_TOOL_NAME = \"browser_tool_set\"\n",
+      "source_sha256": "ea2ca6a623fd28a56c16664a22488780ddef96fc6d8296ed44712a8a92449f4b",
+      "verbatim_source_sha256": "ea2ca6a623fd28a56c16664a22488780ddef96fc6d8296ed44712a8a92449f4b",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "tools.SWITCH_LLM_TOOL_NAME",
+      "module": "openhands.sdk.tool.defaults",
+      "qualified_name": "SWITCH_LLM_TOOL_NAME",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true,
+      "start_line": 39,
+      "end_line": 39,
+      "source": "SWITCH_LLM_TOOL_NAME = \"switch_llm\"\n",
+      "source_sha256": "638ff7f1c83f730e0d2271993ca748885bf95d7feea9f21aea0a40659114b1c0",
+      "verbatim_source_sha256": "638ff7f1c83f730e0d2271993ca748885bf95d7feea9f21aea0a40659114b1c0",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "builtins.BUILT_IN_TOOLS",
+      "module": "openhands.sdk.tool.builtins",
+      "qualified_name": "BUILT_IN_TOOLS",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "full_file_bytes": 3460,
+      "full_file_sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1",
+      "full_file_git_blob_sha1": "dc0eabae64e9db0b5cd4f579e08b98964904dba8",
+      "git_blob_verified": true,
+      "start_line": 55,
+      "end_line": 55,
+      "source": "BUILT_IN_TOOLS = [FinishTool]\n",
+      "source_sha256": "181ee2350aa24e25966b9455c3a33e58533040e413843f1a60984fad2e7e64fa",
+      "verbatim_source_sha256": "181ee2350aa24e25966b9455c3a33e58533040e413843f1a60984fad2e7e64fa",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "builtins.BUILT_IN_TOOL_CLASSES",
+      "module": "openhands.sdk.tool.builtins",
+      "qualified_name": "BUILT_IN_TOOL_CLASSES",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "full_file_bytes": 3460,
+      "full_file_sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1",
+      "full_file_git_blob_sha1": "dc0eabae64e9db0b5cd4f579e08b98964904dba8",
+      "git_blob_verified": true,
+      "start_line": 60,
+      "end_line": 67,
+      "source": "BUILT_IN_TOOL_CLASSES = {\n    **{tool.__name__: tool for tool in BUILT_IN_TOOLS},\n    ThinkTool.__name__: ThinkTool,\n    InvokeSkillTool.__name__: InvokeSkillTool,\n    SwitchLLMTool.__name__: SwitchLLMTool,\n    VisionInspectTool.__name__: VisionInspectTool,\n    ClassifyAndSwitchLLMTool.__name__: ClassifyAndSwitchLLMTool,\n}\n",
+      "source_sha256": "5787b52135e4f99f45b82ca84efb0b5aaf0e553a17b8e8aaa6d13a0c4ae6d2e4",
+      "verbatim_source_sha256": "5787b52135e4f99f45b82ca84efb0b5aaf0e553a17b8e8aaa6d13a0c4ae6d2e4",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "builtins.BUILT_IN_TOOLS_WITH_PARAMS",
+      "module": "openhands.sdk.tool.builtins",
+      "qualified_name": "BUILT_IN_TOOLS_WITH_PARAMS",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "full_file_bytes": 3460,
+      "full_file_sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1",
+      "full_file_git_blob_sha1": "dc0eabae64e9db0b5cd4f579e08b98964904dba8",
+      "git_blob_verified": true,
+      "start_line": 69,
+      "end_line": 69,
+      "source": "BUILT_IN_TOOLS_WITH_PARAMS = frozenset({ClassifyAndSwitchLLMTool.__name__})\n",
+      "source_sha256": "7ed0d736bc4b262499db55f436e47e081d21e4ef99c16f69e474e88677bccbaa",
+      "verbatim_source_sha256": "7ed0d736bc4b262499db55f436e47e081d21e4ef99c16f69e474e88677bccbaa",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "plugins.USER_PLUGINS_DIRS",
+      "module": "openhands.sdk.plugin.discovery",
+      "qualified_name": "USER_PLUGINS_DIRS",
+      "upstream_path": "openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "full_file_bytes": 7416,
+      "full_file_sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "full_file_git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "git_blob_verified": true,
+      "start_line": 32,
+      "end_line": 35,
+      "source": "USER_PLUGINS_DIRS = [\n    Path.home() / \".agents\" / \"plugins\",\n    get_user_persistence_dir() / \"plugins\",\n]\n",
+      "source_sha256": "489f7454438829e6cc31cb12f5241707ae3cc2077ef15b27f6bdd108e1234ba0",
+      "verbatim_source_sha256": "489f7454438829e6cc31cb12f5241707ae3cc2077ef15b27f6bdd108e1234ba0",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "plugins.PROJECT_PLUGINS_SUBDIRS",
+      "module": "openhands.sdk.plugin.discovery",
+      "qualified_name": "PROJECT_PLUGINS_SUBDIRS",
+      "upstream_path": "openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "full_file_bytes": 7416,
+      "full_file_sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "full_file_git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "git_blob_verified": true,
+      "start_line": 38,
+      "end_line": 41,
+      "source": "PROJECT_PLUGINS_SUBDIRS = [\n    Path(\".agents\") / \"plugins\",\n    Path(\".openhands\") / \"plugins\",\n]\n",
+      "source_sha256": "e522d4445e229b89a8e06ac4529ca6daa1d111bdec629c18ff9b80544c77afd3",
+      "verbatim_source_sha256": "e522d4445e229b89a8e06ac4529ca6daa1d111bdec629c18ff9b80544c77afd3",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "subagent._FILE_BASED_AGENTS_DIR",
+      "module": "openhands.sdk.subagent.load",
+      "qualified_name": "_FILE_BASED_AGENTS_DIR",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true,
+      "start_line": 51,
+      "end_line": 54,
+      "source": "_FILE_BASED_AGENTS_DIR: Final[list[str]] = [\n    \".agents/agents\",\n    \".openhands/agents\",\n]\n",
+      "source_sha256": "552a38516ce0724af7fb217bc814b3b20870fc2a91eb0ae562c1bddca4723e0b",
+      "verbatim_source_sha256": "552a38516ce0724af7fb217bc814b3b20870fc2a91eb0ae562c1bddca4723e0b",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    },
+    {
+      "id": "subagent._SKIP_FILES",
+      "module": "openhands.sdk.subagent.load",
+      "qualified_name": "_SKIP_FILES",
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true,
+      "start_line": 56,
+      "end_line": 56,
+      "source": "_SKIP_FILES: Final[set[str]] = {\"README.md\", \"readme.md\"}\n",
+      "source_sha256": "c9175a723e3dd25b1d6856881afb905b84f1e062d186374e825522877d3a9366",
+      "verbatim_source_sha256": "c9175a723e3dd25b1d6856881afb905b84f1e062d186374e825522877d3a9366",
+      "compile_transformations": [],
+      "decorators_removed": false,
+      "annotations_removed": false,
+      "function_body_modified": false,
+      "use": "REFERENCE_DATA_ONLY; bindings require reviewed explicit synthetic classes or owned roots."
+    }
+  ],
+  "field_manifests": [
+    {
+      "id": "settings.AgentSettingsBase",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "AgentSettingsBase",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 546,
+      "end_line": 626,
+      "base_manifests": [],
+      "declared_annotations": [
+        {
+          "name": "schema_version",
+          "annotation": "int",
+          "line": 565,
+          "class_variable": false,
+          "default_expression": {
+            "default": "AGENT_SETTINGS_SCHEMA_VERSION"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "agent_kind",
+          "annotation": "AgentKind",
+          "line": 566,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'openhands'"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "agent_kind",
+        "schema_version"
+      ],
+      "computed_or_mixin_fields": [],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "settings.OpenHandsAgentSettings",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "OpenHandsAgentSettings",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 1506,
+      "end_line": 1801,
+      "base_manifests": [
+        "settings.AgentSettingsBase"
+      ],
+      "declared_annotations": [
+        {
+          "name": "agent_kind",
+          "annotation": "Literal['openhands']",
+          "line": 1513,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'openhands'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "agent",
+          "annotation": "str",
+          "line": 1520,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'CodeActAgent'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "llm",
+          "annotation": "LLM",
+          "line": 1531,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "_default_llm_settings"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "tools",
+          "annotation": "list[Tool] | None",
+          "line": 1542,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "enable_classify_and_switch_llm_tool",
+          "annotation": "bool",
+          "line": 1559,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "active_meta_profile",
+          "annotation": "str | None",
+          "line": 1574,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "meta_profile",
+          "annotation": "MetaProfile | None",
+          "line": 1588,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "meta_profile_llms",
+          "annotation": "dict[str, LLM]",
+          "line": 1596,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "dict"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "tool_concurrency_limit",
+          "annotation": "int",
+          "line": 1603,
+          "class_variable": false,
+          "default_expression": {
+            "default": "1"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "mcp_config",
+          "annotation": "dict[str, MCPServer]",
+          "line": 1621,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "dict"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "persona",
+          "annotation": "str | None",
+          "line": 1632,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "agent_context",
+          "annotation": "AgentContext",
+          "line": 1644,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "AgentContext"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "condenser",
+          "annotation": "CondenserSettingsConfig",
+          "line": 1655,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "LLMSummarizingCondenserSettings"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "verification",
+          "annotation": "VerificationSettings",
+          "line": 1666,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "VerificationSettings"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "active_meta_profile",
+        "agent",
+        "agent_context",
+        "agent_kind",
+        "condenser",
+        "enable_classify_and_switch_llm_tool",
+        "llm",
+        "mcp_config",
+        "meta_profile",
+        "meta_profile_llms",
+        "persona",
+        "schema_version",
+        "tool_concurrency_limit",
+        "tools",
+        "verification"
+      ],
+      "computed_or_mixin_fields": [],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "settings.CondenserSettings",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "CondenserSettings",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 184,
+      "end_line": 227,
+      "base_manifests": [],
+      "declared_annotations": [
+        {
+          "name": "condenser_kind",
+          "annotation": "CondenserKind",
+          "line": 191,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'llm_summarizing'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "enabled",
+          "annotation": "bool",
+          "line": 196,
+          "class_variable": false,
+          "default_expression": {
+            "default": "True"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "max_size",
+          "annotation": "int",
+          "line": 206,
+          "class_variable": false,
+          "default_expression": {
+            "default": "240"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "condenser_kind",
+        "enabled",
+        "max_size"
+      ],
+      "computed_or_mixin_fields": [],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "settings.NoOpCondenserSettings",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "NoOpCondenserSettings",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 336,
+      "end_line": 356,
+      "base_manifests": [
+        "settings.CondenserSettings"
+      ],
+      "declared_annotations": [
+        {
+          "name": "max_size",
+          "annotation": "ClassVar[int]",
+          "line": 339,
+          "class_variable": true,
+          "default_expression": {
+            "expression": "240"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "condenser_kind",
+          "annotation": "Literal['no_op']",
+          "line": 340,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'no_op'"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "condenser_kind",
+        "enabled"
+      ],
+      "computed_or_mixin_fields": [],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "settings.VerificationSettings",
+      "module": "openhands.sdk.settings.model",
+      "qualified_name": "VerificationSettings",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true,
+      "start_line": 381,
+      "end_line": 501,
+      "base_manifests": [],
+      "declared_annotations": [
+        {
+          "name": "critic_enabled",
+          "annotation": "bool",
+          "line": 385,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "critic_mode",
+          "annotation": "CriticMode",
+          "line": 395,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'finish_and_message'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "enable_iterative_refinement",
+          "annotation": "bool",
+          "line": 406,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "critic_threshold",
+          "annotation": "float",
+          "line": 419,
+          "class_variable": false,
+          "default_expression": {
+            "default": "0.6"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "max_refinement_iterations",
+          "annotation": "int",
+          "line": 432,
+          "class_variable": false,
+          "default_expression": {
+            "default": "3"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "critic_server_url",
+          "annotation": "str | None",
+          "line": 446,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "critic_model_name",
+          "annotation": "str | None",
+          "line": 460,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "critic_api_key",
+          "annotation": "str | SecretStr | None",
+          "line": 474,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "critic_api_key",
+        "critic_enabled",
+        "critic_mode",
+        "critic_model_name",
+        "critic_server_url",
+        "critic_threshold",
+        "enable_iterative_refinement",
+        "max_refinement_iterations"
+      ],
+      "computed_or_mixin_fields": [],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "llm.LLM",
+      "module": "openhands.sdk.llm.llm",
+      "qualified_name": "LLM",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/llm.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/llm.py",
+      "full_file_bytes": 143711,
+      "full_file_sha256": "70c73e52325504252d95b131bef95b06ab4f1b7fc70125db4a4069725deb6673",
+      "full_file_git_blob_sha1": "b836a7265dff7a12f931109848a6d4eabef20dc2",
+      "git_blob_verified": true,
+      "start_line": 252,
+      "end_line": 3552,
+      "base_manifests": [],
+      "declared_annotations": [
+        {
+          "name": "model",
+          "annotation": "str",
+          "line": 284,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'gpt-5.6'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "api_key",
+          "annotation": "str | SecretStr | None",
+          "line": 289,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "provider_connection_id",
+          "annotation": "str | None",
+          "line": 297,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "auth_type",
+          "annotation": "Literal['api_key', 'subscription']",
+          "line": 307,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'api_key'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "subscription_vendor",
+          "annotation": "Literal['openai'] | None",
+          "line": 315,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "base_url",
+          "annotation": "str | None",
+          "line": 324,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "api_version",
+          "annotation": "str | None",
+          "line": 329,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "aws_access_key_id",
+          "annotation": "str | SecretStr | None",
+          "line": 335,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "aws_secret_access_key",
+          "annotation": "str | SecretStr | None",
+          "line": 339,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "aws_session_token",
+          "annotation": "str | SecretStr | None",
+          "line": 343,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "aws_region_name",
+          "annotation": "str | None",
+          "line": 347,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "aws_profile_name",
+          "annotation": "str | None",
+          "line": 351,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "aws_role_name",
+          "annotation": "str | None",
+          "line": 355,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "aws_session_name",
+          "annotation": "str | None",
+          "line": 359,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "aws_bedrock_runtime_endpoint",
+          "annotation": "str | None",
+          "line": 363,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "openrouter_site_url",
+          "annotation": "str",
+          "line": 370,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'https://docs.all-hands.dev/'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "openrouter_app_name",
+          "annotation": "str",
+          "line": 374,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'OpenHands'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "num_retries",
+          "annotation": "int",
+          "line": 379,
+          "class_variable": false,
+          "default_expression": {
+            "default": "5"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "retry_multiplier",
+          "annotation": "float",
+          "line": 380,
+          "class_variable": false,
+          "default_expression": {
+            "default": "8.0"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "retry_min_wait",
+          "annotation": "int",
+          "line": 381,
+          "class_variable": false,
+          "default_expression": {
+            "default": "8"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "retry_max_wait",
+          "annotation": "int",
+          "line": 382,
+          "class_variable": false,
+          "default_expression": {
+            "default": "64"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "timeout",
+          "annotation": "int | None",
+          "line": 392,
+          "class_variable": false,
+          "default_expression": {
+            "default": "300"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "stream_idle_timeout",
+          "annotation": "float | None",
+          "line": 401,
+          "class_variable": false,
+          "default_expression": {
+            "default": "300"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "max_message_chars",
+          "annotation": "int",
+          "line": 411,
+          "class_variable": false,
+          "default_expression": {
+            "default": "30000"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "temperature",
+          "annotation": "float | None",
+          "line": 418,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "top_p",
+          "annotation": "float | None",
+          "line": 429,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "top_k",
+          "annotation": "float | None",
+          "line": 440,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "max_input_tokens",
+          "annotation": "int | None",
+          "line": 442,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "max_output_tokens",
+          "annotation": "int | None",
+          "line": 450,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "model_canonical_name",
+          "annotation": "str | None",
+          "line": 456,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "api_mode",
+          "annotation": "Literal['auto', 'chat', 'responses']",
+          "line": 470,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'auto'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "capability_overrides",
+          "annotation": "dict[str, bool | str]",
+          "line": 479,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "dict"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "extra_headers",
+          "annotation": "dict[str, str] | None",
+          "line": 491,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "input_cost_per_token",
+          "annotation": "float | None",
+          "line": 496,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "output_cost_per_token",
+          "annotation": "float | None",
+          "line": 502,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "ollama_base_url",
+          "annotation": "str | None",
+          "line": 508,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "stream",
+          "annotation": "bool",
+          "line": 513,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "drop_params",
+          "annotation": "bool",
+          "line": 522,
+          "class_variable": false,
+          "default_expression": {
+            "default": "True"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "disable_vision",
+          "annotation": "bool | None",
+          "line": 523,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "disable_stop_word",
+          "annotation": "bool | None",
+          "line": 529,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "caching_prompt",
+          "annotation": "bool",
+          "line": 534,
+          "class_variable": false,
+          "default_expression": {
+            "default": "True"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "log_completions",
+          "annotation": "bool",
+          "line": 539,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "log_completions_folder",
+          "annotation": "str",
+          "line": 544,
+          "class_variable": false,
+          "default_expression": {
+            "default": "os.path.join(ENV_LOG_DIR, 'completions')"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "custom_tokenizer",
+          "annotation": "str | None",
+          "line": 550,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "native_tool_calling",
+          "annotation": "bool",
+          "line": 555,
+          "class_variable": false,
+          "default_expression": {
+            "default": "True"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "force_string_serializer",
+          "annotation": "bool | None",
+          "line": 560,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "inline_image_urls",
+          "annotation": "bool | None",
+          "line": 570,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "reasoning_effort",
+          "annotation": "Literal['low', 'medium', 'high', 'xhigh', 'none'] | SkipJsonSchema[str] | None",
+          "line": 586,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'high'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "reasoning_summary",
+          "annotation": "Literal['auto', 'concise', 'detailed'] | None",
+          "line": 597,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "enable_encrypted_reasoning",
+          "annotation": "bool",
+          "line": 604,
+          "class_variable": false,
+          "default_expression": {
+            "default": "True"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "prompt_cache_retention",
+          "annotation": "str | None",
+          "line": 611,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'24h'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "extended_thinking_budget",
+          "annotation": "int | None",
+          "line": 620,
+          "class_variable": false,
+          "default_expression": {
+            "default": "200000"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "seed",
+          "annotation": "int | None",
+          "line": 629,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "usage_id",
+          "annotation": "str",
+          "line": 634,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'default'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "litellm_extra_body",
+          "annotation": "dict[str, Any]",
+          "line": 643,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "dict"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "fallback_strategy",
+          "annotation": "FallbackStrategy | None",
+          "line": 662,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": true
+        },
+        {
+          "name": "retry_listener",
+          "annotation": "SkipJsonSchema[Callable[[int, int, BaseException | None], None] | None]",
+          "line": 675,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": true
+        },
+        {
+          "name": "model_config",
+          "annotation": "ClassVar[ConfigDict]",
+          "line": 726,
+          "class_variable": true,
+          "default_expression": {
+            "expression": "ConfigDict(extra='ignore', arbitrary_types_allowed=True)"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "api_key",
+        "api_mode",
+        "api_version",
+        "auth_type",
+        "aws_access_key_id",
+        "aws_bedrock_runtime_endpoint",
+        "aws_profile_name",
+        "aws_region_name",
+        "aws_role_name",
+        "aws_secret_access_key",
+        "aws_session_name",
+        "aws_session_token",
+        "base_url",
+        "caching_prompt",
+        "capability_overrides",
+        "custom_tokenizer",
+        "disable_stop_word",
+        "disable_vision",
+        "drop_params",
+        "enable_encrypted_reasoning",
+        "extended_thinking_budget",
+        "extra_headers",
+        "fallback_strategy",
+        "force_string_serializer",
+        "inline_image_urls",
+        "input_cost_per_token",
+        "litellm_extra_body",
+        "log_completions",
+        "log_completions_folder",
+        "max_input_tokens",
+        "max_message_chars",
+        "max_output_tokens",
+        "model",
+        "model_canonical_name",
+        "native_tool_calling",
+        "num_retries",
+        "ollama_base_url",
+        "openrouter_app_name",
+        "openrouter_site_url",
+        "output_cost_per_token",
+        "prompt_cache_retention",
+        "provider_connection_id",
+        "reasoning_effort",
+        "reasoning_summary",
+        "retry_listener",
+        "retry_max_wait",
+        "retry_min_wait",
+        "retry_multiplier",
+        "seed",
+        "stream",
+        "stream_idle_timeout",
+        "subscription_vendor",
+        "temperature",
+        "timeout",
+        "top_k",
+        "top_p",
+        "usage_id"
+      ],
+      "computed_or_mixin_fields": [
+        "is_subscription"
+      ],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "context.AgentContext",
+      "module": "openhands.sdk.context.agent_context",
+      "qualified_name": "AgentContext",
+      "upstream_path": "openhands-sdk/openhands/sdk/context/agent_context.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/context/agent_context.py",
+      "full_file_bytes": 27798,
+      "full_file_sha256": "ef1b145b0d30e3dbe74917bd6191fd5ceeae75fa3bb5b9bafbcc1f623c9dcb09",
+      "full_file_git_blob_sha1": "f7fd5215372a2fd4ae662e1a62902fcc7e30bf59",
+      "git_blob_verified": true,
+      "start_line": 56,
+      "end_line": 637,
+      "base_manifests": [],
+      "declared_annotations": [
+        {
+          "name": "skills",
+          "annotation": "list[Skill]",
+          "line": 78,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "list"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "system_message_suffix",
+          "annotation": "str | None",
+          "line": 83,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "user_message_suffix",
+          "annotation": "str | None",
+          "line": 88,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "load_user_skills",
+          "annotation": "bool",
+          "line": 93,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "load_public_skills",
+          "annotation": "bool",
+          "line": 101,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "marketplace_path",
+          "annotation": "str | None",
+          "line": 110,
+          "class_variable": false,
+          "default_expression": {
+            "default": "DEFAULT_MARKETPLACE_PATH"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "registered_marketplaces",
+          "annotation": "list[MarketplaceRegistration]",
+          "line": 118,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "list"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "load_project_skills",
+          "annotation": "bool",
+          "line": 127,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "load_memory",
+          "annotation": "bool",
+          "line": 143,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "memory_context",
+          "annotation": "str | None",
+          "line": 159,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": true
+        },
+        {
+          "name": "disabled_skills",
+          "annotation": "list[str]",
+          "line": 171,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "list"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "secrets",
+          "annotation": "Mapping[str, SecretValue] | None",
+          "line": 183,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "current_datetime",
+          "annotation": "datetime | str | None",
+          "line": 193,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "lambda: datetime.now().astimezone()"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "current_datetime",
+        "disabled_skills",
+        "load_memory",
+        "load_project_skills",
+        "load_public_skills",
+        "load_user_skills",
+        "marketplace_path",
+        "memory_context",
+        "registered_marketplaces",
+        "secrets",
+        "skills",
+        "system_message_suffix",
+        "user_message_suffix"
+      ],
+      "computed_or_mixin_fields": [],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "request.ConversationConfig",
+      "module": "openhands.sdk.conversation.request",
+      "qualified_name": "ConversationConfig",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/request.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/request.py",
+      "full_file_bytes": 21703,
+      "full_file_sha256": "25f337e10d69093bda30880de8327e9074b390efd14caeee89a2bcf86a74553b",
+      "full_file_git_blob_sha1": "f8661b9b8650a5b40701aa0d205ddc4f5d1e6782",
+      "git_blob_verified": true,
+      "start_line": 226,
+      "end_line": 435,
+      "base_manifests": [],
+      "declared_annotations": [
+        {
+          "name": "workspace",
+          "annotation": "LocalWorkspace",
+          "line": 238,
+          "class_variable": false,
+          "default_expression": null,
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "worktree",
+          "annotation": "bool",
+          "line": 242,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "worktree_options",
+          "annotation": "ConversationWorktreeOptions | None",
+          "line": 251,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "conversation_id",
+          "annotation": "UUID | None",
+          "line": 255,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "parent_conversation_id",
+          "annotation": "UUID | None",
+          "line": 262,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "confirmation_policy",
+          "annotation": "ConfirmationPolicyBase",
+          "line": 269,
+          "class_variable": false,
+          "default_expression": {
+            "default": "NeverConfirm()"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "security_analyzer",
+          "annotation": "SecurityAnalyzerBase | None",
+          "line": 274,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "initial_message",
+          "annotation": "SendMessageRequest | None",
+          "line": 278,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "max_iterations",
+          "annotation": "int",
+          "line": 281,
+          "class_variable": false,
+          "default_expression": {
+            "default": "500"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "stuck_detection",
+          "annotation": "bool",
+          "line": 287,
+          "class_variable": false,
+          "default_expression": {
+            "default": "True"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "secrets",
+          "annotation": "dict[str, SecretSource]",
+          "line": 292,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "dict"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "secrets_encrypted",
+          "annotation": "bool",
+          "line": 296,
+          "class_variable": false,
+          "default_expression": {
+            "default": "False"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "tool_module_qualnames",
+          "annotation": "dict[str, str]",
+          "line": 309,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "dict"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "client_tools",
+          "annotation": "list[ClientToolSpec]",
+          "line": 317,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "list"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "agent_launch_additions",
+          "annotation": "AgentLaunchAdditions | None",
+          "line": 327,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "agent_definitions",
+          "annotation": "list[AgentDefinition]",
+          "line": 334,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "list"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "plugins",
+          "annotation": "list[PluginSource] | None",
+          "line": 342,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "hook_config",
+          "annotation": "HookConfig | None",
+          "line": 350,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "tags",
+          "annotation": "ConversationTags",
+          "line": 360,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "dict"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "user_id",
+          "annotation": "str | None",
+          "line": 367,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "observability_metadata",
+          "annotation": "ConversationObservabilityMetadata",
+          "line": 380,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "dict"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "observability_tags",
+          "annotation": "ConversationObservabilityTags",
+          "line": 387,
+          "class_variable": false,
+          "default_expression": {
+            "default_factory": "list"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "observability_span_name",
+          "annotation": "ConversationObservabilitySpanName",
+          "line": 391,
+          "class_variable": false,
+          "default_expression": {
+            "default": "'conversation'"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "observability_parent_span_context",
+          "annotation": "str | None",
+          "line": 399,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "autotitle",
+          "annotation": "bool",
+          "line": 407,
+          "class_variable": false,
+          "default_expression": {
+            "default": "True"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "title_llm_profile",
+          "annotation": "str | None",
+          "line": 415,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "prompt",
+          "annotation": "str | None",
+          "line": 426,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "agent_definitions",
+        "agent_launch_additions",
+        "autotitle",
+        "client_tools",
+        "confirmation_policy",
+        "conversation_id",
+        "hook_config",
+        "initial_message",
+        "max_iterations",
+        "observability_metadata",
+        "observability_parent_span_context",
+        "observability_span_name",
+        "observability_tags",
+        "parent_conversation_id",
+        "plugins",
+        "prompt",
+        "secrets",
+        "secrets_encrypted",
+        "security_analyzer",
+        "stuck_detection",
+        "tags",
+        "title_llm_profile",
+        "tool_module_qualnames",
+        "user_id",
+        "workspace",
+        "worktree",
+        "worktree_options"
+      ],
+      "computed_or_mixin_fields": [],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "request.StartConversationRequest",
+      "module": "openhands.sdk.conversation.request",
+      "qualified_name": "StartConversationRequest",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/request.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/request.py",
+      "full_file_bytes": 21703,
+      "full_file_sha256": "25f337e10d69093bda30880de8327e9074b390efd14caeee89a2bcf86a74553b",
+      "full_file_git_blob_sha1": "f8661b9b8650a5b40701aa0d205ddc4f5d1e6782",
+      "git_blob_verified": true,
+      "start_line": 438,
+      "end_line": 549,
+      "base_manifests": [
+        "request.ConversationConfig"
+      ],
+      "declared_annotations": [
+        {
+          "name": "agent_settings",
+          "annotation": "dict[str, Any] | None",
+          "line": 453,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "agent_profile_id",
+          "annotation": "UUID | None",
+          "line": 461,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "agent",
+          "annotation": "AgentBase",
+          "line": 468,
+          "class_variable": false,
+          "default_expression": {
+            "default": "cast(AgentBase, None)"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "max_budget_per_run",
+          "annotation": "float | None",
+          "line": 469,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "conversation_runtime",
+          "annotation": "ConversationRuntime | None",
+          "line": 481,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        },
+        {
+          "name": "container",
+          "annotation": "ConversationContainerOptions | None",
+          "line": 489,
+          "class_variable": false,
+          "default_expression": {
+            "default": "None"
+          },
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "agent",
+        "agent_definitions",
+        "agent_launch_additions",
+        "agent_profile_id",
+        "agent_settings",
+        "autotitle",
+        "client_tools",
+        "confirmation_policy",
+        "container",
+        "conversation_id",
+        "conversation_runtime",
+        "hook_config",
+        "initial_message",
+        "max_budget_per_run",
+        "max_iterations",
+        "observability_metadata",
+        "observability_parent_span_context",
+        "observability_span_name",
+        "observability_tags",
+        "parent_conversation_id",
+        "plugins",
+        "prompt",
+        "secrets",
+        "secrets_encrypted",
+        "security_analyzer",
+        "stuck_detection",
+        "tags",
+        "title_llm_profile",
+        "tool_module_qualnames",
+        "user_id",
+        "workspace",
+        "worktree",
+        "worktree_options"
+      ],
+      "computed_or_mixin_fields": [],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "workspace.BaseWorkspace",
+      "module": "openhands.sdk.workspace.base",
+      "qualified_name": "BaseWorkspace",
+      "upstream_path": "openhands-sdk/openhands/sdk/workspace/base.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/workspace/base.py",
+      "full_file_bytes": 9537,
+      "full_file_sha256": "0c41c50b4542af180c930c89c451189196993af09fbfdd9c74c3519136291602",
+      "full_file_git_blob_sha1": "d0c95ad30d5b0ef8207aac3cb40f7372e4280cea",
+      "git_blob_verified": true,
+      "start_line": 28,
+      "end_line": 282,
+      "base_manifests": [],
+      "declared_annotations": [
+        {
+          "name": "working_dir",
+          "annotation": "Annotated[str, BeforeValidator(_convert_path_to_str), Field(description='The working directory for agent operations and tool execution. Accepts both string paths and Path objects. Path objects are automatically converted to strings.')]",
+          "line": 43,
+          "class_variable": false,
+          "default_expression": null,
+          "excluded_from_serialization": false
+        }
+      ],
+      "effective_annotated_input_field_names": [
+        "working_dir"
+      ],
+      "computed_or_mixin_fields": [
+        "kind"
+      ],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "workspace.LocalWorkspace",
+      "module": "openhands.sdk.workspace.local",
+      "qualified_name": "LocalWorkspace",
+      "upstream_path": "openhands-sdk/openhands/sdk/workspace/local.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/workspace/local.py",
+      "full_file_bytes": 7385,
+      "full_file_sha256": "c6c63ee9b2c6b3d59db6877b3202afc84742b19563b16d8d25b4405b92a58cb2",
+      "full_file_git_blob_sha1": "fda08bcd50a5ddca3bf61e0e51474ddfc201431f",
+      "git_blob_verified": true,
+      "start_line": 17,
+      "end_line": 216,
+      "base_manifests": [
+        "workspace.BaseWorkspace"
+      ],
+      "declared_annotations": [],
+      "effective_annotated_input_field_names": [
+        "working_dir"
+      ],
+      "computed_or_mixin_fields": [
+        "kind"
+      ],
+      "schema_validation_executed": false
+    },
+    {
+      "id": "confirmation.AlwaysConfirm",
+      "module": "openhands.sdk.security.confirmation_policy",
+      "qualified_name": "AlwaysConfirm",
+      "upstream_path": "openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "full_file_bytes": 2145,
+      "full_file_sha256": "6ecac839fa3740e5cdc8aae6515cd0cf4ef4177c5b27bb99a7d593af844c765f",
+      "full_file_git_blob_sha1": "ea1d65f01624793082e237f1feaa557d7e101493",
+      "git_blob_verified": true,
+      "start_line": 27,
+      "end_line": 32,
+      "base_manifests": [],
+      "declared_annotations": [],
+      "effective_annotated_input_field_names": [],
+      "computed_or_mixin_fields": [
+        "kind"
+      ],
+      "schema_validation_executed": false
+    }
+  ],
+  "semantic_boundaries": [
+    "Pydantic models, LLM post-validation, metrics/telemetry, SDK Agent construction and package import side effects are not fully executed by source-function harnesses.",
+    "Settings.create_agent retains FinishTool in include_default_tools; terminal-only describes the external requested spec, not the complete effective tool map.",
+    "Actual AgentBase._initialize can add InvokeSkillTool for loaded invocable skills or VisionInspectTool for an available vision profile; full materialization remains unqualified unless separately tested.",
+    "Subscription helper api_key branch returns its input unchanged; it does not clear a preexisting private subscription flag.",
+    "LLM is_subscription is a computed transport field with special validator restoration, not an annotated input field. Omit it from the strict fresh input and check the fresh false flag separately.",
+    "LocalWorkspace and AlwaysConfirm accept the intentional kind discriminator through DiscriminatedUnionMixin; LLM profile schema_version is not an inline LLM input field.",
+    "Plugin and agent file parsing, installed-plugin collection, registries, profile stores, hooks, tool creation, network and inference must have named synthetic/deny boundaries.",
+    "Loader exceptions can be swallowed upstream; guard refusals and attempted boundary calls must be recorded independently of a returned empty collection."
+  ],
+  "full_files": [
+    {
+      "upstream_path": "openhands-agent-server/openhands/agent_server/launch.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/launch.py",
+      "full_file_bytes": 10116,
+      "full_file_sha256": "0241f62d86b953846f31311e7bb9370a8b844f3474b229c18a56ed31d600494b",
+      "full_file_git_blob_sha1": "1e54c8794e119b99def06ff257fadc363f1d0378",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/agent/base.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/agent/base.py",
+      "full_file_bytes": 43729,
+      "full_file_sha256": "0f0f29c1340a190d4ac02049aadb7a8d7ceb837c90caa170f894d3a59d52b4c4",
+      "full_file_git_blob_sha1": "c76474ad6c72f11387175bc11e651fbd175c42d5",
+      "git_blob_verified": true,
+      "role": "SEMANTIC_BOUNDARY_REFERENCE_ONLY"
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/context/agent_context.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/context/agent_context.py",
+      "full_file_bytes": 27798,
+      "full_file_sha256": "ef1b145b0d30e3dbe74917bd6191fd5ceeae75fa3bb5b9bafbcc1f623c9dcb09",
+      "full_file_git_blob_sha1": "f7fd5215372a2fd4ae662e1a62902fcc7e30bf59",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "full_file_bytes": 156560,
+      "full_file_sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854",
+      "full_file_git_blob_sha1": "52b99e0238576b18de6c9b14b9297fd9f5afeeed",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/request.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/request.py",
+      "full_file_bytes": 21703,
+      "full_file_sha256": "25f337e10d69093bda30880de8327e9074b390efd14caeee89a2bcf86a74553b",
+      "full_file_git_blob_sha1": "f8661b9b8650a5b40701aa0d205ddc4f5d1e6782",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "full_file_bytes": 8256,
+      "full_file_sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "full_file_git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/auth/openai.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/auth/openai.py",
+      "full_file_bytes": 36274,
+      "full_file_sha256": "b97376c195458103dd1dd9bd2d2645e13a7eb80bd7310c6cef913af3cb8cbdd1",
+      "full_file_git_blob_sha1": "9c8a576f2817746eff405b936afd6392c2ca84de",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/llm.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/llm.py",
+      "full_file_bytes": 143711,
+      "full_file_sha256": "70c73e52325504252d95b131bef95b06ab4f1b7fc70125db4a4069725deb6673",
+      "full_file_git_blob_sha1": "b836a7265dff7a12f931109848a6d4eabef20dc2",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "full_file_bytes": 7416,
+      "full_file_sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "full_file_git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "full_file_bytes": 2145,
+      "full_file_sha256": "6ecac839fa3740e5cdc8aae6515cd0cf4ef4177c5b27bb99a7d593af844c765f",
+      "full_file_git_blob_sha1": "ea1d65f01624793082e237f1feaa557d7e101493",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "full_file_bytes": 106899,
+      "full_file_sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "full_file_git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/skills/skill.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/skills/skill.py",
+      "full_file_bytes": 60895,
+      "full_file_sha256": "362d38917cf77ea45c3ae6173008dd501871b458c44bf6733e85cd8ae356b411",
+      "full_file_git_blob_sha1": "0b51a1e9695b3a0f116a9bedaeec39c43fc43120",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/load.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "full_file_bytes": 7667,
+      "full_file_sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "full_file_git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/subagent/registry.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/registry.py",
+      "full_file_bytes": 17107,
+      "full_file_sha256": "c83d46eb715d6f13e50ecd539ba4360f049fffb322ca43ebeea5b7fa867a6915",
+      "full_file_git_blob_sha1": "0f0c99fa2d14247584a925fd2a23d47493772c98",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "full_file_bytes": 3460,
+      "full_file_sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1",
+      "full_file_git_blob_sha1": "dc0eabae64e9db0b5cd4f579e08b98964904dba8",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "full_file_bytes": 6984,
+      "full_file_sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "full_file_git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/utils/models.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/models.py",
+      "full_file_bytes": 14695,
+      "full_file_sha256": "0c86d06ddb49357877531cc01b5f0fe3b29ffbea2a0d980987180e6c243c8236",
+      "full_file_git_blob_sha1": "7f1d1222f8d291e2c15ffed51af157e81db5b910",
+      "git_blob_verified": true,
+      "role": "SEMANTIC_BOUNDARY_REFERENCE_ONLY"
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/workspace/base.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/workspace/base.py",
+      "full_file_bytes": 9537,
+      "full_file_sha256": "0c41c50b4542af180c930c89c451189196993af09fbfdd9c74c3519136291602",
+      "full_file_git_blob_sha1": "d0c95ad30d5b0ef8207aac3cb40f7372e4280cea",
+      "git_blob_verified": true
+    },
+    {
+      "upstream_path": "openhands-sdk/openhands/sdk/workspace/local.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/workspace/local.py",
+      "full_file_bytes": 7385,
+      "full_file_sha256": "c6c63ee9b2c6b3d59db6877b3202afc84742b19563b16d8d25b4405b92a58cb2",
+      "full_file_git_blob_sha1": "fda08bcd50a5ddca3bf61e0e51474ddfc201431f",
+      "git_blob_verified": true
+    }
+  ]
+}

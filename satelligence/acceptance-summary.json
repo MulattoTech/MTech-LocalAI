@@ -3309,5 +3309,471 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "Implement an offline isolated-pilot constructor and guarded factory-qualification harness: explicit schema translation, owned resource and source-derived task manifests, and refusal/effective-readback tests. No application startup, model load, inference or request submission."
+  },
+  "offline_pilot_builder_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01i",
+    "status": "OFFLINE_REFERENCE_FUNCTIONS_QUALIFIED_RUNTIME_BLOCKED",
+    "observed_at": "2026-11-20T10:37:12.270695+00:00",
+    "published_parent": "25b287b9265fd712ae9c0534098ae7720b31a7cb",
+    "parent_tree": "56b1bc022479d9da019f0bd7c951e699e9212b46",
+    "branch": "satelligence/offline-pilot-builder-20261120",
+    "scope": "Fixed public constructor, owned four-file corpus and selected exact upstream functions under explicit synthetic dependencies; no application startup or inference.",
+    "guide": "agent-canvas/OFFLINE-PILOT-BUILDER.md",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md",
+    "artifacts": {
+      "satelligence/offline_pilot_builder.py": {
+        "bytes": 17696,
+        "sha256": "52d562014c0956ec200aad0560d79847d62fd46efad2e9be3e5417700a6846a3"
+      },
+      "satelligence/offline_pilot_harness.py": {
+        "bytes": 49433,
+        "sha256": "9a73413bd676fd21b01af0d77a98af67e0e71fe50dbfae5453b14a366fb6879c"
+      },
+      "satelligence/test_offline_pilot_builder.py": {
+        "bytes": 21031,
+        "sha256": "e2d9f99b1b345e5e2e5122604f0ff23c204cc4ca0d88906fa31aa15e4f5d7dbc"
+      },
+      "satelligence/test_offline_pilot_harness.py": {
+        "bytes": 23171,
+        "sha256": "e28e9d7f2de5b496106d39254e8315621fd380c7c7c2ec09d32f0adb65fad454"
+      },
+      "satelligence/pilot-reference-functions.json": {
+        "bytes": 173610,
+        "sha256": "acbd33ec409e5e3a8a1225c070215e81796fb28ed7003cd1d77696f9b4e824b0"
+      },
+      "satelligence/PILOT-REFERENCE-LICENSE.txt": {
+        "bytes": 1079,
+        "sha256": "14a9b631c658eee682c6c2973525fbdf808c3457176bc47513052c559cc5ce86"
+      },
+      "satelligence/pilot-task-corpus.json": {
+        "bytes": 56581,
+        "sha256": "3a765e82021c46253d0a7259effd9f48488e8876866feb09038338ba88eef307"
+      },
+      "agent-canvas/prompts/PILOT_CORPUS_READONLY.md": {
+        "bytes": 7761,
+        "sha256": "3d4abbe2e550571c8b013838e8b23f93f8c45188b3d99bc5082ac60a8668b40b"
+      },
+      "agent-canvas/offline-pilot-candidate-20261120.json": {
+        "bytes": 8700,
+        "sha256": "0de9932bec1d5a1d726348272e60840e9f8c04140be5b136b622e472b7c2dd26"
+      },
+      "agent-canvas/offline-pilot-reference-linux-20261120.json": {
+        "bytes": 24635,
+        "sha256": "18b42839363a46e3cb36fcaf081dae8b1499170699927420b98464bc3ab23f3d"
+      },
+      "agent-canvas/offline-pilot-reference-windows-20261120.json": {
+        "bytes": 25965,
+        "sha256": "3019ef5060305edb9e146c5e3a6c432c18717c34265b60da9c2f8f259da8ccfb"
+      }
+    },
+    "source_reference": {
+      "repository": "OpenHands/software-agent-sdk",
+      "commit": "504a88cab0fb48ee5226238ad7b8f1d865fa84a8",
+      "full_files": 19,
+      "bundled_definitions": 42,
+      "source_constants": 10,
+      "field_manifests": 12,
+      "actually_invoked_definitions": 35,
+      "all_definitions_and_constants_compared_verbatim_with_pinned_full_sources": true,
+      "source_and_prompt_receipt_sha256": "e41ff6b1bfd2c25134cca0d4ea820d8b09fb4135cd4c2ccea595b135821a9e23",
+      "schema_validation_executed": false,
+      "installed_source_binding_refreshed": false
+    },
+    "candidate": {
+      "deterministic": true,
+      "private_profile_input": false,
+      "inherited_environment_input": false,
+      "strict_exact_field_type_value_validation": true,
+      "fixed_synthetic_identity_never_submit": true,
+      "authentication_dependency_unresolved": true,
+      "source_input_field_counts": {
+        "request": 33,
+        "agent_settings": 15,
+        "llm": 57,
+        "agent_context": 13,
+        "no_op_condenser": 2,
+        "verification": 8
+      },
+      "external_tool_spec": [
+        "terminal"
+      ],
+      "constructor_builtin_control": [
+        "FinishTool"
+      ],
+      "final_materialized_sdk_tool_set_qualified": false
+    },
+    "corpus": {
+      "repository": "MulattoTech/MTerm-CLI",
+      "commit": "15dd5de8387507774f6471e4b34d108a492393dc",
+      "files": 4,
+      "bytes": 54404,
+      "materialized_in_owned_temporary_test_storage": true,
+      "original_checkout_mounted": false,
+      "file_bits_and_guard_verified": true,
+      "operating_system_mount_or_acl_enforcement_qualified": false,
+      "prompt_characters": 7751,
+      "prompt_bytes": 7761,
+      "prior_fenced_blocks_unchanged": 7,
+      "prior_read_commands_unchanged": 4,
+      "prompt_submitted": false
+    },
+    "actual_reference_reports": {
+      "linux": {
+        "schema_version": 1,
+        "observed_start": "2026-11-20T10:35:49.555141+00:00",
+        "observed_end": "2026-11-20T10:35:49.898146+00:00",
+        "seconds": 0.343007,
+        "scope": "actual_linux_offline_reference_function_harness",
+        "harness_sha256": "9a73413bd676fd21b01af0d77a98af67e0e71fe50dbfae5453b14a366fb6879c",
+        "exit_code": 0,
+        "stderr_bytes": 0,
+        "report_sha256": "18b42839363a46e3cb36fcaf081dae8b1499170699927420b98464bc3ab23f3d",
+        "report_bytes": 24635,
+        "report_path": "agent-canvas/offline-pilot-reference-linux-20261120.json",
+        "python_runtime": {
+          "implementation": "cpython",
+          "version": [
+            3,
+            12,
+            14
+          ]
+        },
+        "invoked_functions": 35,
+        "bundled_functions": 42,
+        "expected_denials": 11,
+        "unexpected_denials": 0,
+        "bootstrap_files": 64,
+        "bootstrap_manifest_sha256": "6b941caa484a4830d8d4441399f9fa54cf1664c09b9e770e821b4d30ba14637c",
+        "installed_factory_qualified": false,
+        "application_started": false,
+        "inference_requests": 0,
+        "admission": "BLOCKED"
+      },
+      "windows": {
+        "schema_version": 1,
+        "observed_start": "2026-11-20T10:34:36.645739+00:00",
+        "observed_end": "2026-11-20T10:34:37.760834+00:00",
+        "seconds": 1.125,
+        "scope": "actual_native_offline_constructor_and_reference_function_harness",
+        "python": "3.12.10",
+        "source_files": [
+          {
+            "path": "satelligence/offline_pilot_builder.py",
+            "bytes": 17696,
+            "sha256": "52d562014c0956ec200aad0560d79847d62fd46efad2e9be3e5417700a6846a3"
+          },
+          {
+            "path": "satelligence/offline_pilot_harness.py",
+            "bytes": 49433,
+            "sha256": "9a73413bd676fd21b01af0d77a98af67e0e71fe50dbfae5453b14a366fb6879c"
+          },
+          {
+            "path": "satelligence/pilot-reference-functions.json",
+            "bytes": 173610,
+            "sha256": "acbd33ec409e5e3a8a1225c070215e81796fb28ed7003cd1d77696f9b4e824b0"
+          },
+          {
+            "path": "satelligence/PILOT-REFERENCE-LICENSE.txt",
+            "bytes": 1079,
+            "sha256": "14a9b631c658eee682c6c2973525fbdf808c3457176bc47513052c559cc5ce86"
+          },
+          {
+            "path": "satelligence/pilot-task-corpus.json",
+            "bytes": 56581,
+            "sha256": "3a765e82021c46253d0a7259effd9f48488e8876866feb09038338ba88eef307"
+          }
+        ],
+        "reports": [
+          {
+            "module": "offline_pilot_builder.py",
+            "exit_code": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "0de9932bec1d5a1d726348272e60840e9f8c04140be5b136b622e472b7c2dd26",
+            "stdout_bytes": 8700,
+            "prior_candidate_exact_match": true,
+            "artifact": "agent-canvas/offline-pilot-candidate-20261120.json"
+          },
+          {
+            "module": "offline_pilot_harness.py",
+            "exit_code": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "3019ef5060305edb9e146c5e3a6c432c18717c34265b60da9c2f8f259da8ccfb",
+            "stdout_bytes": 25965,
+            "invoked_functions": 35,
+            "bundled_functions": 42,
+            "expected_guard_denials": 11,
+            "bootstrap_files": 70,
+            "bootstrap_manifest_sha256": "18176923aca8ac5ec73123f6fb01fe67fe02293dd50fc363d60d641ec571d205",
+            "python_runtime": {
+              "implementation": "cpython",
+              "version": [
+                3,
+                12,
+                10
+              ]
+            },
+            "artifact": "agent-canvas/offline-pilot-reference-windows-20261120.json"
+          }
+        ],
+        "application_started": false,
+        "inference_requests": 0,
+        "admission": "BLOCKED",
+        "exit_code": 0,
+        "model_loaded_by_iteration": false,
+        "actual_loaded_model_state": "NOT_QUERIED"
+      },
+      "cross_platform_non_bootstrap_fields_equal": true,
+      "cross_platform_receipt_sha256": "c25b3f2fc1fe249e3197e376b6f424ad7300f7364d5f674b1daf0229c154afac",
+      "expected_guard_denials_each": 11,
+      "unexpected_guard_denials_each": 0,
+      "bootstrap_is_observed_file_manifest_not_complete_native_or_bytecode_closure": true
+    },
+    "validation": {
+      "new_tests": 45,
+      "linux": {
+        "phase": "linux-portability-final",
+        "observed_start": "2026-11-20T10:34:32.565850+00:00",
+        "observed_end": "2026-11-20T10:34:36.140331+00:00",
+        "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+        "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+        "tests_run": 293,
+        "passed": 293,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "success": true,
+        "elapsed_seconds": 3.574,
+        "files": {
+          "satelligence/offline_pilot_builder.py": {
+            "sha256": "52d562014c0956ec200aad0560d79847d62fd46efad2e9be3e5417700a6846a3",
+            "bytes": 17696
+          },
+          "satelligence/test_offline_pilot_builder.py": {
+            "sha256": "e2d9f99b1b345e5e2e5122604f0ff23c204cc4ca0d88906fa31aa15e4f5d7dbc",
+            "bytes": 21031
+          },
+          "satelligence/offline_pilot_harness.py": {
+            "sha256": "9a73413bd676fd21b01af0d77a98af67e0e71fe50dbfae5453b14a366fb6879c",
+            "bytes": 49433
+          },
+          "satelligence/test_offline_pilot_harness.py": {
+            "sha256": "e28e9d7f2de5b496106d39254e8315621fd380c7c7c2ec09d32f0adb65fad454",
+            "bytes": 23171
+          },
+          "satelligence/pilot-task-corpus.json": {
+            "sha256": "3a765e82021c46253d0a7259effd9f48488e8876866feb09038338ba88eef307",
+            "bytes": 56581
+          },
+          "satelligence/pilot-reference-functions.json": {
+            "sha256": "acbd33ec409e5e3a8a1225c070215e81796fb28ed7003cd1d77696f9b4e824b0",
+            "bytes": 173610
+          },
+          "satelligence/PILOT-REFERENCE-LICENSE.txt": {
+            "sha256": "14a9b631c658eee682c6c2973525fbdf808c3457176bc47513052c559cc5ce86",
+            "bytes": 1079
+          },
+          "agent-canvas/prompts/PILOT_CORPUS_READONLY.md": {
+            "sha256": "3d4abbe2e550571c8b013838e8b23f93f8c45188b3d99bc5082ac60a8668b40b",
+            "bytes": 7761
+          }
+        },
+        "files_unchanged": true,
+        "cli_regression_methods_unchanged": true,
+        "windows_executable_regression_fixture_unchanged": true,
+        "log_sha256": "bdb32ffaa23fe505b7612c5a427e5cee29c3316e6552eaf4c26b841dd135b2be",
+        "scope": "Linux CPU-only controlled reference-function qualification with synthetic dependencies; no application/services/model/private deployment access; native acceptance separate",
+        "startup_admission": "BLOCKED",
+        "parsed_python_files": 57
+      },
+      "linux_receipt_sha256": "f97bd5527b31282df14e2b1d9c60e5cf3bf6920ba9829f90094d5907daa02655",
+      "focused_linux_receipt_sha256": "c9099fbafa3fb633451704f5f87af939004105031fbc2350ca6876fb7da66424",
+      "windows": {
+        "schema_version": 1,
+        "observed_start": "2026-11-20T10:35:52.655895+00:00",
+        "observed_end": "2026-11-20T10:36:02.353210+00:00",
+        "scope": "deterministic_synthetic_offline_regression",
+        "python": "3.12.10",
+        "discovered": 293,
+        "passed": 290,
+        "skipped": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped_cases": [
+          {
+            "test": "test_offline_admission.CollectorLedgerTests.test_symlink_destination_never_runs_an_external_command",
+            "reason": "OS disallows fixture symlink creation: OSError"
+          },
+          {
+            "test": "test_offline_pilot_builder.CorpusBoundaryTests.test_symlink_root_and_member_are_refused_without_following_them",
+            "reason": "OS disallows the real symlink fixture: OSError"
+          },
+          {
+            "test": "test_offline_state.SnapshotIntegrityTests.test_symlink_member_and_snapshot_root_are_rejected",
+            "reason": "Symlinks unavailable in the fixture filesystem: OSError"
+          }
+        ],
+        "seconds": 9.703,
+        "exit_code": 0,
+        "parsed_python_files": 57,
+        "source_files": [
+          {
+            "path": "satelligence/offline_pilot_builder.py",
+            "bytes": 17696,
+            "sha256": "52d562014c0956ec200aad0560d79847d62fd46efad2e9be3e5417700a6846a3"
+          },
+          {
+            "path": "satelligence/offline_pilot_harness.py",
+            "bytes": 49433,
+            "sha256": "9a73413bd676fd21b01af0d77a98af67e0e71fe50dbfae5453b14a366fb6879c"
+          },
+          {
+            "path": "satelligence/pilot-reference-functions.json",
+            "bytes": 173610,
+            "sha256": "acbd33ec409e5e3a8a1225c070215e81796fb28ed7003cd1d77696f9b4e824b0"
+          },
+          {
+            "path": "satelligence/PILOT-REFERENCE-LICENSE.txt",
+            "bytes": 1079,
+            "sha256": "14a9b631c658eee682c6c2973525fbdf808c3457176bc47513052c559cc5ce86"
+          },
+          {
+            "path": "satelligence/pilot-task-corpus.json",
+            "bytes": 56581,
+            "sha256": "3a765e82021c46253d0a7259effd9f48488e8876866feb09038338ba88eef307"
+          },
+          {
+            "path": "satelligence/test_offline_pilot_builder.py",
+            "bytes": 21031,
+            "sha256": "e2d9f99b1b345e5e2e5122604f0ff23c204cc4ca0d88906fa31aa15e4f5d7dbc"
+          },
+          {
+            "path": "satelligence/test_offline_pilot_harness.py",
+            "bytes": 23171,
+            "sha256": "e28e9d7f2de5b496106d39254e8315621fd380c7c7c2ec09d32f0adb65fad454"
+          },
+          {
+            "path": "agent-canvas/prompts/PILOT_CORPUS_READONLY.md",
+            "bytes": 7761,
+            "sha256": "3d4abbe2e550571c8b013838e8b23f93f8c45188b3d99bc5082ac60a8668b40b"
+          }
+        ],
+        "log_sha256": "78ce69ab7c6ac9edcc60c2b71920aad1b74843987feb5896d330fb6a12e48620"
+      },
+      "windows_receipt_sha256": "51a89dc8c7ca825a7cc61d96cc9f6d6404bcda53a57f5e0182a1f3e951d9c740",
+      "powershell": {
+        "files_parsed": 16,
+        "parse_errors": 0,
+        "version": "7.6.10",
+        "existing_131_fixture_cases_rerun": false,
+        "receipt_sha256": "7b7aae75d0deadc5bd4746537adaa6274d1855a9c29529c69547150ebba1e7da"
+      },
+      "native_actual_receipt_sha256": "7b65cfc0a7ab3ad6b30762c683274443eacd793834da0140b4110f3e7c262037",
+      "linux_actual_receipt_sha256": "22fe17a040cb54c15fa40587d33cf1e45f0cc5063da62898864cac4dc9e8da12"
+    },
+    "regressions": [
+      {
+        "issue": "CLI rejected-value reflection",
+        "red_tests": 2,
+        "red_failures": 2,
+        "red_errors": 0,
+        "green_tests": 2,
+        "green_failures": 0,
+        "same_test_files": true,
+        "red_receipt_sha256": "42a83e01c61f668616eaa4c8e30f08c611abbd8bdf817c5b40af8542592e94e0",
+        "green_receipt_sha256": "503d96fb893a14df97667778dc11df7eef75a09bf088b1f5d09b5293277e81d6"
+      },
+      {
+        "issue": "Legitimate empty bootstrap module rejected",
+        "red_methods": 43,
+        "red_failure_events": 4,
+        "red_error_events": 10,
+        "subtest_events_not_a_count_of_distinct_failed_methods": true,
+        "red_receipt_sha256": "d650565daa983a6cf175d71d044162f325754dbadc441771f5ef296eb6d36d56",
+        "unchanged_fixture_after_code_fix": {
+          "methods": 43,
+          "failures": 1,
+          "errors": 0,
+          "remaining_failure": "overstrict fixture assertion requiring every module nonempty"
+        },
+        "fixture_correction_receipt_sha256": "b597b7b59965a530ea7a9be76d6e8fdcf5fa8f381d863fdeae65753bbec4dd18",
+        "original_real_child_positive_method_unchanged": true,
+        "interpreter_must_remain_nonempty": true
+      },
+      {
+        "issue": "Windows executable lstat/fstat mode disparity",
+        "native_failed_attempt_receipts": [
+          "360285725401668a79f81da0df48d272ef417a4e0f6b0f4209203693ed367456",
+          "04e36b9207dedfd1c691167b5c4071fbaaad5e17bfb6c957f12cc23f1a91dee9"
+        ],
+        "native_diagnostic_receipt_sha256": "23c970d95dc33fb001bee5faaedb4046e36d141adcd6b48af03d7acacb872233",
+        "native_metadata_receipt_sha256": "aa5d57fa3dd8221a40376ff829138f8259e6a02b8961351db5d9357370d21981",
+        "unit_red_methods": 1,
+        "unit_red_failures": 1,
+        "unit_green_methods": 1,
+        "fixture_unchanged": true,
+        "red_receipt_sha256": "eb79caf6783480578bccf6ec6c279cc3278efdb9e5cce0f316dee499e5dcadfd",
+        "green_receipt_sha256": "7858d25bc5897cfbd9a6327220bd64b57f6f92449fca9fa2142fdb783bb7599b",
+        "fix": "Mask only execute bits for Windows cross-API mode comparison; retain all other shared identity and full same-API comparisons; Linux unchanged."
+      }
+    ],
+    "preservation": {
+      "baseline": {
+        "observed_at": "2026-11-20T10:17:25.481864+00:00",
+        "protected_files": 32,
+        "existing_checkouts": 15,
+        "stopped_containers": 4,
+        "published_parent_files_matched": 13,
+        "branch": "satelligence/offline-pilot-builder-20261120",
+        "head": "25b287b9265fd712ae9c0534098ae7720b31a7cb",
+        "tree": "56b1bc022479d9da019f0bd7c951e699e9212b46",
+        "baseline_sha256": "f3e68980d02bb8ea42e4fe9790320c2426db22b4cba9dfc00f679ea886aaea4a",
+        "previous_preservation_matched": {
+          "files": true,
+          "repositories": true,
+          "containers": true
+        }
+      },
+      "after": {
+        "observed_at": "2026-11-20T10:37:12.270695+00:00",
+        "unchanged": {
+          "files": true,
+          "repositories": true,
+          "containers": true
+        },
+        "files_unchanged": 32,
+        "checkouts_unchanged": 15,
+        "container_records_unchanged": 4,
+        "receipt_sha256": "7191d2455fb4809e5e17aa0a791b8586754b030282cf7999906e89b9c310dea1"
+      },
+      "linux_evidence_files_copied_and_verified": 44,
+      "copied_linux_evidence_receipt_sha256": "bb4e6e7fc1ea22b2e820c297f41a327e4af8959dc5a3bfb0d4080396b19feb37",
+      "settings_or_profile_mutations": false,
+      "conversation_or_database_mutations": false,
+      "existing_container_execution_or_start": false,
+      "native_model_query_load_unload_or_inference": false,
+      "unrelated_workloads_changed": false
+    },
+    "review": {
+      "builder_source_domain_review": true,
+      "harness_source_and_observed_portability_delta_review": true,
+      "independent_fixture_review": true,
+      "final_metadata_review": "APPROVED_WITH_NATIVE_MODEL_STATE_LABEL_CLARIFIED",
+      "model_state_label_clarification": "Published projection states that this iteration loaded no model; current native model state was not queried. Original native receipt remains unchanged."
+    },
+    "readiness": {
+      "startup_admission": "BLOCKED",
+      "installed_factory_qualified": false,
+      "full_sdk_validation_qualified": false,
+      "platform_isolation_qualified": false,
+      "effective_live_policy_qualified": false,
+      "actual_inference_budget_enforcement_qualified": false,
+      "runtime_abort_cleanup_qualified": false,
+      "SAT_B01_complete": false,
+      "gate_3_certified": false,
+      "ready_for_unattended_coding": false,
+      "activation_released": false
+    },
+    "next_bounded_step": "Qualify exact installed packages, full validators and an owned isolated application factory including no-message server creation and lazy initialization, actual filesystem/network/resource enforcement, private authentication and effective-policy readback before any live model request."
   }
 }
