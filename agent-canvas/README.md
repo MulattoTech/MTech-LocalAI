@@ -2,7 +2,27 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current HTTP event-route / competing lease qualification - SAT-B01m2f-b (November 20, 2026)
+## Current full AgentServerApp authenticated no-run HTTP qualification - SAT-B01m2f-c (November 20, 2026)
+
+The [full-app qualification](FULL-APP-HTTP-NO-RUN.md) used the **real**
+AgentServerApp ASGI lifespan, ConversationService lookup and event router.
+Four unauthorized header/cookie combinations returned 401 with no
+message persistence; the synthetic valid header returned 200 and
+stored one user event, independently recovered from disk.
+The effective initialized tools remained finish and terminal; no
+inference request, agent step or SDK tool action occurred. Explicitly
+owned tmux recovery and application shutdown completed.
+
+The [sanitized result](full-app-http-no-run-qualification-20261120.json)
+and [engineering checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FULL-APP-HTTP.md)
+record the unchanged parent source contracts, ten native qualification
+stages and final **645 Linux passes / 622 Windows passes + 23 skips**.
+
+This was still **in-process ASGI with synthetic credentials**. Actual
+listener/TLS, production profiles, full-app leases (disabled in the
+fixture), normal SDK-only cleanup and unattended coding remain blocked.
+
+## Previous HTTP event-route / competing lease qualification - SAT-B01m2f-b (November 20, 2026)
 
 The [synthetic ASGI route qualifier](HTTP-ROUTE-LEASE-QUALIFICATION.md)
 uses the real OpenHands event router and session-key dependency to test

@@ -1,0 +1,125 @@
+{
+  "actual_public_network_listener_qualified": false,
+  "application_admission": "BLOCKED",
+  "automatic_production_tmux_cleanup_deployed": false,
+  "compiled_canvas_qualified": false,
+  "cumulative_all_attempt_inference_accounting_qualified": false,
+  "exact_model_instance_release_qualified": false,
+  "full_app_conversation_lease_qualified": false,
+  "gate3_qualified": false,
+  "individual_tool_action_approvals_qualified": false,
+  "milestone": "SAT-B01m2f-c",
+  "native": {
+    "actual_event_router_and_session_key_auth_dependency": true,
+    "actual_installed_AgentServerApp_lifespan": true,
+    "agent_runs": 0,
+    "effective_initialized_tool_names": [
+      "finish",
+      "terminal"
+    ],
+    "exact_one_synthetic_user_event_persisted": true,
+    "full_application_stages_passed": 10,
+    "http_status_matrix": [
+      [
+        "message_no_header",
+        401
+      ],
+      [
+        "message_wrong_header",
+        401
+      ],
+      [
+        "message_cookie_only",
+        401
+      ],
+      [
+        "message_wrong_plus_cookie",
+        401
+      ],
+      [
+        "message_valid_header",
+        200
+      ]
+    ],
+    "in_process_ASGI_only": true,
+    "independent_disk_EventLog_readback": true,
+    "missing_wrong_and_cookie_only_denied_without_event_mutation": true,
+    "model_requests": 0,
+    "native_container_removed": true,
+    "native_log_sha256": "31ee4e892056ad5db6891918d41d951463fa79047a95dcd7d48a5789e636605d",
+    "native_receipt_sha256": "a780f1892429c720631e46ac9e59a477166bb34b2a61d9c8498800225f31e049",
+    "native_source_sha256": "726be465e45b6f02f29f088e132a1525dc2d3be17b78b832400d4689f3c5f3d9",
+    "owned_stale_socket_removed": true,
+    "owned_tmux_server_killed_once": true,
+    "owned_tmux_session_created_once": true,
+    "owned_tmux_session_killed_once": true,
+    "qualifying_attempt": 8,
+    "real_ConversationService_lookup": true,
+    "result": "REAL_FULL_AGENTSERVERAPP_AUTH_NO_RUN_MESSAGE_QUALIFIED",
+    "run_branch_calls": 0,
+    "sdk_tool_actions": 0,
+    "synthetic_credential_only": true,
+    "unqualified_effect_guard_denials": 0
+  },
+  "next": "SAT-B01m2f-d: qualify full AgentServerApp with nonzero, competing-owner-safe lease policy, then separately test live-user plugin/hook restrictions, approval/accounting and exact teardown without enabling inference or agent actions.",
+  "normal_interpreter_shutdown_qualified": false,
+  "normal_sdk_only_terminal_shutdown_qualified": false,
+  "parent_commit": "ceca7cbb78c6dff1b3445c6384fcfa338c05e957",
+  "pinned_image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "provenance": {
+    "additional_source_pins_verified": [
+      {
+        "contract": "satelligence/http-route-source-contract-20261120.json",
+        "installed_files": 7,
+        "manifest_sha256": "23c233d7429c28bb30aca367b3659e4b07212c7a8a3f7618e6363559ddb4d57f"
+      },
+      {
+        "contract": "satelligence/server-message-source-contract-20261120.json",
+        "installed_files": 6,
+        "manifest_sha256": "fb9aebed2ce6cdebce4e75a60c7ff8b0de7f79029d4b88b07bffcda004738e61"
+      },
+      {
+        "contract": "satelligence/terminal-backend-source-contract-20261120.json",
+        "installed_files": 10,
+        "manifest_sha256": "1dc1d9dd972b25f13a3719e80871d448459c361d53c586803d1ac8d2f17664f9"
+      }
+    ],
+    "inherited_application_source_contract_sha256": "b1c5b71a0052bc70385fde206742e5c47e2a2e8148d9735ed198e2fb55b842ad",
+    "intermediate_and_refused_attempts_retained": 7,
+    "intermediate_attempt_2_no_message_lifecycle_passed": true,
+    "intermediate_attempt_7_message_passed_but_final_qualification_flag_false": true,
+    "native_probe_used_historical_entry_alias_for_module_origin": true,
+    "original_no_message_baseline_receipt_sha256": "e37f60d3de76bbeaddd6431204942b1076f15bb4e4db723eef7b895c69f8b49b",
+    "other_earlier_attempts_refused": 5,
+    "public_readonly_corpus_files_verified": 4
+  },
+  "ready_for_unattended_coding": false,
+  "real_user_session_keys_profiles_plugins_hooks_qualified": false,
+  "schema_version": 1,
+  "scope": "actual_pinned_AgentServerApp_ASGI_lifespan_real_ConversationService_in_process_header_auth_and_no_run_event",
+  "session_key_revocation_qualified": false,
+  "tls_browser_cloudflare_proxy_qualified": false,
+  "validation": {
+    "final_ignored_validation_receipt_sha256": "31f32c1082b0d4db689e8f5f2252392a0a0a7bd2ce21d119c31f36d948d25dd6",
+    "linux": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 645,
+      "skipped": 0,
+      "total": 645
+    },
+    "linux_test_container_removed": true,
+    "python_files_AST_parsed": 90,
+    "source_sha256": {
+      "satelligence/full_app_http_no_run_probe.py": "726be465e45b6f02f29f088e132a1525dc2d3be17b78b832400d4689f3c5f3d9",
+      "satelligence/test_full_app_http_no_run.py": "fa45d5c02e31756bce9069f7ed483915152b62c0b682c5af6fb72f205d340aab"
+    },
+    "windows": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 622,
+      "skipped": 23,
+      "total": 645
+    }
+  }
+}

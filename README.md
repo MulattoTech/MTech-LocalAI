@@ -1,6 +1,31 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence - SAT-B01m2f-b (November 20, 2026)
+## Latest bounded runtime evidence - SAT-B01m2f-c (November 20, 2026)
+
+The [full application HTTP qualifier](agent-canvas/FULL-APP-HTTP-NO-RUN.md)
+now verifies the **actual installed AgentServerApp ASGI lifespan**, real
+ConversationService lookup and installed event router for an in-process
+authenticated POST /api/conversations/{id}/events with run=false.
+Missing, wrong, cookie-only and wrong-header-plus-cookie credentials
+each returned 401 without writing an event; a correct synthetic
+X-Session-API-Key returned 200 and persisted exactly one user event.
+An independent on-disk EventLog recovered it. The effective tools
+were finish and terminal, and the run branch, tool actions, model
+requests and agent steps remained uncalled.
+
+The [fixed-field public result](agent-canvas/full-app-http-no-run-qualification-20261120.json)
+and [engineering checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FULL-APP-HTTP.md)
+record the source pins, native attempts and owned cleanup. Final offline
+tests: Linux **645/645 passed**; Windows **622 passed + 23 platform skips**.
+
+**Application admission stays BLOCKED.** This was isolated in-process
+ASGI with synthetic credentials, no public network/TLS/browser, and the
+full-app lease policy was explicitly **disabled** by the historical
+configuration. Retained-key revocation, normal SDK-only terminal
+shutdown, nonempty real-user resources, approvals, inference accounting,
+model release and unattended coding remain unqualified.
+
+## Previous bounded runtime evidence - SAT-B01m2f-b (November 20, 2026)
 
 The [HTTP event-route and lease qualifier](agent-canvas/HTTP-ROUTE-LEASE-QUALIFICATION.md)
 executed the actual installed OpenHands event router and header-auth

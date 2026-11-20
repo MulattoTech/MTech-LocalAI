@@ -6280,5 +6280,98 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-c actual AgentServerApp ASGI lifespan and ConversationService-backed authenticated run=False event POST, no model/tool actions."
+  },
+  "full_AgentServerApp_in_process_no_run_message_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-c",
+    "status": "REAL_FULL_AGENTSERVERAPP_ASGI_AUTH_NO_RUN_MESSAGE_DURABLE_EVENT_QUALIFIED_IN_OWNED_FIXTURE",
+    "parent_commit": "ceca7cbb78c6dff1b3445c6384fcfa338c05e957",
+    "development_branch": "satelligence/full-app-http-no-run-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FULL-APP-HTTP.md",
+    "operator_guide": "agent-canvas/FULL-APP-HTTP-NO-RUN.md",
+    "public_result": "agent-canvas/full-app-http-no-run-qualification-20261120.json",
+    "public_result_sha256": "26b9d4d5fe441fb0f60766bd0c11173d966e11416a60353480a63b7cbbe4346b",
+    "native": {
+      "successful_attempt": 8,
+      "passing_receipt_sha256": "a780f1892429c720631e46ac9e59a477166bb34b2a61d9c8498800225f31e049",
+      "passing_source_sha256": "726be465e45b6f02f29f088e132a1525dc2d3be17b78b832400d4689f3c5f3d9",
+      "preceding_attempts_retained": 7,
+      "full_AgentServerApp_lifespan": true,
+      "real_ConversationService_and_event_router": true,
+      "authenticated_in_process_HTTP_response_matrix": [
+        [
+          "message_no_header",
+          401
+        ],
+        [
+          "message_wrong_header",
+          401
+        ],
+        [
+          "message_cookie_only",
+          401
+        ],
+        [
+          "message_wrong_plus_cookie",
+          401
+        ],
+        [
+          "message_valid_header",
+          200
+        ]
+      ],
+      "unauthorized_event_mutations": 0,
+      "synthetic_user_events_persisted": 1,
+      "cold_disk_EventLog_readback": true,
+      "effective_tool_names": [
+        "finish",
+        "terminal"
+      ],
+      "owned_tmux_server_and_socket_cleanup": true,
+      "normal_sdk_only_cleanup": false,
+      "run_branch_calls": 0,
+      "agent_runs": 0,
+      "sdk_tool_actions": 0,
+      "model_requests": 0,
+      "unexpected_audited_effect_denials": 0,
+      "all_native_test_containers_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 645,
+        "passed": 645,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 645,
+        "passed": 622,
+        "skipped": 23,
+        "failures": 0
+      },
+      "python_ast_files": 90,
+      "ignored_final_validation_sha256": "31f32c1082b0d4db689e8f5f2252392a0a0a7bd2ce21d119c31f36d948d25dd6",
+      "additional_installed_source_pins": 23,
+      "original_application_source_manifest_pins": 73
+    },
+    "readiness": {
+      "in_process_full_AgentServerApp_authenticated_no_run": true,
+      "synthetic_session_keys_only": true,
+      "public_listener_tls_browser": false,
+      "real_user_profile_or_nonempty_ambient_resources": false,
+      "full_app_conversation_lease_policy": false,
+      "session_key_revocation": false,
+      "normal_sdk_only_tmux_cleanup": false,
+      "live_owned_cleanup_deployed": false,
+      "individual_tool_approvals": false,
+      "cumulative_all_attempt_inference_accounting": false,
+      "exact_model_instance_release": false,
+      "normal_interpreter_shutdown": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-d nonzero full-app lease policy and competing-owner refusal in isolated no-inference app, then separate session-key revocation and approvals/accounting."
   }
 }
