@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "canvas-1.40.0-background-v1",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "base_contract_id": "canvas-1.40.0-state-v1",
+  "base_contract_sha256": "884785b87149ea473bcaa30ef7032bc94a49273a27297eb08a8ceb65ee40a097",
+  "files": [
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/config.py",
+      "sha256": "86d47a8d88c02ac7c93f80df028f9e2c8eafaea45bc8e582dd7f25a157ac08d6",
+      "bytes": 41521,
+      "reference_url": "https://github.com/OpenHands/automation/blob/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e/openhands/automation/config.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/git_sync/config_override.py",
+      "sha256": "a3f0d7c608b22a1c602e6e6ee35bd2124f3ac9426023fe6663781c59fb5e1f7d",
+      "bytes": 11198,
+      "reference_url": "https://github.com/OpenHands/automation/blob/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e/openhands/automation/git_sync/config_override.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/git_sync/loop.py",
+      "sha256": "7a8d71be9157fbf16e019000c8243b9a72b560cf9f026d1f19837a20ac01e8c7",
+      "bytes": 60201,
+      "reference_url": "https://github.com/OpenHands/automation/blob/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e/openhands/automation/git_sync/loop.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/git_sync/secret_store.py",
+      "sha256": "6f152b9f2f5d0826285f6b5c2104cedb327ad55bf7ee7c9db0abb74adc2745b3",
+      "bytes": 6276,
+      "reference_url": "https://github.com/OpenHands/automation/blob/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e/openhands/automation/git_sync/secret_store.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/watchdog.py",
+      "sha256": "f587af2b41db3eea3a96677cb5840d1e4650fb7afdb8b1a3e9fd0f60b8d7ee79",
+      "bytes": 39831,
+      "reference_url": "https://github.com/OpenHands/automation/blob/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e/openhands/automation/watchdog.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/streams/supervisor.py",
+      "sha256": "a77b69166f32f7bf9d7c952afa7a56e2b39247d0bb49f15916da1c64557f3834",
+      "bytes": 5900,
+      "reference_url": "https://github.com/OpenHands/automation/blob/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e/openhands/automation/streams/supervisor.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/streams/slack.py",
+      "sha256": "f49b3e05a9aee2ee8c21824648508923e13973af159b69e0fc74b2978a3abe29",
+      "bytes": 7404,
+      "reference_url": "https://github.com/OpenHands/automation/blob/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e/openhands/automation/streams/slack.py"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/automation/utils/workspace.py",
+      "sha256": "297603491f00e0d091ba654c11032d36604d057c16fc9edd67c377a523b1a7a1",
+      "bytes": 3574,
+      "reference_url": "https://github.com/OpenHands/automation/blob/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e/openhands/automation/utils/workspace.py"
+    }
+  ],
+  "coverage": "selected_saved_and_configured_controls_conditional_on_reference_startup_mapping",
+  "active_runtime": "UNQUALIFIED"
+}

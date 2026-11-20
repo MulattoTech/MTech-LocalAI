@@ -4,10 +4,17 @@ This is a small, **on-demand, locally hosted** engineering agent for isolated MT
 
 ## Current preflight — November 20, 2026 (America/Chicago)
 
+The [policy proposal and background-control guide](POLICY-PROPOSAL.md) adds a
+non-executable review of six proposed policy groups and selected Git-sync,
+stream and retention checks. Both saved profile references remain unresolved.
+The [latest checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-POLICY-PROPOSAL.md)
+records actual observations, tests and preservation evidence. These diagnostics
+keep startup admission BLOCKED and do not apply settings or launch a conversation.
+
 The [offline admission diagnostic](OFFLINE-ADMISSION.md) now provides bounded
 exact-file capture and conditional saved-state projection from the stopped
 container. It always reports admission as BLOCKED. Read the
-[current checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md)
+[admission checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md)
 for actual observations and unresolved conversation, retention, runtime-policy,
 accounting and cleanup prerequisites.
 

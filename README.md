@@ -2,6 +2,15 @@
 
 ## Current engineering state — November 20, 2026 (America/Chicago)
 
+SAT-B01e adds a [reviewable new-conversation policy proposal](agent-canvas/POLICY-PROPOSAL.md)
+and a bounded background-control projection. The proposal simulates six fixed
+control groups while preserving both saved profile references. It emits no
+settings replacement or executable launch request. The background diagnostic
+separately resolves selected Git-sync, stream and retention controls, with an
+optional stopped-container re-observation against the existing private snapshot.
+See the [policy checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-POLICY-PROPOSAL.md)
+for actual results. Startup admission remains **BLOCKED**.
+
 SAT-B01d adds a [bounded offline saved-state collector](agent-canvas/OFFLINE-ADMISSION.md)
 for the stopped Canvas container. It verifies installed source fingerprints,
 checks all observed containers sharing the state volume, and requires two
@@ -45,8 +54,8 @@ GET endpoints without starting services or loading a model. Exit 0 means a
 report was produced; it does not mean the deployment is ready. See the
 [runtime report guide](satelligence/RUNTIME-STATUS.md).
 
-Offline admission development uses `satelligence/offline-admission-20261120`
-on the published plan commit `932ba9b10046deb2940dc1679d44dbbed60342e0`.
+Policy-proposal development uses `satelligence/offline-policy-proposal-20261120`
+on published admission commit `ddff863efd979da78796749c4bdedeb61f542257`.
 The executable launch source remains pinned to verification commit
 `8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0` and its separate Windows checkout. Main and recovery remain at
 `6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463` and

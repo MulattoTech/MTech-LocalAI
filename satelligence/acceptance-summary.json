@@ -1984,5 +1984,327 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "Continue SAT-B01d with a concrete saved-policy alignment proposal, qualified effective background configuration and conversation/retention evidence, cumulative all-request accounting and exact-instance cleanup; preserve stopped state until separate live release."
+  },
+  "offline_policy_proposal_20261120": {
+    "observed_at": "2026-11-20T08:38:09.304176+00:00",
+    "user_date": "2026-11-20",
+    "user_timezone": "America/Chicago",
+    "slice": "SAT-B01e offline policy proposal and selected background controls",
+    "status": "POLICY_PROPOSAL_REVIEWED_SELECTED_CONTROLS_OBSERVED_STARTUP_BLOCKED",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-POLICY-PROPOSAL.md",
+    "guide": "agent-canvas/POLICY-PROPOSAL.md",
+    "development_branch": "satelligence/offline-policy-proposal-20261120",
+    "published_parent": "ddff863efd979da78796749c4bdedeb61f542257",
+    "parent_tree": "aaeb14099cdcbdd7437371d84adf081e7a8a6b43",
+    "development_checkout": "C:\\Tools\\Dev\\MTech-LocalAI-Policy-20261120",
+    "existing_execution_pin": "8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0",
+    "startup_admission": "BLOCKED",
+    "full_sat_b01_acceptance": "PENDING",
+    "full_offline_admission": "PENDING_CATALOG_EFFECTIVE_POLICY_ACCOUNTING_AND_CLEANUP",
+    "policy_proposal": {
+      "application_scope": "NEW_CONVERSATION_ONLY_NON_EXECUTABLE_REVIEW",
+      "applied": false,
+      "comparison_groups": 6,
+      "field_assignments": 7,
+      "observed_start": "2026-11-20T08:28:36.134812+00:00",
+      "observed_end": "2026-11-20T08:28:36.147037+00:00",
+      "before": {
+        "matched_fields": 37,
+        "mismatched_fields": 8,
+        "unverified_fields": 0
+      },
+      "simulated_after": {
+        "matched_fields": 43,
+        "mismatched_fields": 2,
+        "unverified_fields": 0
+      },
+      "profile_references_preserved": true,
+      "untargeted_fields_preserved": true,
+      "snapshot_unchanged": true,
+      "source_profile_resolution": "UNQUALIFIED_SEPARATE_STORED_PROFILES_AND_LAUNCH_MAPPING",
+      "actual_request_generated": false,
+      "global_settings_replacement_generated": false,
+      "receipt_sha256": "5a8bfa6ed46ee6e4d31a21ee82463e54c991509f2547fd4f40a6abf24a6159b0"
+    },
+    "background_source_contract": {
+      "id": "canvas-1.40.0-background-v1",
+      "canonical_sha256": "48f44a658bd248fc8873d5d2ea3a824f2690cb2d4900745a351a6659fc347633",
+      "base_contract_id": "canvas-1.40.0-state-v1",
+      "base_contract_sha256": "884785b87149ea473bcaa30ef7032bc94a49273a27297eb08a8ceb65ee40a097",
+      "additional_public_files": 8,
+      "additional_public_bytes": 175905,
+      "total_installed_public_files_matched": 19,
+      "active_runtime_attestation": "UNQUALIFIED"
+    },
+    "background_observation": {
+      "observed_start": "2026-11-20T08:37:08.488826+00:00",
+      "observed_end": "2026-11-20T08:37:45.296241+00:00",
+      "elapsed_seconds": 36.797,
+      "projection": {
+        "schema_version": 1,
+        "mode": "stopped_background_observation",
+        "admission": "BLOCKED",
+        "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+        "scope": "selected_controls_conditional_on_reference_startup_mapping",
+        "file_integrity_verified": true,
+        "source_contract_supported": true,
+        "stopped_observation_complete": true,
+        "live_state_matches_snapshot": true,
+        "installed_background_sources_matched": true,
+        "configured_environment_observed": true,
+        "command_count": 178,
+        "errors": [],
+        "components": {
+          "automatic_git_sync": {
+            "status": "verified",
+            "codes": [
+              "SELECTED_AUTOMATIC_SYNC_CONTROLS_INELIGIBLE"
+            ],
+            "counts": {
+              "configuration_rows": 1,
+              "automatic_eligible_rows": 0,
+              "automatic_ineligible_rows": 1,
+              "automatic_unknown_rows": 0,
+              "manual_controls_eligible_rows": 0,
+              "manual_controls_unknown_rows": 0,
+              "interval_zero_rows": 1,
+              "interval_positive_rows": 0,
+              "secret_override_rows": 0,
+              "lease_timestamp_rows": 0
+            },
+            "observations": {
+              "override_contents_inspected": true,
+              "secrets_decrypted": false,
+              "due_times_and_secret_resolution_qualified": false,
+              "loop_absence_established": false,
+              "new_local_row_defaults_to_manual_only_under_reference_mapping": true
+            }
+          },
+          "streams": {
+            "status": "verified",
+            "codes": [
+              "STREAM_SUPERVISOR_NOT_REQUESTED_BY_CONTROLS"
+            ],
+            "counts": {
+              "configured_app_count": 0
+            },
+            "observations": {
+              "supervisor_task_requested_under_reference_mapping": false,
+              "all_integration_activity_absent": false,
+              "external_connections_attempted": false
+            }
+          },
+          "retention": {
+            "status": "unknown",
+            "codes": [
+              "WORKSPACE_CATALOG_UNINSPECTED"
+            ],
+            "counts": {
+              "integration_event_rows": 0,
+              "run_rows": 0,
+              "scheduled_cleanup_rows": 0
+            },
+            "observations": {
+              "workspace_catalog_inspected": false,
+              "complete_retention_qualified": false,
+              "workspace_retention_seconds": 604800,
+              "integration_event_retention_days": 14,
+              "sandbox_cleanup_delay_seconds": 0,
+              "workspace_path_matches_reference_default": null,
+              "settings_projected_under_reference_mapping": true
+            }
+          },
+          "startup_effects": {
+            "status": "blocked",
+            "codes": [
+              "STARTUP_STILL_HAS_STATEFUL_EFFECTS"
+            ],
+            "counts": {},
+            "observations": {
+              "git_sync_loop_starts_under_reference_mapping": true,
+              "scheduler_dispatcher_watchdog_start_under_reference_mapping": true,
+              "sqlite_migrations_run_under_reference_mapping": true,
+              "local_git_sync_row_may_be_created": true,
+              "secret_resolution_not_executed": true
+            }
+          },
+          "runtime": {
+            "status": "unknown",
+            "codes": [
+              "ACTIVE_RUNTIME_AND_ALL_OTHER_CONSUMERS_UNQUALIFIED"
+            ],
+            "counts": {},
+            "observations": {}
+          }
+        },
+        "inventory_count": 174,
+        "shared_state_containers": 1,
+        "installed_public_files_matched": 19
+      },
+      "matching_private_rounds": 2,
+      "matching_docker_guards": 4,
+      "atomic_snapshot": false,
+      "unknown_host_writers_excluded": false,
+      "receipt_sha256": "f569e094c469c01d2e7e29e654e258ff07b3295a3d586045d907514943def20a"
+    },
+    "retained_native_diagnostic": {
+      "first_attempt": {
+        "observed_start": "2026-11-20T08:32:25.499079+00:00",
+        "observed_end": "2026-11-20T08:33:06.794649+00:00",
+        "elapsed_seconds": 41.281,
+        "command_count": 178,
+        "errors": [
+          "BACKGROUND_HOME_UNQUALIFIED"
+        ],
+        "receipt_sha256": "6676c910f59d147f7888c47e57f57e0a1433ad535739caf805f889d4f8c723f6"
+      },
+      "configured_home_observation": {
+        "observed_at": "2026-11-20T08:34:33.442434+00:00",
+        "configured_home_present": false,
+        "configured_home_empty": false,
+        "configured_home_matches_reference": false,
+        "explicit_workspace_base_present": false,
+        "command_count": 35,
+        "stopped_guards_matched": true
+      },
+      "home_observation_receipt_sha256": "43c48ae540f7cf3e5217ded46336107ff02eeac35cc8003fa610c9011a3ae6b0",
+      "correction": "Absent configured HOME now leaves only the derived workspace comparison unknown; independent controls remain conditional on reaching reviewed startup mapping. No effective runtime HOME or startup success is inferred.",
+      "old_background_source_sha256": "e64ee29e46d4274aa7b1b2487d282082d65c956c78288d0f7a06fd6e2e6054f6",
+      "focused_red_methods": 2,
+      "focused_red_assertion_failures": 1,
+      "focused_red_subtest_errors": 6,
+      "focused_red_log_sha256": "688553d084d1077349827e603a8343d040dd0069606ef5b6afc27c9222cac82d"
+    },
+    "validation": {
+      "linux": {
+        "recorded_at": "2026-11-20T08:37:12.562246+00:00",
+        "source": "independent_complete_offline_suite",
+        "cases": 146,
+        "passed": 146,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "seconds": 1.594,
+        "exit_code": 0,
+        "python_files_parsed": 47,
+        "log_sha256": "9e46f6e9c4364c4c5d9ca9fc794d174ddfdbfe54c57e186c7459f4c2c424f1dd",
+        "new_suites_log_sha256": "4ff3e89759426d66d2734b7f427678b858581ae2898d5be62964bf102391fc65",
+        "focused_red_log_sha256": "688553d084d1077349827e603a8343d040dd0069606ef5b6afc27c9222cac82d"
+      },
+      "linux_receipt_sha256": "efb1297d9f5cea8587c3e3f63176c465150fe78edf15f3829b9c06c3c0b8f358",
+      "windows": {
+        "observed_at": "2026-11-20T08:37:08.488310+00:00",
+        "python": "3.12.10",
+        "cases": 146,
+        "passed": 144,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 2,
+        "skip_reasons": [
+          "OS disallows fixture symlink creation: OSError",
+          "Symlinks unavailable in the fixture filesystem: OSError"
+        ],
+        "seconds": 5.563,
+        "exit_code": 0,
+        "python_files_parsed": 47,
+        "log_sha256": "053265a096138ea790346277f1e7591325895ad8f83bd92858a66788d17215f1",
+        "source_hashes": [
+          {
+            "path": "satelligence/offline_policy_proposal.py",
+            "sha256": "673a1edb9499ad3993a662d69c002040e251c39fc26fb1947cf0c5b50090cad3"
+          },
+          {
+            "path": "satelligence/test_offline_policy.py",
+            "sha256": "a8ba0e45afe13675dbed3d8a83af82d4d338dc72877a011ef402ecb7608ef549"
+          },
+          {
+            "path": "satelligence/offline_background.py",
+            "sha256": "02dbc05d30234dbf64ccf57c08e4324f795d2ac460b5d62cb4766f7ade8409c4"
+          },
+          {
+            "path": "satelligence/test_offline_background.py",
+            "sha256": "b6a94291a113e4f9ee1eb5c592571882b25fb1081a837aee6b7dca69a433500a"
+          },
+          {
+            "path": "satelligence/offline-background-contract.json",
+            "sha256": "79985c84015cd888fc16ce789ffd4b929e27a924a4cc889fb8bd0b9eecbd9d58"
+          }
+        ]
+      },
+      "windows_receipt_sha256": "cf9e8fc5838c582659794cdffbbd50fb6e47da5c3e92139e865ccda1ae4019fc",
+      "new_test_cases": 49,
+      "powershell": {
+        "observed_at": "2026-11-20T08:32:25.441373+00:00",
+        "syntax": {
+          "files": 12,
+          "parse_errors": 0,
+          "powershell": "7.6.10"
+        },
+        "fixture": {
+          "schema_version": 1,
+          "scope": "offline_header_parser_and_invalid_options",
+          "observed_at": "2026-11-20T08:32:25.3655873Z",
+          "helper_canonical_lf_sha256": "517f554802712d66ab57ccd516b0eacd70e7952b27788afbe7bcabbf394a8e98",
+          "helper_raw_sha256": "e302a7ebc179419524e39a0f83e219f4d118a2fda3d09fb39c99869d2a046d86",
+          "line_ending_variants_verified": [
+            "LF",
+            "CRLF"
+          ],
+          "fixture_sha256": "3b8603e6e85e685b9972b8a6d6885f2f0ffabd4774d3f9b2ee3b23edfba33faf",
+          "powershell": "7.6.10",
+          "parse_errors": 0,
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "elapsed_ms": 103.8213,
+          "failures": []
+        }
+      },
+      "powershell_receipt_sha256": "b56171387e549556fcd0a664f903462a9a5237fe287f3181f23aff5dc282bb75",
+      "python_files_parsed": 47,
+      "powershell_files_parsed": 12,
+      "source_hashes": {
+        "satelligence/offline_policy_proposal.py": "673a1edb9499ad3993a662d69c002040e251c39fc26fb1947cf0c5b50090cad3",
+        "satelligence/test_offline_policy.py": "a8ba0e45afe13675dbed3d8a83af82d4d338dc72877a011ef402ecb7608ef549",
+        "satelligence/offline_background.py": "02dbc05d30234dbf64ccf57c08e4324f795d2ac460b5d62cb4766f7ade8409c4",
+        "satelligence/test_offline_background.py": "b6a94291a113e4f9ee1eb5c592571882b25fb1081a837aee6b7dca69a433500a",
+        "satelligence/offline-background-contract.json": "79985c84015cd888fc16ce789ffd4b929e27a924a4cc889fb8bd0b9eecbd9d58"
+      },
+      "independent_review": "APPROVED_FOR_REVIEW_ARTIFACT_AND_BOUNDED_STOPPED_OBSERVATION_ONLY",
+      "hosted_ci": "PUBLICATION_READBACK_RECORDED_SEPARATELY_IN_ISSUE_2_NO_PASS_INFERRED"
+    },
+    "preservation": {
+      "observed_at": "2026-11-20T08:38:09.304176+00:00",
+      "protected_files_unchanged": 32,
+      "existing_checkout_head_branch_status_unchanged": 11,
+      "captured_stopped_container_records_unchanged": 4,
+      "receipt_sha256": "101a2c029c03e5bbcbbbd47984fb990d361e21c905be3c310d0833a9cc94f5d6",
+      "prior_acceptance_entries_preserved": 35,
+      "desktop_shortcuts_retargeted": false,
+      "main_and_recovery_heads_unchanged": true
+    },
+    "activity": {
+      "runtime_started": false,
+      "model_loaded_by_iteration": false,
+      "actual_loaded_model_state": "UNKNOWN_NOT_QUERIED",
+      "inference_requests": 0,
+      "container_exec_calls": 0,
+      "known_private_files_reread": true,
+      "new_private_snapshot_written": false,
+      "git_sync_override_text_selected": true,
+      "secrets_decrypted": false,
+      "separate_conversation_or_event_files_requested": false,
+      "private_raw_values_published": false,
+      "live_database_migrations": 0,
+      "saved_settings_changes": 0,
+      "jobs_cleared": 0
+    },
+    "gates": {
+      "gate0_and_gate1": "HISTORICAL_RECORDS_RETAINED",
+      "gate2": "HISTORICAL_INDEPENDENT_READONLY_CONTINUITY_PASS_RETAINED",
+      "gate3": "ORIGINAL_TASK_BLOCKED_ISOLATION_NEW_PILOT_REQUIRED",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "Prepare a bounded saved-profile adapter starting with the named LLM profile, with exact source/file qualification before one additional private profile read. Keep provider connections and runtime launch composition unresolved. Design bounded agent-profile/catalog content inspection and any finite metadata-helper execution separately; retain accounting and exact-instance cleanup gates."
   }
 }

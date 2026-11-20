@@ -2,6 +2,14 @@
 
 ## Latest engineering checkpoint
 
+The [policy-proposal checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-POLICY-PROPOSAL.md)
+records SAT-B01e's six-group policy review and selected background-control
+qualification. The [operator guide](../agent-canvas/POLICY-PROPOSAL.md) covers
+the pure snapshot commands and optional bounded stopped-container observation.
+The policy artifact preserves profile indirection, applies no setting, and
+authorizes no launch. Selected inactive controls do not establish that startup
+has no effects; full admission remains **BLOCKED**.
+
 The [offline admission checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md)
 records SAT-B01d's bounded collector and conditional settings/automation
 projection. It checks installed public code, observed shared-volume writers,
