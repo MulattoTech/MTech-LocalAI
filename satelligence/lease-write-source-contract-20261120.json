@@ -1,0 +1,31 @@
+{
+  "agent_runs_allowed": false,
+  "application_admission": "BLOCKED",
+  "candidate_deployed_to_live_runtime": false,
+  "candidate_filename": "satelligence/fail_closed_atomic_lease.py",
+  "candidate_source_bytes": 10485,
+  "candidate_source_sha256": "2c754274c995ea569d45ed500e681cd36660ed91a1f48e63ff4bf18890c105a2",
+  "complete_full_AgentServerApp_two_processes_qualified": false,
+  "cross_host_distributed_fencing_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "installed_lease_sha256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43",
+  "milestone": "SAT-B01m2f-f-b",
+  "model_requests_allowed": false,
+  "noncooperating_writer_races_qualified": false,
+  "original_candidate_sha256": "c4e51c46afe6f5937eb8f3bbaa579ef11d257516d6d1e41670d7e23170f587d3",
+  "parent_commit": "30302d28dcdd01354a5ce1e5726b820f0cf093e5",
+  "previous_15_case_contract_sha256": "3fba76b81aa2250002b7596e677e6e48fb847f0d98eda96baeb338cb107e5d08",
+  "probe_source_bytes": 8363,
+  "probe_source_sha256": "8c745d2374d25c04d9a61fb7ab0d03e674020897e6c584c664772dfa9a2cac37",
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "sdk_tool_actions_allowed": false,
+  "tested_synthetic_cases": [
+    "installed_predictable_tmp_symlink_overwrite",
+    "candidate_avoids_predictable_tmp_symlink",
+    "candidate_atomic_renew_preserves_sentinel",
+    "candidate_rejects_symlinked_active_record",
+    "candidate_rejects_world_writable_parent_directory",
+    "candidate_valid_lock_claim_renew_guard_release"
+  ]
+}

@@ -6600,5 +6600,77 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-b integrate candidate or equivalent upstream fail-closed policy into two distinct owned full-app instances, then test races and corrupt-record safety without inference or tool actions."
+  },
+  "atomic_lease_temp_symlink_undeployed_candidate_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-b",
+    "status": "INSTALLED_PREDICTABLE_TMP_SYMLINK_OVERWRITE_REPRODUCED_UNDEPLOYED_ATOMIC_CANDIDATE_TESTED",
+    "parent_commit": "30302d28dcdd01354a5ce1e5726b820f0cf093e5",
+    "branch": "satelligence/full-app-fail-closed-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LEASE-ATOMIC-WRITE.md",
+    "operator_guide": "agent-canvas/LEASE-ATOMIC-WRITE-QUALIFICATION.md",
+    "public_result": "agent-canvas/lease-atomic-write-qualification-20261120.json",
+    "public_result_sha256": "b73a387006e10d1dc4b1c9b35705d7daadd61f371c0a97e97d098e04aa845d67",
+    "source_contract": "satelligence/lease-write-source-contract-20261120.json",
+    "source_contract_sha256": "6ffa1cc0b6c93822f169cc68a81f78a8e8aa692b87ab580e94cdbf606d581660",
+    "native": {
+      "passing_attempt": 3,
+      "passing_receipt_sha256": "9d25bff2a50a5dd0d94629d36eb2916a01a111fdf6d7be9b4dca40e1e99e3c50",
+      "native_probe_sha256": "8c745d2374d25c04d9a61fb7ab0d03e674020897e6c584c664772dfa9a2cac37",
+      "candidate_source_sha256": "2c754274c995ea569d45ed500e681cd36660ed91a1f48e63ff4bf18890c105a2",
+      "original_installed_fixed_temp_symlink_follow_reproduced": true,
+      "original_synthetic_sentinel_target_overwritten": true,
+      "candidate_fixed_temp_symlink_target_preserved": true,
+      "candidate_unique_EXCL_NOFOLLOW_tmp_file_created": true,
+      "candidate_fsync_atomic_replace_and_directory_fsync": true,
+      "candidate_unsafe_parent_and_target_symlink_refused": true,
+      "candidate_valid_claim_renew_guard_release": true,
+      "previous_native_passes_retained": 2,
+      "full_app_integration_attempts_refused_retained": 2,
+      "candidate_deployed": false,
+      "all_native_containers_removed": true,
+      "agent_runs": 0,
+      "sdk_tool_actions": 0,
+      "model_requests": 0
+    },
+    "validation": {
+      "linux": {
+        "total": 748,
+        "passed": 748,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 748,
+        "passed": 717,
+        "skipped": 31,
+        "failures": 0
+      },
+      "new_focused_atomic_regressions": 23,
+      "python_AST_source_files": 101,
+      "ignored_final_receipt_sha256": "a35d268994346b0b6be0ca05d353085bf99a939dd39772cc398eef620a8605b0",
+      "previous_parser_candidate_sha256": "c4e51c46afe6f5937eb8f3bbaa579ef11d257516d6d1e41670d7e23170f587d3"
+    },
+    "readiness": {
+      "original_installed_tmp_symlink_hazard_confirmed": true,
+      "atomic_writer_candidate_in_synthetic_fixture": true,
+      "production_installed_leases_repaired": false,
+      "full_app_candidate_integration": false,
+      "two_full_app_processes_and_crash_fencing": false,
+      "FileLock_symlink_and_uncooperative_writer_races": false,
+      "cross_host_distributed_fencing": false,
+      "session_key_revocation": false,
+      "real_user_ambient_plugins_hooks": false,
+      "normal_sdk_only_terminal_cleanup": false,
+      "tool_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "normal_interpreter_shutdown": false,
+      "exact_model_release": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-c: FileLock path and temp/race hardening source review, then full AgentServerApp two-instance integration in owned synthetic state without bypassing baseline guards."
   }
 }

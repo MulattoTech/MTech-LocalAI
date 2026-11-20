@@ -1,6 +1,29 @@
 # M-TechLabs Local AI
 
-## Latest bounded security finding - SAT-B01m2f-f-a (November 20, 2026)
+## Latest bounded atomic-write security finding - SAT-B01m2f-f-b (November 20, 2026)
+
+The [lease atomic-write investigation](agent-canvas/LEASE-ATOMIC-WRITE-QUALIFICATION.md)
+confirmed a second installed OpenHands lease issue: the fixed
+\`owner_lease.tmp\` path followed a planted synthetic symlink and
+overwrote its target. A new, **undeployed POSIX-only**
+[atomic-write candidate](satelligence/fail_closed_atomic_lease.py)
+uses an unpredictable O_EXCL/O_NOFOLLOW temporary file, ownership
+and directory checks, fsync and same-directory atomic replacement.
+It preserved the synthetic symlink target and valid lease operations.
+
+The earlier [parser-only candidate](satelligence/fail_closed_lease.py)
+remains byte-identical to PR #28. The [sanitized public result](agent-canvas/lease-atomic-write-qualification-20261120.json)
+and [engineering checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LEASE-ATOMIC-WRITE.md)
+record the passing native evidence, source hashes and two refused
+full-app integration attempts. Linux offline **748/748 passed**;
+Windows **717 passes + 31 explicit platform skips**.
+
+**Application admission remains BLOCKED.** Both installed lease issues
+are still present in the real SDK. The atomic candidate is not deployed,
+FileLock/race controls and two full AgentServerApp processes are not
+qualified, and no model inference, tools or unattended coding ran.
+
+## Previous bounded security finding - SAT-B01m2f-f-a (November 20, 2026)
 
 The [lease-record integrity investigation](agent-canvas/LEASE-RECORD-INTEGRITY.md)
 confirmed a release-blocking **fail-open behavior** in the installed

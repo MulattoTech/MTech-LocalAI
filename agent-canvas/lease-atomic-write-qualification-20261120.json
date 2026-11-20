@@ -1,0 +1,107 @@
+{
+  "application_admission": "BLOCKED",
+  "attempted_full_app_integration": {
+    "actually_qualified": false,
+    "attempted": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "container_removed": true,
+        "error_code": "ADDITIONAL_MODULE_ORIGIN_INVALID",
+        "receipt_sha256": "5d5a75e72a6641acbf1c1b2c044e8d695314f21b78097c573f8a61748985ad3f"
+      },
+      {
+        "attempt": 2,
+        "container_removed": true,
+        "error_code": "PROBE_DEADLINE",
+        "receipt_sha256": "1cc018b3b0a9b756cb9d35793b731fa294dcf3347e0cd0b7b4e42a1f0c66a7c1"
+      }
+    ],
+    "blocked_integration_probe_retained_only_in_ignored_evidence": true,
+    "reason": "Full-app inherited baseline source inventory and cooperative deadline gates were not satisfied; no lease or HTTP integration was qualified",
+    "unreviewed_integration_probe_published": false
+  },
+  "candidate": {
+    "cross_host_or_distributed_fs_qualified": false,
+    "directory_fsync": true,
+    "file_fsync_and_same_directory_atomic_replace": true,
+    "filelock_symlink_races_and_uncooperative_writers_qualified": false,
+    "native_tmp_leftovers": 0,
+    "owned_directory_and_record_identity_checks": true,
+    "posix_only_fail_closed_read_and_write": true,
+    "prior_parser_only_candidate_sha256": "c4e51c46afe6f5937eb8f3bbaa579ef11d257516d6d1e41670d7e23170f587d3",
+    "prior_parser_only_candidate_unchanged": true,
+    "production_runtime_modified": false,
+    "source_file": "satelligence/fail_closed_atomic_lease.py",
+    "source_integrated_into_full_AgentServerApp": false,
+    "source_sha256": "2c754274c995ea569d45ed500e681cd36660ed91a1f48e63ff4bf18890c105a2",
+    "synthetic_symlink_sentinel_preserved": true,
+    "unique_no_follow_exclusive_tmp_file": true,
+    "unsafe_directory_and_target_symlink_refused": true,
+    "valid_claim_renew_guard_release_passed": true
+  },
+  "compiled_canvas_qualified": false,
+  "confirmed_installed_source_issue": {
+    "actual_production_user_file_or_session_touched": false,
+    "installed_lease_sha256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43",
+    "predictable_owner_lease_tmp_follows_existing_symlink": true,
+    "real_world_exploitation_demonstrated": false,
+    "status": "CONFIRMED_SYNTHETIC_FINDING_NOT_FIXED_IN_PRODUCTION",
+    "synthetic_lease_record_became_symlink": true,
+    "synthetic_target_file_overwritten": true
+  },
+  "cumulative_all_attempt_inference_accounting_qualified": false,
+  "exact_model_instance_release_qualified": false,
+  "gate3_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "milestone": "SAT-B01m2f-f-b",
+  "native": {
+    "agent_runs": 0,
+    "earlier_native_attempts_successful_and_retained": 2,
+    "latest_candidate_source_sha256": "2c754274c995ea569d45ed500e681cd36660ed91a1f48e63ff4bf18890c105a2",
+    "latest_native_receipt_sha256": "9d25bff2a50a5dd0d94629d36eb2916a01a111fdf6d7be9b4dca40e1e99e3c50",
+    "latest_native_source_sha256": "8c745d2374d25c04d9a61fb7ab0d03e674020897e6c584c664772dfa9a2cac37",
+    "latest_raw_log_sha256": "b694e08d55f08f7a8756df21ed55c57f4b0b18748de640716186d6ee81da499d",
+    "latest_success_attempt": 3,
+    "latest_test_container_removed": true,
+    "model_requests": 0,
+    "sdk_tool_actions": 0
+  },
+  "next": "SAT-B01m2f-f-c: source-review locked FileLock path and noncooperative race semantics; then fully integrate verified candidate into a genuine two-process AgentServerApp fixture without relaxing baseline, inference or tool guards.",
+  "normal_sdk_only_terminal_shutdown_qualified": false,
+  "original_installed_fixed_tmp_write_still_present": true,
+  "original_installed_malformed_record_fail_open_still_present": true,
+  "parent_commit": "30302d28dcdd01354a5ce1e5726b820f0cf093e5",
+  "production_security_remediation_qualified": false,
+  "ready_for_unattended_coding": false,
+  "real_user_session_key_revocation_qualified": false,
+  "schema_version": 1,
+  "scope": "installed_fixed_tmp_symlink_hazard_and_undeployed_posix_atomic_file_candidate",
+  "tool_action_approvals_qualified": false,
+  "two_full_AgentServerApp_processes_qualified": false,
+  "validation": {
+    "final_ignored_validator_sha256": "a35d268994346b0b6be0ca05d353085bf99a939dd39772cc398eef620a8605b0",
+    "linux": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 748,
+      "skipped": 0,
+      "total": 748
+    },
+    "owned_test_container_removed": true,
+    "python_AST_files": 101,
+    "tested_source_sha256": {
+      "satelligence/fail_closed_atomic_lease.py": "2c754274c995ea569d45ed500e681cd36660ed91a1f48e63ff4bf18890c105a2",
+      "satelligence/lease-write-source-contract-20261120.json": "6ffa1cc0b6c93822f169cc68a81f78a8e8aa692b87ab580e94cdbf606d581660",
+      "satelligence/lease_write_probe.py": "8c745d2374d25c04d9a61fb7ab0d03e674020897e6c584c664772dfa9a2cac37",
+      "satelligence/test_lease_atomic_write.py": "d4fec30f03f4ab26974373f06b5e0ffc67b87a38a2ba1bc5e5d45830d244735f"
+    },
+    "windows": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 717,
+      "skipped": 31,
+      "total": 748
+    }
+  }
+}
