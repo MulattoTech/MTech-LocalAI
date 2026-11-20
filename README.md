@@ -1,6 +1,23 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence — SAT-B01m2c (November 20, 2026)
+## Latest bounded runtime evidence - SAT-B01m2d (November 20, 2026)
+
+The [owned terminal/tool-map qualifier](agent-canvas/OWNED-TERMINAL-TOOLMAP.md)
+verified a reusable, fixture-scoped tmux cleanup policy and the real
+installed agent's initialized tools. In an isolated network-disabled,
+nonroot container the effective tool map was exactly **finish** and
+**terminal**. No user message, tool action, agent run or inference was
+submitted. The [public result](agent-canvas/owned-terminal-toolmap-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OWNED-TOOLMAP.md)
+document zero residual tmux processes/sockets and passing final offline
+tests: Linux 572/572, Windows 554 passes plus 18 platform skips.
+
+**Application admission stays BLOCKED.** The observed tool map applies
+only to fresh synthetic state. Real profiles, server-level first-message
+handling, normal SDK-only shutdown, approvals, budgets, browser integration
+and unattended coding remain unqualified. Nothing was deployed.
+
+## Previous bounded runtime evidence - SAT-B01m2c (November 20, 2026)
 
 The [terminal-backend qualifier](agent-canvas/TERMINAL-BACKEND-QUALIFICATION.md)
 has now verified genuine installed tmux auto-detection and **real pool startup**

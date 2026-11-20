@@ -5974,5 +5974,73 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2d owned backend cleanup policy with failure-path qualification, then exact initialized agent Terminal/Finish tool-map readback without user message or model/tool actions."
+  },
+  "owned_terminal_toolmap_qualification_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2d",
+    "status": "REUSABLE_OWNED_CLEANUP_AND_REAL_TWO_TOOL_MAP_PASSED_IN_SYNTHETIC_FIXTURE",
+    "published_parent": "ceeccea313a1e02cc173db2e497953bec3fe5392",
+    "branch": "satelligence/owned-terminal-toolmap-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OWNED-TOOLMAP.md",
+    "guide": "agent-canvas/OWNED-TERMINAL-TOOLMAP.md",
+    "public_result": "agent-canvas/owned-terminal-toolmap-qualification-20261120.json",
+    "public_result_sha256": "f10ae6d3f874a46f63986096f438dc261149c00e10c930525080ab2738d0186d",
+    "native": {
+      "cleanup_attempt": 1,
+      "cleanup_result": "OWNED_TMUX_CLEANUP_POLICY_NATIVE_QUALIFIED",
+      "cleanup_receipt_sha256": "cc085ec5551f64eea89e66f94fa2d24bce335c829576dd6bd7147ba3c2681d9f",
+      "cleanup_source_sha256": "1bdc70f7725d2054d90283b390e11dcd50bddce5e69c7ee4a06f9435cb6cacd4",
+      "toolmap_attempt": 1,
+      "toolmap_result": "REAL_AGENT_TOOLMAP_IN_OWNED_FIXTURE_QUALIFIED",
+      "toolmap_receipt_sha256": "1eeb3ab4c924e61158274c540223c836c7e5bc55f026c7a2df2600c173bff9cb",
+      "toolmap_source_sha256": "2443f27302d5acdd69d4a76a3d7aca556cfa502717899178cd727cba9d1ea4d4",
+      "real_installed_tool_names": [
+        "finish",
+        "terminal"
+      ],
+      "tools_initialized": 2,
+      "tool_actions": 0,
+      "model_requests": 0,
+      "user_messages": 0,
+      "agent_runs": 0,
+      "residual_tmux_processes": 0,
+      "residual_sockets": 0,
+      "original_containers_preserved": true,
+      "owned_test_containers_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 572,
+        "passed": 572,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 572,
+        "passed": 554,
+        "skipped": 18,
+        "failures": 0
+      },
+      "python_ast_parses": 82,
+      "ignored_final_receipt_sha256": "d0df153001d59dbe00c30d1f72671937b05c4218705490c42a3d8a78e6ce4648"
+    },
+    "readiness": {
+      "synthetic_two_tool_map_qualified": true,
+      "normal_sdk_only_cleanup_qualified": false,
+      "production_owned_cleanup_deployed": false,
+      "real_user_ambient_resources_qualified": false,
+      "server_send_run_false_qualified": false,
+      "first_message_persistence_qualified": false,
+      "tool_execution_qualified": false,
+      "cumulative_all_attempt_inference_accounting_qualified": false,
+      "individual_tool_approvals_qualified": false,
+      "exact_model_instance_release_qualified": false,
+      "normal_interpreter_shutdown_qualified": false,
+      "compiled_canvas_qualified": false,
+      "application_admission": false,
+      "gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2e source/side-effect-guarded real server send_message(run=False) and first-message persistence in owned state without agent runs or inference; followed by separate approvals/accounting/release gates."
   }
 }

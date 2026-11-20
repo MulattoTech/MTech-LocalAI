@@ -2,7 +2,22 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current tmux lifecycle qualification — SAT-B01m2c (November 20, 2026)
+## Current owned terminal and tool-map qualification - SAT-B01m2d (November 20, 2026)
+
+The [reusable tmux cleanup qualifier](OWNED-TERMINAL-TOOLMAP.md) verified
+source-pinned server/socket identity and confirmed process/socket cleanup.
+A second native test called the real installed SDK lazy agent initializer,
+without a message or action, and read back exactly **finish** and **terminal**.
+The [public result](owned-terminal-toolmap-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OWNED-TOOLMAP.md)
+contain the native and regression evidence. Linux 572/572 passed; Windows
+554 passed with 18 platform-specific skips.
+
+This remains synthetic, network-disabled engineering evidence, not a live
+release. SDK-only cleanup remains incomplete; messaging, inference,
+approval, security and unattended gates are still BLOCKED.
+
+## Previous tmux lifecycle qualification - SAT-B01m2c (November 20, 2026)
 
 The [real terminal-backend trial](TERMINAL-BACKEND-QUALIFICATION.md) verified
 pinned installed tmux, a true terminal pool initialization, SDK session
