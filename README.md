@@ -1,6 +1,30 @@
 # M-TechLabs Local AI
 
-## Latest bounded atomic-write security finding - SAT-B01m2f-f-b (November 20, 2026)
+## Latest bounded FileLock security qualification - SAT-B01m2f-f-c (November 20, 2026)
+
+The [strict native FileLock investigation](agent-canvas/STRICT-FILELOCK-QUALIFICATION.md)
+inspected the installed Unix filelock source and tested a separate,
+**undeployed** [strict-lock candidate](satelligence/strict_native_lease_lock.py).
+It used native flock with no soft fallback, owned-directory validation,
+and checked the lock descriptor and pathname inode before and after
+cooperative claim/renew/guarded-write/release. These checks passed,
+including a refused preplanted symlink and forced unsupported-flock case.
+
+**A noncooperative file-path replacement remains unsafe.** While the
+original process held a valid kernel lock, a synthetic replacement
+made a different child PID acquire a new lock inode at the same
+pathname. The candidate detected the replacement at exit but did not
+prevent the second acquisition. The [fixed-field result](agent-canvas/strict-filelock-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-STRICT-FILELOCK.md)
+record exact source hashes and native evidence. Final Linux offline
+**774/774 passed**; Windows **739 passes + 35 platform skips**.
+
+**Production admission stays BLOCKED.** The original installed parser,
+temp-file writer and cooperative lock assumptions have not been
+repaired. No full two-AppServer process or hostile-fileystem guarantee
+has been qualified. No live model, tools, or deployment was touched.
+
+## Previous bounded atomic-write security finding - SAT-B01m2f-f-b (November 20, 2026)
 
 The [lease atomic-write investigation](agent-canvas/LEASE-ATOMIC-WRITE-QUALIFICATION.md)
 confirmed a second installed OpenHands lease issue: the fixed

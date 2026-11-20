@@ -6672,5 +6672,78 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-c: FileLock path and temp/race hardening source review, then full AgentServerApp two-instance integration in owned synthetic state without bypassing baseline guards."
+  },
+  "strict_native_filelock_split_inode_warning_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-c",
+    "status": "STRICT_NATIVE_FLOCK_CANDIDATE_TESTED_NONCOOPERATING_LOCK_PATH_REPLACEMENT_UNSAFE",
+    "parent_commit": "e94676f5813ef919e6a1a6721b8f2e185d8c0ada",
+    "branch": "satelligence/lease-lock-safety-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-STRICT-FILELOCK.md",
+    "operator_guide": "agent-canvas/STRICT-FILELOCK-QUALIFICATION.md",
+    "public_result": "agent-canvas/strict-filelock-qualification-20261120.json",
+    "public_result_sha256": "3f371cd4553b6a308504108d85676d50a5d8b753eb01be947516cbac3b1221ff",
+    "source_contract": "satelligence/strict-lock-source-contract-20261120.json",
+    "source_contract_sha256": "4d1c0c110ac00ee9f5716a717557d8987da8d3d5bb8c3ca07d13edf88c1934fe",
+    "native": {
+      "successful_attempt": 3,
+      "native_receipt_sha256": "ff5541740b4ca20dfde7075296fadb0f17794f60a5992422c9955a736012774d",
+      "native_probe_sha256": "67c96c7c0bb1367fb56476da0a016d4a12e319561dab0609309526a7d072338b",
+      "strict_candidate_sha256": "d22a98b79905e65a446da8e1d330f8ae1fd1e8022a4fb6f0ea52e2c3b7f7d3fb",
+      "two_prior_refused_attempts_retained": true,
+      "cooperative_claim_renew_guard_release": true,
+      "stable_filelock_inode_during_cooperative_release": true,
+      "competing_owner_denied": true,
+      "preplanted_symlink_rejected": true,
+      "forced_ENOSYS_fails_without_soft_fallback": true,
+      "malformed_record_rejected": true,
+      "noncooperating_path_replacement_detected": true,
+      "different_child_pid_acquired_replacement_inode": true,
+      "noncooperating_filesystem_fencing_proven": false,
+      "full_app_integration_proven": false,
+      "candidate_deployed": false,
+      "model_requests": 0,
+      "sdk_tool_actions": 0,
+      "agent_runs": 0,
+      "owned_native_containers_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 774,
+        "passed": 774,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 774,
+        "passed": 739,
+        "skipped": 35,
+        "failures": 0
+      },
+      "focused_new_regressions": 26,
+      "python_AST_files": 104,
+      "ignored_final_validator_sha256": "82fab6046e6c375efaaf093fcc324ce00e232a087c9ba69d67d854b3a179223e",
+      "intermittent_unrelated_windows_budget_test_failure_retained": true
+    },
+    "readiness": {
+      "strict_native_FileLock_candidate_source_reviewed": true,
+      "owned_synthetic_native_observation": true,
+      "full_AgentServerApp_two_processes": false,
+      "cross_host_or_noncooperating_inode_fencing": false,
+      "production_installed_lease_parser_and_writer_repaired": false,
+      "trusted_directory_boundary_proven_for_deployment": false,
+      "session_key_revocation": false,
+      "nonempty_real_user_plugins_hooks": false,
+      "individual_action_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "normal_sdk_only_terminal_shutdown": false,
+      "normal_interpreter_shutdown": false,
+      "exact_model_release": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-d validate trusted directory/UID lock ownership boundary and then actual two-process AgentServerApp without relaxing baseline guards."
   }
 }
