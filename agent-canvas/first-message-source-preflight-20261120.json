@@ -1,0 +1,114 @@
+{
+  "actual_tool_map_qualified": false,
+  "application_listener_started": false,
+  "first_message_runtime_qualified": false,
+  "gate_3_qualified": false,
+  "inference_budget_qualified": false,
+  "installed_runtime_executed": false,
+  "milestone": "SAT-B01m",
+  "model_requests": 0,
+  "next": "Owned no-inference first-message/tool-initialization trial with OS, source and effect guards; do not authorize a run or tool execution from this source preflight.",
+  "observed_structural_call_paths": {
+    "ambient_paths": {
+      "create_hook_callback": 1379,
+      "load_available_plugins": 1219,
+      "load_available_skills": 1262,
+      "load_memory": 1297,
+      "run_session_start": 1394
+    },
+    "event_service": {
+      "run": 949,
+      "run_in_executor": 925
+    },
+    "file_agent_registration": 1687,
+    "initial_server_message": {
+      "run": 1802,
+      "send_message": 1801
+    },
+    "initialization": {
+      "_ensure_plugins_loaded": 1720,
+      "_initialize": 1728,
+      "_register_file_based_agents": 1723,
+      "_runtime_mcp_tools_for_agent": 1729,
+      "add_runtime_tools": 1730,
+      "get_all_llms": 1754,
+      "init_state": 1732
+    },
+    "registry_resolution": {
+      "_resolver_from_subclass": 172,
+      "builtin_tool_class": 169
+    },
+    "run": {
+      "_ensure_agent_ready": 2162,
+      "step": 2237
+    },
+    "send_message": {
+      "eager_initialize_line": 2057,
+      "persist_event_line": 2103
+    },
+    "tool_initialization": {
+      "ThreadPoolExecutor": 572,
+      "create": 630,
+      "has_vision_profile_available": 615,
+      "submit": 577,
+      "vision_is_active": 613
+    }
+  },
+  "ready_for_unattended_coding": false,
+  "runtime_admission": "BLOCKED",
+  "schema_version": 1,
+  "scope": "source_only_preflight",
+  "sdk_tool_executed": false,
+  "source_files_verified": 8,
+  "source_hashes": [
+    {
+      "bytes": 69132,
+      "role": "sdk_agent",
+      "sha256": "e5c17b5ae5d27b83d290caf625294dcda014d796f18268142c5c318f2e75a950"
+    },
+    {
+      "bytes": 43729,
+      "role": "sdk_agent_base",
+      "sha256": "0f0f29c1340a190d4ac02049aadb7a8d7ceb837c90caa170f894d3a59d52b4c4"
+    },
+    {
+      "bytes": 156560,
+      "role": "sdk_local_conversation",
+      "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854"
+    },
+    {
+      "bytes": 10747,
+      "role": "sdk_tool_registry",
+      "sha256": "314f2b3d9118f18ae89d15540cc3475561b8af6674d31e5f9c3df9f3c6152319"
+    },
+    {
+      "bytes": 6984,
+      "role": "sdk_tool_defaults",
+      "sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f"
+    },
+    {
+      "bytes": 3460,
+      "role": "sdk_builtin_tools",
+      "sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1"
+    },
+    {
+      "bytes": 114277,
+      "role": "server_event_service",
+      "sha256": "9a846bdbc87c109696aaf1ed18c1594d8b22aab2dadf925d275b40b429e7b14e"
+    },
+    {
+      "bytes": 130894,
+      "role": "server_conversation_service",
+      "sha256": "5b41a9b671c1da4de1790024e82b413cb8bb45b86db2c3cbd3f1c2fc5a304930"
+    }
+  ],
+  "stages": {
+    "ambient_discovery_and_hook_paths": true,
+    "effective_tool_map_dependency_path": true,
+    "exact_image_source_hashes": true,
+    "initial_message_run_dependency": true,
+    "no_runtime_activities": true,
+    "regular_message_eager_initialization": true,
+    "snapshot_identity": true
+  }
+}

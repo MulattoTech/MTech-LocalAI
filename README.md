@@ -1,6 +1,23 @@
 # M-TechLabs Local AI
 
-## Latest engineering qualification — SAT-B01l (November 20, 2026)
+## Latest source preflight — SAT-B01m slice 1 (November 20, 2026)
+
+The [first-message source preflight](agent-canvas/FIRST-MESSAGE-SOURCE-PREFLIGHT.md)
+checks eight exact public source files from the pinned installed SDK and
+server against explicit SHA-256 identities and fixed AST call paths. It
+establishes that a regular OpenHands agent may load ambient plugins, hooks,
+skills, file agents and tools **even when a first message uses run=False**.
+[Source-only result](agent-canvas/first-message-source-preflight-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FIRST-MESSAGE-SOURCE.md)
+record the exact evidence and boundaries. Linux: 478/478 offline tests passed;
+Windows: 464 passed and 14 platform skips.
+
+**This is NOT runtime tool-map or first-message qualification.** No message,
+tool, SDK service or model was executed by this preflight. Application
+admission remains BLOCKED, Gate 3 is unqualified and unattended coding is
+not approved. A guarded native first-message/tool-loading observation is next.
+
+## Previous engineering qualification — SAT-B01l (November 20, 2026)
 
 The [application/session qualification](agent-canvas/APPLICATION-SESSION-QUALIFICATION.md)
 exercised the real installed in-process ASGI app in a separate network-none,

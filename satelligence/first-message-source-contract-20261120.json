@@ -1,0 +1,86 @@
+{
+  "derived_from_parent": "9cddd29b7904958ceaa4393925698e6af589d12e",
+  "effective_tool_map_qualified": false,
+  "execution_authorized": false,
+  "files": [
+    {
+      "bytes": 69132,
+      "inherited_pin_verified": true,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/agent/agent.py",
+      "role": "sdk_agent",
+      "sha256": "e5c17b5ae5d27b83d290caf625294dcda014d796f18268142c5c318f2e75a950",
+      "snapshot_leaf": "agent.py"
+    },
+    {
+      "bytes": 43729,
+      "inherited_pin_verified": true,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/agent/base.py",
+      "role": "sdk_agent_base",
+      "sha256": "0f0f29c1340a190d4ac02049aadb7a8d7ceb837c90caa170f894d3a59d52b4c4",
+      "snapshot_leaf": "base.py"
+    },
+    {
+      "bytes": 156560,
+      "inherited_pin_verified": true,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/impl/local_conversation.py",
+      "role": "sdk_local_conversation",
+      "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854",
+      "snapshot_leaf": "local_conversation.py"
+    },
+    {
+      "bytes": 10747,
+      "inherited_pin_verified": true,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/registry.py",
+      "role": "sdk_tool_registry",
+      "sha256": "314f2b3d9118f18ae89d15540cc3475561b8af6674d31e5f9c3df9f3c6152319",
+      "snapshot_leaf": "registry.py"
+    },
+    {
+      "bytes": 6984,
+      "inherited_pin_verified": true,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/defaults.py",
+      "role": "sdk_tool_defaults",
+      "sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "snapshot_leaf": "defaults.py"
+    },
+    {
+      "bytes": 3460,
+      "inherited_pin_verified": true,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/builtins/__init__.py",
+      "role": "sdk_builtin_tools",
+      "sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1",
+      "snapshot_leaf": "__init__.py"
+    },
+    {
+      "bytes": 114277,
+      "inherited_pin_verified": true,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/event_service.py",
+      "role": "server_event_service",
+      "sha256": "9a846bdbc87c109696aaf1ed18c1594d8b22aab2dadf925d275b40b429e7b14e",
+      "snapshot_leaf": "event_service.py"
+    },
+    {
+      "bytes": 130894,
+      "inherited_pin_verified": true,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_service.py",
+      "role": "server_conversation_service",
+      "sha256": "5b41a9b671c1da4de1790024e82b413cb8bb45b86db2c3cbd3f1c2fc5a304930",
+      "snapshot_leaf": "conversation_service.py"
+    }
+  ],
+  "first_message_safe_for_live_execution": false,
+  "gate_3": "unqualified",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "installed_package_versions": {
+    "openhands-agent-server": "1.62.0",
+    "openhands-sdk": "1.62.0"
+  },
+  "milestone": "SAT-B01m-preflight",
+  "model_requests_authorized": false,
+  "observation_method": "docker create without start, docker cp only listed public source files into ignored .state, then docker rm; no private mount or process activated",
+  "ready_for_unattended_coding": false,
+  "runtime_admission": "BLOCKED",
+  "schema_version": 1,
+  "scope": "static_exact_source_boundary_only",
+  "upstream_sdk_reference_commit": "504a88cab0fb48ee5226238ad7b8f1d865fa84a8"
+}

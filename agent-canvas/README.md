@@ -2,7 +2,22 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current preflight — SAT-B01l (November 20, 2026)
+## Current source preflight — SAT-B01m slice 1 (November 20, 2026)
+
+The [first-message source preflight](FIRST-MESSAGE-SOURCE-PREFLIGHT.md) verifies
+eight pinned installed public SDK/server sources and their actual initialization,
+ambient-discovery, tool-registry and first-run call paths without importing or
+executing the SDK. It records why `run=False` does not suppress tool
+initialization. See the [source-only report](first-message-source-preflight-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FIRST-MESSAGE-SOURCE.md).
+All 478 Linux offline tests passed; Windows recorded 464 passes and 14
+platform-specific skips.
+
+**Application admission remains BLOCKED.** Tool-map materialization, first
+message, hook behavior, inference budgets, individual approvals, exact-instance
+cleanup, normal SDK shutdown and unattended operation remain unqualified.
+
+## Previous preflight — SAT-B01l (November 20, 2026)
 
 The [application-session qualifier](APPLICATION-SESSION-QUALIFICATION.md) drove
 the genuine installed ASGI startup, all 22 fixed session/workspace requests,
