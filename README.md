@@ -1,6 +1,13 @@
 # M-TechLabs Local AI
 
-## Current engineering state — November 19, 2026 (America/Chicago)
+## Current engineering state — November 20, 2026 (America/Chicago)
+
+SAT-B01a repairs supervised startup's model selection: the managed model key,
+instance alias and reported context/parallel settings must match together,
+including a fresh native readback after loading. The PowerShell launcher uses
+that single Python check before starting Canvas. The repair is verified in
+the development branch; existing desktop shortcuts still invoke older
+checkouts. See the [supervised preflight guide](agent-canvas/PREFLIGHT.md).
 
 SAT-A02 adds a bounded, read-only report for LM Studio, supervised Canvas and
 hardened management:
@@ -15,16 +22,17 @@ GET endpoints without starting services or loading a model. Exit 0 means a
 report was produced; it does not mean the deployment is ready. See the
 [runtime report guide](satelligence/RUNTIME-STATUS.md).
 
-Development uses the isolated `satelligence/runtime-readiness-20261119` branch
-on the published read-only controller-status change
-`6dabe31c665aa954134e6f664d11322a4e8f9305`. Main and recovery remain at
+Development uses the isolated `satelligence/supervised-preflight-20261119` branch
+on the published runtime-diagnostics change
+`2be0cc470949e00dea45935a3138f4d50069b347`. Main and recovery remain at
 `6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463` and
 `e8e552c2a9f424eda4f6cee58b185704aa01529b`; PR #1 stays draft and unmerged.
 Historical Gates 0–2 remain recorded; Gate 3 is **not certified**.
 The dated setup sections below describe prior delivery and tests, not current
 service readiness.
 
-See the [runtime diagnostics checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md),
+See the [supervised preflight checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md),
+[runtime diagnostics checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md),
 [previous controller-status checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19.md)
 and [prioritized engineering backlog](satelligence/ENGINEERING-BACKLOG.md).
 

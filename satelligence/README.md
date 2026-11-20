@@ -2,8 +2,13 @@
 
 ## Latest engineering checkpoint
 
-The [runtime diagnostics checkpoint](ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md)
-records SAT-A02 and its verification. The
+The [supervised preflight checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md)
+records the SAT-B01a managed-model startup repair and a fresh stopped-container
+inspection. The [operator preflight guide](../agent-canvas/PREFLIGHT.md) separates
+the verified development code from unchanged desktop shortcut targets and the
+remaining live acceptance work. The
+[runtime diagnostics checkpoint](ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md)
+retains SAT-A02's verification. The
 [previous controller-status checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
 retains SAT-A01's saved-state evidence, and the
 [engineering backlog](ENGINEERING-BACKLOG.md) orders the remaining work.

@@ -11,18 +11,11 @@ if (!(Test-Path (Join-Path $repo '.git'))) { throw "Sandbox repository missing: 
 if (!(Get-Command docker -ErrorAction SilentlyContinue)) { throw 'Docker CLI is missing.' }
 $null = docker info --format '{{.ServerVersion}}'
 if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop is not running.' }
-$models = $null
-try { $models = Invoke-RestMethod -Uri 'http://127.0.0.1:1234/api/v1/models' -TimeoutSec 6 -NoProxy }
-catch { Write-Output 'LM Studio local API is stopped; starting the managed local model.' }
-$selected = @($models.models | Where-Object { $_.key -eq 'qwen3.8-27b' -and @($_.loaded_instances).Count -gt 0 })
-if ($selected.Count -ne 1) {
-    $python = (Get-Command python.exe -ErrorAction Stop).Source
-    & $python (Join-Path $folder '..\scripts\local_ai.py') start --console
-    if ($LASTEXITCODE -ne 0) { throw 'The managed local Qwen launcher failed.' }
-    $models = Invoke-RestMethod -Uri 'http://127.0.0.1:1234/api/v1/models' -TimeoutSec 8 -NoProxy
-    $selected = @($models.models | Where-Object { $_.key -eq 'qwen3.8-27b' -and @($_.loaded_instances).Count -gt 0 })
-    if ($selected.Count -ne 1) { throw 'Qwen was not loaded successfully.' }
-}
+# The managed launcher verifies model key, instance alias and active load profile.
+# Its start command also verifies native inventory after any new model load.
+$python = (Get-Command python.exe -ErrorAction Stop).Source
+& $python (Join-Path $folder '..\scripts\local_ai.py') start --console
+if ($LASTEXITCODE -ne 0) { throw 'The managed local Qwen launcher failed; Agent Canvas was not started.' }
 docker compose -f $compose -p mtech-qwen-agent config --quiet
 if ($LASTEXITCODE -ne 0) { throw 'Agent Compose configuration invalid.' }
 docker compose -f $compose -p mtech-qwen-agent up -d --no-build

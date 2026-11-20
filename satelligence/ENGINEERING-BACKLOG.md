@@ -1,8 +1,10 @@
 # Satelligence engineering backlog
 
-Reconciled November 19, 2026 (America/Chicago). Source of current observations:
-[runtime diagnostics checkpoint](ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md).
-The [prior controller-status checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
+Reconciled November 20, 2026 (America/Chicago). Source of current observations:
+[supervised preflight checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md).
+The [runtime diagnostics checkpoint](ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md)
+retains SAT-A02's evidence; the
+[prior controller-status checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
 retains SAT-A01's evidence. Satelligence /
 MTech-LocalAI is the primary project; MTerm is an integration dependency.
 GitHub tracker: [issue #2](https://github.com/MulattoTech/MTech-LocalAI/issues/2).
@@ -16,20 +18,22 @@ independent acceptance, and release must be reported separately.
 
 - **Problem / outcome:** The prior status command initialized missing state and took the controller execution lock. The repair reads existing task state without task, schema, or budget mutation; SQLite coordination sidecars may be maintained.
 - **Acceptance:** Existing state is inspected without that lock; missing state does not create directories or a database; focused regression tests prove both behaviors and preserve mutation-command protection.
-- **Dependencies:** Existing recovery branch; CPU-only implementation and independent review. Final controller suites passed 216/216 on Windows and Linux, with independent review and a preserved-state live read. See the checkpoint for source hashes and integration state.
+- **Dependencies:** Existing recovery branch; CPU-only implementation and independent review. Final controller suites passed 216/216 on Windows and Linux, with independent review and a preserved-state live read. See the prior controller-status checkpoint for source hashes and integration state.
 
 ### SAT-A02 — Bounded runtime readiness diagnostics — implemented and verified; integration pending
 
 - **Problem / outcome:** Stopped or unreachable components make availability unclear; provide a read-only report distinguishing LM Studio, supervised Canvas, and hardened management.
 - **Acceptance:** Bounded probes classify refusal, timeout, malformed responses, and usable endpoints; failures identify an actionable next step without exposing credentials. HTTP health is never reported as inference acceptance.
-- **Implementation:** Standalone `runtime_status.py`, five fixed loopback GETs, finite per-probe/shared deadlines, bounded wire/body/configuration reads, native loaded-instance identity checks, and safe next steps. Independent review and all 28 fixtures passed on Windows and Linux. The ten-second live report recorded five timeouts and unknown model state; protected files and stopped containers were unchanged. See [the report guide](RUNTIME-STATUS.md) and checkpoint for exact tested hashes and results. No automatic startup, loading, or state repair.
+- **Implementation:** Standalone `runtime_status.py`, five fixed loopback GETs, finite per-probe/shared deadlines, bounded wire/body/configuration reads, native loaded-instance identity checks, and safe next steps. Independent review and all 28 fixtures passed on Windows and Linux. The ten-second live report recorded five timeouts and unknown model state; protected files and stopped containers were unchanged. See [the report guide](RUNTIME-STATUS.md) and runtime diagnostics checkpoint for exact tested hashes and results. No automatic startup, loading, or state repair.
 
-### SAT-B01 — Recover the supervised development workflow — next: preflight
+### SAT-B01 — Recover the supervised development workflow — preflight repair verified; live acceptance pending
 
 - **Problem / outcome:** Prior inspections found unreachable endpoints and stopped containers; establish the on-demand startup prerequisites and restore a usable supervised local session during an approved workload window. A stopped service alone does not establish a defect.
 - **Acceptance:** Scoped mounts and local-only model configuration verified; start/stop and conversation recovery checked; one authorized supervised task completes with receipts and manual tool approvals.
 - **Dependencies:** SAT-A02, observed runtime diagnostics, available GPU and approved inference workload. Preserve existing conversations and unrelated containers.
-- **Next bounded slice:** Inspect startup/stop behavior, scoped mounts, model/alias/profile expectations and resource prerequisites without starting services. A live supervised task remains a distinct approved workload step.
+- **SAT-B01a completed:** Native model key/type/unique alias and reported context/parallel settings now gate reuse and post-load success. PowerShell delegates once before Compose. Thirty Python tests passed on Windows and Linux; two offline PowerShell guard cases passed after reproducing the old bypass. Fresh stopped-container configuration, exact supervised workspace, local image and shortcut targets were inspected. Existing shortcuts still point to older code; no runtime was started. See [the preflight guide](../agent-canvas/PREFLIGHT.md).
+- **SAT-B01b next:** Make startup and verification evidence truthful: enforce exact runtime mount/volume/image/port/resource constraints, propagate every verification command failure and HTTP error, and distinguish initialization from liveness. Add focused failure fixtures before relying on PASS output. Current stopped configuration matches the intended values; these are automation-enforcement gaps.
+- **Later live acceptance:** After those checks are repaired, identify the exact reviewed launch path, verify a fresh GPU/workload window, and run one bounded supervised task with browser, conversation-recovery, stop and model-release receipts. Preserve manual tool approvals and all old terminal tasks.
 
 ## Capability acceptance
 

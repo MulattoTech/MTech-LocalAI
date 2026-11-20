@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import json
-import msvcrt
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -18,6 +18,7 @@ LMS = Path.home() / '.lmstudio/bin/lms.exe'
 APP = Path(os.environ.get('LOCALAPPDATA', '')) / 'Programs/LM Studio/LM Studio.exe'
 BASE = f"http://127.0.0.1:{int(CONFIG['port'])}"
 FLAGS = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
+INVENTORY_ERROR = 'LM Studio model inventory could not be verified. Inspect LM Studio before trying again.'
 
 
 def run_cli(*args: str, timeout: int = 180, required: bool = True) -> str:
@@ -32,10 +33,95 @@ def run_cli(*args: str, timeout: int = 180, required: bool = True) -> str:
     return result.stdout
 
 
+def inventory_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(INVENTORY_ERROR)
+        result[key] = value
+    return result
+
+
+def inventory_number(text):
+    value = float(text)
+    if not math.isfinite(value):
+        raise ValueError(INVENTORY_ERROR)
+    return value
+
+
 def models() -> list[dict]:
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with opener.open(BASE + '/api/v1/models', timeout=8) as response:
-        return json.load(response).get('models', [])
+        try:
+            payload = json.load(response, object_pairs_hook=inventory_object,
+                                parse_float=inventory_number, parse_constant=inventory_number)
+        except (ValueError, RecursionError):
+            raise ValueError(INVENTORY_ERROR) from None
+    if not isinstance(payload, dict) or not isinstance(payload.get('models'), list):
+        # Do not retry malformed evidence as a cold-start transport failure.
+        raise ValueError(INVENTORY_ERROR)
+    return payload['models']
+
+
+def managed_model_ready(inventory: list[dict]) -> bool:
+    """Allow reuse or a new load from verified inventory; refuse uncertain state."""
+    if not isinstance(inventory, list):
+        raise ValueError(INVENTORY_ERROR)
+    keys, identifiers = set(), set()
+    managed = None
+    selected = None
+    loaded_llms = []
+    for model in inventory:
+        if (not isinstance(model, dict) or not isinstance(model.get('key'), str)
+                or not model['key'] or model.get('type') not in ('llm', 'embedding', 'decision')
+                or not isinstance(model.get('loaded_instances'), list)):
+            raise ValueError(INVENTORY_ERROR)
+        if model['key'] in keys:
+            raise ValueError(INVENTORY_ERROR)
+        keys.add(model['key'])
+        if model['key'] == CONFIG['model_key']:
+            managed = model
+            if model['type'] != 'llm':
+                raise RuntimeError('The configured model key does not identify an LLM in the native inventory. '
+                                   'Inspect LM Studio before retrying.')
+        for instance in model['loaded_instances']:
+            if (not isinstance(instance, dict) or not isinstance(instance.get('id'), str)
+                    or not instance['id'] or not isinstance(instance.get('config', {}), dict)):
+                raise ValueError(INVENTORY_ERROR)
+            if instance['id'] in identifiers:
+                raise ValueError(INVENTORY_ERROR)
+            identifiers.add(instance['id'])
+            if instance['id'] == CONFIG['identifier']:
+                selected = (model, instance)
+            if model['type'] == 'llm':
+                loaded_llms.append(instance)
+    if managed is not None and len(managed['loaded_instances']) > 1:
+        raise RuntimeError('Multiple instances of the managed model are loaded; the managed state is ambiguous. '
+                           'Keep one explicitly selected instance before retrying; no existing model was stopped.')
+    if selected is not None:
+        model, instance = selected
+        if model['key'] != CONFIG['model_key'] or model['type'] != 'llm':
+            raise RuntimeError('The managed model alias belongs to a different model. Inspect LM Studio; '
+                               'no automatic unload or reload was attempted.')
+        profile = instance.get('config', {})
+        fields = ('context_length', 'parallel')
+        if any(type(profile.get(field)) is not int or profile[field] <= 0 for field in fields):
+            raise RuntimeError('The managed model profile could not be verified: context length and parallel '
+                               'sessions are required. Inspect LM Studio before retrying; '
+                               'no automatic unload or reload was attempted.')
+        if any(profile[field] != CONFIG[field] for field in fields):
+            raise RuntimeError('The loaded managed model profile differs from the tracked context or parallel '
+                               'settings. Unload it explicitly before retrying; '
+                               'no automatic unload or reload was attempted.')
+        # Reuse does not load another model; separately identified LLMs are preserved.
+        return True
+    if managed is not None and managed['loaded_instances']:
+        raise RuntimeError('The managed model is loaded under a different alias. Unload it explicitly in '
+                           'LM Studio before retrying; no existing model was stopped.')
+    if loaded_llms:
+        raise RuntimeError('Another LLM is already loaded. Unload it in LM Studio before starting this model; '
+                           'no existing model was stopped.')
+    return False
 
 
 class MemoryStatus(ctypes.Structure):
@@ -85,21 +171,20 @@ def start() -> None:
             time.sleep(2)
     else:
         raise RuntimeError(f'LM Studio did not become ready: {last_error}')
-    instances = [i for m in existing if m.get('type') == 'llm' for i in m.get('loaded_instances', [])]
-    ids = {i.get('id') or i.get('identifier') for i in instances}
-    if CONFIG['identifier'] in ids or any(m.get('key') == CONFIG['model_key'] and m.get('loaded_instances') for m in existing):
+    if managed_model_ready(existing):
         return
-    if instances:
-        raise RuntimeError('Another LLM is already loaded. Unload it in LM Studio before starting this model; no existing model was stopped.')
     ensure_memory_headroom()
-    load_args = ['load', CONFIG['model_key'], '--gpu', 'max', '--context-length',
-                 str(CONFIG['context_length']), '--parallel', '1',
+    load_args = ['load', CONFIG['model_key'], '--gpu', CONFIG['gpu'], '--context-length',
+                 str(CONFIG['context_length']), '--parallel', str(CONFIG['parallel']),
                  '--identifier', CONFIG['identifier'], '-y']
     # The CLI only applies an idle eviction timer when --ttl is passed.
     # A null TTL keeps the model resident until explicitly unloaded.
     if CONFIG.get('ttl_seconds') is not None:
         load_args.extend(['--ttl', str(CONFIG['ttl_seconds'])])
     run_cli(*load_args, timeout=240)
+    if not managed_model_ready(models()):
+        raise RuntimeError('The managed model was not confirmed loaded after the load command. '
+                           'Inspect LM Studio before retrying; no automatic unload or reload was attempted.')
 
 
 def stop() -> None:
@@ -121,6 +206,8 @@ def stop() -> None:
 
 
 if __name__ == '__main__':
+    import msvcrt
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['start', 'stop'])
     parser.add_argument('--console', action='store_true', help='Print errors instead of showing a dialog.')

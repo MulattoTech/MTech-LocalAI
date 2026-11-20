@@ -2,15 +2,29 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
+## Current preflight — November 20, 2026 (America/Chicago)
+
+Read the [supervised preflight guide](PREFLIGHT.md) and
+[dated engineering checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md)
+before a workload. Read-only inspection found the expected stopped container,
+workspace, image and persistent volume; it did not start services, load a model,
+read private settings or qualify a supervised coding task. SAT-B01 remains open.
+The development launcher now requires the exact managed model and reported load
+profile before Canvas startup; existing desktop shortcuts still target the older
+recovery/primary checkouts and do not activate this repair.
+
 ## Satelligence Prompt Studio (supervised, locally hosted)
 
-This is the **first usable prompt interface**, not the hardened Satelligence
-Gate 2/3 controller. It allows local Qwen development inside a separate,
-clean MTerm-CLI clone with visible, manually approved tool actions.
+This supervised interface was delivered November 16; it is not the hardened Satelligence
+Gate 2/3 controller. It allows local Qwen development inside a separate
+MTerm-CLI clone with visible, manually approved tool actions. Recheck that
+checkout's branch, HEAD and clean status before each approved task.
 
 - Open on this PC: http://127.0.0.1:18330/canvas
-- Use desktop **Satelligence - Prompt Studio** to start and open it, and
-  **Satelligence - Stop Prompt Studio** to stop it without unloading LM Studio.
+- During an approved workload window, **Satelligence - Prompt Studio** starts
+  the managed model if needed and opens Canvas; it is not a read-only check.
+  Verify its script target before use. **Satelligence - Stop Prompt Studio**
+  stops Canvas without unloading LM Studio.
 - Open **Satelligence - Starter Prompt.txt** from the Desktop, or copy the
   [versioned local iteration prompt](prompts/SATELLIGENCE_LOCAL_ITERATION.md)
   into a fresh Canvas conversation.
@@ -39,27 +53,32 @@ Check the UI's selected model is `openai/mtech-local` and the base URL is
 `http://host.docker.internal:1234/v1` if any older saved settings appear.
 Keep confirmations on and never supply a real OpenAI billing key.
 
-## Open it
+## Inspect first; start only for an approved workload
+
+- Read-only runtime observations: `python -B satelligence/runtime_status.py --json` from the repository root; exit 0 means a report, not readiness.
 - UI: http://127.0.0.1:18330/canvas (accessible on this Windows computer only)
 - Desktop: **Start Qwen Engineering Agent** (launch/opens UI)
 - Desktop: **Stop Qwen Engineering Agent** (stops only this Docker container)
-- Verification: `pwsh -File .\agent-canvas\Verify-Qwen-Agent.ps1` from repository root
-- Manual start: `pwsh -File .\agent-canvas\Start-Qwen-Agent.ps1`
+- Legacy verification: `Verify-Qwen-Agent.ps1` requires a running container and has [known acceptance gaps](PREFLIGHT.md#remaining-supervised-workflow-gates); its PASS strings are not full qualification.
+- Approved manual start from the reviewed checkout: `pwsh -NoProfile -File .\agent-canvas\Start-Qwen-Agent.ps1 -OpenBrowser`
 - Use **Local AI - Release GPU** separately to unload the Qwen model before gaming.
 
-## Verified components
-- Qwen3.8-27B Q4_K_M, loaded as `mtech-local` on LM Studio localhost:1234; context **24,576** tokens, no idle timeout.
-- OpenHands provider is `openai/mtech-local`, base URL `http://host.docker.internal:1234/v1`, placeholder key `local-llm`. Initial hosted-model default was replaced and read back. No hosted provider key or cloud fallback was added.
+## Configured components and dated observations
+
+- Expected model: Qwen3.8-27B Q4_K_M, key `qwen3.8-27b`, alias `mtech-local` on LM Studio localhost:1234; context **24,576**, parallel capacity **1**, no idle timeout. Loaded state and active settings require fresh observations.
+- Expected OpenHands provider: `openai/mtech-local`, base URL `http://host.docker.internal:1234/v1`, nonsecret placeholder key `local-llm`. Historical profile readback established these values; current private settings and per-conversation selection were not read during preflight.
 - Dedicated container `mtech-qwen-agent-canvas` on Docker's default bridge, host port **127.0.0.1:18330**, CPU cap 2, memory cap 4 GiB; no Docker socket, privileged mode, or host production source mount.
 - The only writable HOST project bind is the clean `MTerm-CLI` checkout at `/projects/MTerm-CLI`; the image-managed anonymous scratch volume at `/projects` is not a Windows host bind.
 - Persistent Docker volume `mtech-qwen-agent-state` holds OpenHands settings and conversations; do not commit or publish this volume.
 
-## First real tool test
-A read-only Phase 00 agent conversation was created with a six-step cap and risky-action confirmation. Qwen invoked a genuine terminal tool, and its initial `pwd/ls/git` command executed with returned evidence. Its next read-only directory command was waiting for confirmation; an attempted remote approval was blocked and intentionally not bypassed. Open the Agent Canvas UI and review the pending confirmation yourself. The pilot conversation ID is recorded locally in ignored `.state/qwen-agent-pilot-id.txt`.
+## Historical first real tool test
+
+A read-only Phase 00 agent conversation was created with a six-step cap and risky-action confirmation. Qwen invoked a genuine terminal tool, and its initial `pwd/ls/git` command executed with returned evidence. At that checkpoint its next directory command awaited confirmation; an attempted remote approval was blocked and was not bypassed. This does not establish a current pending action. Review the chosen conversation and exact action during an approved workload rather than resuming from these historical notes. The historical pilot identifier remains in ignored local evidence.
 
 The small initial prompt is `prompts/00_READ_ONLY_PRECHECK.md`. For later phases, use `prompts/01_TINY_PATCH.md` and `prompts/02_REVIEW_HANDOFF.md`. Paste one prompt at a time.
 
 ## Security and GitHub policy
+
 1. The older Windows checkout `C:\Tools\Dev\MTerm-CLI` is dirty and **not** mounted. Production MTerm and unrelated MJobs/Cloudflare services are outside the sandbox.
 2. No Github credentials, browser secrets, cloud tokens, or Docker daemon socket were mounted inside the agent. Git inside the sandbox can inspect and prepare local changes, but cannot automatically publish private GitHub changes. Use a reviewed, owner-authorized PR workflow later.
 3. Git `safe.directory` is configured for **only** `/projects/MTerm-CLI`, not wildcard directories.
@@ -71,12 +90,15 @@ The small initial prompt is `prompts/00_READ_ONLY_PRECHECK.md`. For later phases
 Docker's automatic subnet pool was exhausted by existing Docker networks. The Compose service therefore reuses Docker's existing default `bridge` rather than creating or pruning networks. The Windows Docker host's `host.docker.internal:1234` path was tested successfully (HTTP 200) with LM Studio still bound to 127.0.0.1. The Agent Canvas web UI is likewise published to loopback only; do not expose it through Cloudflare without a separate authentication and isolation review.
 
 ## Operational status and limits
-- Initial OpenHands settings now use a local Qwen model and a 12-iteration default with confirmation enabled. The pilot was individually capped at 6.
+
+- The initial 12-iteration default and six-step pilot are historical. The tracked corrected profile in `satelligence/apply_profile.py` sets **8 iterations**, confirmations enabled, input **24,576**, output **4,096**, a 12,000-token condenser threshold and one tool at a time. Current saved settings remain unverified; do not apply a profile merely to resume a conversation.
+- The separate LM Studio desktop preset uses a 3,072-token output cap and a 1,024-token thinking budget. OpenHands supplies its own request settings; these two configuration layers must not be presented as one freshly observed active profile.
 - OpenHands can issue shell/editor tool calls, but this **does not** prove it can reliably complete the entire 1,190-line Astra Pro engineering mission.
 - No agent training/fine-tuning, automatic GitHub publishing, production MTerm source edits, CI schedule, autonomous unattended fleet, or Cloudflare deployment has been performed.
 - If the first-run UI displays a different model, open Settings, select the custom OpenAI-compatible model `openai/mtech-local`, and set the base URL above. Never enter a real OpenAI API key for this local model.
 
 ## Sources
+
 - https://github.com/OpenHands/OpenHands/blob/main/README.windows.md
 - https://github.com/OpenHands/OpenHands/blob/main/README.md
 - https://docs.openhands.dev/openhands/usage/llms/local-llms

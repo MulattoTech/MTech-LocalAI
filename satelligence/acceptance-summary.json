@@ -1265,5 +1265,117 @@
       "new_live_sandbox_attestation": false
     },
     "next_task": "SAT-B01 supervised workflow preflight without runtime startup"
+  },
+  "supervised_startup_preflight_20261120": {
+    "observed_at": "2026-11-20T06:13:57.7915651Z",
+    "user_date": "2026-11-20",
+    "user_timezone": "America/Chicago",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md",
+    "guide": "agent-canvas/PREFLIGHT.md",
+    "tracking_issue": "https://github.com/MulattoTech/MTech-LocalAI/issues/2",
+    "development_branch": "satelligence/supervised-preflight-20261119",
+    "source_baseline": "2be0cc470949e00dea45935a3138f4d50069b347",
+    "slice": "SAT-B01a managed-model startup guard and supervised preflight",
+    "status": "IMPLEMENTED_INDEPENDENTLY_REVIEWED_AND_VERIFIED",
+    "full_sat_b01_acceptance": "PENDING",
+    "integration_status": "PENDING_FOCUSED_PR_SHORTCUTS_STILL_POINT_TO_OLDER_CHECKOUTS",
+    "source_sha256": {
+      "scripts/local_ai.py": "47e44a55eb4792c94df112c7c1caeda9a29b0dfdf6a5cf80ffee45b358584bc1",
+      "scripts/test_launcher.py": "156f343c642ab78e9c4b901d5b4089852ac0408aa121b4667aeb48cacc08c259",
+      "agent-canvas/Start-Qwen-Agent.ps1": "4bfead774f3d23a0b409ef7346acb4041abf97821adf1dd441d07b79839f09bc",
+      "agent-canvas/test_startup_guards.ps1": "2f0adf2a6fb4f3ea0af8a09f2578c58ab44dae8d6ad7a9f6b50b6016a936c9cf"
+    },
+    "verification": {
+      "windows_python": {
+        "version": "3.12.10",
+        "passed": 30,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "suite_seconds": 0.117,
+        "log_sha256": "8199a9adc90f85836820d815234ecafa3913c4be765531a1b3886d9fd1c07444"
+      },
+      "linux_python": {
+        "version": "3.12.14",
+        "passed": 30,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "suite_seconds": 0.039,
+        "log_sha256": "512bef4cd92081ecd9755e81c9d42eca3265867944ad29e024a1f8499e32badc"
+      },
+      "python_red": {
+        "tests": 29,
+        "failures_including_subtests": 41,
+        "errors": 3,
+        "exit_code": 1,
+        "log_sha256": "6c01291c9a25f1583379aafef1d7761fd604585539b0c430b1206a0c6239d245"
+      },
+      "powershell_guards": {
+        "version": "7.6.10",
+        "offline": true,
+        "red_passed": 0,
+        "red_total": 2,
+        "red_exit": 1,
+        "red_log_sha256": "281d4be0895167a68e6e3abefd35958976bb5fa37ba75bf85ce94c5cfb291d2f",
+        "green_passed": 2,
+        "green_total": 2,
+        "green_exit": 0,
+        "green_log_sha256": "52dada01f563bdb280bcbb4e87317d36133d0566a051825fe3b4ae61c20a50ef",
+        "initial_scope_error_recorded_as_fixture_setup_failure": true
+      },
+      "independent_review": "APPROVED_EXACT_PRODUCTION_AND_FIXTURE_HASHES",
+      "python_files_compiled_each_platform": 38,
+      "powershell_files_parsed": 8,
+      "powershell_parse_errors": 0,
+      "compose_validation_exit": 0
+    },
+    "stopped_configuration_preflight": {
+      "observed_at": "2026-11-20T06:03:27.4404419Z",
+      "constraint_groups_matched": 8,
+      "supervised_workspace_head": "15dd5de8387507774f6471e4b34d108a492393dc",
+      "supervised_workspace_clean": true,
+      "exact_bind_and_state_volume_confirmed": true,
+      "single_loopback_port_confirmed": true,
+      "pinned_image_present_locally": true,
+      "caps_user_resources_and_restart_policy_match": true,
+      "running_isolation_attestation": false,
+      "free_physical_ram_gib_snapshot": 34.944,
+      "gpu_counters": "SNAPSHOT_ONLY_NOT_WORKLOAD_QUALIFICATION",
+      "model_file_expected_size_matches": true,
+      "full_model_digest_recomputed": false,
+      "active_inference_runtime_version": "UNVERIFIED",
+      "private_settings_or_conversations_read": false
+    },
+    "runtime_observation": {
+      "completed_at": "2026-11-20T06:06:35.3510130Z",
+      "report_exit": 0,
+      "collection": "complete",
+      "elapsed_ms": 10000,
+      "all_five_probes": "timeout",
+      "model_loaded_state": "unknown",
+      "report_sha256": "205f41e91e80408c43154bd512d0c777abd6ecc5cd5c33e02409af616be0c5cf",
+      "runtime_started_by_iteration": false,
+      "model_loaded_by_iteration": false,
+      "inference": "NOT_TESTED",
+      "browser_flow": "NOT_TESTED"
+    },
+    "preservation": {
+      "protected_files_checked": 32,
+      "changed_protected_files": 0,
+      "container_state_and_configuration_unchanged": 4,
+      "existing_acceptance_entries_preserved": 31,
+      "shortcut_targets_unchanged": true,
+      "main_recovery_and_unpublished_work_preserved": true
+    },
+    "gates": {
+      "gate0_and_gate1": "HISTORICAL_RECORDS_RETAINED",
+      "gate2": "HISTORICAL_INDEPENDENT_LIVE_READONLY_CONTINUITY_PASS_RETAINED",
+      "gate3": "ORIGINAL_TASK_BLOCKED_ISOLATION_NEW_PILOT_REQUIRED",
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "SAT-B01b truthful supervised startup and verification checks without runtime activation"
   }
 }
