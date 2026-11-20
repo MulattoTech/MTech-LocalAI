@@ -1,0 +1,71 @@
+{
+  "SDK_tool_execution_allowed": false,
+  "agent_runs_allowed": false,
+  "application_admission": "BLOCKED",
+  "files": [
+    {
+      "bytes": 11817,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/tmux_pane_pool.py",
+      "sha256": "69d8886a27477a1712d45ed7e0f2c41e775243f64c7832e1524ca2fd5642b794"
+    },
+    {
+      "bytes": 6400,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/factory.py",
+      "sha256": "7597ce1549fe19ea95b497b153d2d1caed28d66a2a074e888aca9b0b357e6a55"
+    },
+    {
+      "bytes": 19897,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/subprocess_terminal.py",
+      "sha256": "ca67ff05fed0a0bcd992a91e05e7abdb8b89419b97c28a5a607674b385a71461"
+    },
+    {
+      "bytes": 32279,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/terminal_session.py",
+      "sha256": "72504a4d34aa571ded0e56ff2c765cc09acab23df789d0fa9237a86ae5d8e1e0"
+    },
+    {
+      "bytes": 14322,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/tmux_terminal.py",
+      "sha256": "5329e37a03c985d50b95f76b80b343ae1fea540fd15c41f8e5257efc729ad133"
+    },
+    {
+      "bytes": 24261,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/impl.py",
+      "sha256": "e2a9aa8414e2f604bf9b6f06d463df7233ed68e7225d1958920badb885dec599"
+    },
+    {
+      "bytes": 14969,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/definition.py",
+      "sha256": "a978161b8512762607288fe1e3459dfd9b9d3ed79f46b6495cda9d5d2da6e3a3"
+    },
+    {
+      "bytes": 3009,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/env.py",
+      "sha256": "6b152263c31f2ca660f6c70498ebbb64035775a19898e6d1020a56d937f071bd"
+    },
+    {
+      "bytes": 43729,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/agent/base.py",
+      "sha256": "0f0f29c1340a190d4ac02049aadb7a8d7ceb837c90caa170f894d3a59d52b4c4"
+    },
+    {
+      "bytes": 156560,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/impl/local_conversation.py",
+      "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854"
+    }
+  ],
+  "full_AgentServerApp_two_instances_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "milestone": "SAT-B01m2f-f-f",
+  "model_requests": 0,
+  "model_requests_allowed": false,
+  "original_terminal_contract_sha256": "1dc1d9dd972b25f13a3719e80871d448459c361d53c586803d1ac8d2f17664f9",
+  "parent_commit": "23ee53107d2f52c1288ae1071c6d2ea4bc857c66",
+  "probe_bytes": 9822,
+  "probe_sha256": "b0cf1dd716c3ff9ad5eeb3b3529ed4e594bc2c93c844db1bba9089803b257cc7",
+  "purpose": "Observe genuine TerminalTool.create and TerminalExecutor/TmuxPanePool initialization and actual tmux server UID and mount namespace without any SDK TerminalAction or model invocation",
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "test_only_synthetic_ConversationState_interface": true,
+  "tool_UID_separation_qualified": false
+}

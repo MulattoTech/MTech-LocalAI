@@ -6897,5 +6897,83 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-f: inspect and test actual initialized SDK terminal backend UID/mount behavior, then gated two-process full AgentServerApp under trusted controller lease and no-inference policy."
+  },
+  "actual_TerminalTool_initializer_shares_controller_UID_mount_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-f",
+    "status": "REAL_INSTALLED_TERMINAL_TOOL_INITIALIZATION_SHARES_CONTROLLER_UID_AND_MOUNT_NAMESPACE",
+    "parent_commit": "23ee53107d2f52c1288ae1071c6d2ea4bc857c66",
+    "branch": "satelligence/actual-terminal-uid-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-ACTUAL-TERMINAL-UID.md",
+    "operator_guide": "agent-canvas/ACTUAL-TERMINAL-UID-QUALIFICATION.md",
+    "public_result": "agent-canvas/actual-terminal-uid-qualification-20261120.json",
+    "public_result_sha256": "3377de6fe87d7d79d9052fe109b6be714288dce79450c4513c54a9265bb04284",
+    "source_contract": "satelligence/terminal-uid-source-contract-20261120.json",
+    "source_contract_sha256": "8c69e3a7a79996db638701fea7910673a607e95a4f656ecd2f51ca3e18fda6b2",
+    "native": {
+      "successful_attempt": 3,
+      "passing_receipt_sha256": "35ae0ed4dd9a11d147d16fdd04bd4c35f76f5957229ade41a045187792272400",
+      "passing_probe_source_sha256": "b0cf1dd716c3ff9ad5eeb3b3529ed4e594bc2c93c844db1bba9089803b257cc7",
+      "native_source_ten_files_exact_pinned": true,
+      "first_timeout_refused_and_retained": true,
+      "second_deprecated_cleanup_refused_and_retained": true,
+      "actual_TerminalTool_create_called": true,
+      "actual_TerminalExecutor_created": true,
+      "actual_TmuxPanePool_initialized": true,
+      "only_synthetic_ConversationState_interface": true,
+      "forced_terminal_backend": "tmux",
+      "username": null,
+      "controller_UID": 10001,
+      "observed_terminal_server_UID": 10001,
+      "same_mount_namespace": true,
+      "distinct_tool_UID_observed": false,
+      "distinct_tool_mount_namespace_observed": false,
+      "actual_user_terminal_actions": 0,
+      "tmux_command_panes_checked_out": 0,
+      "model_requests": 0,
+      "sdk_tool_actions": 0,
+      "agent_runs": 0,
+      "actual_executor_close_and_owned_tmux_server_exit_in_fixture": true,
+      "normal_complete_app_SDK_only_shutdown_qualified": false,
+      "owned_native_containers_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 852,
+        "passed": 852,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 852,
+        "passed": 813,
+        "skipped": 39,
+        "failures": 0
+      },
+      "new_focused_tests": 27,
+      "python_ast_files": 112,
+      "final_ignored_validator_sha256": "ddec5cd89ca807cb115d8ead2454cc821db38ca64d03f88d6e2be44ebe898e40",
+      "prior_hash_verified_fixture_files": 302
+    },
+    "readiness": {
+      "real_installed_tool_initializer_source_and_runtime_observed": true,
+      "actual_tool_separate_UID_and_mount_namespace": false,
+      "live_tool_UID_isolation_deployed": false,
+      "two_full_AgentServerApp_processes": false,
+      "installed_lease_parser_temp_writer_fixed": false,
+      "hostile_same_UID_or_distributed_fencing": false,
+      "session_key_revocation": false,
+      "real_user_plugin_hook_policy": false,
+      "per_action_tool_approval": false,
+      "all_attempt_inference_accounting": false,
+      "normal_full_app_SDK_only_terminal_shutdown": false,
+      "exact_model_instance_release": false,
+      "normal_interpreter_shutdown": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "Gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-g source-review real terminal backend isolation design and test separate tool UID/mount namespace at actual installed TerminalTool initialization without executing TerminalAction; two full AppServer instances remain gated."
   }
 }

@@ -1,6 +1,30 @@
 # M-TechLabs Local AI
 
-## Latest bounded concurrent controller/tool UID isolation - SAT-B01m2f-f-e (November 20, 2026)
+## Latest bounded real terminal UID finding - SAT-B01m2f-f-f (November 20, 2026)
+
+The [actual OpenHands terminal UID qualification](agent-canvas/ACTUAL-TERMINAL-UID-QUALIFICATION.md)
+initialized the **genuine installed TerminalTool, TerminalExecutor
+and TmuxPanePool** in a network-disabled, nonroot, owned Linux
+container without executing a TerminalAction, user shell command or
+model request. The observed tmux backend server used **the same
+UID 10001 and mount namespace as the controller process**.
+A close operation removed the owned server in the test fixture.
+
+The [source-pinned public result](agent-canvas/actual-terminal-uid-qualification-20261120.json)
+and [engineering checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-ACTUAL-TERMINAL-UID.md)
+record a final native pass, two earlier refused attempts, ten exact
+installed source pins, and full offline tests: **852/852 Linux passed**;
+Windows **813 passed + 39 platform skips**.
+
+**This confirms the prior synthetic untrusted tool UID separation
+is not implemented by the default installed OpenHands terminal path
+tested with username=None.** Actual SDK/tool process separation,
+two full AppServer instances and installed lease security fixes remain
+unqualified. The real test used a synthetic conversation-state
+interface with no tool execution. Application admission and unattended
+coding remain BLOCKED.
+
+## Previous bounded concurrent controller/tool UID isolation - SAT-B01m2f-f-e (November 20, 2026)
 
 The [concurrent UID isolation qualification](agent-canvas/CONTROLLER-TOOL-UID-ISOLATION.md)
 now verifies the **real strict-native lease controller** running as
