@@ -1,0 +1,260 @@
+{
+  "branch": "satelligence/application-session-20261120",
+  "gates": {
+    "compiled_canvas_runtime": false,
+    "cumulative_all_attempt_inference_accounting": false,
+    "exact_owned_model_release": false,
+    "full_SAT_B01_accepted": false,
+    "gate3_accepted": false,
+    "live_model_or_inference": false,
+    "ready_for_unattended_coding": false
+  },
+  "milestone": "SAT-B01l",
+  "native": {
+    "activation_released": false,
+    "admission": "BLOCKED",
+    "application_listener_started": false,
+    "cleanup_confirmed": true,
+    "container_exit_code": 0,
+    "cookie": {
+      "browser_cookie_or_tls_qualified": false,
+      "http_only_observed": true,
+      "max_age_seconds": 315360000,
+      "partitioned_observed": true,
+      "retained_cookie_still_accepted_after_delete": true,
+      "retained_header_still_accepted_after_delete": true,
+      "same_site_none_observed": true,
+      "secure_flag_observed": true,
+      "server_key_revocation_qualified": false
+    },
+    "http_request_cases": [
+      {
+        "http_status": 503,
+        "id": "ready_before_startup",
+        "passed": true
+      },
+      {
+        "http_status": 200,
+        "id": "ready_after_startup",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "count_missing_header",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "count_wrong_header",
+        "passed": true
+      },
+      {
+        "http_status": 200,
+        "id": "count_valid_header",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "mint_missing_header",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "mint_wrong_header",
+        "passed": true
+      },
+      {
+        "http_status": 204,
+        "id": "mint_valid_header",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "count_cookie_only",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "create_missing_header",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "create_wrong_header",
+        "passed": true
+      },
+      {
+        "http_status": 201,
+        "id": "create_valid_header",
+        "passed": true
+      },
+      {
+        "http_status": 200,
+        "id": "count_after_creation",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "workspace_missing_auth",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "workspace_wrong_cookie",
+        "passed": true
+      },
+      {
+        "http_status": 200,
+        "id": "workspace_valid_header",
+        "passed": true
+      },
+      {
+        "http_status": 200,
+        "id": "workspace_valid_cookie",
+        "passed": true
+      },
+      {
+        "http_status": 200,
+        "id": "workspace_wrong_header_valid_cookie",
+        "passed": true
+      },
+      {
+        "http_status": 401,
+        "id": "delete_missing_header",
+        "passed": true
+      },
+      {
+        "http_status": 204,
+        "id": "delete_valid_header",
+        "passed": true
+      },
+      {
+        "http_status": 200,
+        "id": "workspace_retained_cookie",
+        "passed": true
+      },
+      {
+        "http_status": 200,
+        "id": "count_retained_header",
+        "passed": true
+      }
+    ],
+    "input_cleanup_confirmed": true,
+    "model_requests": 0,
+    "native_receipt_sha256": "36f12f3eec7d056a94063d0da16ec07557b2fe0e50544c34f8789381f747b02c",
+    "normal_sdk_shutdown_qualified": false,
+    "qualified_result": "APPLICATION_SESSION_ASGI_QUALIFIED",
+    "sdk_tool_executions": 0,
+    "seconds": 47.203,
+    "stage_results": [
+      {
+        "name": "preimport_source_and_config",
+        "status": "PASS"
+      },
+      {
+        "name": "owned_workspace",
+        "status": "PASS"
+      },
+      {
+        "name": "application_import",
+        "status": "PASS"
+      },
+      {
+        "name": "event_loop_creation",
+        "status": "PASS"
+      },
+      {
+        "name": "lifespan_startup",
+        "status": "PASS"
+      },
+      {
+        "name": "auth_and_no_message_requests",
+        "status": "PASS"
+      },
+      {
+        "name": "lifespan_shutdown",
+        "status": "PASS"
+      },
+      {
+        "name": "event_loop_cleanup",
+        "status": "PASS"
+      },
+      {
+        "name": "imported_module_inventory",
+        "status": "PASS"
+      }
+    ],
+    "successful_qualifications": [
+      "actual_module_application_qualified",
+      "application_lifespan_cleanup_qualified",
+      "asgi_lifespan_startup_qualified",
+      "event_loop_cleanup_qualified",
+      "in_process_http_routes_qualified",
+      "no_message_api_creation_qualified",
+      "owned_workspace_verified",
+      "preimport_source_and_config_qualified",
+      "session_header_authentication_qualified",
+      "workspace_cookie_authentication_qualified"
+    ],
+    "unexpected_guard_denials": 0,
+    "unqualified_gates": [
+      "browser_cookie_or_tls_qualified",
+      "compiled_canvas_server_qualified",
+      "conversation_lease_lifecycle_qualified",
+      "cumulative_inference_accounting_qualified",
+      "first_message_ambient_paths_qualified",
+      "full_agent_tool_initialization_qualified",
+      "live_application_admission_qualified",
+      "model_or_inference_qualified",
+      "normal_interpreter_and_sdk_shutdown_qualified",
+      "public_listener_qualified"
+    ]
+  },
+  "next_task": "Qualify initialized tools and first-message ambient behaviors, then cumulative request accounting, individual approvals, abort/cleanup and exact-instance model release before any live inference.",
+  "preservation": {
+    "all_prior_objects_matched": true,
+    "loaded_model_state": "NOT_QUERIED",
+    "model_load_or_unload_requested": false,
+    "owned_containers_created_and_removed": 15,
+    "prior_stopped_containers_unchanged": 4,
+    "prior_worktrees_unchanged": 18,
+    "protected_files_unchanged": 59
+  },
+  "private_raw_probe_artifacts_published": false,
+  "published_parent": "d630606db4f5541d025bd7ef234a90489537d133",
+  "purpose": "Fixed public summary of an owned, no-listener installed ASGI/session-auth qualification; not a live release.",
+  "run_observed_at_utc": "2026-11-20T14:07:25.703525+00:00",
+  "schema_version": 1,
+  "source_contract_sha256": "b1c5b71a0052bc70385fde206742e5c47e2a2e8148d9735ed198e2fb55b842ad",
+  "source_pin_count": 153,
+  "validation": {
+    "linux_evidence_file_hashes_verified": 236,
+    "linux_offline": {
+      "discovered": 456,
+      "errors": 0,
+      "failures": 0,
+      "parsed_python_files": 66,
+      "passed": 456,
+      "skipped": 0
+    },
+    "linux_receipt_sha256": "7eaf2934d253cc1189c355031ed34f8719d1305284c12c7742e9b822fb9c1a56",
+    "python_parsed_per_platform": 66,
+    "source_sha256": {
+      "satelligence/application-session-contract.json": "b1c5b71a0052bc70385fde206742e5c47e2a2e8148d9735ed198e2fb55b842ad",
+      "satelligence/application_session.py": "cb23e58cebd1d9069ac96ddd7c7b9df906a0f5173bfa9154bfbcebbc0f6dba01",
+      "satelligence/application_session_probe.py": "69e4ed668cb2fad59bbf692dc86bbf4c1b09697f7a9c3ab2ae937c2b643c215d",
+      "satelligence/installed_runtime.py": "4bda9c284c7e4eca1703d4a7e2c616f60ccb37e0f06aea2cbab966b961d26f25",
+      "satelligence/installed_runtime_probe.py": "a296a12ec04a6d24e0364728f3a03a43d235b4ea1ec78f27210925b8cd4751a1",
+      "satelligence/test_application_session.py": "d7adfae8241d1fff57ab5f68b8cde15db0fb8942b6ee570b353cb45fc78c3183"
+    },
+    "windows_offline": {
+      "discovered": 456,
+      "errors": 0,
+      "failures": 0,
+      "parsed_python_files": 66,
+      "passed": 443,
+      "skipped": 13
+    },
+    "windows_receipt_sha256": "425a368b9fb55a070cb7e962230a73c5611180770a6ba895328b9887b46546b2"
+  }
+}
