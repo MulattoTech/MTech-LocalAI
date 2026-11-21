@@ -2,7 +2,26 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current real TerminalTool initialization UID finding - SAT-B01m2f-f-f (November 20, 2026)
+## Current real terminal backend isolation initialization - SAT-B01m2f-f-g (November 20, 2026)
+
+The [source-pinned real backend qualifier](REAL-BACKEND-BOUNDARY-QUALIFICATION.md)
+shows actual OpenHands TerminalTool.create accepting a custom
+deny-only ToolExecutor in controller UID 10001, with **zero local
+tmux processes**. Independently, the **real installed** TerminalExecutor
+initialized under UID 10002 in another Docker container with a
+different mount namespace. Actual tmux server UID and namespace
+were read back, and the backend closed cleanly without an action.
+
+The [public result](real-backend-initialization-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-REAL-BACKEND-BOUNDARY.md)
+pin 12 installed SDK/terminal files and both passing native attempts.
+Final Linux **884/884 passed**, Windows **845 passed + 39 skips**.
+
+**No authenticated remote tool transport, command routing, SDK TerminalAction,
+live deployment or two full AgentServerApp instances were qualified.**
+Application admission and unattended coding remain BLOCKED.
+
+## Previous real TerminalTool initialization UID finding - SAT-B01m2f-f-f (November 20, 2026)
 
 The [real terminal initialization qualification](ACTUAL-TERMINAL-UID-QUALIFICATION.md)
 used the installed OpenHands TerminalTool.create, TerminalExecutor,

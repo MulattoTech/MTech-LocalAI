@@ -6975,5 +6975,78 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-g source-review real terminal backend isolation design and test separate tool UID/mount namespace at actual installed TerminalTool initialization without executing TerminalAction; two full AppServer instances remain gated."
+  },
+  "isolated_real_terminal_executor_injection_UID_mount_only_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-g",
+    "status": "REAL_INSTALLED_TERMINAL_TOOL_DENY_ONLY_INJECTED_EXECUTOR_AND_SEPARATE_REAL_BACKEND_UID_MOUNT_INITIALIZATION_PASSED",
+    "parent_commit": "e968e516659f6dfc05df65699ac917cec0e6beaf",
+    "branch": "satelligence/real-backend-boundary-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-REAL-BACKEND-BOUNDARY.md",
+    "operator_guide": "agent-canvas/REAL-BACKEND-BOUNDARY-QUALIFICATION.md",
+    "public_result": "agent-canvas/real-backend-initialization-qualification-20261120.json",
+    "public_result_sha256": "2e8ace963750b781ca2dcb2f42c03a28a1c4e87acd94a262938e4bdbcfb16dce",
+    "source_contract": "satelligence/isolated-terminal-source-contract-20261120.json",
+    "source_contract_sha256": "4c9da1e3b1e7f2f1a3f4e0cdbd1d6d3fa059359d74ceb288a00d66a0a2434a03",
+    "native": {
+      "successful_final_attempt": 2,
+      "earlier_ten_source_variant_pass_retained": 1,
+      "passing_native_receipt_sha256": "ecafa9911893d64bedd96c9c79760497ad84808a078c77d0032d2aaafe79f489",
+      "controller_real_TerminalTool_create_with_DenyOnly_ToolExecutor": true,
+      "controller_no_local_tmux_spawned": true,
+      "controller_UID": 10001,
+      "backend_real_TerminalExecutor_and_TmuxPanePool_created": true,
+      "backend_UID": 10002,
+      "separate_container_mount_namespace": true,
+      "real_backend_tmux_server_UID": 10002,
+      "real_backend_zero_command_panes": true,
+      "backend_close_and_owned_tmux_process_absent": true,
+      "all_owned_native_containers_removed": true,
+      "controller_to_backend_action_transport_connected": false,
+      "TerminalAction_or_user_shell_commands": 0,
+      "agent_runs": 0,
+      "sdk_tool_actions": 0,
+      "model_requests": 0
+    },
+    "validation": {
+      "linux": {
+        "total": 884,
+        "passed": 884,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 884,
+        "passed": 845,
+        "skipped": 39,
+        "failures": 0
+      },
+      "new_focused_regressions": 32,
+      "python_AST_files": 114,
+      "installed_source_files_pinned": 12,
+      "ignored_final_validator_sha256": "15acf626875439c8734264f29f4c84628a866336320089dbfe44291d3ac0754f",
+      "prior_fixture_files_hash_verified": 323
+    },
+    "readiness": {
+      "initialization_only_real_terminal_tool_and_separate_backend_UID_mount": true,
+      "actual_remote_Authenticated_IPC_or_action_routing": false,
+      "per_action_tool_approval": false,
+      "real_command_execution_policy_qualified": false,
+      "production_tool_UID_mount_isolation_deployed": false,
+      "two_real_AgentServerApp_processes": false,
+      "installed_lease_parser_temp_write_vulnerabilities_repaired": false,
+      "same_UID_or_cross_host_fencing": false,
+      "session_key_revocation": false,
+      "real_user_ambient_plugins_hooks": false,
+      "all_attempt_inference_accounting": false,
+      "normal_full_SDK_only_shutdown": false,
+      "normal_interpreter_shutdown": false,
+      "exact_model_instance_release": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-h source-bind a deny-only authenticated control handshake with no user actions, then verify approval, action routing and audit in later separate gates."
   }
 }
