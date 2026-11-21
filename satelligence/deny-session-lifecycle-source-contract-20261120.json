@@ -1,0 +1,115 @@
+{
+  "SDK_terminal_actions_allowed": false,
+  "action_router_present": false,
+  "agent_runs_allowed": false,
+  "application_admission": "BLOCKED",
+  "audit_SHA256_hash_chain_unkeyed": true,
+  "audit_and_nonce_data_persists_across_one_graceful_backend_restart": true,
+  "authenticated_by": "Linux_SO_PEERCRED_UID_and_GID",
+  "backend_only_private_LEDGER_under_shared_volume_mode": "0700",
+  "backend_persistent_ledger_regular_file_mode": "0600",
+  "backend_session_audit_events_expected": [
+    "BOOT",
+    "ISSUED",
+    "BOOT",
+    "REPLAY_REFUSED",
+    "REVOKED",
+    "SESSION_REVOKED",
+    "ISSUED_SHORT",
+    "SESSION_EXPIRED",
+    "PEER_UID_REFUSED"
+  ],
+  "backend_session_record_replaces_atomically_with_fsync": true,
+  "backend_uid": 10002,
+  "controller_only_synthetic_credential_directory_mode": "0700",
+  "controller_uid": 10001,
+  "cross_host_fencing_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "installed_source_count": 12,
+  "installed_source_files": [
+    {
+      "bytes": 11817,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/tmux_pane_pool.py",
+      "sha256": "69d8886a27477a1712d45ed7e0f2c41e775243f64c7832e1524ca2fd5642b794"
+    },
+    {
+      "bytes": 6400,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/factory.py",
+      "sha256": "7597ce1549fe19ea95b497b153d2d1caed28d66a2a074e888aca9b0b357e6a55"
+    },
+    {
+      "bytes": 19897,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/subprocess_terminal.py",
+      "sha256": "ca67ff05fed0a0bcd992a91e05e7abdb8b89419b97c28a5a607674b385a71461"
+    },
+    {
+      "bytes": 32279,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/terminal_session.py",
+      "sha256": "72504a4d34aa571ded0e56ff2c765cc09acab23df789d0fa9237a86ae5d8e1e0"
+    },
+    {
+      "bytes": 14322,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/tmux_terminal.py",
+      "sha256": "5329e37a03c985d50b95f76b80b343ae1fea540fd15c41f8e5257efc729ad133"
+    },
+    {
+      "bytes": 24261,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/impl.py",
+      "sha256": "e2a9aa8414e2f604bf9b6f06d463df7233ed68e7225d1958920badb885dec599"
+    },
+    {
+      "bytes": 14969,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/definition.py",
+      "sha256": "a978161b8512762607288fe1e3459dfd9b9d3ed79f46b6495cda9d5d2da6e3a3"
+    },
+    {
+      "bytes": 3009,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/env.py",
+      "sha256": "6b152263c31f2ca660f6c70498ebbb64035775a19898e6d1020a56d937f071bd"
+    },
+    {
+      "bytes": 43729,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/agent/base.py",
+      "sha256": "0f0f29c1340a190d4ac02049aadb7a8d7ceb837c90caa170f894d3a59d52b4c4"
+    },
+    {
+      "bytes": 156560,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/impl/local_conversation.py",
+      "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854"
+    },
+    {
+      "bytes": 36435,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/tool.py",
+      "sha256": "a64a09f179873de01dea635d315923453c8fe0f90ea7ca2c13404c1334d43c32"
+    },
+    {
+      "bytes": 1668,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/__init__.py",
+      "sha256": "7ff1b2745fc2308e4531c96b395c46066b00356879a0dcb9eb0a4684d1842a79"
+    }
+  ],
+  "ipc_group_gid": 10003,
+  "live_session_storage_deployed": false,
+  "long_lifetime_session_TTL_ms": 120000,
+  "maximum_backend_processes": 2,
+  "maximum_native_containers": 5,
+  "milestone": "SAT-B01m2f-f-i",
+  "model_requests_allowed": false,
+  "one_shared_disposable_named_IPC_volume": true,
+  "outsider_uid": 10003,
+  "parent_commit": "18ff6e34a033be955494750a1975ab503d4e6ea3",
+  "phase_A_connection_count": 1,
+  "phase_B_connection_count": 6,
+  "prior_deny_only_IPC_source_contract_sha256": "0a1bae8c35f97e5eb42c93e475e8afa90b992301992e5ec3a725c240b6c40a56",
+  "protocol": "SAT-B01m2f-f-i/1",
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "session_store_bytes": 13353,
+  "session_store_sha256": "d1d5843e0cae1b331d450b173337bb5c642bbb38f41a0443360ef1aec59a1b96",
+  "short_lifetime_session_TTL_ms": 2000,
+  "transport": "same_host_AF_UNIX_filesystem_disposable_named_volume",
+  "two_full_AgentServerApp_instances_qualified": false,
+  "user_shell_commands_allowed": false,
+  "worker_bytes": 20270,
+  "worker_sha256": "d258be929beccea534ef418013ec894bf901b38454c4a0639ccdf16345441237"
+}

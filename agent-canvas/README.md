@@ -2,7 +2,27 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current authenticated DENY-ONLY IPC qualification - SAT-B01m2f-f-h (November 20, 2026)
+## Current durable deny-only session lifecycle qualification - SAT-B01m2f-f-i (November 20, 2026)
+
+The [bounded session-lifecycle qualification](DENY-SESSION-LIFECYCLE-QUALIFICATION.md)
+restarts a genuine *idle* OpenHands TerminalExecutor backend under
+UID 10002 against its own private ledger in one new disposable IPC
+volume. Controller UID 10001 uses the real TerminalTool with deny-only
+injected executor and keeps its synthetic token private. The second
+backend refuses the original nonce replay, revokes the original session,
+keeps revoked status denied, expires a new short session and rejects
+outsider UID 10003. Two backend boots produce nine audited events.
+
+The [public result](deny-session-lifecycle-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-DENY-SESSION-LIFECYCLE.md)
+pin unchanged installed SDK sources and separate original receipts.
+Linux **967/967 passed**; Windows **928 passed + 39 platform skips**.
+
+**No production user-session revocation, hostile-writer protection,
+crash-safe restart, real TerminalAction transport or two full AppServer
+instances have been qualified.** Application admission remains BLOCKED.
+
+## Previous authenticated DENY-ONLY IPC qualification - SAT-B01m2f-f-h (November 20, 2026)
 
 The [local Unix-socket handshake qualifier](DENY-ONLY-IPC-QUALIFICATION.md)
 verifies Linux SO_PEERCRED mutual peer UID/GID checks between the
