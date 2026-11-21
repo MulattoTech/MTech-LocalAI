@@ -7270,5 +7270,77 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-k opt-in candidate for authenticated durable session integrity and rollback-resistant time handling, separately verified with no tool actions."
+  },
+  "authenticated_deny_only_session_integrity_time_candidate_20261120": {
+    "milestone": "SAT-B01m2f-f-k",
+    "parent_commit": "9d03917b9c6f49a276c3c9db4d3730e4989b3ad5",
+    "result": "OPT_IN_IN_MEMORY_AUTHENTICITY_AND_TIME_CANDIDATE_BOUNDARY_TESTED",
+    "native": {
+      "passing_attempt": 2,
+      "prior_attempt_refused": true,
+      "native_scenarios_completed": 20,
+      "genuine_legacy_disposable_durable_ledger_seed": true,
+      "candidate_in_memory_only": true,
+      "HMAC_SHA256_domain_separated": true,
+      "signed_state_generation_tied_to_external_anchor_value": true,
+      "snapshot_modification_and_replayed_old_signature_denied": true,
+      "observed_revocation_and_expiry_cannot_be_reversed_by_backwards_observation": true,
+      "backwards_clock_observation_refused": true,
+      "unobserved_expiry_and_forward_clock_jump_hazards_remain": true,
+      "same_UID_backend_and_authority_in_fixture": true,
+      "genuine_key_and_anchor_process_UID_separation": false,
+      "authority_anchor_durable_storage": false,
+      "attested_clock": false,
+      "existing_OpenHands_runtime_modified": false,
+      "model_requests": 0,
+      "agent_runs": 0,
+      "SDK_tool_actions": 0,
+      "TerminalAction_calls": 0,
+      "user_shell_commands": 0,
+      "owned_native_container_removed": true
+    },
+    "evidence": {
+      "source_contract": "satelligence/deny-session-authority-source-contract-20261120.json",
+      "source_contract_sha256": "7787f83882a5c2c4a0a63d82ee3e503e542d0fcf24c9ead78db1a669782f6c81",
+      "candidate_sha256": "0a3ea952fc04cf9974561fd5d6c1aa6af35746c65f8f5d8c67942b8195a9b81d",
+      "native_worker_sha256": "8a4b4ff5b727599986c6964248122b4ec23a44e5a3d6e2f0adc598f044e46f21",
+      "unit_test_source_sha256": "25c1e034f4d1803fac2c4c9f8f32087102a82a97ea5b4c39f370cbb76ca24944",
+      "public_result": "agent-canvas/deny-session-authority-qualification-20261120.json",
+      "public_result_sha256": "64d3feea62a7ade8f066e2693e71617b7e1e206c11ced9aa26b4d276d901eb19",
+      "original_ledger_source_sha256": "d1d5843e0cae1b331d450b173337bb5c642bbb38f41a0443360ef1aec59a1b96",
+      "passing_raw_log_sha256": "fe52be83df47842cf07eac7ca731941eba9565e356488fb13349a0f0ee281a86",
+      "refused_raw_log_sha256": "e0eb82883b6cb8d4fed6cefd6843b30f427f717aa07d8153d2c66d076ac22532"
+    },
+    "validation": {
+      "linux": {
+        "total": 1023,
+        "passed": 1023,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 1023,
+        "passed": 984,
+        "skipped": 39,
+        "failures": 0
+      },
+      "new_focused_regressions": 39,
+      "native_scenarios": 20,
+      "python_ast_parsed": 88
+    },
+    "readiness": {
+      "production_session_credential_lifecycle": false,
+      "protected_independent_key_and_anchor": false,
+      "rollback_resistant_attested_time": false,
+      "production_OpenHands_lease_fix": false,
+      "production_tool_isolation": false,
+      "two_ApplicationServerApp_ownership": false,
+      "per_action_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-l independent authority UID, durable anchor, authenticated deny-only IPC and actual crash/rollback refusal in disposable fixtures; no inference or tool actions."
   }
 }
