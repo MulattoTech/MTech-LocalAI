@@ -1,0 +1,93 @@
+"""Synthetic, loopback-only transport regression tests; no model or paid APIs."""
+import json
+import threading
+import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from satelligence_local_chat import LocalChatError, stream_chat
+
+MESSAGES = [{"role": "user", "content": "Synthetic hello"}]
+
+def event(delta=None, finish=None):
+    return "data: " + json.dumps({"choices": [{"index": 0,
+        "delta": delta or {}, "finish_reason": finish}]}) + "\n\n"
+
+class Fixture:
+    def __init__(self, body, status=200):
+        self.request = None
+        fixture = self
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+            def do_POST(self):
+                fixture.request = (self.path, json.loads(
+                    self.rfile.read(int(self.headers["Content-Length"]))))
+                self.send_response(status)
+                self.send_header("Content-Type", "text/event-stream")
+                if status == 302:
+                    self.send_header("Location", "https://example.invalid/")
+                self.end_headers()
+                self.wfile.write(body.encode())
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+    def __enter__(self):
+        self.thread.start()
+        return self
+    def __exit__(self, *args):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join()
+    def run(self, **kwargs):
+        return list(stream_chat(MESSAGES, port=self.server.server_port,
+                                model="fixture", **kwargs))
+
+class TransportTests(unittest.TestCase):
+    def test_stream_and_provenance(self):
+        with Fixture(event({"reasoning_content": "not displayed"}) +
+                     event({"content": "Hello"}) + event({"content": "!"}) +
+                     event(finish="stop") + "data: [DONE]\n\n") as f:
+            result = f.run()
+            self.assertEqual([e["text"] for e in result if e["type"] == "delta"],
+                             ["Hello", "!"])
+            self.assertEqual(result[-1]["status"], "complete")
+            self.assertEqual(result[-1]["provider"], "lm-studio-local")
+            self.assertGreaterEqual(result[-1]["first_text_ms"], 0)
+            self.assertEqual(f.request[0], "/v1/chat/completions")
+            self.assertTrue(f.request[1]["stream"])
+            self.assertNotIn("tools", f.request[1])
+            self.assertNotIn("not displayed", json.dumps(result))
+    def test_truncated_stream(self):
+        with Fixture(event({"content": "partial"})) as f:
+            with self.assertRaises(LocalChatError):
+                f.run()
+    def test_length_is_incomplete(self):
+        with Fixture(event({"content": "partial"}) + event(finish="length") +
+                     "data: [DONE]\n\n") as f:
+            self.assertEqual(f.run()[-1]["status"], "incomplete")
+    def test_redirect_denied(self):
+        with Fixture("", 302) as f:
+            with self.assertRaises(LocalChatError):
+                f.run()
+    def test_tool_call_denied(self):
+        with Fixture(event({"tool_calls": [{"index": 0}]})) as f:
+            with self.assertRaises(LocalChatError):
+                f.run()
+    def test_invalid_input_before_connect(self):
+        with self.assertRaises(LocalChatError):
+            list(stream_chat([{"role": "tool", "content": "x"}], port=1, model="fixture"))
+        with self.assertRaises(LocalChatError):
+            list(stream_chat(MESSAGES, port=1, model="fixture", max_tokens=0))
+    def test_oversized_stream_denied(self):
+        with Fixture("data: " + "x" * 70000 + "\n\n") as f:
+            with self.assertRaises(LocalChatError):
+                f.run()
+    def test_cancel_does_not_complete(self):
+        with Fixture(event({"content": "one"}) + event(finish="stop") +
+                     "data: [DONE]\n\n") as f:
+            stream = stream_chat(MESSAGES, port=f.server.server_port, model="fixture")
+            self.assertEqual(next(stream)["type"], "delta")
+            stream.close()
+            self.assertEqual(list(stream), [])
+
+if __name__ == "__main__":
+    unittest.main()
