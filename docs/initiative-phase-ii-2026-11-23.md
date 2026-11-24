@@ -52,7 +52,7 @@ Red: missing decoder header compile failure, exit 1. Green: Qt test methods 18/1
 | 11 Creative tools | Local synthetic creative broker verified; GUI integration pending | Bounded schema, specification preview, owner grant, editable Blender/ORA artifacts; 18 new tests, 153/153 offline regressions, two successful live artifact operations. |
 | 12 Multimodal | Local intake/OCR verified; model vision/GUI pending | Scoped PNG/JPEG, UTF8, PDF/DOCX text and English Windows OCR; 17 new and 170/170 offline methods, one exact live OCR smoke. |
 | 13 Advanced GUI | 13C verified; native draft checkpoints published | Owner-gated local creative/document intake, profiles, diagnostic and explicit memory controls. Full visual editor/model vision/production qualification remain open. |
-| 14 Infrastructure efficiency | Proposed; approval pending | Read-only scoped MTerm MCP/local transport and Cloudflare/Tailscale dependency efficiency baseline. No production changes. |
+| 14 Infrastructure efficiency | Read-only baseline verified; 14B proposed | Five real scoped tool calls median 2.081 s; runtime verification ~92% of observed latency. Cloudflare/Tailscale metadata only, no production changes; integrity-preserving reuse candidate next. |
 | 15 Local inference optimization | Not started | Revalidate config and measure controlled comparisons; no new large downloads or runtime install without approval. |
 | 16 Security/resilience hardening | Not started | Test across qualified components; offline, expiry, injection, restart and authority isolation. |
 | 17 Golden-state reconciliation | Not started | Verified components, required review/CI, separate merge/release authorization, installation/recovery. |
@@ -228,3 +228,10 @@ Next proposed Slice 13C: bounded native creative/document intake controls, expli
 Companion MTerm-GUI draft #2: 0269ed31670fa150042914aa0a57f8c3cc020457. Native media validation: 181/181 backend substantive tests, 13/13 native suites, 25/25 roadmap tests; real synthetic Blender/ORA/TXT/OCR integration passed in 7.777 seconds. See [validation](validation-native-media-2026-11-24.md). Prior compile/stall/OCR fixture issues and remaining limitations recorded. No cloud calls, private ingestion, production deployment or merge. Known cumulative initiative API expenditure $0.
 
 Next exact approval: Slice 14, read-only infrastructure efficiency baseline; measure scoped MCP/local transport and relevant connected Cloudflare/Tailscale dependencies only. No production settings changes, new credentials, cloud execution or paid calls. Separate approval required for implementation of recommendations.
+
+
+## Checkpoint 2026-11-24 — Slice 14 read-only infrastructure baseline
+
+Five real approved pinned local stdio diagnostic operations passed; median total 2080.509 ms, median verification 1914.845 ms, median per-call verification share approximately 92%, actual diagnostic RPC median 0.667 ms. 3,309 runtime files plus Node binary, 197.26 MiB logical hashing per call. Host resource and scoped Cloudflare/Tailscale snapshots recorded with coverage limits; no measured WAN latency or quota use, no actual optimization claimed. Report docs/validation-infrastructure-efficiency-2026-11-24.md and sanitized raw samples docs/evidence-infrastructure-efficiency-2026-11-24.json. Only draft documentation changed. No model inference, service or production settings changes, billing changes, new credentials, unrelated repo work, deployment or merge. Known cumulative initiative expenditure $0.00; actual promotional balance unverified.
+
+Next proposed 14B: isolated integrity-preserving local MCP reuse prototype, measure before/after with identical bounded workload; verify cold-path parity and security negatives, keep current deny-first checks and one-use approvals. No production activation or cloud calls. If equivalent integrity cannot be established, retain original behavior. Slice 15 follows.

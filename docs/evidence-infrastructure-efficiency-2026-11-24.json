@@ -1,0 +1,196 @@
+{
+  "baseline_commit": "e48bcb41f9652eac2db6bb843474fefafb46126d",
+  "bridge_source_sha256": "dc6edd80270e1f7105f1d9efbf1ea42f91514f8ccb62c8d4a84e7252499a503b",
+  "cloudflare_metadata": {
+    "binding_type_counts": {
+      "durable_object_namespace": 1,
+      "plain_text": 8
+    },
+    "mcp_tunnel_aliases_observed": 2,
+    "name_filtered_relevant_tunnels": 0,
+    "observability_enabled": null,
+    "production_mcp_access_worker_routes_observed": 3,
+    "relevant_worker": "mterm-gateway-staging",
+    "traffic_quota_usage_verified": false,
+    "tunnel_list_returned": 6,
+    "tunnel_route_mapping_qualified": false,
+    "worker_inventory_returned": 9,
+    "worker_route_inventory_does_not_establish_custom_domain_binding": true,
+    "worker_usage_model": "standard",
+    "zone_active": true,
+    "zone_plan": "Free Website"
+  },
+  "external_inference_requests": 0,
+  "host_snapshot": {
+    "free_physical_ram_kib": 27137804,
+    "lm_studio_loaded_models": 0,
+    "lm_studio_server_running": false,
+    "process_groups": [
+      {
+        "count": 2,
+        "name": "cloudflared",
+        "working_set_mib": 54.9
+      },
+      {
+        "count": 2,
+        "name": "com.docker.backend",
+        "working_set_mib": 179.5
+      },
+      {
+        "count": 6,
+        "name": "LM Studio",
+        "working_set_mib": 704.7
+      },
+      {
+        "count": 33,
+        "name": "node",
+        "working_set_mib": 1839.4
+      },
+      {
+        "count": 2,
+        "name": "tailscaled",
+        "working_set_mib": 78.6
+      },
+      {
+        "count": 1,
+        "name": "vmmemWSL",
+        "working_set_mib": 2816.9
+      },
+      {
+        "count": 4,
+        "name": "wslhost",
+        "working_set_mib": 23.7
+      }
+    ],
+    "visible_ram_kib": 66179284
+  },
+  "median_ms": {
+    "capabilities_ms": 2.499,
+    "close_ms": 0.028,
+    "finish_ms": 8.927,
+    "initialize_ms": 140.703,
+    "spawn_ms": 4.399,
+    "system_info_ms": 0.667,
+    "tools_list_ms": 4.097,
+    "total_ms": 2080.509,
+    "tree_hash_ms": 1834.133,
+    "verify_ms": 1914.845
+  },
+  "median_nonverification_ms": 161.60099999999989,
+  "median_verification_share": 0.9204106067149639,
+  "node_bytes": 102683976,
+  "observed_utc_date": "2026-11-24",
+  "production_configuration_changes": 0,
+  "python_launch_ms": [
+    19.092,
+    15.537,
+    14.736,
+    18.073,
+    14.898
+  ],
+  "runtime_bytes": 104156925,
+  "runtime_files": 3309,
+  "schemaVersion": 1,
+  "scope": "read-only isolated pinned local stdio benchmark and scoped infrastructure metadata",
+  "tailscale_snapshot": {
+    "active_peer_count": 0,
+    "backend_state": "Running",
+    "direct_active_count": 0,
+    "latency_measured": false,
+    "peer_count": 12,
+    "relayed_active_count": 0,
+    "self_online": true
+  },
+  "trials": [
+    {
+      "capabilities_ms": 3.395,
+      "close_ms": 0.06,
+      "finish_ms": 12.158,
+      "frames_received": 4,
+      "frames_sent": 5,
+      "initialize_ms": 222.168,
+      "request_bytes": 484,
+      "response_bytes": 13552,
+      "result_bytes": 346,
+      "spawn_ms": 10.639,
+      "system_info_ms": 0.964,
+      "tools_list_ms": 6.019,
+      "total_ms": 2224.789,
+      "tree_hash_ms": 1899.716,
+      "trial": 1,
+      "verify_ms": 1968.182
+    },
+    {
+      "capabilities_ms": 2.122,
+      "close_ms": 0.034,
+      "finish_ms": 9.14,
+      "frames_received": 4,
+      "frames_sent": 5,
+      "initialize_ms": 140.703,
+      "request_bytes": 484,
+      "response_bytes": 13552,
+      "result_bytes": 346,
+      "spawn_ms": 4.429,
+      "system_info_ms": 0.667,
+      "tools_list_ms": 3.956,
+      "total_ms": 2076.446,
+      "tree_hash_ms": 1834.133,
+      "trial": 2,
+      "verify_ms": 1914.845
+    },
+    {
+      "capabilities_ms": 2.499,
+      "close_ms": 0.028,
+      "finish_ms": 8.927,
+      "frames_received": 4,
+      "frames_sent": 5,
+      "initialize_ms": 161.975,
+      "request_bytes": 484,
+      "response_bytes": 13552,
+      "result_bytes": 346,
+      "spawn_ms": 4.26,
+      "system_info_ms": 0.839,
+      "tools_list_ms": 5.658,
+      "total_ms": 2080.509,
+      "tree_hash_ms": 1828.774,
+      "trial": 3,
+      "verify_ms": 1895.764
+    },
+    {
+      "capabilities_ms": 2.571,
+      "close_ms": 0.02,
+      "finish_ms": 7.495,
+      "frames_received": 4,
+      "frames_sent": 5,
+      "initialize_ms": 138.723,
+      "request_bytes": 484,
+      "response_bytes": 13552,
+      "result_bytes": 346,
+      "spawn_ms": 4.399,
+      "system_info_ms": 0.557,
+      "tools_list_ms": 3.961,
+      "total_ms": 2326.171,
+      "tree_hash_ms": 2095.135,
+      "trial": 4,
+      "verify_ms": 2167.946
+    },
+    {
+      "capabilities_ms": 2.262,
+      "close_ms": 0.021,
+      "finish_ms": 7.734,
+      "frames_received": 4,
+      "frames_sent": 5,
+      "initialize_ms": 137.316,
+      "request_bytes": 484,
+      "response_bytes": 13552,
+      "result_bytes": 346,
+      "spawn_ms": 4.278,
+      "system_info_ms": 0.606,
+      "tools_list_ms": 4.097,
+      "total_ms": 1972.788,
+      "tree_hash_ms": 1748.771,
+      "trial": 5,
+      "verify_ms": 1815.775
+    }
+  ]
+}
