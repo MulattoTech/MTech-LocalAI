@@ -51,8 +51,8 @@ Red: missing decoder header compile failure, exit 1. Green: Qt test methods 18/1
 | 10 Adaptive hybrid intelligence | Local composition verified; GUI/cloud integration pending | Host-owned adaptive reasoning, opt-in scoped recall/retention, proposal-only broker, 13 new and 135/135 offline methods; two successful live local operations, runtime restored. |
 | 11 Creative tools | Local synthetic creative broker verified; GUI integration pending | Bounded schema, specification preview, owner grant, editable Blender/ORA artifacts; 18 new tests, 153/153 offline regressions, two successful live artifact operations. |
 | 12 Multimodal | Local intake/OCR verified; model vision/GUI pending | Scoped PNG/JPEG, UTF8, PDF/DOCX text and English Windows OCR; 17 new and 170/170 offline methods, one exact live OCR smoke. |
-| 13 Advanced GUI | 13B verified; 13C next | Native prompt/budget profiles, owner-approved diagnostic and explicit memory save/search/erase. Creative/document intake next. |
-| 14 Infrastructure efficiency | Not started | Measure scoped MCP/Cloudflare/Tailscale equivalent workloads; no production change without individually approved slice. |
+| 13 Advanced GUI | 13C verified; native draft checkpoints published | Owner-gated local creative/document intake, profiles, diagnostic and explicit memory controls. Full visual editor/model vision/production qualification remain open. |
+| 14 Infrastructure efficiency | Proposed; approval pending | Read-only scoped MTerm MCP/local transport and Cloudflare/Tailscale dependency efficiency baseline. No production changes. |
 | 15 Local inference optimization | Not started | Revalidate config and measure controlled comparisons; no new large downloads or runtime install without approval. |
 | 16 Security/resilience hardening | Not started | Test across qualified components; offline, expiry, injection, restart and authority isolation. |
 | 17 Golden-state reconciliation | Not started | Verified components, required review/CI, separate merge/release authorization, installation/recovery. |
@@ -222,3 +222,9 @@ Next: 13B scoped native read-only proposal/approval handoff and explicit memory 
 GUI draft #2: 5ce270ff72d82ec17c9ff5537764baf474fad49c. See docs/validation-native-controls-2026-11-24.md and linked native evidence. Explicit system.info proposal/approval and memory enrollment, completed-turn save, search and confirmed atomic scoped erase. 175/175 offline backend tests, 13/13 native suites, real CLI and synthetic native memory integration (3.798 s). No automatic memory, tools, inference, private records or cloud. Remaining native model-driven tool proposals, approved-file tools, full memory controls, creative and intake integration. Known cumulative initiative API spend $0.00. No main merge or deployment.
 
 Next proposed Slice 13C: bounded native creative/document intake controls, explicit owner-selected inputs, previews/approval, provenance, verified synthetic artifacts, actual native build and tests. No cloud, automatic tools or private ingestion, unrestricted scripts, billing changes, production deployment or merge.
+
+## 2026-11-24 Slice 13C checkpoint
+
+Companion MTerm-GUI draft #2: 0269ed31670fa150042914aa0a57f8c3cc020457. Native media validation: 181/181 backend substantive tests, 13/13 native suites, 25/25 roadmap tests; real synthetic Blender/ORA/TXT/OCR integration passed in 7.777 seconds. See [validation](validation-native-media-2026-11-24.md). Prior compile/stall/OCR fixture issues and remaining limitations recorded. No cloud calls, private ingestion, production deployment or merge. Known cumulative initiative API expenditure $0.
+
+Next exact approval: Slice 14, read-only infrastructure efficiency baseline; measure scoped MCP/local transport and relevant connected Cloudflare/Tailscale dependencies only. No production settings changes, new credentials, cloud execution or paid calls. Separate approval required for implementation of recommendations.
