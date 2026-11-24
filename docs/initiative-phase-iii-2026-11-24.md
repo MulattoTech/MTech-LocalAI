@@ -25,3 +25,9 @@ Keep Phase II preview files and references intact. Record Phase III code, valida
 1. Owner-reviewed document and OCR evidence, scoped to the active workspace and one local turn. Select bounded extracted units and bind the source hash and exact question to consent.
 2. Add CLI/GUI regression coverage for capability discovery, scoped grants, cancellation and permission changes. Keep diagnostics local and retain source provenance.
 3. Compare local profile quality and latency against the versioned synthetic evaluation. Keep cloud-ready work on fixtures until exact eligible balance and no-cash enforcement can be independently verified.
+
+## Reviewed intake and test reliability
+
+- GUI 38a05297ebf49274deee26c9055d5d2dd14ca8f7 fixes Windows test auto-discovery. The native fixture now resolves a Python executable without a manual override. All 13 suites passed in 26.21 seconds after the change.
+- GUI 6312bac28ffb99b90fa9401ce21a414baac8405e adds owner-reviewed local extraction snapshots to the one-turn context feature. A synthetic TXT document passed extraction, hash review and real local inference. The turn took 16,245 ms. No file path, whole document, ordinary conversation history or persistent memory was sent or created by the context turn. OCR-to-inference and general attachments still require end-to-end validation.
+- The local runtime was restored after each live smoke. No billable API calls, production release or merge occurred.
