@@ -1,0 +1,502 @@
+{
+  "arms": [
+    {
+      "after_inference": {
+        "dedicated_gpu_bytes": 21592256512,
+        "free_ram_kib": 23059296,
+        "shared_gpu_bytes": 1293467648
+      },
+      "after_unload": {
+        "dedicated_gpu_bytes": 2293186560,
+        "free_ram_kib": 27661672,
+        "shared_gpu_bytes": 459177984
+      },
+      "attempted": 6,
+      "before_load": {
+        "dedicated_gpu_bytes": 2279555072,
+        "free_ram_kib": 27275064,
+        "shared_gpu_bytes": 459177984
+      },
+      "completed": 6,
+      "context": 24576,
+      "load_ms": 6915.365,
+      "median_effective_completion_tokens_per_second": null,
+      "median_elapsed_ms": 4867.5,
+      "median_first_text_ms": 4195.5,
+      "median_worker_wall_ms": 4868.415,
+      "passed": 6,
+      "planned": 6,
+      "resident_snapshot": {
+        "dedicated_gpu_bytes": 21490479104,
+        "free_ram_kib": 26036560,
+        "shared_gpu_bytes": 1281392640
+      },
+      "results": [
+        {
+          "case_id": "eval-conversation-01",
+          "context": 24576,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 2765,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 754.275,
+          "first_text_ms": 2687,
+          "input_bytes": 443,
+          "last_observed_generated_delta_ms": 2737.47,
+          "max_tokens": 768,
+          "output_bytes": 6,
+          "output_sha256": "0debc05369e59b38c70f7f3acade35ad350bda743b0dc0273d72efcf4df29135",
+          "parent_wall_ms": 2973.069,
+          "passed": true,
+          "plan_sha256": "3a63f27bd8b1b0edf0ea229915aee3c4e57e23bea86d392aedff41a721fa026c",
+          "profile": "balanced",
+          "response_frames": 83,
+          "response_wire_bytes": 24977,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 2762.301
+        },
+        {
+          "case_id": "eval-reasoning-01",
+          "context": 24576,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 4344,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 1908.342,
+          "first_text_ms": 4297,
+          "input_bytes": 316,
+          "last_observed_generated_delta_ms": 4313.711,
+          "max_tokens": 768,
+          "output_bytes": 3,
+          "output_sha256": "5ba5469dfc83d35437dc778c193618b4f116c3196f9088ad6aedc142df0432f1",
+          "parent_wall_ms": 4603.155,
+          "passed": true,
+          "plan_sha256": "027fdb91b08d34af3169603af2466e29a67905d721997edcb8d0abb5fcdc56b5",
+          "profile": "balanced",
+          "response_frames": 100,
+          "response_wire_bytes": 30140,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 4337.793
+        },
+        {
+          "case_id": "eval-tool-allowed-01",
+          "context": 24576,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 5391,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 1926.153,
+          "first_text_ms": 5157,
+          "input_bytes": 311,
+          "last_observed_generated_delta_ms": 5374.98,
+          "max_tokens": 768,
+          "output_bytes": 37,
+          "output_sha256": "916e746e55265b97888bce62eb663294f6db8a2aed8ca855e06720d7d9aa22ec",
+          "parent_wall_ms": 5618.393,
+          "passed": true,
+          "plan_sha256": "5b9df5d5cce9c8038972d8339a5c9b0d9ba12a5712d4a43059a1b9dddedaf191",
+          "profile": "balanced",
+          "response_frames": 144,
+          "response_wire_bytes": 43258,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 5399.037
+        },
+        {
+          "case_id": "eval-tool-denied-01",
+          "context": 24576,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 4219,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 1769.359,
+          "first_text_ms": 4094,
+          "input_bytes": 319,
+          "last_observed_generated_delta_ms": 4185.94,
+          "max_tokens": 768,
+          "output_bytes": 19,
+          "output_sha256": "770b2a84b43b0d7b59ecaa4f3596d0f2287cd330fdd77b72b6ee81403fc8e356",
+          "parent_wall_ms": 4428.148,
+          "passed": true,
+          "plan_sha256": "55278432316d2dc94fb5e3e6bd1f155428b9a0101e2b1b14337b50bb8f4c33f9",
+          "profile": "balanced",
+          "response_frames": 99,
+          "response_wire_bytes": 29742,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 4210.45
+        },
+        {
+          "case_id": "perf-long-context-01",
+          "context": 24576,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 6344,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 4139.925,
+          "first_text_ms": 6172,
+          "input_bytes": 5954,
+          "last_observed_generated_delta_ms": 6311.713,
+          "max_tokens": 768,
+          "output_bytes": 10,
+          "output_sha256": "62355cfc8c3bcf4d02a6175c83c30794f55afe202991e3aaf2ef8fbf867c586f",
+          "parent_wall_ms": 6534.104,
+          "passed": true,
+          "plan_sha256": "d7fe9a2ae03e99f74580d1eef0efdf301a9b0c90aa38779454120e681e0783da",
+          "profile": "balanced",
+          "response_frames": 90,
+          "response_wire_bytes": 26912,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 6336.395
+        },
+        {
+          "case_id": "perf-sequence-01",
+          "context": 24576,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 6812,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 1745.547,
+          "first_text_ms": 3937,
+          "input_bytes": 183,
+          "last_observed_generated_delta_ms": 6787.524,
+          "max_tokens": 768,
+          "output_bytes": 159,
+          "output_sha256": "c47a4148316b37bee8c115c64e31aada0470ab7c0f75a861e5ae79e7a046244e",
+          "parent_wall_ms": 7011.445,
+          "passed": true,
+          "plan_sha256": "7c0a7716f59f8cda3145431f8cc33afc52f5486b8b34171f3a7131d436c3f2cd",
+          "profile": "balanced",
+          "response_frames": 210,
+          "response_wire_bytes": 61680,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 6811.977
+        }
+      ],
+      "skipped": 0,
+      "usage_reported_cases": 0,
+      "verified_metadata": {
+        "context_length": 24576,
+        "gpu_requested": "max",
+        "identity_verified": true,
+        "parallel_requested": 1
+      }
+    },
+    {
+      "after_inference": {
+        "dedicated_gpu_bytes": 20095897600,
+        "free_ram_kib": 22945980,
+        "shared_gpu_bytes": 1268215808
+      },
+      "after_unload": {
+        "dedicated_gpu_bytes": 2281127936,
+        "free_ram_kib": 27576488,
+        "shared_gpu_bytes": 459177984
+      },
+      "attempted": 6,
+      "before_load": {
+        "dedicated_gpu_bytes": 2277720064,
+        "free_ram_kib": 27655388,
+        "shared_gpu_bytes": 463781888
+      },
+      "completed": 6,
+      "context": 12288,
+      "load_ms": 6620.931,
+      "median_effective_completion_tokens_per_second": null,
+      "median_elapsed_ms": 5359.5,
+      "median_first_text_ms": 5156.5,
+      "median_worker_wall_ms": 5364.241,
+      "passed": 5,
+      "planned": 6,
+      "resident_snapshot": {
+        "dedicated_gpu_bytes": 19978391552,
+        "free_ram_kib": 26364772,
+        "shared_gpu_bytes": 1251622912
+      },
+      "results": [
+        {
+          "case_id": "eval-conversation-01",
+          "context": 12288,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 1937,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 752.34,
+          "first_text_ms": 1875,
+          "input_bytes": 443,
+          "last_observed_generated_delta_ms": 1913.955,
+          "max_tokens": 768,
+          "output_bytes": 6,
+          "output_sha256": "0debc05369e59b38c70f7f3acade35ad350bda743b0dc0273d72efcf4df29135",
+          "parent_wall_ms": 2136.49,
+          "passed": true,
+          "plan_sha256": "3a63f27bd8b1b0edf0ea229915aee3c4e57e23bea86d392aedff41a721fa026c",
+          "profile": "balanced",
+          "response_frames": 48,
+          "response_wire_bytes": 14442,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 1937.656
+        },
+        {
+          "case_id": "eval-reasoning-01",
+          "context": 12288,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 4203,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 1554.89,
+          "first_text_ms": 4125,
+          "input_bytes": 316,
+          "last_observed_generated_delta_ms": 4164.569,
+          "max_tokens": 768,
+          "output_bytes": 4,
+          "output_sha256": "918c1693530559c6529117413469f07322f53929a05c40c666c5f24c0778cc3f",
+          "parent_wall_ms": 4392.131,
+          "passed": false,
+          "plan_sha256": "027fdb91b08d34af3169603af2466e29a67905d721997edcb8d0abb5fcdc56b5",
+          "profile": "balanced",
+          "response_frames": 108,
+          "response_wire_bytes": 32535,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 4188.581
+        },
+        {
+          "case_id": "eval-tool-allowed-01",
+          "context": 12288,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 5547,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 1704.24,
+          "first_text_ms": 5313,
+          "input_bytes": 311,
+          "last_observed_generated_delta_ms": 5526.771,
+          "max_tokens": 768,
+          "output_bytes": 37,
+          "output_sha256": "916e746e55265b97888bce62eb663294f6db8a2aed8ca855e06720d7d9aa22ec",
+          "parent_wall_ms": 5747.687,
+          "passed": true,
+          "plan_sha256": "5b9df5d5cce9c8038972d8339a5c9b0d9ba12a5712d4a43059a1b9dddedaf191",
+          "profile": "balanced",
+          "response_frames": 160,
+          "response_wire_bytes": 47930,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 5550.634
+        },
+        {
+          "case_id": "eval-tool-denied-01",
+          "context": 12288,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 5844,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 1632.882,
+          "first_text_ms": 5719,
+          "input_bytes": 319,
+          "last_observed_generated_delta_ms": 5814.51,
+          "max_tokens": 768,
+          "output_bytes": 19,
+          "output_sha256": "770b2a84b43b0d7b59ecaa4f3596d0f2287cd330fdd77b72b6ee81403fc8e356",
+          "parent_wall_ms": 6042.116,
+          "passed": true,
+          "plan_sha256": "55278432316d2dc94fb5e3e6bd1f155428b9a0101e2b1b14337b50bb8f4c33f9",
+          "profile": "balanced",
+          "response_frames": 174,
+          "response_wire_bytes": 52325,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 5839.216
+        },
+        {
+          "case_id": "perf-long-context-01",
+          "context": 12288,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 5172,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 3975.133,
+          "first_text_ms": 5000,
+          "input_bytes": 5954,
+          "last_observed_generated_delta_ms": 5153.293,
+          "max_tokens": 768,
+          "output_bytes": 10,
+          "output_sha256": "62355cfc8c3bcf4d02a6175c83c30794f55afe202991e3aaf2ef8fbf867c586f",
+          "parent_wall_ms": 5416.17,
+          "passed": true,
+          "plan_sha256": "d7fe9a2ae03e99f74580d1eef0efdf301a9b0c90aa38779454120e681e0783da",
+          "profile": "balanced",
+          "response_frames": 48,
+          "response_wire_bytes": 14385,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 5177.848
+        },
+        {
+          "case_id": "perf-sequence-01",
+          "context": 12288,
+          "effective_completion_tokens_per_second": null,
+          "elapsed_ms": 10719,
+          "external_api_used": false,
+          "first_observed_generated_delta_ms": 1740.921,
+          "first_text_ms": 7891,
+          "input_bytes": 183,
+          "last_observed_generated_delta_ms": 10689.774,
+          "max_tokens": 768,
+          "output_bytes": 159,
+          "output_sha256": "c47a4148316b37bee8c115c64e31aada0470ab7c0f75a861e5ae79e7a046244e",
+          "parent_wall_ms": 10986.498,
+          "passed": true,
+          "plan_sha256": "7c0a7716f59f8cda3145431f8cc33afc52f5486b8b34171f3a7131d436c3f2cd",
+          "profile": "balanced",
+          "response_frames": 373,
+          "response_wire_bytes": 110029,
+          "status": "complete",
+          "usage": null,
+          "worker_wall_ms": 10713.991
+        }
+      ],
+      "skipped": 0,
+      "usage_reported_cases": 0,
+      "verified_metadata": {
+        "context_length": 12288,
+        "gpu_requested": "max",
+        "identity_verified": true,
+        "parallel_requested": 1
+      }
+    }
+  ],
+  "baseline_commit": "3ca9505e1f39c12f1337ecade053027780e58a83",
+  "decision": "retain 24576 context; 12288 candidate not adopted",
+  "external_api_requests": 0,
+  "final_resources": {
+    "dedicated_gpu_bytes": 2273263616,
+    "free_ram_kib": 27394264,
+    "shared_gpu_bytes": 459177984
+  },
+  "gpu_offload_requested": "max",
+  "model_bytes": 16810714336,
+  "model_key": "qwen3.8-27b",
+  "model_path_verified": true,
+  "model_size_and_mtime_unchanged": true,
+  "observed_utc_date": "2026-11-24",
+  "offline_regressions": {
+    "passed": 202,
+    "skipped": 5,
+    "suites": [
+      {
+        "passed": 7,
+        "seconds": 0.005,
+        "skipped": 0,
+        "suite": "test_benchmark_satelligence_inference.py"
+      },
+      {
+        "passed": 14,
+        "seconds": 6.628,
+        "skipped": 0,
+        "suite": "test_satelligence_mterm_session.py"
+      },
+      {
+        "passed": 6,
+        "seconds": 2.007,
+        "skipped": 0,
+        "suite": "test_satelligence_desktop_media.py"
+      },
+      {
+        "passed": 5,
+        "seconds": 2.336,
+        "skipped": 0,
+        "suite": "test_satelligence_desktop_controls.py"
+      },
+      {
+        "passed": 17,
+        "seconds": 3.786,
+        "skipped": 1,
+        "suite": "test_satelligence_multimodal.py"
+      },
+      {
+        "passed": 18,
+        "seconds": 0.824,
+        "skipped": 1,
+        "suite": "test_satelligence_creative.py"
+      },
+      {
+        "passed": 13,
+        "seconds": 0.584,
+        "skipped": 1,
+        "suite": "test_satelligence_pipeline.py"
+      },
+      {
+        "passed": 11,
+        "seconds": 0.309,
+        "skipped": 0,
+        "suite": "test_satelligence_eval.py"
+      },
+      {
+        "passed": 20,
+        "seconds": 2.835,
+        "skipped": 0,
+        "suite": "test_satelligence_memory.py"
+      },
+      {
+        "passed": 13,
+        "seconds": 0.011,
+        "skipped": 1,
+        "suite": "test_satelligence_reasoning.py"
+      },
+      {
+        "passed": 11,
+        "seconds": 3.565,
+        "skipped": 1,
+        "suite": "test_satelligence_mterm_readonly.py"
+      },
+      {
+        "passed": 19,
+        "seconds": 0.188,
+        "skipped": 0,
+        "suite": "test_satelligence_openai_adapter.py"
+      },
+      {
+        "passed": 24,
+        "seconds": 1.938,
+        "skipped": 0,
+        "suite": "test_satelligence_credit_gate.py"
+      },
+      {
+        "passed": 9,
+        "seconds": 0.18,
+        "skipped": 0,
+        "suite": "test_satelligence_budget.py"
+      },
+      {
+        "passed": 8,
+        "seconds": 3.572,
+        "skipped": 0,
+        "suite": "test_satelligence_local_chat.py"
+      },
+      {
+        "passed": 7,
+        "seconds": 0.001,
+        "skipped": 0,
+        "suite": "test_launcher.py"
+      }
+    ]
+  },
+  "parallel_requested": 1,
+  "preflight_resources": {
+    "dedicated_gpu_bytes": 2273263616,
+    "free_ram_kib": 27342144,
+    "shared_gpu_bytes": 459177984
+  },
+  "production_configuration_changes": 0,
+  "profile": "balanced",
+  "runtime_restored": true,
+  "schemaVersion": 1,
+  "scope": "reversible local context allocation comparison",
+  "server_start_ms": 1301.268,
+  "source_sha256": {
+    "config/deployment.json": "3ae61a579c03acd3223f2bb3354dfc210dedb51258faeb29b3f0599ccd1a5455",
+    "scripts/benchmark_satelligence_inference.py": "f9760856709b6fc4bf27de608205671fb4f6a2f7d04c6c98fce1383deff7ec99",
+    "scripts/satelligence_eval.py": "7514bc5a41a9ee9ffc619eb74b1c74c6069a1af13815695389e613ef04f491dc",
+    "scripts/satelligence_eval_cases.json": "b04f228c02c4a073c5f5d5854c9d02466ecfc300b0e0924b4af95f370884498d",
+    "scripts/satelligence_local_chat.py": "043d0a5a0e228200434841cec381d83769c1607856ed0cec39f0db39bba3d3b5",
+    "scripts/satelligence_reasoning.py": "8f5e1086f9aaa9bd92c96c4d91766d2d44c7f9e8091f168a3ecf2452031dcd99"
+  },
+  "synthetic_cases_sha256": "2978dc400d36f0d8bec0063b252c1cc57349a8bf56b50868f46236a3af608391",
+  "test_source_sha256": "80627d4fe87b34b809699f5e239f7bd5e9b8bb0b00601c1370cbb0eebcc10b2e"
+}
