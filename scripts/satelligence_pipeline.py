@@ -171,7 +171,8 @@ class LocalIntelligencePipeline:
     def bridge_from_host(self):
         """Existing approval broker for a separate trusted owner controller."""
         with self._lock:
-            _need(not self._revoked and self._bridge is not None,"tool session unavailable")
+            self._active()
+            _need(self._bridge is not None,"tool session unavailable")
             return self._bridge
 
     def invalidate_from_host(self):
@@ -297,9 +298,14 @@ class LocalIntelligencePipeline:
             try:
                 observed=run_local(fixed,self._policy)
                 data=_validated_result(plan,observed)
-            except (RouteDenied,PipelineDenied,TypeError,KeyError,ValueError,OverflowError):
+            except Exception:
+                # Once execution is uncertain, no previously issued broker
+                # grant may survive the blocked coordinator. A fresh owner
+                # session requires independent runtime reconciliation.
                 with self._lock:
                     self._blocked=True
+                    if self._bridge is not None:
+                        self._bridge.invalidate()
                 raise PipelineDenied("local execution failed; session blocked, no retry") from None
             # Serialize publication, retention and this instance's invalidation.
             # The memory store also rechecks its own persisted session on each

@@ -225,6 +225,38 @@ class MemoryTests(unittest.TestCase):
         with closing(sqlite3.connect(self.db)) as c:
             c.execute("CREATE TABLE unknown(id INTEGER)");c.commit()
         with self.assertRaises(MemoryDenied):self.reopen()
+    def test_corrupt_retention_metadata_fails_closed(self):
+        s=self.enable(days=7);self.save(s)
+        for sql,params in (
+            ("UPDATE turns SET expires=?", (NOW+8*86400,)),
+            ("UPDATE turns SET created=?,expires=?", (NOW+10,NOW+86400)),
+        ):
+            with closing(sqlite3.connect(self.db)) as c:
+                c.execute(sql,params);c.commit()
+            with self.assertRaises(MemoryDenied):self.store.search(s,"cobalt")
+            with self.assertRaises(MemoryDenied):self.store.export_from_host(s)
+            with self.assertRaises(MemoryDenied):self.save(s)
+            with closing(sqlite3.connect(self.db)) as c:
+                c.execute("UPDATE turns SET created=?,expires=?",(NOW,NOW+7*86400));c.commit()
+        self.assertEqual(self.store.search(s,"cobalt")["matched"],1)
+        self.assertEqual(self.store.disable_session_and_clear_from_host(s),1)
+
+    def test_storage_path_rejects_windows_stream_and_device_names(self):
+        from satelligence_memory import _path
+        for name in ("base:alternate.sqlite","NUL.sqlite","COM1.sqlite","LPT9.sqlite"):
+            with self.subTest(name=name),self.assertRaises(MemoryDenied):
+                _path(self.root/name)
+
+    def test_interrupted_sqlite_write_recovers_prior_committed_record(self):
+        import subprocess,sys
+        s=self.enable();record=self.save(s)
+        script=("import sqlite3,sys,os; c=sqlite3.connect(sys.argv[1]); "
+                "c.execute('BEGIN IMMEDIATE'); c.execute('UPDATE turns SET assistant=?',('partial',)); "
+                "os._exit(19)")
+        p=subprocess.run([sys.executable,"-I","-S","-c",script,str(self.db)],timeout=10)
+        self.assertEqual(p.returncode,19)
+        self.assertEqual(self.reopen().search(s,"cobalt")["items"][0]["record"],record)
+
     def test_hardlinked_store_rejected(self):
         link=self.root/"link.sqlite"
         os.link(self.db,link)

@@ -42,6 +42,8 @@ _MODEL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", re.ASCII)
 _HEX = re.compile(r"[a-f0-9]{64}", re.ASCII)
 _UUID = re.compile(r"[a-f0-9]{32}", re.ASCII)
 _WORD = re.compile(r"[^\W_]+", re.UNICODE)
+# Exclude Win32 device/alternate-stream aliases even on portable test hosts.
+_DEVICE = re.compile(r"(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9¹²³]|LPT[1-9¹²³])", re.I)
 
 _META = ("CREATE TABLE meta (id INTEGER PRIMARY KEY CHECK(id=1), "
          "store_id TEXT NOT NULL, last_seen INTEGER NOT NULL) STRICT")
@@ -108,6 +110,11 @@ def _unlinked(path, directory=False):
 def _path(value):
     _need(isinstance(value, Path) and value.is_absolute() and
           value.name.lower().endswith(".sqlite"), "explicit absolute memory database path required")
+    name=value.name
+    _need(not any(ch in name for ch in ':<>"/\\|?*') and
+          not any(ord(ch)<32 for ch in name) and
+          not _DEVICE.fullmatch(name.split(".",1)[0].rstrip(" ")),
+          "reserved memory storage name")
     try:
         parent = value.parent.resolve(strict=True)
         _need(os.path.normcase(str(parent)) == os.path.normcase(str(value.parent)),
@@ -211,15 +218,16 @@ def _digest(workspace, turn):
     })).hexdigest()
 
 
-def _record(row):
+def _record(row,now,days):
     t = CompletedTurn(row["conversation"], row["turn_id"], row["user"],
                       row["assistant"], row["provider"], row["model"], "complete")
     n = _validated_turn(t)
     _need(_matches(_ID,row["workspace"]) and _matches(_HEX,row["digest"])
           and n == row["bytes"] and _digest(row["workspace"],t) == row["digest"]
-          and _integer(row["created"],0,_MAX_TIMESTAMP)
-          and _integer(row["expires"],row["created"]+1,
-                       min(_MAX_TIMESTAMP,row["created"]+90*86400)),
+          and _integer(row["created"],0,now)
+          and _integer(days,1,90)
+          and _integer(row["expires"],max(now+1,row["created"]+1),
+                       min(_MAX_TIMESTAMP,row["created"]+days*86400)),
           "stored memory integrity mismatch")
     return {"source":{"kind":"completed-local-turn","conversationId":t.conversation_id,
                       "turnId":t.turn_id,"provider":t.provider,"model":t.model},
@@ -395,7 +403,7 @@ class MemoryStore:
             prior=c.execute("SELECT * FROM turns WHERE workspace=? AND conversation=? AND turn_id=?",
                             key).fetchone()
             if prior is not None:
-                r=_record(prior)
+                r=_record(prior,now,days)
                 _need(prior["digest"]==digest,"memory source identity conflict")
                 return r
             count,size=c.execute("SELECT count(*),coalesce(sum(bytes),0) FROM turns WHERE workspace=?",
@@ -406,10 +414,10 @@ class MemoryStore:
             c.execute("INSERT INTO turns VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                       (*key,turn.user,turn.assistant,turn.provider,turn.model,digest,n,now,now+days*86400))
             return _record(c.execute("SELECT * FROM turns WHERE workspace=? AND conversation=? AND turn_id=?",
-                                     key).fetchone())
+                                     key).fetchone(),now,days)
 
     @staticmethod
-    def _records(c,workspace,conversation=None):
+    def _records(c,workspace,now,days,conversation=None):
         sql="SELECT * FROM turns WHERE workspace=?"
         args=(workspace,)
         if conversation is not None:
@@ -418,14 +426,14 @@ class MemoryStore:
         rows=c.execute(sql+" ORDER BY created,conversation,turn_id LIMIT ?",(*args,_MAX_TURNS+1)).fetchall()
         _need(len(rows)<=_MAX_TURNS and sum(r["bytes"] for r in rows)<=_MAX_WORKSPACE_BYTES,
               "stored workspace exceeds bounds")
-        return [_record(r) for r in rows]
+        return [_record(r,now,days) for r in rows]
 
     def search(self,s,query,*,limit=5,max_bytes=32768):
         terms=_query_terms(query)
         _result_limits(limit,max_bytes)
-        with self._transaction() as (c,_):
-            self._session(c,s)
-            records=self._records(c,s.workspace)
+        with self._transaction() as (c,now):
+            days=self._session(c,s)
+            records=self._records(c,s.workspace,now,days)
             scored=[]
             for r in records:
                 hits=len(terms & _terms(r["user"]+" "+r["assistant"]))
@@ -439,18 +447,18 @@ class MemoryStore:
     def history(self,s,conversation,*,limit=10,max_bytes=65536):
         _need(_matches(_ID,conversation),"invalid conversation identity")
         _result_limits(limit,max_bytes)
-        with self._transaction() as (c,_):
-            self._session(c,s)
-            records=self._records(c,s.workspace,conversation)
+        with self._transaction() as (c,now):
+            days=self._session(c,s)
+            records=self._records(c,s.workspace,now,days,conversation)
             # Most recent first; explicit omission count prevents silent truncation.
             records.reverse()
             return _bounded(records,limit,max_bytes)
 
     def export_from_host(self,s,*,max_bytes=_MAX_EXPORT):
         _need(_integer(max_bytes,1024,_MAX_EXPORT),"invalid owner export budget")
-        with self._transaction() as (c,_):
-            self._session(c,s)
-            rows=self._records(c,s.workspace)
+        with self._transaction() as (c,now):
+            days=self._session(c,s)
+            rows=self._records(c,s.workspace,now,days)
             out=_encoded({"schemaVersion":1,"workspaceId":s.workspace,
                           "count":len(rows),"records":rows,"untrustedData":True})
             _need(len(out)<=max_bytes,"complete export exceeds budget")

@@ -91,6 +91,23 @@ class DesktopMediaTests(unittest.TestCase):
         self.assertEqual(list(self.out.iterdir()),[])
         self.config["creativeSha256"]="0"*64
         self.plan("layered-image",json.dumps(image_spec()),False)
+    def test_existing_output_workspace_identity_change_denied(self):
+        folder=self.out/"workspace-a";folder.mkdir()
+        (folder/"sentinel.txt").write_text("preserve")
+        p=self.plan("layered-image",json.dumps(image_spec()))
+        folder.rename(self.out/"previous")
+        folder.mkdir()
+        self.execute(p,False)
+        self.assertEqual(list(folder.iterdir()),[])
+        self.assertEqual((self.out/"previous"/"sentinel.txt").read_text(),"preserve")
+
+    def test_output_workspace_appearing_after_review_requires_new_preview(self):
+        p=self.plan("layered-image",json.dumps(image_spec()))
+        folder=self.out/"workspace-a";folder.mkdir()
+        self.execute(p,False)
+        self.assertEqual(list(folder.iterdir()),[])
+        self.assertTrue(Path(self.execute(self.plan("layered-image",json.dumps(image_spec())))["directory"]).is_dir())
+
     def test_no_arbitrary_execution_or_write_during_preview(self):
         self.call("media-execute",{"operation":"layered-image","input":json.dumps(image_spec())},False)
         self.config["outputRoot"]=str(self.workspace)

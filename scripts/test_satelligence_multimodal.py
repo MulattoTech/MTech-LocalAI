@@ -214,6 +214,17 @@ class IntakeTests(unittest.TestCase):
                 "import os,json;print(json.dumps({'secret':any(k in os.environ for k in ('OPENAI_API_KEY','PYTHONPATH','HTTP_PROXY'))}))"],
                 b"",3,cancel,self.root,m._environment())
         self.assertEqual(r,{"secret":False})
+    def test_parent_output_ceiling_interrupts_noisy_child(self):
+        # Deliberately exceed a small fixture cap and remain alive. The
+        # parent should deny on the cap, not wait for the 6-second deadline.
+        started=time.monotonic()
+        with patch("satelligence_multimodal._MAX_WIRE",65536):
+            with self.assertRaisesRegex(m.IntakeDenied,"output"):
+                m._run_child([sys.executable,"-I","-S","-c",
+                    "import sys,time;sys.stdout.buffer.write(b'x'*262144);sys.stdout.flush();time.sleep(20)"],
+                    b"",6,threading.Event(),self.root,m._environment())
+        self.assertLess(time.monotonic()-started,4)
+
     def test_deadline_even_if_child_does_not_read_stdin(self):
         started=time.monotonic()
         with self.assertRaises(m.IntakeDenied):

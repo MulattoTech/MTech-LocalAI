@@ -83,6 +83,19 @@ def context(q):
         ocr=m.OcrRuntime(exe,h,cfg["ocrWorkerSha256"])
     return c,m,root,out,blender,ocr
 
+def output_workspace_identity(c,out,workspace):
+    # Native workspace IDs are lowercase SHA-256 strings; keep compatibility
+    # with synthetic IDs while rejecting Windows device and case aliases.
+    need(re.fullmatch(r"[a-z0-9_-]{1,96}",workspace) is not None and
+         not re.fullmatch(r"(?:con|prn|aux|nul|com[1-9]|lpt[1-9])",workspace))
+    folder=out/workspace
+    if not os.path.lexists(folder):
+        return None
+    actual=c._root(folder)
+    need(actual.parent==out)
+    st=actual.stat()
+    return [str(st.st_dev),str(st.st_ino)]
+
 def binding(root,out,q):
     a,b=root.stat(),out.stat()
     return {"workspace":q["workspace"],"epoch":q["epoch"],
@@ -97,6 +110,7 @@ def plan(q,ctx,op,value):
         need(len(value.encode("utf-8"))<=16384 and (op!="scene" or blender is not None))
         spec=decode(c.validate_spec(value.encode("utf-8")))
         need(spec["kind"]==op)
+        p["binding"]["workspace_output_id"]=output_workspace_identity(c,out,q["workspace"])
         b=c.CreativeBroker(out,q["workspace"],q["epoch"],blender=blender)
         proposal=b.propose(spec)
         summary=b.preview(proposal)
@@ -129,11 +143,15 @@ def execute(q,ctx,p,digest):
     need(fresh["plan"]==p and fresh["digest"]==digest)
     if op in CREATIVE:
         folder=out/q["workspace"]
-        if not os.path.lexists(folder):
+        expected=p["binding"]["workspace_output_id"]
+        need(output_workspace_identity(c,out,q["workspace"])==expected)
+        if expected is None:
             need(sum(1 for _ in out.iterdir())<32)
             folder.mkdir(exist_ok=False)
         folder=c._root(folder)
         need(folder.parent==out)
+        if expected is not None:
+            need(output_workspace_identity(c,out,q["workspace"])==expected)
         b=c.CreativeBroker(folder,q["workspace"],q["epoch"],blender=blender)
         try:
             proposal=b.propose(p["spec"])

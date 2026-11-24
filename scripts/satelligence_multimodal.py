@@ -313,29 +313,46 @@ def _run_child(argv,raw,timeout,cancel,cwd,env):
     except OSError:
         raise IntakeDenied("local parser unavailable") from None
     deadline=time.monotonic()+timeout
-    outcome=[]
-    # Windows communicate can block while writing stdin to a child that
-    # does not read. Keep that I/O off the deadline/cancellation controller.
-    def exchange():
+    data=bytearray()
+    overflow=threading.Event()
+    failed=threading.Event()
+    # Separate bounded output drain and input writer from the controller.
+    # A misbehaving parser cannot make communicate() allocate an unbounded
+    # capture, nor block the controller by refusing to read stdin.
+    def send():
         try:
-            data,_=p.communicate(input=raw)
-            outcome.append((True,data))
+            p.stdin.write(raw)
+            p.stdin.close()
         except (OSError,ValueError):
-            outcome.append((False,b""))
-    io=threading.Thread(target=exchange,daemon=True)
-    io.start()
+            failed.set()
+    def receive():
+        try:
+            while True:
+                remaining=_MAX_WIRE-len(data)
+                chunk=p.stdout.read1(min(65536,remaining+1))
+                if not chunk:break
+                if len(chunk)>remaining:
+                    overflow.set()
+                    break
+                data.extend(chunk)
+        except (OSError,ValueError):
+            failed.set()
+    threads=(threading.Thread(target=send,daemon=True),
+             threading.Thread(target=receive,daemon=True))
+    for th in threads:th.start()
     try:
-        while io.is_alive():
-            _need(not cancel.is_set(),"intake revoked")
+        while any(th.is_alive() for th in threads) or p.poll() is None:
+            _need(not overflow.is_set(),"local parser exceeded output bounds")
+            _need(not cancel.is_set() and not failed.is_set(),"local parser failed or revoked")
             remaining=deadline-time.monotonic()
             _need(remaining>0,"local parser deadline exceeded")
-            io.join(min(.05,remaining))
-        _need(not cancel.is_set() and time.monotonic()<=deadline and
-              len(outcome)==1 and outcome[0][0] and p.returncode==0,
+            cancel.wait(min(.025,remaining))
+        _need(not overflow.is_set(),"local parser exceeded output bounds")
+        _need(not cancel.is_set() and not failed.is_set() and
+              time.monotonic()<=deadline and p.returncode==0,
               "local parser failed, cancelled or timed out")
-        data=outcome[0][1]
         _need(0<len(data)<=_MAX_WIRE,"local parser exceeded output bounds")
-        return _decode(data)
+        return _decode(bytes(data))
     finally:
         if p.poll() is None:
             try:
@@ -343,8 +360,8 @@ def _run_child(argv,raw,timeout,cancel,cwd,env):
                 p.wait(timeout=5)
             except (OSError,subprocess.TimeoutExpired):
                 raise IntakeDenied("owned parser cleanup unconfirmed") from None
-        io.join(timeout=2)
-        _need(not io.is_alive(),"owned parser I/O cleanup unconfirmed")
+        for th in threads:th.join(timeout=2)
+        _need(not any(th.is_alive() for th in threads),"owned parser I/O cleanup unconfirmed")
         for f in (p.stdin,p.stdout):
             if f is not None and not f.closed:
                 f.close()
