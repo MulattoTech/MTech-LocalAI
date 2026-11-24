@@ -470,6 +470,14 @@ class MemoryStore:
             return c.execute("DELETE FROM turns WHERE workspace=? AND conversation=?",
                              (s.workspace,conversation)).rowcount
 
+    def disable_session_and_clear_from_host(self,s):
+        """Check the exact session and erase in one serialized transaction."""
+        with self._transaction(erase=True) as (c,_):
+            self._session(c,s)
+            count=c.execute("DELETE FROM turns WHERE workspace=?",(s.workspace,)).rowcount
+            c.execute("DELETE FROM workspaces WHERE workspace=?",(s.workspace,))
+            return count
+
     def disable_and_clear_from_host(self,workspace):
         """Erase workspace records and invalidate all its sessions atomically."""
         self._workspace(workspace)
