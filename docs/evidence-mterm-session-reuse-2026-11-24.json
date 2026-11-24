@@ -1,0 +1,187 @@
+{
+  "baseline": {
+    "amortized_publication_ms": 2050.532,
+    "counts": {
+      "frames_received": 20,
+      "frames_sent": 25,
+      "initialize": 5,
+      "mterm_capabilities": 5,
+      "mterm_system_info": 5,
+      "request_bytes": 2420,
+      "response_bytes": 67790,
+      "spawns": 5,
+      "tools/list": 5
+    },
+    "finish_ms": 0,
+    "median_ms": 2030.434,
+    "results": 5,
+    "samples_ms": [
+      1947.849,
+      2236.069,
+      2100.244,
+      2030.434,
+      1937.311
+    ],
+    "total_publication_ms": 10252.662,
+    "warm_median_staging_ms": null
+  },
+  "baseline_commit": "dd35405d7f45f5fc429ff4660904b192c19ffb0d",
+  "candidate": {
+    "amortized_publication_ms": 1717.71,
+    "counts": {
+      "frames_received": 16,
+      "frames_sent": 17,
+      "initialize": 1,
+      "mterm_capabilities": 5,
+      "mterm_system_info": 5,
+      "request_bytes": 1531,
+      "response_bytes": 66053,
+      "spawns": 1,
+      "tools/list": 5
+    },
+    "finish_ms": 1308.274,
+    "median_ms": 1446.038,
+    "results": 5,
+    "samples_ms": [
+      1454.662,
+      1374.846,
+      1570.646,
+      1446.038,
+      1433.037
+    ],
+    "total_publication_ms": 8588.55,
+    "warm_median_staging_ms": 1439.5375
+  },
+  "decision": "experimental only; unchanged production bridge; no immutable-runtime equivalence established",
+  "equal_normalized_inventory": true,
+  "external_api_requests": 0,
+  "hash_verification_medians_ms": {
+    "1": 2078.9275,
+    "2": 1522.283,
+    "4": 1454.4975
+  },
+  "hash_verification_trials_ms": {
+    "1": [
+      2405.824,
+      1752.031
+    ],
+    "2": [
+      1565.05,
+      1479.516
+    ],
+    "4": [
+      1489.359,
+      1419.636
+    ]
+  },
+  "observed_utc_date": "2026-11-24",
+  "offline_regressions": {
+    "passed": 195,
+    "skipped": 5,
+    "suites": [
+      {
+        "passed": 14,
+        "seconds": 6.511,
+        "skipped": 0,
+        "suite": "test_satelligence_mterm_session.py"
+      },
+      {
+        "passed": 6,
+        "seconds": 2.1,
+        "skipped": 0,
+        "suite": "test_satelligence_desktop_media.py"
+      },
+      {
+        "passed": 5,
+        "seconds": 2.058,
+        "skipped": 0,
+        "suite": "test_satelligence_desktop_controls.py"
+      },
+      {
+        "passed": 17,
+        "seconds": 4.06,
+        "skipped": 1,
+        "suite": "test_satelligence_multimodal.py"
+      },
+      {
+        "passed": 18,
+        "seconds": 0.825,
+        "skipped": 1,
+        "suite": "test_satelligence_creative.py"
+      },
+      {
+        "passed": 13,
+        "seconds": 0.553,
+        "skipped": 1,
+        "suite": "test_satelligence_pipeline.py"
+      },
+      {
+        "passed": 11,
+        "seconds": 0.264,
+        "skipped": 0,
+        "suite": "test_satelligence_eval.py"
+      },
+      {
+        "passed": 20,
+        "seconds": 2.375,
+        "skipped": 0,
+        "suite": "test_satelligence_memory.py"
+      },
+      {
+        "passed": 13,
+        "seconds": 0.008,
+        "skipped": 1,
+        "suite": "test_satelligence_reasoning.py"
+      },
+      {
+        "passed": 11,
+        "seconds": 3.461,
+        "skipped": 1,
+        "suite": "test_satelligence_mterm_readonly.py"
+      },
+      {
+        "passed": 19,
+        "seconds": 0.185,
+        "skipped": 0,
+        "suite": "test_satelligence_openai_adapter.py"
+      },
+      {
+        "passed": 24,
+        "seconds": 2.196,
+        "skipped": 0,
+        "suite": "test_satelligence_credit_gate.py"
+      },
+      {
+        "passed": 9,
+        "seconds": 0.167,
+        "skipped": 0,
+        "suite": "test_satelligence_budget.py"
+      },
+      {
+        "passed": 8,
+        "seconds": 3.565,
+        "skipped": 0,
+        "suite": "test_satelligence_local_chat.py"
+      },
+      {
+        "passed": 7,
+        "seconds": 0.001,
+        "skipped": 0,
+        "suite": "test_launcher.py"
+      }
+    ]
+  },
+  "production_configuration_changes": 0,
+  "production_enabled": false,
+  "schemaVersion": 1,
+  "scope": "isolated pinned read-only system.info, five calls per arm",
+  "selected_workers": 4,
+  "source_sha256": {
+    "benchmark_satelligence_mterm_session.py": "1e20b68391dd6f0df5fe7654964fbe80c291d68fb75fc327e4bcf6abed99ad8a",
+    "satelligence_mterm_readonly.py": "dc6edd80270e1f7105f1d9efbf1ea42f91514f8ccb62c8d4a84e7252499a503b",
+    "satelligence_mterm_session.py": "c928da2da26a3db358edc160fa3742b3054a696088af84dfb01412eb5d042e7b",
+    "test_satelligence_mterm_session.py": "3567cbe71f94b69c709d73acafa0f91cf5a8285f0a4f1a0b37fc54ddeb968150"
+  },
+  "target_met": false,
+  "target_warm_publication_ms": 350
+}
