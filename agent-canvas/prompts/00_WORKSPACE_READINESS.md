@@ -1,37 +1,29 @@
 # OpenHands workspace readiness — context-light precheck
 
-Perform a read-only workspace readiness check.
+Perform a read-only readiness check of /projects/MTerm-CLI.
+Do not use the default working directory as the repository.
 
-Use at most two terminal calls.
+Use at most two terminal calls:
 
-Check:
+1. Run:
+   pwd; git -C /projects/MTerm-CLI status --short --branch; git -C /projects/MTerm-CLI rev-parse HEAD
 
-1. pwd
-2. ls -la /projects
-3. git status --short --branch
-4. git rev-parse HEAD
+2. If the first call succeeds, run:
+   git -C /projects/MTerm-CLI show HEAD:AGENTS.md | head -n 12
 
-Do not modify files, install packages, inspect environment
-variables, access credentials, or start additional services.
+If the repository is inaccessible, a command fails, or approval is
+denied, stop and report the blocker. Do not search other directories.
 
-Determine whether you have access to an existing Satelligence
-or MTerm-CLI project.
+No edits, installs, network calls, environment inspection, credentials,
+commits, pushes, or services. Preserve existing approval requirements.
 
-If the workspace is empty or inaccessible, report that
-immediately rather than searching the entire system.
-
-Return a concise report under 200 words containing:
-
+Report under 150 words:
 WORKSPACE:
-REPOSITORY:
+BRANCH:
 HEAD:
+GUIDANCE:
 BLOCKER:
-NEXT ACTION:
+RESULT: PASS or FAIL
 
-Preserve all approval requirements.
-
-End your response with a section titled
-"Paste back into OpenHands" containing one short prompt
-for the next actionable task.
-
-Stop after reporting.
+End with "Paste back into OpenHands" and one short next-task prompt.
+Stop.
