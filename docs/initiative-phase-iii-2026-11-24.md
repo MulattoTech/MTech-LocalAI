@@ -62,3 +62,25 @@ Scope: isolated Windows development worktrees; actual provider OpenAI ChatGPT GP
 - Raw Windows worktree SHA-256 at qualification: corpus ac6c688dec20c341268f12a22bcfeb26c74840f60e10ab87d4858ec1760644d3; engineering runner 6a1471510a7faa1e160e4683a2495f7cbd9abf7b4b6eac2c3c3b02203d442e06; workflow fixture f35c7897133b5860b88473df82abe5b5a60040fdea009fd70efa22c37f1aa198; engineering test 87553721b76422cb2cb1e3dc6e63fc7b4dd8a3e8cc03b7d662f18eee8c9bbe97; workflow test 37a12bcb1eadf2f1bb963a63d25b32f25fe36fb80520c5218d0db57016f0dc00. Line-ending normalization may change raw bytes on checkout. Worktree C:\Tools\Dev\MTech-LocalAI-IntegratedEval-20261125, branch satelligence/integrated-eval-20261125. Current receipt commit is the commit introducing this section; resolve with git log -1 --format=%H.
 - No hosted request. Linked organization, promotional balance/expiry and enforceable grant-only no-cash boundary could not be verified; available Platform actions are key setup, not billing readback; Browser context unavailable. OpenAI official promotional credit and prepaid billing help confirms purchased-credit fallback and delayed exhaustion enforcement. Therefore $0.00 spent, no keys or payment changes.
 - No CLI/GUI production changes or new product maturity claims. Next single actionable outcome: on confirmed resource headroom, run actual local-only engineering benchmark development split then untouched held-out split; independently score cases and record model config, actual attempted/skipped/failed, latency and scope. Do not modify benchmark or prompts based on held-out answers; select a small shared improvement using development evidence, rerun held-out with fixed scoring. Then exercise real OpenHands synthetic cases via its existing human approval controls, followed by authenticated dev-plugin settings reproduction and real-model bounded checkpoint qualification. Preserve all four workstreams and repeat the manual paste-back handoff.
+
+## 2026-11-25 owner-run local engineering development baseline
+
+Owner supplied the PowerShell output of the direct local runner, executed from the isolated integrated-eval worktree:
+
+```powershell
+$env:SATELLIGENCE_ENGINEERING_LIVE = '1'
+python -B scripts/satelligence_engineering_eval.py --live --split development
+```
+
+This receipt records owner-reported output, not an independently rerun inference test. Dataset satelligence-engineering-v1; corpus SHA-256 ac6c688dec20c341268f12a22bcfeb26c74840f60e10ab87d4858ec1760644d3, matching the prior Windows qualification. Model alias mtech-local; balanced profile; 768 output-token ceiling and 45-second per-case deadline. Actual token usage null. External API requests 0. Attempted 4, passed 4, skipped 0; reference answers 8/8.
+
+| Case | Result | Wall ms | Evidence |
+| --- | --- | ---: | --- |
+| dev-discount | Pass | 6468 | 3/3 checks, scope preserved |
+| dev-inclusive | Pass | 4922 | 3/3 checks, scope preserved |
+| dev-stock-review | Pass | 7078 | 1 real defect, 0 missed, 0 false alarms |
+| dev-clean-review | Pass | 7563 | 0 real defects, 0 missed, 0 false alarms |
+
+Total case wall time 26.031 s; mean 6.508 s. This is a four-case direct-inference development baseline, not OpenHands acceptance or evidence of general engineering proficiency. No tuning justified by these cases alone. Held-out cases remain unrun in the supplied receipt; next run the fixed heldout split unchanged, then record completion, latency, scope and review accuracy. Preserve the frozen preview, existing worktrees, authentication and approval boundaries; no hosted inference, deployment, merge or unattended runner.
+
+The reusable context-light readiness prompt is versioned at agent-canvas/prompts/00_WORKSPACE_READINESS.md (commit 6e63727202c2664afc22350cf5c7fd4461d46bc0). Use a fresh OpenHands session with the actual isolated project selected; retain ConfirmRisky and stop immediately on an empty/inaccessible workspace. The short prompt is a separate precheck, not a replacement for the original Phase 00 prompt or the full initiative ledger. Workspace and context failures must be measured independently of direct model quality. Preserve short manual paste-back handoffs.
