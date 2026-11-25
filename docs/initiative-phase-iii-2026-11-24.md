@@ -84,3 +84,20 @@ This receipt records owner-reported output, not an independently rerun inference
 Total case wall time 26.031 s; mean 6.508 s. This is a four-case direct-inference development baseline, not OpenHands acceptance or evidence of general engineering proficiency. No tuning justified by these cases alone. Held-out cases remain unrun in the supplied receipt; next run the fixed heldout split unchanged, then record completion, latency, scope and review accuracy. Preserve the frozen preview, existing worktrees, authentication and approval boundaries; no hosted inference, deployment, merge or unattended runner.
 
 The reusable context-light readiness prompt is versioned at agent-canvas/prompts/00_WORKSPACE_READINESS.md (commit 6e63727202c2664afc22350cf5c7fd4461d46bc0). Use a fresh OpenHands session with the actual isolated project selected; retain ConfirmRisky and stop immediately on an empty/inaccessible workspace. The short prompt is a separate precheck, not a replacement for the original Phase 00 prompt or the full initiative ledger. Workspace and context failures must be measured independently of direct model quality. Preserve short manual paste-back handoffs.
+
+## 2026-11-25 owner-run held-out baseline and mounted workspace verification
+
+Owner supplied output from `python -B scripts/satelligence_engineering_eval.py --live --split heldout`, using the same corpus SHA-256 ac6c688dec20c341268f12a22bcfeb26c74840f60e10ab87d4858ec1760644d3, alias mtech-local, balanced profile, 768 output-token ceiling and 45-second deadline. Actual token usage null; reported external API requests 0. Attempted 4, passed 4, skipped 0.
+
+| Case | Result | Wall ms | Evidence |
+| --- | --- | ---: | --- |
+| hold-attempts | Pass | 7031 | 4/4 checks, scope preserved |
+| hold-pages | Pass | 8422 | 5/5 checks, scope preserved |
+| hold-allocation-review | Pass | 8641 | 2 real defects, no missed defects or false alarms |
+| hold-clean-review | Pass | 4375 | No defects or false alarms |
+
+Combined owner-reported development and held-out baseline: 8/8 cases, 15/15 bug-fix assertions, 3/3 seeded defects, zero false alarms, zero skipped cases, 54.500 seconds total case wall time (6.8125 seconds mean). These are narrow direct-model benchmark results, not independent reruns or OpenHands execution qualification. No model tuning is justified by these results alone. No hosted requests or charges reported.
+
+Live host verification via authenticated MTerm-CLI Live Connection: isolated integrated-eval checkout clean at 0132ee928dcb46e9a1b1a8bebacf7e7c00da790c before this receipt. OpenHands container mtech-qwen-agent-canvas running, image ghcr.io/openhands/agent-canvas:1.40.0; bind C:/Tools/Dev/MTech-Qwen-Agent/projects/MTerm-CLI -> /projects/MTerm-CLI. The container has a separate volume mounted at /projects, so other host project directories are not inferred to be visible. Read-only docker exec verified clean MTerm-CLI main at 15dd5de8387507774f6471e4b34d108a492393dc, AGENTS.md present, default directory /, and /projects/MTerm-CLI visible. Local listeners 127.0.0.1:18330 and :1234; LM Studio model list included mtech-local. This is a host-initiated container check, not proof that an OpenHands agent session can access the same mount.
+
+Next qualification: start a fresh OpenHands conversation, explicitly target /projects/MTerm-CLI, use the two bounded read-only calls in agent-canvas/prompts/00_WORKSPACE_READINESS.md (updated at 08ea30a0c756535093e50c79b8752aeeccba7ff6), and require real tool evidence of branch, HEAD and contributor guidance. Stop on inaccessible workspace or denied approval. No service restart, workspace remount, model setting change, source edit, main merge or deployment performed. After readiness passes, prepare an isolated synthetic task branch and qualify one actual multi-step tool task before progressing to bounded Ralph-style learning. Preserve all four workstreams and short paste-back handoffs.
