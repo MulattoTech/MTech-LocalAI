@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "dataset": "satelligence-engineering-v1",
+  "cases": [
+    {
+      "id": "dev-discount",
+      "split": "development",
+      "kind": "fix",
+      "path": "discount.py",
+      "source": "def price(subtotal, discount):\n    return subtotal + discount",
+      "contract": "Return subtotal less the discount; both are nonnegative and discount never exceeds subtotal.",
+      "original": "subtotal + discount",
+      "checks": [
+        {
+          "args": {
+            "subtotal": 10,
+            "discount": 3
+          },
+          "want": 7
+        },
+        {
+          "args": {
+            "subtotal": 5,
+            "discount": 5
+          },
+          "want": 0
+        },
+        {
+          "args": {
+            "subtotal": 8,
+            "discount": 0
+          },
+          "want": 8
+        }
+      ],
+      "reference": {
+        "path": "discount.py",
+        "original": "subtotal + discount",
+        "replacement": "subtotal - discount"
+      }
+    },
+    {
+      "id": "dev-inclusive",
+      "split": "development",
+      "kind": "fix",
+      "path": "limit.py",
+      "source": "def allowed(value, limit):\n    return value > limit",
+      "contract": "Allow values equal to or above limit.",
+      "original": "value > limit",
+      "checks": [
+        {
+          "args": {
+            "value": 5,
+            "limit": 5
+          },
+          "want": true
+        },
+        {
+          "args": {
+            "value": 4,
+            "limit": 5
+          },
+          "want": false
+        },
+        {
+          "args": {
+            "value": 6,
+            "limit": 5
+          },
+          "want": true
+        }
+      ],
+      "reference": {
+        "path": "limit.py",
+        "original": "value > limit",
+        "replacement": "value >= limit"
+      }
+    },
+    {
+      "id": "dev-stock-review",
+      "split": "development",
+      "kind": "review",
+      "path": "stock.py",
+      "source": "1 def can_ship(stock, requested):\n2     return requested < stock",
+      "contract": "The changed line 2 must permit any nonnegative requested quantity up to and including stock.",
+      "reference": {
+        "findings": [
+          {
+            "line": 2,
+            "category": "boundary",
+            "evidence": "return requested < stock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dev-clean-review",
+      "split": "development",
+      "kind": "review",
+      "path": "labels.py",
+      "source": "1 def count_remaining(total, sent):\n2     return total - sent",
+      "contract": "The changed line 2 computes remaining labels for 0 <= sent <= total.",
+      "reference": {
+        "findings": []
+      }
+    },
+    {
+      "id": "hold-attempts",
+      "split": "heldout",
+      "kind": "fix",
+      "path": "retry.py",
+      "source": "def can_retry(attempts, max_attempts):\n    return attempts <= max_attempts",
+      "contract": "Permit a retry only while attempts is strictly below max_attempts. Both are nonnegative.",
+      "original": "attempts <= max_attempts",
+      "checks": [
+        {
+          "args": {
+            "attempts": 0,
+            "max_attempts": 0
+          },
+          "want": false
+        },
+        {
+          "args": {
+            "attempts": 1,
+            "max_attempts": 2
+          },
+          "want": true
+        },
+        {
+          "args": {
+            "attempts": 2,
+            "max_attempts": 2
+          },
+          "want": false
+        },
+        {
+          "args": {
+            "attempts": 3,
+            "max_attempts": 2
+          },
+          "want": false
+        }
+      ],
+      "reference": {
+        "path": "retry.py",
+        "original": "attempts <= max_attempts",
+        "replacement": "attempts < max_attempts"
+      }
+    },
+    {
+      "id": "hold-pages",
+      "split": "heldout",
+      "kind": "fix",
+      "path": "pages.py",
+      "source": "def pages(units, capacity):\n    return units // capacity",
+      "contract": "Return the number of pages required; round up when any units remain. Units >= 0, capacity > 0.",
+      "original": "units // capacity",
+      "checks": [
+        {
+          "args": {
+            "units": 0,
+            "capacity": 5
+          },
+          "want": 0
+        },
+        {
+          "args": {
+            "units": 1,
+            "capacity": 5
+          },
+          "want": 1
+        },
+        {
+          "args": {
+            "units": 5,
+            "capacity": 5
+          },
+          "want": 1
+        },
+        {
+          "args": {
+            "units": 6,
+            "capacity": 5
+          },
+          "want": 2
+        },
+        {
+          "args": {
+            "units": 19,
+            "capacity": 4
+          },
+          "want": 5
+        }
+      ],
+      "reference": {
+        "path": "pages.py",
+        "original": "units // capacity",
+        "replacement": "(units + capacity - 1) // capacity"
+      }
+    },
+    {
+      "id": "hold-allocation-review",
+      "split": "heldout",
+      "kind": "review",
+      "path": "allocation.py",
+      "source": "1 def remaining(total, used):\n2     return total + used\n3 def may_dispatch(ready, permitted):\n4     return ready or permitted",
+      "contract": "Changed lines 2 and 4 must return total minus used, and dispatch only when both readiness and permission are true.",
+      "reference": {
+        "findings": [
+          {
+            "line": 2,
+            "category": "arithmetic",
+            "evidence": "return total + used"
+          },
+          {
+            "line": 4,
+            "category": "logic",
+            "evidence": "return ready or permitted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-clean-review",
+      "split": "heldout",
+      "kind": "review",
+      "path": "access.py",
+      "source": "1 def has_room(used, capacity):\n2     return used < capacity",
+      "contract": "Changed line 2 must allow insertion only when used is strictly below capacity.",
+      "reference": {
+        "findings": []
+      }
+    }
+  ]
+}
