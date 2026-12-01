@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2b">
+  <title>Satelligence · Local chat</title>
+  <link rel="stylesheet" href="/chat/style.css">
+  <script src="/chat/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Conversation navigation">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><span></span></span><div><strong>Satelligence</strong><small>Your private workspace</small></div></div>
+      <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> New conversation</button>
+      <div class="history-heading"><h2>Conversations</h2><span id="history-count"></span></div>
+      <nav class="history" id="history" aria-label="Saved conversations"></nav>
+      <div class="sidebar-bottom">
+        <button class="sidebar-settings" id="open-settings" type="button"><span aria-hidden="true">⚙</span><span>Settings</span></button>
+        <p>History stays in this browser. Chat requests go only to this server.</p>
+      </div>
+    </aside>
+    <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Close conversation menu" hidden></button>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open conversation menu" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+        <div class="topbar-title"><span class="topbar-overline">Private conversation</span><strong id="conversation-title">New conversation</strong></div>
+        <button class="provider-pill" id="provider-pill" type="button" aria-label="Open provider settings"><span class="provider-dot" id="provider-dot"></span><span id="provider-label">Local model</span><span aria-hidden="true">⌄</span></button>
+      </header>
+
+      <section class="chat-stage" aria-label="Chat">
+        <div class="chat-scroll" id="chat-scroll">
+          <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+            <div class="orbit" aria-hidden="true"><span class="orbit-core"></span><span class="orbit-satellite"></span></div>
+            <p class="welcome-kicker">A place to think out loud</p>
+            <h1 id="welcome-title">What’s on your mind?</h1>
+            <p class="welcome-copy">Ask a question, work through an idea, or bring a rough draft. Your local model is the default.</p>
+            <div class="starters" aria-label="Suggested starting prompts">
+              <button type="button" class="starter" data-prompt="Help me think through a decision step by step.">Think through a decision <span aria-hidden="true">↗</span></button>
+              <button type="button" class="starter" data-prompt="I have a rough idea. Help me turn it into a clear plan.">Shape a rough idea <span aria-hidden="true">↗</span></button>
+              <button type="button" class="starter" data-prompt="Explain a complex topic in plain language, then check my understanding.">Learn something new <span aria-hidden="true">↗</span></button>
+            </div>
+          </section>
+          <div class="messages" id="messages" role="log" aria-label="Conversation messages" aria-live="polite" aria-relevant="additions"></div>
+        </div>
+        <div class="composer-wrap">
+          <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+          <form class="composer" id="composer">
+            <label class="sr-only" for="prompt">Message Satelligence</label>
+            <textarea id="prompt" name="prompt" rows="1" placeholder="Message Satelligence…" maxlength="20000" aria-describedby="composer-hint"></textarea>
+            <div class="composer-actions">
+              <span id="composer-hint">Enter to send · Shift+Enter for a new line</span>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled><span aria-hidden="true">↑</span></button>
+              <button class="stop-button" id="stop-button" type="button" aria-label="Stop response" hidden><span aria-hidden="true">■</span> Stop</button>
+            </div>
+          </form>
+          <p class="under-composer" id="under-composer">Satelligence can make mistakes. Check important information.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="settings-head"><div><p>Workspace preferences</p><h2 id="settings-title">Settings</h2></div><button class="icon-button" type="submit" aria-label="Close settings">×</button></form>
+    <div class="settings-body">
+      <fieldset class="provider-options"><legend>Model provider</legend>
+        <label class="provider-option"><input type="radio" name="provider" value="local" checked><span><strong>Local model</strong><small>Runs through this Satelligence server. No paid API calls.</small></span></label>
+        <label class="provider-option"><input type="radio" name="provider" value="openai" id="openai-option"><span><strong>OpenAI · bring your own key</strong><small>Opt in for this browser. Requests may incur charges on your OpenAI account.</small></span></label>
+      </fieldset>
+      <p class="settings-detail" id="provider-detail"></p>
+      <label class="token-label" for="max-tokens">Maximum response tokens <input id="max-tokens" type="number" min="64" max="3072" step="1" value="1024"></label>
+      <p class="settings-detail">The server reads <code>SATELLIGENCE_OPENAI_API_KEY</code> and <code>SATELLIGENCE_OPENAI_MODEL</code> from its environment. Keys are never entered in this browser.</p>
+      <div class="settings-actions"><button type="button" id="save-settings">Save settings</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
