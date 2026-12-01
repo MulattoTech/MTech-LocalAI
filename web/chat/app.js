@@ -347,26 +347,58 @@
 
   async function consumeStream(response, onDelta) {
     if (!response.body) throw new Error("Streaming is unavailable in this browser.");
+    const sse = response.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() === "text/event-stream";
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
     let done = false;
+    let dataLines = [];
+    function handleLine(line) {
+      if (!sse) {
+        if (line.trim()) done = parseEvent(line.trim(), onDelta);
+        return;
+      }
+      if (!line) {
+        if (dataLines.length) done = parseEvent(dataLines.join("\n"), onDelta);
+        dataLines = [];
+        return;
+      }
+      if (line.startsWith(":")) return; // SSE keepalive comment.
+      const colon = line.indexOf(":");
+      const field = colon < 0 ? line : line.slice(0, colon);
+      if (field !== "data") return;
+      let value = colon < 0 ? "" : line.slice(colon + 1);
+      if (value.startsWith(" ")) value = value.slice(1);
+      dataLines.push(value);
+    }
+    function drain(final = false) {
+      while (!done) {
+        const index = buffer.search(/[\r\n]/);
+        if (index < 0) {
+          if (final && buffer) {
+            handleLine(buffer);
+            buffer = "";
+          }
+          break;
+        }
+        if (!final && buffer[index] === "\r" && index === buffer.length - 1) break;
+        const line = buffer.slice(0, index);
+        const width = buffer[index] === "\r" && buffer[index + 1] === "\n" ? 2 : 1;
+        buffer = buffer.slice(index + width);
+        handleLine(line);
+      }
+    }
     try {
       while (true) {
         const part = await reader.read();
         if (part.done) break;
         buffer += decoder.decode(part.value, { stream: true });
-        const lines = buffer.split("\n");
-        buffer = lines.pop();
-        for (const raw of lines) {
-          const line = raw.trim();
-          if (!line) continue;
-          done = parseEvent(line, onDelta);
-          if (done) return;
-        }
+        drain();
+        if (done) return;
       }
       buffer += decoder.decode();
-      if (buffer.trim()) done = parseEvent(buffer.trim(), onDelta);
+      drain(true);
+      if (sse && !done && dataLines.length) done = parseEvent(dataLines.join("\n"), onDelta);
       if (!done) throw new Error("The response ended before completion.");
     } finally {
       reader.releaseLock();
@@ -419,7 +451,7 @@
       if (provider === "openai" && status.byok_model) body.model = status.byok_model;
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Satelligence-Client": "web" },
+        headers: { "Content-Type": "application/json", "Accept": "text/event-stream", "X-Satelligence-Client": "web" },
         body: JSON.stringify(body),
         signal: controller.signal
       });
