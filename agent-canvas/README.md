@@ -2,7 +2,26 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current malformed lease-record security finding - SAT-B01m2f-f-a (November 20, 2026)
+## Current atomic lease-write security qualification - SAT-B01m2f-f-b (November 20, 2026)
+
+The [atomic-write qualifier](LEASE-ATOMIC-WRITE-QUALIFICATION.md)
+reproduced the installed predictable-temp-file symlink overwrite in
+new synthetic state. The isolated, **undeployed**
+[atomic candidate](../satelligence/fail_closed_atomic_lease.py)
+uses a unique no-follow, exclusive temporary file, owned-path checks
+and atomic replacement. It passed native tests without touching the
+synthetic sentinel; the old parser-only candidate remained unchanged.
+
+The [public fixed-field result](lease-atomic-write-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LEASE-ATOMIC-WRITE.md)
+retain the native receipts and two **blocked** full-app integration
+attempts. Linux 748/748 passed; Windows 717 passed with 31 skips.
+
+This is not a live patch or a qualified multi-process AgentServerApp
+deployment. Both installed lease bugs and broader production gates
+remain BLOCKED.
+
+## Previous malformed lease-record security finding - SAT-B01m2f-f-a (November 20, 2026)
 
 The [malformed-record investigation](LEASE-RECORD-INTEGRITY.md) reproduced
 a fail-open issue in the actual installed ConversationLease parser:
