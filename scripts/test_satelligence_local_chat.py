@@ -14,21 +14,36 @@ def event(delta=None, finish=None):
         "delta": delta or {}, "finish_reason": finish}]}) + "\n\n"
 
 class Fixture:
-    def __init__(self, body, status=200, chunk_size=None, interval=0):
+    def __init__(self, body, status=200, chunk_size=None, interval=0,
+                 header_delay=0, keep_alive=False):
         self.request = None
+        self.connection_closed = threading.Event()
         fixture = self
         self.chunk_size = chunk_size
         self.interval = interval
+        self.header_delay = header_delay
+        self.keep_alive = keep_alive
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, *args):
                 pass
+            def finish(self):
+                try:
+                    super().finish()
+                finally:
+                    fixture.connection_closed.set()
             def do_POST(self):
                 fixture.request = (self.path, json.loads(
                     self.rfile.read(int(self.headers["Content-Length"]))))
+                if fixture.header_delay:
+                    time.sleep(fixture.header_delay)
+                self.protocol_version = "HTTP/1.1" if fixture.keep_alive else "HTTP/1.0"
                 self.send_response(status)
                 self.send_header("Content-Type", "text/event-stream")
                 if status == 302:
                     self.send_header("Location", "https://example.invalid/")
+                if fixture.keep_alive:
+                    self.send_header("Content-Length", str(len(body.encode())))
+                    self.send_header("Connection", "keep-alive")
                 self.end_headers()
                 encoded = body.encode()
                 size = fixture.chunk_size or max(1, len(encoded))
@@ -100,6 +115,19 @@ class TransportTests(unittest.TestCase):
             with self.assertRaises(LocalChatError):
                 f.run(idle_timeout=0.5, total_timeout=0.08)
             self.assertLess(time.monotonic() - started, 0.2)
+    def test_total_timeout_interrupts_delayed_response_headers(self):
+        with Fixture(event(finish="stop") + "data: [DONE]\n\n",
+                      header_delay=0.3) as f:
+            started = time.monotonic()
+            with self.assertRaises(LocalChatError):
+                f.run(idle_timeout=0.5, total_timeout=0.08)
+            self.assertLess(time.monotonic() - started, 0.2)
+    def test_completion_closes_keep_alive_response(self):
+        with Fixture(event({"content": "done"}) + event(finish="stop") +
+                     "data: [DONE]\n\n", keep_alive=True) as f:
+            result = f.run()
+            self.assertEqual(result[-1]["status"], "complete")
+            self.assertTrue(f.connection_closed.wait(1))
     def test_cancel_does_not_complete(self):
         with Fixture(event({"content": "one"}) + event(finish="stop") +
                      "data: [DONE]\n\n") as f:
