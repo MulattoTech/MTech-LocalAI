@@ -5713,5 +5713,56 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "Qualify initialized tools and first-message ambient behaviors, then cumulative request accounting, individual approvals, abort/cleanup and exact-instance model release before any live inference."
+  },
+  "first_message_source_preflight_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m-source-only-preflight",
+    "status": "SOURCE_ONLY_PREFLIGHT_PASSED_RUNTIME_BLOCKED",
+    "parent_commit": "9cddd29b7904958ceaa4393925698e6af589d12e",
+    "development_branch": "satelligence/first-message-preflight-20261120",
+    "guide": "agent-canvas/FIRST-MESSAGE-SOURCE-PREFLIGHT.md",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FIRST-MESSAGE-SOURCE.md",
+    "public_report": "agent-canvas/first-message-source-preflight-20261120.json",
+    "public_report_sha256": "61dcc2bc9897c108d568530a69c4045d57523fdb373dc7870684d10a5189adfc",
+    "source_contract": "satelligence/first-message-source-contract-20261120.json",
+    "source_contract_sha256": "f61efc62c4643c4e778b7f950afbecfd30219301e0855a882362cd4f8cfda584",
+    "installed_public_sources_checked": 8,
+    "observed_structural_stages": 7,
+    "runtime_executed": false,
+    "actual_first_message_sent": false,
+    "tool_initialized_or_executed": false,
+    "model_requests": 0,
+    "validation": {
+      "windows": {
+        "total": 478,
+        "passed": 464,
+        "skipped": 14,
+        "failures": 0
+      },
+      "linux": {
+        "total": 478,
+        "passed": 478,
+        "skipped": 0,
+        "failures": 0
+      },
+      "python_ast_files": 68,
+      "ignored_validation_receipt_sha256": "16e0d6287baec8dd3377ee4a046dade49191d59f4221c4a8b12958cf70438821"
+    },
+    "preservation": {
+      "prior_checkouts_untouched": true,
+      "source_only_container_removed": true,
+      "linux_offline_test_container_removed": true,
+      "model_loaded_state": "NOT_QUERIED"
+    },
+    "gates": {
+      "live_application_admission": false,
+      "runtime_tool_map_qualified": false,
+      "first_message_runtime_qualified": false,
+      "model_inference_qualified": false,
+      "cumulative_all_request_accounting_qualified": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "Guarded native owned first-message no-run and actual tool-map materialization, with ambient-resource observations, bounded side effects, independent cleanup and no inference."
   }
 }
