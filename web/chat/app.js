@@ -216,7 +216,7 @@
     const body = document.createElement("div");
     body.className = "message-body";
     const label = document.createElement("div");
-    label.className = "message-label";
+    label.className = message.generated ? "message-label message-generated" : "message-label";
     label.textContent = message.role === "user"
       ? (message.generated ? "Ralph Loop · prompt" : "You")
       : (message.generated ? "Satelligence · Ralph Loop" : "Satelligence");
@@ -288,7 +288,9 @@
       : byok ? "OpenAI · BYOK" : ready ? "Local model" : "Local unavailable";
     elements.underComposer.textContent = byok
       ? "OpenAI requests may incur charges. Your key stays on this server."
-      : "Satelligence can make mistakes. Check important information.";
+      : window.SatelligenceLibrary?.options().archive
+        ? "Completed local chats are archived on your host."
+        : "Host archiving is off for this browser.";
     const selected = elements.settings.querySelector('input[name="provider"]:checked')?.value || preferences.provider;
     elements.providerDetail.textContent = selected === "local"
       ? status?.local_ready
@@ -634,6 +636,7 @@
     else openSidebar();
   });
   elements.scrim.addEventListener("click", closeSidebar);
+  document.addEventListener("satelligence:library", updateControls);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && elements.sidebar.classList.contains("open")) closeSidebar();
   });
