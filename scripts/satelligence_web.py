@@ -237,8 +237,18 @@ class Handler(BaseHTTPRequestHandler):
             return False
         if origins and origins[0] != expected_origin:
             return False
-        if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
-            return False
+        site = self.headers.get("Sec-Fetch-Site")
+        if site not in (None, "same-origin", "none"):
+            # Browser links and Access redirects may enter from another site.
+            # Only the landing document gets this exception, after Host/Access
+            # validation; it grants no API or cross-origin resource access.
+            navigation = (not post and self.command == "GET"
+                          and self.path in ("/", "/index.html")
+                          and site in ("cross-site", "same-site")
+                          and self.headers.get_all("Sec-Fetch-Mode", []) == ["navigate"]
+                          and self.headers.get_all("Sec-Fetch-Dest", []) == ["document"])
+            if not navigation:
+                return False
         return not post or (origins == [expected_origin] and
                             self.headers.get_all("X-Satelligence-Client", []) == ["web"])
 

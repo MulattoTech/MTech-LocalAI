@@ -109,6 +109,31 @@ class WebTests(unittest.TestCase):
         self.app.access_guard.authorize.side_effect = RuntimeError("private detail")
         self.assertEqual(self.request(headers={"Host": "chat.example"})[0], 403)
 
+    def test_authenticated_landing_navigation_and_refresh_without_origin(self):
+        self.app.access_host = "chat.example"
+        self.app.access_guard = Mock()
+        self.app.access_guard.authorize.return_value = True
+        headers = {"Host": "chat.example", "Sec-Fetch-Mode": "navigate",
+                   "Sec-Fetch-Dest": "document"}
+        for site in ("cross-site", "same-site", "none"):
+            for path in ("/", "/index.html"):
+                self.assertEqual(self.request(path, headers={**headers, "Sec-Fetch-Site": site})[0], 200)
+        self.assertEqual(self.request("/", headers={"Host": "chat.example"})[0], 200)
+        self.app.access_guard.authorize.return_value = False
+        self.assertEqual(self.request("/", headers={**headers, "Sec-Fetch-Site": "cross-site"})[0], 403)
+
+    def test_navigation_exception_does_not_allow_resources_api_or_post(self):
+        headers = {"Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "navigate",
+                   "Sec-Fetch-Dest": "document"}
+        self.assertEqual(self.request("/", headers=headers)[0], 200)
+        for path in ("/style.css", "/app.js", "/api/status"):
+            self.assertEqual(self.request(path, headers=headers)[0], 403)
+        for changes in ({"Sec-Fetch-Mode": "cors"}, {"Sec-Fetch-Dest": "iframe"},
+                        {"Sec-Fetch-Dest": "empty"}, {"Sec-Fetch-Site": "unknown"}):
+            self.assertEqual(self.request("/", headers={**headers, **changes})[0], 403)
+        body = {"provider": "local", "messages": MESSAGE, "max_tokens": 512}
+        self.assertEqual(self.request("/api/chat", "POST", body, headers)[0], 403)
+
     def test_local_stream_translates_and_closes(self):
         closed = []
         def events(*args, **kwargs):
