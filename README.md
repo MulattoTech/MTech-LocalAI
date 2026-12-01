@@ -1,6 +1,31 @@
 # M-TechLabs Local AI
 
-## Latest bounded real terminal UID finding - SAT-B01m2f-f-f (November 20, 2026)
+## Latest bounded real terminal/backend isolation - SAT-B01m2f-f-g (November 20, 2026)
+
+The [real backend isolation qualifier](agent-canvas/REAL-BACKEND-BOUNDARY-QUALIFICATION.md)
+used the real installed OpenHands TerminalTool.create with an injected
+**deny-only ToolExecutor** in a controller container running UID 10001.
+The controller created **no local tmux process**. A second isolated
+container under UID 10002 initialized the **actual installed
+TerminalExecutor and TmuxPanePool** with one idle tmux server.
+The two containers had **different mount namespaces**, with the
+tmux server sharing only the backend container's UID and namespace.
+
+Both actual Docker users, mounts, network=none and read-only roots
+were inspected. No TerminalAction, user shell command, model request
+or agent run occurred; the owned backend server exited on close.
+The [public evidence](agent-canvas/real-backend-initialization-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-REAL-BACKEND-BOUNDARY.md)
+retain both native passes and exact source identities.
+Linux **884/884 passed**; Windows **845 passed + 39 platform skips**.
+
+**This is initialization-only isolation.** The controller's deny-only
+executor has **no backend transport**, authenticated IPC, action
+routing or approval system. It is not deployed into the live app.
+Two full AgentServerApp instances, installed lease security fixes,
+production action execution and unattended coding remain BLOCKED.
+
+## Previous bounded real terminal UID finding - SAT-B01m2f-f-f (November 20, 2026)
 
 The [actual OpenHands terminal UID qualification](agent-canvas/ACTUAL-TERMINAL-UID-QUALIFICATION.md)
 initialized the **genuine installed TerminalTool, TerminalExecutor
