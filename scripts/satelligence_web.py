@@ -307,7 +307,15 @@ class Handler(BaseHTTPRequestHandler):
             return
         iterator = None
         try:
-            self.headers_for(200, "application/x-ndjson; charset=utf-8")
+            self.event_stream = any(value.strip().lower() == "text/event-stream"
+                                    for value in self.headers.get("Accept", "").split(","))
+            mime = "text/event-stream" if self.event_stream else "application/x-ndjson; charset=utf-8"
+            self.headers_for(200, mime)
+            if self.event_stream:
+                # Establish the SSE response before waiting for the first token.
+                # SSE comments carry no application data and are safe to ignore.
+                self.wfile.write(b": connected\n\n")
+                self.wfile.flush()
             iterator = app.stream(request)
             for event in iterator:
                 self.write_event(event)
@@ -324,7 +332,9 @@ class Handler(BaseHTTPRequestHandler):
             app.chat_slot.release()
 
     def write_event(self, event):
-        self.wfile.write((json.dumps(event, ensure_ascii=True) + "\n").encode("utf-8"))
+        payload = json.dumps(event, ensure_ascii=True)
+        frame = "data: " + payload + "\n\n" if self.event_stream else payload + "\n"
+        self.wfile.write(frame.encode("utf-8"))
         self.wfile.flush()
 
 

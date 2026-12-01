@@ -150,6 +150,65 @@ class WebTests(unittest.TestCase):
                          [{"type": "delta", "text": "caf\u00e9"}, {"type": "done"}])
         self.assertEqual(closed, [True])
 
+    def test_sse_content_type_framing_and_terminal_event(self):
+        body = {"provider": "local", "messages": MESSAGE, "max_tokens": 512}
+        events = [{"type": "delta", "text": "caf\u00e9\nnext"}, {"type": "result", "status": "complete"}]
+        with patch.object(web, "stream_chat", return_value=iter(events)):
+            status, headers, raw = self.request("/api/chat", "POST", body, {"Accept": "text/event-stream"})
+        self.assertEqual(status, 200)
+        self.assertEqual(headers["Content-Type"], "text/event-stream")
+        self.assertTrue(raw.startswith(b": connected\n\n"))
+        frames = raw.decode("utf-8").split("\n\n")
+        self.assertEqual([json.loads(frame[6:]) for frame in frames if frame.startswith("data: ")],
+                         [{"type": "delta", "text": "caf\u00e9\nnext"}, {"type": "done"}])
+        with patch.object(web, "stream_chat", side_effect=RuntimeError("private provider detail")):
+            _, _, raw = self.request("/api/chat", "POST", body, {"Accept": "text/event-stream"})
+        errors = [json.loads(frame[6:]) for frame in raw.decode().split("\n\n") if frame.startswith("data: ")]
+        self.assertEqual([event["type"] for event in errors], ["error"])
+        self.assertNotIn(b"private provider detail", raw)
+
+    def test_stream_flushes_before_generation_finishes_in_both_formats(self):
+        for sse in (False, True):
+            with self.subTest(sse=sse):
+                first_token = threading.Event()
+                completion = threading.Event()
+                def events(*args, **kwargs):
+                    first_token.wait(3)
+                    yield {"type": "delta", "text": "first"}
+                    completion.wait(3)
+                    yield {"type": "result", "status": "complete"}
+                connection = http.client.HTTPConnection("127.0.0.1", self.server.server_port, timeout=2)
+                headers = {"Content-Type": "application/json", "X-Satelligence-Client": "web",
+                           "Origin": f"http://127.0.0.1:{self.server.server_port}"}
+                if sse:
+                    headers["Accept"] = "text/event-stream"
+                body = json.dumps({"provider": "local", "messages": MESSAGE, "max_tokens": 512})
+                try:
+                    with patch.object(web, "stream_chat", events):
+                        connection.request("POST", "/api/chat", body, headers)
+                        response = connection.getresponse()
+                        self.assertEqual(response.status, 200)
+                        if sse:
+                            # This arrives while the provider is still waiting
+                            # for permission to generate even its first token.
+                            self.assertEqual(response.readline(), b": connected\n")
+                            self.assertEqual(response.readline(), b"\n")
+                        first_token.set()
+                        line = response.readline()
+                        self.assertEqual(json.loads(line[6:] if sse else line),
+                                         {"type": "delta", "text": "first"})
+                        self.assertFalse(completion.is_set())
+                        if sse:
+                            self.assertEqual(response.readline(), b"\n")
+                        completion.set()
+                        terminal = response.readline()
+                        self.assertEqual(json.loads(terminal[6:] if sse else terminal), {"type": "done"})
+                        response.read()
+                finally:
+                    first_token.set()
+                    completion.set()
+                    connection.close()
+
     def test_incomplete_stream_errors_without_done_or_raw_detail(self):
         with patch.object(web, "stream_chat", return_value=iter([
                 {"type": "delta", "text": "partial"}, {"type": "result", "status": "incomplete"}])):
