@@ -1,4 +1,8 @@
-"""Offline cloud-admission ledger candidate. Does NOT call any provider.
+"""Legacy offline cloud-admission prototype. Does NOT call any provider.
+
+Retained for regression compatibility only. Caller-supplied boolean evidence is
+not a billing attestation. Do not wire this prototype to a live dispatcher.
+See satelligence_credit_gate.py for the stricter fixture-only Slice 03 model.
 
 All money is integer USD microdollars. Only a separately trusted billing
 adapter may supply CreditEvidence and verified settlement; neither a model

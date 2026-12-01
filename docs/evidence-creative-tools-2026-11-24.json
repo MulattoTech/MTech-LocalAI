@@ -1,0 +1,85 @@
+{
+  "artifacts": [
+    {
+      "directory": ".state/creative-slice11/job-93e9723b51ae4b309ed7946bef921a3c",
+      "files": {
+        "preview.png": {
+          "bytes": 83156,
+          "sha256": "4b272f461423d6403f2a3b725c94fc784c7bff6537958ca8846f1251d0e59bff"
+        },
+        "scene.blend": {
+          "bytes": 106547,
+          "sha256": "14af88ab1ff4280c150fbcb86c4fc154822a5269c43f6eaf500f04abcaf5f2d3"
+        },
+        "spec.json": {
+          "bytes": 210,
+          "sha256": "976687c2f1b2d8e5791c923009a1c3633086815682766a2fdab4ad5e4cc20c52"
+        },
+        "verification.json": {
+          "bytes": 200,
+          "sha256": "a4a16e1fcc4f4fad124cb2d13fd6bfd351ce145f84d4c00765eeb8228e11a8bb"
+        }
+      },
+      "kind": "scene",
+      "verification": {
+        "blender_version": "5.3.0",
+        "materials": 3,
+        "mesh_objects": 3,
+        "render_device": "CPU",
+        "scene_verified": true,
+        "size": [
+          320,
+          240
+        ],
+        "spec_sha256": "976687c2f1b2d8e5791c923009a1c3633086815682766a2fdab4ad5e4cc20c52"
+      }
+    },
+    {
+      "directory": ".state/creative-slice11/job-1f424acd671b4c518aa8e620ae5c0f12",
+      "files": {
+        "artwork.ora": {
+          "bytes": 4617,
+          "sha256": "fb303220b2801ec0b99d49943fd43018e25eaa1ecd6a1c62886d9133c48e0035"
+        },
+        "preview.png": {
+          "bytes": 810,
+          "sha256": "bc75c3df36006c5b4352341db7a75459c6f89f7e18acd8577d107d84d1c0f6ba"
+        },
+        "source.png": {
+          "bytes": 427,
+          "sha256": "9deb686a253c050b456bf435fd879558ad7196d77f51c2697a38db29a321728c"
+        },
+        "spec.json": {
+          "bytes": 242,
+          "sha256": "1e690f31d853277cad06330e8a5e93de5d27ff9025b94419135422208664e2ea"
+        }
+      },
+      "kind": "layered-image",
+      "verification": {
+        "composite_verified": true,
+        "layers": 3,
+        "size": [
+          192,
+          128
+        ],
+        "source_sha256": "9deb686a253c050b456bf435fd879558ad7196d77f51c2697a38db29a321728c"
+      }
+    }
+  ],
+  "blender_build": "02f0899d78e3",
+  "blender_exe_sha256": "739a8167f81fc3dbcabaa448bb5335923b04c91f9a2408fd979c778e14d3d642",
+  "blender_process_count_after": 0,
+  "blender_process_count_before": 0,
+  "blender_version": "5.3.0",
+  "external_api_requests": 0,
+  "invocation_seconds": 4.6610748,
+  "mode": "synthetic-local",
+  "pillow_version": "13.0.0",
+  "schemaVersion": 1,
+  "source_sha256": {
+    "scripts/satelligence_blender_worker.py": "1594b778cc114364dda2670108ab221d945bbee18fa6b2e5b89dc8e0dbe7d5d9",
+    "scripts/satelligence_creative.py": "1494aafdd53b2528a801779c8886b523720cb2eba8fdaabff6d894f6b32774fd",
+    "scripts/test_satelligence_creative.py": "6d54fe70b1a404ba66f6ba0cf479936bd474546cb525826d9a2d0a3d0bf456fd"
+  },
+  "test_wall_seconds": 4.42
+}

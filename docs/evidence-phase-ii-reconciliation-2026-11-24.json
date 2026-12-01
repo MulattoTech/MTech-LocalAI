@@ -1,0 +1,192 @@
+{
+  "backend_regressions": {
+    "passed": 210,
+    "preview_script_sha256": "83db3b8e502884e1e23e43e6a7e88a318913c2ec1ce7dd4a93a4d5f0abdfc8fa",
+    "skipped": 5,
+    "suites": [
+      {
+        "passed": 7,
+        "seconds": 0.007,
+        "skipped": 0,
+        "suite": "test_benchmark_satelligence_inference.py"
+      },
+      {
+        "passed": 14,
+        "seconds": 6.486,
+        "skipped": 0,
+        "suite": "test_satelligence_mterm_session.py"
+      },
+      {
+        "passed": 8,
+        "seconds": 2.894,
+        "skipped": 0,
+        "suite": "test_satelligence_desktop_media.py"
+      },
+      {
+        "passed": 5,
+        "seconds": 2.247,
+        "skipped": 0,
+        "suite": "test_satelligence_desktop_controls.py"
+      },
+      {
+        "passed": 18,
+        "seconds": 4.03,
+        "skipped": 1,
+        "suite": "test_satelligence_multimodal.py"
+      },
+      {
+        "passed": 18,
+        "seconds": 0.805,
+        "skipped": 1,
+        "suite": "test_satelligence_creative.py"
+      },
+      {
+        "passed": 15,
+        "seconds": 0.668,
+        "skipped": 1,
+        "suite": "test_satelligence_pipeline.py"
+      },
+      {
+        "passed": 11,
+        "seconds": 0.304,
+        "skipped": 0,
+        "suite": "test_satelligence_eval.py"
+      },
+      {
+        "passed": 23,
+        "seconds": 2.551,
+        "skipped": 0,
+        "suite": "test_satelligence_memory.py"
+      },
+      {
+        "passed": 13,
+        "seconds": 0.007,
+        "skipped": 1,
+        "suite": "test_satelligence_reasoning.py"
+      },
+      {
+        "passed": 11,
+        "seconds": 3.271,
+        "skipped": 1,
+        "suite": "test_satelligence_mterm_readonly.py"
+      },
+      {
+        "passed": 19,
+        "seconds": 0.199,
+        "skipped": 0,
+        "suite": "test_satelligence_openai_adapter.py"
+      },
+      {
+        "passed": 24,
+        "seconds": 1.954,
+        "skipped": 0,
+        "suite": "test_satelligence_credit_gate.py"
+      },
+      {
+        "passed": 9,
+        "seconds": 0.174,
+        "skipped": 0,
+        "suite": "test_satelligence_budget.py"
+      },
+      {
+        "passed": 8,
+        "seconds": 3.585,
+        "skipped": 0,
+        "suite": "test_satelligence_local_chat.py"
+      },
+      {
+        "passed": 7,
+        "seconds": 0.001,
+        "skipped": 0,
+        "suite": "test_launcher.py"
+      }
+    ]
+  },
+  "candidate_gui_source": "146a768da1ff3dc5850bff2f3618e59a0863a9d4",
+  "candidate_satelligence_source": "b0a9786dae4ea69ec8690bc544df09f99f842d55",
+  "cli_reference": "ae13ea5bbf0a797e20a4ea9b17763306ef66468e",
+  "external_inference_requests": 0,
+  "github_prepublication": {
+    "both_open_draft_mergeable": true,
+    "gui_pr": 2,
+    "observed_ci_checks_per_pr": 0,
+    "observed_effective_base_branch_rules_per_pr": 0,
+    "observed_reviews_per_pr": 0,
+    "satelligence_pr": 41
+  },
+  "known_initiative_api_expenditure_usd": 0,
+  "live_native_profile": {
+    "actual_token_usage_available": false,
+    "balanced_elapsed_ms": 3114,
+    "fast_elapsed_ms": 1216,
+    "local_inference_requests": 2,
+    "passed_methods": 1,
+    "runtime_restored": true,
+    "test_ms": 4634
+  },
+  "observed_utc_date": "2026-11-24",
+  "preview": {
+    "fresh_recovery_data": true,
+    "native_executable_sha256": "f338531f3c422c9d2210aba73e22ec223ab641f1ce2a32f6fbf50e701d97099a",
+    "negative_tests_passed": 5,
+    "pinned_bytes": 67823737,
+    "pinned_files": 28,
+    "primary_data_untouched": true,
+    "primary_manifest_sha256": "c02324a9d10a68cecdface19abbf50640f0a0e3822e05ed6267850d8ab984d2c",
+    "recovery_manifest_sha256": "d4dafe72a5f39b2b344ba4417d7a861684a5ea687635bd385394a92c4fa6cb4b",
+    "recovery_payload_equal": true,
+    "source_files": 10,
+    "startup_smoke": {
+      "app_version": "0.2.0",
+      "first_paint_ms": 22,
+      "provider_enabled": false,
+      "qt_version": "6.8.3",
+      "wall_ms": 735.88,
+      "workspace_ready_ms": 39
+    }
+  },
+  "production_deployment": false,
+  "schemaVersion": 1,
+  "staged_workers": {
+    "external_api_requests": 0,
+    "operations": [
+      {
+        "action": "system.info",
+        "wall_ms": 2158.212
+      },
+      {
+        "action": "memory-enable",
+        "wall_ms": 101.246
+      },
+      {
+        "action": "memory-save",
+        "wall_ms": 80.732
+      },
+      {
+        "action": "memory-search",
+        "wall_ms": 98.971
+      },
+      {
+        "action": "memory-clear",
+        "wall_ms": 94.817
+      },
+      {
+        "action": "media-preview",
+        "wall_ms": 98.435
+      },
+      {
+        "action": "media-execute",
+        "wall_ms": 194.51
+      },
+      {
+        "action": "media-preview",
+        "wall_ms": 87.326
+      },
+      {
+        "action": "media-execute",
+        "wall_ms": 141.947
+      }
+    ],
+    "primary_untouched": true
+  }
+}

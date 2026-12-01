@@ -1,0 +1,34 @@
+{
+  "external_api_requests": 0,
+  "mode": "synthetic-local",
+  "model_vision_used": false,
+  "ocr_smoke": {
+    "exact_match": true,
+    "lines": 1,
+    "normalized_sha256": "96ea5114f0811d80e18488c4e924a9c1af746b8faef5be41cfbbfd85617fee13",
+    "size": [
+      640,
+      240
+    ],
+    "source_sha256": "979b35385d5c82a065bbf370271c2498b3206939bf3e2d6e9e66c8d5a3515657",
+    "status": "complete",
+    "test_seconds": 0.454,
+    "wall_ms": 437
+  },
+  "offline_intake_tests_passed": 17,
+  "offline_regressions_passed": 170,
+  "runtime": {
+    "language": "en-US",
+    "ocr_engine": "windows-media-ocr",
+    "pillow": "13.0.0",
+    "powershell_exe_sha256": "d8f182560210d43baaf767d482ad1dc1207372522e91413b9d5e515a875e552d",
+    "pypdf": "7.1.1",
+    "python": "3.12.10"
+  },
+  "schemaVersion": 1,
+  "source_sha256": {
+    "scripts/satelligence_multimodal.py": "cc9c2b0900bf6e970e73e05ee37f401228606de2df2baaad063ee94017bebcf1",
+    "scripts/satelligence_ocr_worker.ps1": "56e070814547acb5a40d6665fb50f6ab68ca46aa0ff67de8454c317be184265c",
+    "scripts/test_satelligence_multimodal.py": "86403a788871706b6dec19fc776a7e346f9a1661fde2de23ac664630d0c322ec"
+  }
+}
