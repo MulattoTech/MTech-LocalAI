@@ -1,6 +1,8 @@
 import json
 import os
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import satelligence_mterm as m
@@ -56,6 +58,27 @@ class MTermTests(unittest.TestCase):
         self.assertNotIn("private diagnostics", str(e.exception))
         for bad in ("a" * 501, "a\0b", None):
             with self.assertRaises(m.MTermUnavailable): m.run(bad)
+
+
+class InstallationTests(unittest.TestCase):
+    def test_admin_home_selects_only_expected_fixed_files(self):
+        with TemporaryDirectory() as d:
+            home = Path(d).resolve()
+            (home / "runtime").mkdir()
+            (home / "state").mkdir()
+            gateway = home / "runtime" / "gateway.mjs"
+            config = home / "state" / "manager.json"
+            gateway.touch()
+            config.touch()
+            with patch.dict(os.environ, {"SATELLIGENCE_MTERM_HOME": str(home)}):
+                self.assertEqual(m._installation_paths(), (gateway, config))
+                config.unlink()
+                with self.assertRaises(m.MTermUnavailable): m._installation_paths()
+
+    def test_relative_or_unc_home_is_rejected(self):
+        for value in ("relative/path", r"\\server\share"):
+            with patch.dict(os.environ, {"SATELLIGENCE_MTERM_HOME": value}):
+                with self.assertRaises(m.MTermUnavailable): m._installation_paths()
 
 
 class LiveMTerm(unittest.TestCase):

@@ -7,6 +7,7 @@ shared policy and tool implementation remain authoritative.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import queue
 import subprocess
@@ -16,14 +17,29 @@ import time
 import satelligence_mterm_readonly as bridge
 
 _NODE = Path(r"C:\Program Files\nodejs\node.exe")
-_GATEWAY = Path(r"H:\MTechLabs\MCP\runtime\gateway.mjs")
-_CONFIG = Path(r"H:\MTechLabs\MCP\state\manager.json")
+_DEFAULT_HOME = Path(r"H:\MTechLabs\MCP")
 _TOOL = "mterm_math_evaluate"
 _PROTOCOL = "2025-03-26"
 
 
 class MTermUnavailable(RuntimeError):
     """Sanitized failure without provider output or local credentials."""
+
+
+def _installation_paths():
+    # This is trusted host configuration, never accepted from the web request.
+    home = Path(os.environ.get("SATELLIGENCE_MTERM_HOME", str(_DEFAULT_HOME)))
+    if not home.is_absolute() or str(home).startswith(("\\\\", "//")):
+        raise MTermUnavailable("MTerm home must be an absolute local installation directory.")
+    try:
+        home = home.resolve(strict=True)
+        gateway = home / "runtime" / "gateway.mjs"
+        config = home / "state" / "manager.json"
+        if not home.is_dir() or not gateway.is_file() or not config.is_file():
+            raise OSError("missing installation files")
+        return gateway, config
+    except (OSError, ValueError, RuntimeError):
+        raise MTermUnavailable("Local MTerm installation is unavailable.") from None
 
 
 class _Gateway(bridge._Rpc):
@@ -33,9 +49,10 @@ class _Gateway(bridge._Rpc):
         self._queue = queue.Queue(maxsize=16)
         self._overflow = threading.Event()
         self._next = 0
+        gateway, config = _installation_paths()
         try:
             self.p = subprocess.Popen(
-                [str(_NODE), str(_GATEWAY), "--config", str(_CONFIG),
+                [str(_NODE), str(gateway), "--config", str(config),
                  "--client", "satelligence"], shell=False,
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                 env=bridge._environment(),
