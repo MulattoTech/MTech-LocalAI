@@ -113,6 +113,42 @@ class WorkspaceTests(unittest.TestCase):
             stream.close()
         self.archive.save_turn.assert_not_called()
 
+    def test_generated_iteration_policy_and_original_archive(self):
+        original = user("Please refine the synthetic design.")
+        for recall in (False, True):
+            with self.subTest(recall=recall):
+                self.archive.reset_mock()
+                self.archive.recall.return_value = ["synthetic source"]
+                with patch.object(web, "stream_chat", return_value=complete_stream()) as local:
+                    _, _, raw = self.chat(messages=original, max_tokens=1024,
+                                          workspace=workspace(generated=True, recall=recall))
+                self.assertEqual(json.loads(raw.splitlines()[-1]), {"type": "done"})
+                sent = local.call_args.args[0]
+                self.assertEqual([item["role"] for item in sent], ["system", "user"])
+                self.assertIn("one concrete", sent[0]["content"])
+                self.assertIn("100 words or fewer", sent[0]["content"])
+                self.assertEqual("untrusted" in sent[0]["content"], recall)
+                self.assertEqual("synthetic source" in sent[-1]["content"], recall)
+                self.assertTrue(sent[-1]["content"].endswith(original[-1]["content"]))
+                self.assertEqual(local.call_args.kwargs["max_tokens"], 1024)
+                self.archive.save_turn.assert_called_once_with("t-1", "p-1", original[-1]["content"],
+                                                              "first part", generated=True)
+        with patch.object(web, "stream_chat", return_value=complete_stream()) as local:
+            self.chat(messages=original, workspace=workspace())
+            self.assertEqual(local.call_args.args[0], original)
+
+    def test_generated_reply_reports_length_and_empty_failures(self):
+        for events, reason in (
+            ([{"type": "delta", "text": "draft"}, {"type": "result", "status": "incomplete"}], "token limit"),
+            ([{"type": "delta", "text": "  "}, {"type": "result", "status": "complete"}], "empty reply"),
+        ):
+            with patch.object(web, "stream_chat", return_value=iter(events)):
+                _, _, raw = self.chat(workspace=workspace(generated=True))
+            terminal = json.loads(raw.splitlines()[-1])
+            self.assertEqual(terminal["type"], "error")
+            self.assertIn(reason, terminal["message"])
+        self.archive.save_turn.assert_not_called()
+
     def test_private_and_byok_requests_bypass_archive(self):
         for changes in ({}, {"workspace": workspace(archive=False)}):
             with patch.object(web, "stream_chat", return_value=complete_stream()):
@@ -152,14 +188,16 @@ class WorkspaceTests(unittest.TestCase):
     def test_recall_respects_provider_budget_and_keeps_latest_request(self):
         original = user("x" * 29000) + [{"role": "assistant", "content": "prior"}] + user("new")
         snapshot = copy.deepcopy(original)
-        messages = web.with_recall(original, ["𝄞" * 640] * 6, "fixture", 32)
+        messages = web.local_context(original, ["𝄞" * 640] * 6, "fixture", 32, generated=True)
         self.assertEqual(original, snapshot)
         self.assertLessEqual(len(web._request_body(messages, "fixture", 32)), web.MAX_INPUT_BYTES)
         self.assertTrue(messages[-1]["content"].endswith("new"))
         self.assertNotIn(original[0], messages)
         near_limit = user("x" * (web.MAX_INPUT_BYTES - 110))
         web._request_body(near_limit, "fixture", 32)
-        self.assertEqual(web.with_recall(near_limit, ["a note"], "fixture", 32), near_limit)
+        self.assertEqual(web.local_context(near_limit, ["a note"], "fixture", 32), near_limit)
+        with self.assertRaisesRegex(web.WorkspaceError, "input limit"):
+            web.local_context(near_limit, [], "fixture", 32, generated=True)
 
     def test_guidance_and_plugins_are_local_and_share_existing_authorization(self):
         messages = user("a") + [{"role": "assistant", "content": "b"}]
