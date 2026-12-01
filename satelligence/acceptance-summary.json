@@ -6529,5 +6529,76 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f distinct AgentServerApp processes, lease-loss and malformed record failure behavior in owned no-inference environment; separate session revocation/approvals/accounting."
+  },
+  "malformed_lease_fail_open_reproduction_undeployed_guard_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-a",
+    "status": "INSTALLED_MALFORMED_LEASE_FAIL_OPEN_CONFIRMED_UNDEPLOYED_FAIL_CLOSED_CANDIDATE_15_CASES",
+    "parent_commit": "b7c3b4bf5f41fd67f6c30725c51cb2fa19eaffdd",
+    "branch": "satelligence/lease-failure-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LEASE-INTEGRITY.md",
+    "operator_guide": "agent-canvas/LEASE-RECORD-INTEGRITY.md",
+    "public_result": "agent-canvas/lease-record-integrity-qualification-20261120.json",
+    "public_result_sha256": "779ff3c965f48d088057632ab5273f9fff2433ef005904a9881cef189f16ac38",
+    "source_contract": "satelligence/lease-integrity-source-contract-20261120.json",
+    "source_contract_sha256": "3fba76b81aa2250002b7596e677e6e48fb847f0d98eda96baeb338cb107e5d08",
+    "native": {
+      "latest_successful_attempt": 2,
+      "latest_native_receipt_sha256": "685077f8b37cafbc0d367f03c2c9dcaae580f6e4c41f1bcbce93b83a59e61cb8",
+      "latest_probe_sha256": "7957e2f30f683840fbe1e159d41da21cbea52291a012f0407943e93628ca2251",
+      "candidate_sha256": "c4e51c46afe6f5937eb8f3bbaa579ef11d257516d6d1e41670d7e23170f587d3",
+      "previous_13_case_success_preserved": true,
+      "installed_original_fail_open_reproduced": true,
+      "original_owner_process_alive_during_corruption": true,
+      "in_original_parser_different_owner_claimed_generation": 1,
+      "candidate_malformed_cases_refused": 15,
+      "candidate_preserves_corrupt_bytes": true,
+      "candidate_valid_claim_renew_guard_release": true,
+      "candidate_deployed_to_live_runtime": false,
+      "original_installed_parser_fixed": false,
+      "native_test_containers_removed": true,
+      "model_requests": 0,
+      "sdk_tool_actions": 0,
+      "agent_runs": 0
+    },
+    "validation": {
+      "linux": {
+        "total": 725,
+        "passed": 725,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 725,
+        "passed": 698,
+        "skipped": 27,
+        "failures": 0
+      },
+      "new_focused_regressions": 27,
+      "python_ast_files": 98,
+      "ignored_final_validator_sha256": "2608dd6375a4143215346083d8b907c4c3deb5995c23da5e22242e3612a8606e"
+    },
+    "readiness": {
+      "synthetic_installed_fail_open_demonstrated": true,
+      "test_only_candidate_15_case_refusal": true,
+      "production_fail_closed_integrated": false,
+      "actual_full_AgentServerApp_multiprocess_contention": false,
+      "external_noncooperative_filesystem_races": false,
+      "atomic_temp_file_path_hardened": false,
+      "cross_host_distributed_fencing": false,
+      "malformed_record_production_safety": false,
+      "real_user_profile_or_plugins_hooks": false,
+      "credential_key_revocation": false,
+      "normal_sdk_only_tmux_cleanup": false,
+      "action_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "normal_interpreter_shutdown": false,
+      "exact_model_release": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-b integrate candidate or equivalent upstream fail-closed policy into two distinct owned full-app instances, then test races and corrupt-record safety without inference or tool actions."
   }
 }

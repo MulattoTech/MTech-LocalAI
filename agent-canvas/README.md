@@ -2,7 +2,26 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current independent-process lease qualification - SAT-B01m2f-e (November 20, 2026)
+## Current malformed lease-record security finding - SAT-B01m2f-f-a (November 20, 2026)
+
+The [malformed-record investigation](LEASE-RECORD-INTEGRITY.md) reproduced
+a fail-open issue in the actual installed ConversationLease parser:
+a malformed synthetic record was treated as absent, allowing another
+owner to claim generation 1 while the original synthetic lease owner
+remained alive. The **undeployed** [fail-closed candidate](../satelligence/fail_closed_lease.py)
+refused 15 malformed/unsafe record cases and preserved a valid lease
+roundtrip in a dedicated network-none, read-only, nonroot container.
+
+The [public result](lease-record-integrity-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LEASE-INTEGRITY.md)
+retain both native trials and exact source hashes. Linux 725/725
+passed; Windows 698 passed with 27 platform-specific skips.
+
+**This is not a production security fix or full-app two-process test.**
+The actual installed runtime was not modified, and no LLM, tool, model
+or user service was activated. Application admission remains BLOCKED.
+
+## Previous independent-process lease qualification - SAT-B01m2f-e (November 20, 2026)
 
 The [same-host cross-process lease qualifier](MULTIPROCESS-LEASE-QUALIFICATION.md)
 exercises the genuine installed ConversationLease with **five distinct

@@ -1,6 +1,29 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence - SAT-B01m2f-e (November 20, 2026)
+## Latest bounded security finding - SAT-B01m2f-f-a (November 20, 2026)
+
+The [lease-record integrity investigation](agent-canvas/LEASE-RECORD-INTEGRITY.md)
+confirmed a release-blocking **fail-open behavior** in the installed
+OpenHands ConversationLease: when a synthetic active lease record was
+made malformed, the installed parser treated it as absent and let a
+different owner claim generation 1 while the original process was alive.
+
+An [opt-in candidate](satelligence/fail_closed_lease.py) refused 15
+malformed/unsafe records, including duplicate JSON keys, invalid
+generations and expiry values, oversized records and symlinks. A valid
+synthetic claim, renewal, guarded write and release still worked.
+The [sanitized result](agent-canvas/lease-record-integrity-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LEASE-INTEGRITY.md)
+contain source-pinned native proof and failure boundaries. Linux
+**725/725 offline tests passed**; Windows **698 passed with 27 skips**.
+
+**The fix is not deployed. Application admission stays BLOCKED.**
+The original installed SDK remains unsafe on malformed lease records.
+Full AgentServerApp multi-process adoption, filesystem race controls,
+session-key revocation, tool approvals, inference accounting, SDK-only
+cleanup and unattended coding remain unqualified.
+
+## Previous bounded runtime evidence - SAT-B01m2f-e (November 20, 2026)
 
 The [independent-process lease qualifier](agent-canvas/MULTIPROCESS-LEASE-QUALIFICATION.md)
 now validates the **actual installed OpenHands ConversationLease**
