@@ -244,7 +244,7 @@ def new_target(p):
         (p/name).mkdir(exist_ok=False)
     return root(p)
 
-def finish(p,e,sources=LEGACY_SOURCES):
+def _finish(p,e,sources=LEGACY_SOURCES):
     pins=pins_for_sources(sources)
     write_new(p/"owner-profile.json",fixed_profile(p,e,pins))
     # Only immutable program/config files enter the manifest, never user data.
@@ -261,6 +261,9 @@ def finish(p,e,sources=LEGACY_SOURCES):
         if identity is not None:remove_created_file(manifest,identity)
         raise
     return digest,identity
+
+def finish(p,e,sources=LEGACY_SOURCES):
+    return _finish(p,e,sources)[0]
 
 def copy_payload(source,target,files,replacements=None,replacement_pins=None):
     replacements=replacements or {}
@@ -330,7 +333,7 @@ def prepare(sat,gui,qt,compiler,target):
     need(not any("webengine" in p.name.lower() or p.name.lower() in ("node.exe","electron.exe")
                  for p in (target/"app").rglob("*")),"unexpected bundled runtime")
     source_clean(sat,SAT_COMMIT);source_clean(gui,GUI_COMMIT)
-    return finish(target,e)[0]
+    return finish(target,e)
 
 def recover(source,expected,target):
     source=root(source)
@@ -338,7 +341,7 @@ def recover(source,expected,target):
     target=new_target(target)
     # Copy only the immutable inventory; never copy source data/workspace/outputs.
     copy_payload(source,target,m["files"])
-    return finish(target,m["external"],m["sources"])[0]
+    return finish(target,m["external"],m["sources"])
 
 def upgrade_transport(source,expected,sat_repo,target):
     source=root(source)
@@ -357,7 +360,7 @@ def upgrade_transport(source,expected,sat_repo,target):
     copy_payload(source,target,m["files"],
                  {chat_path:chat_blob},
                  {chat_path:TRANSPORT_PINS["scripts/satelligence_local_chat.py"]})
-    digest,manifest_identity=finish(target,m["external"],TRANSPORT_SOURCES)
+    digest,manifest_identity=_finish(target,m["external"],TRANSPORT_SOURCES)
     try:
         install_versioned_launcher(target,digest)
         verify(target,digest)
@@ -370,7 +373,8 @@ def install_versioned_launcher(p,manifest_digest):
     source=Path(__file__).resolve(strict=True)
     unlinked(source)
     helper=p/"prepare_phase_ii_preview.py"
-    shutil.copyfile(source,helper)
+    with source.open("rb") as src,helper.open("xb") as dst:
+        shutil.copyfileobj(src,dst)
     helper_digest=hash_file(helper)["sha256"]
     need(hash_file(source)["sha256"]==helper_digest,"versioned helper copy mismatch")
     profile=read_json(p/"owner-profile.json")

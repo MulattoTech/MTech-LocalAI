@@ -124,7 +124,7 @@ class TransportUpgradeTests(unittest.TestCase):
             with mock.patch.object(preview, "verify", return_value=legacy), \
                  mock.patch.object(preview, "TRANSPORT_PINS", {chat_path: chat_digest}), \
                  mock.patch.object(preview, "git", return_value=chat_blob), \
-                 mock.patch.object(preview, "finish", side_effect=finish_fixture):
+                 mock.patch.object(preview, "_finish", side_effect=finish_fixture):
                 result = preview.upgrade_transport(source, "a" * 64, repo, target)
             self.assertEqual(result, "new-manifest-digest")
             self.assertEqual(observed["sources"], preview.TRANSPORT_SOURCES)
@@ -181,6 +181,19 @@ class TransportUpgradeTests(unittest.TestCase):
                 with self.assertRaisesRegex(preview.PreviewDenied, "fixture failure"):
                     preview.finish(root, external)
             self.assertFalse((root / "manifest.json").exists())
+
+    def test_versioned_helper_conflict_is_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "backend").mkdir()
+            profile = preview.fixed_profile(root, {name: str(root / (name + ".exe"))
+                                                    for name in preview.EXTERNAL_PINS})
+            (root / "owner-profile.json").write_bytes(preview.canonical(profile))
+            helper = root / "prepare_phase_ii_preview.py"
+            helper.write_bytes(b"preserve existing helper")
+            with self.assertRaises(FileExistsError):
+                preview.install_versioned_launcher(root, "a" * 64)
+            self.assertEqual(helper.read_bytes(), b"preserve existing helper")
 
 
 if __name__ == "__main__":
