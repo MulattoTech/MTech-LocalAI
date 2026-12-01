@@ -1,6 +1,36 @@
 # M-TechLabs Local AI
 
-## Latest bounded controller UID boundary qualification - SAT-B01m2f-f-d (November 20, 2026)
+## Latest bounded concurrent controller/tool UID isolation - SAT-B01m2f-f-e (November 20, 2026)
+
+The [concurrent UID isolation qualification](agent-canvas/CONTROLLER-TOOL-UID-ISOLATION.md)
+now verifies the **real strict-native lease controller** running as
+UID 10001 while a **synthetic untrusted tool-role worker** runs
+simultaneously as UID 10002 with a **different Docker volume**.
+The tool-role worker had no controller lease path; a separate
+read-only negative mount of the controller volume still resulted in
+four UID-based filesystem denials. The controller stayed alive and
+then released its lease cleanly.
+
+The test also found two **implicit writable anonymous volumes**
+created by the OpenHands image even with a read-only root. The
+fixed source-bound test launch now overrides `/projects` and
+`/home/openhands/.openhands` with small private tmpfs mounts.
+The actual controller's Docker configuration was inspected and
+contained no unexpected named or anonymous data volumes.
+
+The [sanitized public result](agent-canvas/controller-tool-uid-isolation-qualification-20261120.json)
+and [engineering checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-CONTROLLER-TOOL-UID.md)
+document five native attempts, final passing attempt 5, source pins
+and exact cleanup. Linux offline **825/825 passed**; Windows
+**786 passed + 39 platform skips**.
+
+**Application admission remains BLOCKED.** This is a **synthetic
+tool-role** test, not an actual SDK TerminalTool process, two full
+AgentServerApp instances or a deployed controller/tool UID split.
+Existing installed lease bugs, approvals, inference accounting and
+unattended coding are still unqualified. No live model or tool ran.
+
+## Previous bounded controller UID boundary qualification - SAT-B01m2f-f-d (November 20, 2026)
 
 The [trusted lease-directory qualification](agent-canvas/TRUSTED-LEASE-UID-BOUNDARY.md)
 verified a real 0700 Linux directory hierarchy owned by controller
@@ -52,7 +82,7 @@ has been qualified. No live model, tools, or deployment was touched.
 
 The [lease atomic-write investigation](agent-canvas/LEASE-ATOMIC-WRITE-QUALIFICATION.md)
 confirmed a second installed OpenHands lease issue: the fixed
-\`owner_lease.tmp\` path followed a planted synthetic symlink and
+`owner_lease.tmp` path followed a planted synthetic symlink and
 overwrote its target. A new, **undeployed POSIX-only**
 [atomic-write candidate](satelligence/fail_closed_atomic_lease.py)
 uses an unpredictable O_EXCL/O_NOFOLLOW temporary file, ownership

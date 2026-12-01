@@ -1,0 +1,139 @@
+{
+  "application_admission": "BLOCKED",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "milestone": "SAT-B01m2f-f-e",
+  "native": {
+    "actual_Docker_controller_HostConfig_inspected": true,
+    "actual_OpenHands_terminal_tool_invoked": false,
+    "actual_controller_mount_count_expected": 6,
+    "agent_runs": 0,
+    "controller_and_tool_role_concurrent": true,
+    "controller_remained_running_during_tool_role_and_outsider_test": true,
+    "controller_strict_lease_released_after_tool_role": true,
+    "controller_uid": 10001,
+    "controller_volume_count_expected": 1,
+    "five_read_only_public_source_binds_expected": true,
+    "four_outsider_denials": {
+      "cannot_create_controller_child": true,
+      "cannot_open_controller_directory": true,
+      "cannot_read_lease": true,
+      "cannot_write_controller_lock": true
+    },
+    "image_implicit_volume_tmpfs_overrides": [
+      "/projects",
+      "/home/openhands/.openhands"
+    ],
+    "model_requests": 0,
+    "outsider_UID_DAC_denied_four_operations": true,
+    "outsider_read_only_controller_volume_negative_test": true,
+    "owning_controller_container_removed": true,
+    "passing_attempt": 5,
+    "passing_receipt_sha256": "c51435c4af3db6a57d9093f7f46dd411d3749b16414045709e69d1e7e8fda265",
+    "passing_source_policy_sha256": "7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b",
+    "passing_source_worker_sha256": "e9dd12cd6c53baf55d38a3d71f8a04d0661752ede53936a9ab177e4e2235d2a4",
+    "raw_controller_log_sha256": "de243773f1f555671c1b082c3049419407202f4f402d35645ee9e74ad5d471ec",
+    "raw_outsider_log_sha256": "2965855429c7def179ed60efa243eab979920980ecfa8f6176d11755c19ac2a9",
+    "raw_tool_role_log_sha256": "6e2780eb6c6d7da98d3d81a688bd127548931886e97041c92569dc5100d84472",
+    "real_installed_strict_native_lease_held_by_controller": true,
+    "sdk_tool_actions": 0,
+    "tool_role_and_outsider_containers_removed": true,
+    "tool_role_controller_directory_absent": true,
+    "tool_role_had_its_own_named_volume": true,
+    "tool_role_no_controller_volume_mounted_by_fixed_policy": true,
+    "tool_role_synthetic_scratch_write_passed": true,
+    "two_owned_named_volumes_removed": true,
+    "unexpected_anonymous_writable_volumes": 0,
+    "untrusted_tool_role_uid": 10002
+  },
+  "next": "SAT-B01m2f-f-f: independently qualify real OpenHands terminal backend process/mount namespace and UID separation under a pinned SDK instance, then attempt two genuine AgentServerApp instances sharing a trusted controller-only lease volume without inference/tool actions.",
+  "parent_commit": "0379653b42802b9fc8371f0d9841e2d70ed185a4",
+  "ready_for_unattended_coding": false,
+  "retained_native_history": {
+    "all_five_attempt_resources_removed": true,
+    "correction": "Pinned policy file read-only mount added; implicit image volume targets overridden using private tmpfs",
+    "earlier_passing_attempts": 1,
+    "earlier_refused_attempts": 3,
+    "first_refusal_reason": "Fixture path-type check rejected concrete WindowsPath",
+    "previous_receipts_sha256": [
+      {
+        "attempt": 1,
+        "qualified": false,
+        "receipt_sha256": "5bf922b65a28ec0ee2ea56e3479e1146d8993f7e4ff2332d5eed0a0762fa178c"
+      },
+      {
+        "attempt": 2,
+        "qualified": false,
+        "receipt_sha256": "2e621435456428b3b8ecb4f00cd9304ab7c1630b08ba2fdca29293863fd6a79e"
+      },
+      {
+        "attempt": 3,
+        "qualified": false,
+        "receipt_sha256": "cda4fb714e6ebb4c8dd1280036b384deb9aaf15ead8fcdca456727ed863b17b0"
+      },
+      {
+        "attempt": 4,
+        "qualified": true,
+        "receipt_sha256": "379afb9f336767f486034b9ee1e864b4cb61daf818b93dbefcdfd028ac270438"
+      }
+    ],
+    "second_third_refusal_reason": "Container policy/source input checks rejected incomplete fixture"
+  },
+  "schema_version": 1,
+  "scope": "source_pinned_synthetic_controller_and_untrusted_tool_role_concurrent_isolated_Docker_UID_and_mount_policy",
+  "security_and_admission": {
+    "Gate_3_qualified": false,
+    "actual_OpenHands_SDK_terminal_tool_UID_isolation_tested": false,
+    "all_attempt_inference_accounting_qualified": false,
+    "compiled_canvas_qualified": false,
+    "controller_tool_UID_isolation_deployed_to_live_runtime": false,
+    "controller_vs_synthetic_untrusted_role_UID_and_volume_isolation_in_fixture": true,
+    "cross_host_distributed_fencing_qualified": false,
+    "exact_model_instance_release_qualified": false,
+    "installed_lease_parser_and_temp_writer_fixed": false,
+    "model_requests_or_agent_tool_actions_allowed": false,
+    "normal_SDK_only_terminal_shutdown_qualified": false,
+    "per_action_approval_and_execution_qualified": false,
+    "same_UID_hostile_writers_fenced": false,
+    "session_key_revocation_qualified": false,
+    "two_running_full_AgentServerApp_instances_qualified": false
+  },
+  "source_contract": {
+    "Docker_network_none_and_read_only_root": true,
+    "Docker_no_new_privileges_and_dropped_capabilities": true,
+    "five_fixed_source_bind_mounts_read_only": true,
+    "fixed_names_resources_and_UIDs": true,
+    "no_arbitrary_process_or_shell_entrypoints": true,
+    "policy_sha256": "7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b",
+    "previous_atomic_lease_source_unchanged": true,
+    "previous_strict_lock_source_unchanged": true,
+    "source_manifest_sha256": "caa855c059a28f96af9d88f8919ee5eeb5f9c17efae3d678f6025be6e8b59b9a",
+    "worker_sha256": "e9dd12cd6c53baf55d38a3d71f8a04d0661752ede53936a9ab177e4e2235d2a4"
+  },
+  "validation": {
+    "all_owned_native_resources_absent": true,
+    "final_Linux_test_container_removed": true,
+    "ignored_final_receipt_sha256": "ac771745ad3a6c8713a9f549566f829eb6e75f372bb62e6a54c8d2718c0399a5",
+    "linux": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 825,
+      "skipped": 0,
+      "total": 825
+    },
+    "new_focused_regressions": 28,
+    "python_files_ast_parsed": 110,
+    "source_sha256": {
+      "satelligence/controller_tool_uid_policy.py": "7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b",
+      "satelligence/test_controller_tool_uid_policy.py": "343d4a49437bd397e086dce062d27f94a51b328d23ab4098e9ef73751e339694",
+      "satelligence/uid-isolation-source-contract-20261120.json": "caa855c059a28f96af9d88f8919ee5eeb5f9c17efae3d678f6025be6e8b59b9a",
+      "satelligence/uid_role_worker.py": "e9dd12cd6c53baf55d38a3d71f8a04d0661752ede53936a9ab177e4e2235d2a4"
+    },
+    "windows": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 786,
+      "skipped": 39,
+      "total": 825
+    }
+  }
+}

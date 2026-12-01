@@ -2,7 +2,30 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current private controller UID boundary qualification - SAT-B01m2f-f-d (November 20, 2026)
+## Current concurrent controller/tool UID isolation qualification - SAT-B01m2f-f-e (November 20, 2026)
+
+The [owned concurrent UID/mount qualifier](CONTROLLER-TOOL-UID-ISOLATION.md)
+launches a real strict-native lease controller at UID 10001 and a
+**synthetic** untrusted tool-role worker at UID 10002 in separate
+containers with **different named volumes**. While the controller
+was alive, the tool role could not see the controller private path.
+A separately tested outsider UID 10002 with a deliberate read-only
+controller-volume mount was denied four filesystem operations.
+The controller then released its owned lease and exited cleanly.
+
+The fixed launcher also overrides the OpenHands image's implicit
+`/projects` and `/home/openhands/.openhands` writable anonymous
+volume declarations with private tmpfs. Actual controller mounts,
+UID, network and read-only root were source-checked before
+acceptance. [Evidence](controller-tool-uid-isolation-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-CONTROLLER-TOOL-UID.md):
+Linux 825/825 passed; Windows 786 passed + 39 skips.
+
+This is **not actual TerminalExecutor or TerminalTool UID isolation,
+a full two-instance AgentServerApp test, or a production change**.
+Application admission remains BLOCKED.
+
+## Previous private controller UID boundary qualification - SAT-B01m2f-f-d (November 20, 2026)
 
 The [private lease-directory test](TRUSTED-LEASE-UID-BOUNDARY.md)
 uses three real isolated Docker containers sharing one disposable
