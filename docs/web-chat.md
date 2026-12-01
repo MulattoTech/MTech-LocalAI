@@ -52,7 +52,7 @@ Start **Ralph Loop** to have Qwen propose its own next prompt, answer it and rep
 
 Open **Plugins** to browse the local catalogue. Install and enable a plugin to use it. A custom prompt plugin has a name, description and template with a literal `{input}` placeholder. Run it with your text and place the draft in the composer when you want to use it. You can disable, uninstall or delete custom entries later.
 
-The MTerm-CLI plugin is a manually invoked connection to the host's installed MCP gateway. Leave its input blank to check the connection, or enter a math expression. It displays the tool result before you decide whether to use it in chat. [Open the plugin manager](https://satelligence.m-techlabs.com/#plugins).
+The MTerm-CLI plugin connects to the host's installed MCP gateway. Choose **Connection status**, **Read Satelligence overview**, or **Calculator**. The overview reads the opening 25 lines of the running checkout's README through MTerm. Review the result and choose **Bring into conversation** to use it in a follow-up or a Ralph Loop design discussion. [Open the plugin manager](https://satelligence.m-techlabs.com/#plugins).
 
 This adapter uses the managed Windows installation. It starts the installed Node executable at `C:\Program Files\nodejs\node.exe` and opens a short-lived local stdio MCP session. The gateway defaults to `H:\MTechLabs\MCP`. A host administrator can set `SATELLIGENCE_MTERM_HOME` to the absolute directory of another trusted installation containing `runtime\gateway.mjs` and `state\manager.json`. Its existing manager policy applies. This installation is a separate prerequisite when moving the app to a new host.
 
