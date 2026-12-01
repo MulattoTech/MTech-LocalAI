@@ -25,6 +25,7 @@
   let status = null;
   let statusFailed = false;
   let request = null;
+  let generatedRequest = false;
   let noticeTimer = null;
   let storageWarningShown = false;
   const openaiConsent = new Set();
@@ -45,7 +46,7 @@
           typeof message.content === "string"
         ).map((message) => ({
           role: message.role, content: message.content,
-          interrupted: Boolean(message.interrupted)
+          interrupted: Boolean(message.interrupted), generated: message.generated === true
         }))
       }));
     } catch {
@@ -91,6 +92,41 @@
 
   function current() {
     return conversations.find((conversation) => conversation.id === activeId) || null;
+  }
+
+  function getState() {
+    return { provider: preferences.provider, busy: Boolean(request),
+      ready: preferences.provider === "local" && Boolean(status?.local_ready), conversation: current() };
+  }
+
+  function setDraft(text) {
+    if (typeof text !== "string" || (request && !generatedRequest)) return false;
+    elements.prompt.value = text;
+    resizePrompt();
+    elements.prompt.focus();
+    return true;
+  }
+
+  function openArchived(thread) {
+    if (request || !thread || typeof thread.id !== "string" || !Array.isArray(thread.messages)) return false;
+    const prior = conversations.find((chat) => chat.id === thread.id);
+    const incoming = thread.messages.map(({role, content, generated}) => ({
+      role, content, generated: generated === true, interrupted: false
+    }));
+    if (prior && prior.messages.length && !prior.messages.every((msg, index) =>
+      msg.role === incoming[index]?.role && msg.content === incoming[index]?.content)) {
+      // A different device or a paused archive can leave a unique local draft.
+      prior.id = makeId();
+      prior.title = prior.title.slice(0, 80) + " (browser copy)";
+    }
+    conversations = conversations.filter((chat) => chat.id !== thread.id);
+    conversations.unshift({ id: thread.id, title: String(thread.title || "Archived conversation"),
+      updated: Date.now(), messages: incoming });
+    activeId = thread.id;
+    saveHistory();
+    render();
+    closeSidebar();
+    return true;
   }
 
   function makeId() {
@@ -181,7 +217,9 @@
     body.className = "message-body";
     const label = document.createElement("div");
     label.className = "message-label";
-    label.textContent = message.role === "user" ? "You" : "Satelligence";
+    label.textContent = message.role === "user"
+      ? (message.generated ? "Ralph Loop · prompt" : "You")
+      : (message.generated ? "Satelligence · Ralph Loop" : "Satelligence");
     const content = document.createElement("div");
     content.className = "message-text";
     content.textContent = message.content;
@@ -266,7 +304,7 @@
     elements.send.disabled = Boolean(request) || !available || !elements.prompt.value.trim();
     elements.stop.hidden = !request;
     elements.send.hidden = Boolean(request);
-    elements.prompt.disabled = Boolean(request);
+    elements.prompt.disabled = Boolean(request) && !generatedRequest;
     if (!status) {
       elements.hint.textContent = statusFailed ? "Server unavailable" : "Checking server…";
     } else if (!available) {
@@ -277,6 +315,7 @@
       elements.hint.textContent = "Enter to send · Shift+Enter for a new line";
     }
     updateProviderUI();
+    document.dispatchEvent(new CustomEvent("satelligence:state"));
   }
 
   async function refreshStatus() {
@@ -327,7 +366,20 @@
       }
     }
     if (pendingUser) completed.push(pendingUser);
-    return completed;
+    // Keep the original goal where it fits, and the newest complete pairs.
+    // The archive still holds full turns when the model's input window fills.
+    const tail = completed.slice(-1);
+    const size = (items) => new TextEncoder().encode(JSON.stringify(items)).length;
+    for (let i = completed.length - 3; i >= 0 && tail.length + 2 <= 61; i -= 2) {
+      const pair = completed.slice(i, i + 2);
+      if (size([...pair, ...tail]) > 28672) break;
+      tail.unshift(...pair);
+    }
+    if (tail.length < completed.length && completed.length >= 3 &&
+        size([...completed.slice(0, 2), ...tail]) <= 28672) {
+      tail.unshift(...completed.slice(0, 2));
+    }
+    return tail;
   }
 
   function parseEvent(line, onDelta) {
@@ -409,10 +461,12 @@
     if (request) request.abort();
   }
 
-  async function sendMessage() {
-    const text = elements.prompt.value.trim();
-    if (!text || request) return;
+  async function sendMessage(generatedText, expectedId) {
+    const generated = typeof generatedText === "string";
+    const text = (generated ? generatedText : elements.prompt.value).trim();
+    if (!text || request) return false;
     const provider = preferences.provider;
+    if (generated && (provider !== "local" || current()?.id !== expectedId || elements.prompt.value.trim())) return false;
     if (!status || (provider === "local" && !status.local_ready) || (provider === "openai" && !status.byok_available)) {
       showNotice("The selected model is unavailable. Check Settings or restart the server.");
       return;
@@ -427,17 +481,17 @@
       if (!approved) return;
       openaiConsent.add(conversation.id);
     }
-    const user = { role: "user", content: text, interrupted: true, pending: true };
+    const user = { role: "user", content: text, generated, interrupted: true, pending: true };
     conversation.messages.push(user);
     if (conversation.messages.length === 1) conversation.title = titleFrom(text);
     conversation.updated = Date.now();
     user.interrupted = false;
     const payloadMessages = contextMessages(conversation.messages);
     user.interrupted = true;
-    elements.prompt.value = "";
+    if (!generated) elements.prompt.value = "";
     resizePrompt();
     clearNotice();
-    const assistant = { role: "assistant", content: "", interrupted: true, pending: true };
+    const assistant = { role: "assistant", content: "", generated, interrupted: true, pending: true };
     conversation.messages.push(assistant);
     saveHistory();
     render();
@@ -445,9 +499,14 @@
     const typing = elements.messages.lastElementChild?.querySelector(".typing");
     const controller = new AbortController();
     request = controller;
+    generatedRequest = generated;
     updateControls();
     try {
       const body = { messages: payloadMessages, provider, max_tokens: preferences.maxTokens };
+      if (provider === "local" && window.SatelligenceLibrary) {
+        const { archive, recall } = window.SatelligenceLibrary.options();
+        body.workspace = { thread_id: conversation.id, turn_id: makeId(), archive, recall, generated };
+      }
       if (provider === "openai" && status.byok_model) body.model = status.byok_model;
       const response = await fetch("/api/chat", {
         method: "POST",
@@ -489,12 +548,16 @@
       }
     } finally {
       user.pending = false;
-      if (request === controller) request = null;
+      if (request === controller) {
+        request = null;
+        generatedRequest = false;
+      }
       conversation.updated = Date.now();
       saveHistory();
       render();
       elements.prompt.focus();
     }
+    return !user.interrupted && !assistant.interrupted;
   }
 
   function resizePrompt() {
@@ -580,6 +643,8 @@
     elements.prompt.focus();
   }));
 
+  window.SatelligenceChat = { getState, setDraft, openArchived, cancel: cancelResponse,
+    sendGenerated: (text, id) => sendMessage(text, id), notify: (text) => showNotice(text, "info") };
   render();
   refreshStatus();
 })();
