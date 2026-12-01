@@ -20,6 +20,7 @@ import sys
 SAT_COMMIT="b0a9786dae4ea69ec8690bc544df09f99f842d55"
 GUI_COMMIT="146a768da1ff3dc5850bff2f3618e59a0863a9d4"
 CLI_COMMIT="ae13ea5bbf0a797e20a4ea9b17763306ef66468e"
+NATIVE_EXE_SHA256="f338531f3c422c9d2210aba73e22ec223ab641f1ce2a32f6fbf50e701d97099a"
 PINS={
 "config/deployment.json":"3ae61a579c03acd3223f2bb3354dfc210dedb51258faeb29b3f0599ccd1a5455",
 "scripts/satelligence_local_chat.py":"043d0a5a0e228200434841cec381d83769c1607856ed0cec39f0db39bba3d3b5",
@@ -77,6 +78,9 @@ def hash_file(p,system_file=False):
     need((a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==
          (b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns),"file changed")
     return {"bytes":a.st_size,"sha256":h}
+
+def require_reviewed_native_executable(digest):
+    need(digest==NATIVE_EXE_SHA256,"native executable is not the reviewed GUI build")
 
 def canonical(v):
     return json.dumps(v,sort_keys=True,ensure_ascii=True,indent=2,allow_nan=False).encode("ascii")+b"\n"
@@ -197,6 +201,7 @@ def verify(p,expected,*,external=True):
     need(backend==PINS,"reviewed companion content changed")
     need("app/mterm.exe" in actual and "app/platforms/qwindows.dll" in actual and
          "app/sqldrivers/qsqlite.dll" in actual,"packaged native prerequisites absent")
+    require_reviewed_native_executable(actual["app/mterm.exe"]["sha256"])
     profile=read_json(p/"owner-profile.json")
     need(profile==fixed_profile(p,e),"owner profile is not the reviewed binding")
     if external:verify_external(p,profile)
@@ -246,6 +251,7 @@ def prepare(sat,gui,qt,compiler,target):
         with f.open("xb") as out:out.write(blob)
     exe=gui/"out/satelligence-protocol/native/mterm.exe"
     root(exe.parent);h=hash_file(exe)
+    require_reviewed_native_executable(h["sha256"])
     shutil.copyfile(exe,target/"app/mterm.exe")
     need(hash_file(target/"app/mterm.exe")==h,"native executable copy mismatch")
     deploy=qt/"bin/windeployqt.exe";unlinked(deploy)
