@@ -2,7 +2,24 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current source preflight — SAT-B01m slice 1 (November 20, 2026)
+## Current guarded first-message boundary — SAT-B01m2a (November 20, 2026)
+
+The [direct SDK first-message entry probe](FIRST-MESSAGE-ENTRY-BOUNDARY.md)
+stopped `LocalConversation.send_message` at its real ambient-initialization
+entry point **before** executing any plugin/hook/tool initializer. The fifth final-source
+owned native attempt passed with one trap call, one pinned IPv6 loopback
+capability check (socket closed), no unexpected audited process/network
+effects and exact cleanup. The [fixed-field result](first-message-entry-boundary-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FIRST-MESSAGE-ENTRY.md)
+record the three earlier refusals. Full Linux offline suite: 496 passed;
+Windows: 481 passed and 15 platform skips.
+
+**Application admission stays BLOCKED.** This test intentionally does not
+qualify an effective tool map, ambient discovery, message persistence,
+server-level `run=False`, actual model/tool calls, compiled Canvas or
+unattended operation.
+
+## Previous source preflight — SAT-B01m slice 1 (November 20, 2026)
 
 The [first-message source preflight](FIRST-MESSAGE-SOURCE-PREFLIGHT.md) verifies
 eight pinned installed public SDK/server sources and their actual initialization,

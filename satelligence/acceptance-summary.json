@@ -5764,5 +5764,63 @@
       "ready_for_unattended_coding": false
     },
     "next": "Guarded native owned first-message no-run and actual tool-map materialization, with ambient-resource observations, bounded side effects, independent cleanup and no inference."
+  },
+  "first_message_entry_boundary_20261120": {
+    "schema_version": 1,
+    "milestone": "SAT-B01m2a",
+    "status": "REAL_INSTALLED_SEND_MESSAGE_PRE_AMBIENT_TRAP_PASSED",
+    "parent_commit": "e5019d8c0c5f9f214a69be114056b6c02bc2fade",
+    "development_branch": "satelligence/first-message-entry-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FIRST-MESSAGE-ENTRY.md",
+    "guide": "agent-canvas/FIRST-MESSAGE-ENTRY-BOUNDARY.md",
+    "public_result": "agent-canvas/first-message-entry-boundary-20261120.json",
+    "public_result_sha256": "99a4768c048b4d35a35a3a4c2de5454efaeb43255ef7ea10fbd2b697b5be7f2c",
+    "native": {
+      "attempts": 5,
+      "blocked_attempts_preserved": 3,
+      "qualified_result": "FIRST_MESSAGE_PRE_AMBIENT_TRAP_OBSERVED",
+      "observed_entry_calls": 1,
+      "ambient_loading_executed": false,
+      "model_requests": 0,
+      "tool_executions": 0,
+      "message_persisted": false,
+      "owned_container_removed": true,
+      "source_probe_sha256": "3913c9aaca2b31a8e00ab98a4a746038ffbadb6460daef6fe4d4f3f097c9af28",
+      "ignored_native_receipt_sha256": "061d689045df7ba8882d2936746c14b17125452fd354c348be0585089fac6f40",
+      "earlier_passing_source_version_preserved": true
+    },
+    "validation": {
+      "linux": {
+        "total": 496,
+        "passed": 496,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 496,
+        "passed": 481,
+        "skipped": 15,
+        "failures": 0
+      },
+      "python_ast_parsed": 70,
+      "ignored_receipt_sha256": "74b9b4b2d0f46e7982912b9bc43cae24a707992f57cdd0a465bbe25d8228edbb",
+      "source_manifest_sha256": "f61efc62c4643c4e778b7f950afbecfd30219301e0855a882362cd4f8cfda584",
+      "local_ipv6_source_sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74"
+    },
+    "readiness": {
+      "application_admission": false,
+      "full_first_message_workflow": false,
+      "ambient_plugin_and_hook_behavior": false,
+      "effective_runtime_tool_map": false,
+      "event_service_send_run_false": false,
+      "cumulative_inference_accounting": false,
+      "individual_tool_approvals": false,
+      "exact_model_instance_cleanup": false,
+      "normal_interpreter_shutdown": false,
+      "compiled_canvas": false,
+      "gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2b genuine ambient resource/tool initialization qualification without inference, followed by server-level no-run first message, approvals/accounting and exact cleanup."
   }
 }

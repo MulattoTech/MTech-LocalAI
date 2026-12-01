@@ -1,0 +1,59 @@
+{
+  "actual_agent_tool_initialization": false,
+  "actual_ambient_plugin_or_hook_loading": false,
+  "actual_native_attempt": 5,
+  "actual_native_result": "FIRST_MESSAGE_PRE_AMBIENT_TRAP_OBSERVED",
+  "actual_native_seconds": 10.906,
+  "actual_sdk_send_message_call": true,
+  "actual_source_sha256": "3913c9aaca2b31a8e00ab98a4a746038ffbadb6460daef6fe4d4f3f097c9af28",
+  "actual_tool_map_qualified": false,
+  "agent_tool_executions": 0,
+  "application_admission": "BLOCKED",
+  "conversation_cleanup_confirmed": true,
+  "cumulative_inference_accounting_qualified": false,
+  "first_message_end_to_end_qualified": false,
+  "gate_3_qualified": false,
+  "installed_image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "milestone": "SAT-B01m2a",
+  "model_requests": 0,
+  "next_task": "Qualify real ambient plugin/hook discovery, safe tool materialization, and effective readback under new controlled ownership with no model request; then service-level send(run=False) and cleanup. This probe intentionally stops before that boundary.",
+  "normal_interpreter_shutdown_qualified": false,
+  "owned_container_cleanup_confirmed": true,
+  "parent_commit": "e5019d8c0c5f9f214a69be114056b6c02bc2fade",
+  "pre_ambient_trap_count": 1,
+  "previously_pinned_ipv6_loopback_capability": {
+    "bind_observed": true,
+    "other_network_or_process_effects_denied": 0,
+    "public_source_sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+    "socket_closed": true
+  },
+  "prior_native_failed_or_refused_attempts_preserved": 3,
+  "prior_native_passing_source_version_preserved": true,
+  "public_candidate_sha256": "0de9932bec1d5a1d726348272e60840e9f8c04140be5b136b622e472b7c2dd26",
+  "ready_for_unattended_coding": false,
+  "run_at_utc": "2026-11-20T17:11:56.424902+00:00",
+  "run_true_authorized": false,
+  "schema_version": 1,
+  "scope": "real_installed_sdk_direct_send_message_pre_ambient_trap_only",
+  "server_event_service_run_false_qualified": false,
+  "source_manifest_sha256": "f61efc62c4643c4e778b7f950afbecfd30219301e0855a882362cd4f8cfda584",
+  "user_message_persisted": false,
+  "validation": {
+    "ignored_final_validation_sha256": "74b9b4b2d0f46e7982912b9bc43cae24a707992f57cdd0a465bbe25d8228edbb",
+    "ignored_native_receipt_sha256": "061d689045df7ba8882d2936746c14b17125452fd354c348be0585089fac6f40",
+    "linux": {
+      "failures": 0,
+      "passed": 496,
+      "skipped": 0,
+      "total": 496
+    },
+    "python_ast_files": 70,
+    "source_files_reverified": 8,
+    "windows": {
+      "failures": 0,
+      "passed": 481,
+      "skipped": 15,
+      "total": 496
+    }
+  }
+}

@@ -1,6 +1,24 @@
 # M-TechLabs Local AI
 
-## Latest source preflight — SAT-B01m slice 1 (November 20, 2026)
+## Latest bounded runtime evidence — SAT-B01m2a (November 20, 2026)
+
+The [guarded first-message entry check](agent-canvas/FIRST-MESSAGE-ENTRY-BOUNDARY.md)
+called the real installed SDK `LocalConversation.send_message` in a new owned,
+network-disabled, nonprivileged container. A one-shot safety sentinel stopped
+the call **before ambient plugins/hooks or tools initialized**. The fifth final-source
+native attempt passed this deliberately narrow boundary: one observed entry,
+zero model requests and tool executions, no persisted user message, and
+confirmed conversation/container cleanup. See the [sanitized result](agent-canvas/first-message-entry-boundary-20261120.json)
+and [engineering checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FIRST-MESSAGE-ENTRY.md).
+Final offline validation: 496/496 Linux tests passed; Windows 481 passes
+and 15 platform-specific skips.
+
+**Application admission remains BLOCKED.** The effective tool map, real
+ambient loading, a complete first message, server-level `run=False`,
+inference accounting, individual approvals and ordinary SDK shutdown are not
+qualified. No live model or deployment was activated.
+
+## Previous source preflight — SAT-B01m slice 1 (November 20, 2026)
 
 The [first-message source preflight](agent-canvas/FIRST-MESSAGE-SOURCE-PREFLIGHT.md)
 checks eight exact public source files from the pinned installed SDK and
