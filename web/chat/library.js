@@ -81,7 +81,7 @@
         const details = element("div", "", "library-row-details");
         details.append(element("strong", item.title || "Untitled conversation"));
         if (item.updated != null) {
-          const date = new Date(item.updated);
+          const date = new Date(item.updated * 1000);
           if (!Number.isNaN(date.getTime())) details.append(element("small", `Updated ${date.toLocaleString()}`));
         }
         const actions = element("div", "", "library-row-actions");
