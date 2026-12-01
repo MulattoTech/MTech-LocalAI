@@ -1,6 +1,23 @@
 # M-TechLabs Local AI
 
-## Current engineering state — November 20, 2026 (America/Chicago)
+## Latest engineering qualification — SAT-B01l (November 20, 2026)
+
+The [application/session qualification](agent-canvas/APPLICATION-SESSION-QUALIFICATION.md)
+exercised the real installed in-process ASGI app in a separate network-none,
+CPU-only test container. All nine startup/shutdown/inventory stages and 22
+authentication/workspace request cases passed in 47.203 seconds, with exact
+owned-container and input cleanup. The [sanitized native summary](agent-canvas/application-session-qualification-20261120.json)
+records 153 source pins and zero model requests, SDK tool executions or public
+listeners. Linux validation passed 456/456 tests; Windows passed 443 with 13
+explicit platform skips. See the [B01l engineering checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-APPLICATION-SESSION.md).
+
+**Application admission remains BLOCKED.** Cookie deletion did not revoke a
+retained session key; the tested cookie has a ten-year configured lifetime.
+Browser/TLS, tool initialization, first-message behavior, leases, cumulative
+inference accounting, approvals, normal SDK shutdown and compiled Canvas remain
+unqualified. Gate 3 and unattended coding are not approved.
+
+## Previous engineering state — SAT-B01k (November 20, 2026)
 
 SAT-B01k qualifies the [real installed service factory](agent-canvas/SERVER-WORKSPACE-QUALIFICATION.md)
 in a separately owned CPU-only container. The actual `ConversationService`

@@ -5625,5 +5625,93 @@
       "ready_for_unattended_coding": false
     },
     "next_task": "Qualify the actual application-entry/session-authentication boundary, then initialized-tool and first-message behavior; establish cumulative all-attempt inference accounting, individual approvals and exact-instance abort/cleanup before a live model request."
+  },
+  "application_session_qualification_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01l",
+    "status": "owned_application_asgi_session_qualification_passed; live_admission_blocked",
+    "observed_at": "2026-11-20T14:07:25.703525+00:00",
+    "development_branch": "satelligence/application-session-20261120",
+    "published_parent": "d630606db4f5541d025bd7ef234a90489537d133",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-APPLICATION-SESSION.md",
+    "guide": "agent-canvas/APPLICATION-SESSION-QUALIFICATION.md",
+    "public_result": "agent-canvas/application-session-qualification-20261120.json",
+    "public_result_sha256": "9771de6494bfcff0da3419052126a9ceb28d28898a2848701ac8ce91d957ae8f",
+    "source_contract_sha256": "b1c5b71a0052bc70385fde206742e5c47e2a2e8148d9735ed198e2fb55b842ad",
+    "source_pin_count": 153,
+    "source_hashes": {
+      "satelligence/application-session-contract.json": "b1c5b71a0052bc70385fde206742e5c47e2a2e8148d9735ed198e2fb55b842ad",
+      "satelligence/application_session.py": "cb23e58cebd1d9069ac96ddd7c7b9df906a0f5173bfa9154bfbcebbc0f6dba01",
+      "satelligence/application_session_probe.py": "69e4ed668cb2fad59bbf692dc86bbf4c1b09697f7a9c3ab2ae937c2b643c215d",
+      "satelligence/installed_runtime.py": "4bda9c284c7e4eca1703d4a7e2c616f60ccb37e0f06aea2cbab966b961d26f25",
+      "satelligence/installed_runtime_probe.py": "a296a12ec04a6d24e0364728f3a03a43d235b4ea1ec78f27210925b8cd4751a1",
+      "satelligence/test_application_session.py": "d7adfae8241d1fff57ab5f68b8cde15db0fb8942b6ee570b353cb45fc78c3183"
+    },
+    "native": {
+      "qualified_result": "APPLICATION_SESSION_ASGI_QUALIFIED",
+      "seconds": 47.203,
+      "stages_passed": 9,
+      "http_request_cases_passed": 22,
+      "native_receipt_sha256": "36f12f3eec7d056a94063d0da16ec07557b2fe0e50544c34f8789381f747b02c",
+      "owned_container_and_inputs_removed": true,
+      "model_requests": 0,
+      "sdk_tool_executions": 0,
+      "application_listener_started": false,
+      "earlier_native_attempts_retained_as_blocked": 6
+    },
+    "validation": {
+      "linux": {
+        "discovered": 456,
+        "errors": 0,
+        "failures": 0,
+        "parsed_python_files": 66,
+        "passed": 456,
+        "skipped": 0
+      },
+      "windows": {
+        "discovered": 456,
+        "errors": 0,
+        "failures": 0,
+        "parsed_python_files": 66,
+        "passed": 443,
+        "skipped": 13
+      },
+      "python_ast_parsed_per_platform": 66,
+      "verified_transferred_linux_evidence_files": 236,
+      "linux_receipt_sha256": "7eaf2934d253cc1189c355031ed34f8719d1305284c12c7742e9b822fb9c1a56",
+      "windows_receipt_sha256": "425a368b9fb55a070cb7e962230a73c5611180770a6ba895328b9887b46546b2"
+    },
+    "authentication": {
+      "cookie_configured_max_age_seconds": 315360000,
+      "cookie_deletion_revokes_existing_key": false,
+      "retained_cookie_accepted": true,
+      "retained_header_accepted": true,
+      "server_revocation_qualified": false,
+      "browser_or_tls_qualified": false
+    },
+    "preservation": {
+      "all_prior_objects_matched": true,
+      "loaded_model_state": "NOT_QUERIED",
+      "model_load_or_unload_requested": false,
+      "owned_containers_created_and_removed": 15,
+      "prior_stopped_containers_unchanged": 4,
+      "prior_worktrees_unchanged": 18,
+      "protected_files_unchanged": 59
+    },
+    "readiness": {
+      "full_sat_b01": false,
+      "application_live_admission": false,
+      "full_tool_initialization": false,
+      "first_message_ambient_behavior": false,
+      "conversation_lease_lifecycle": false,
+      "cumulative_all_attempt_inference_accounting": false,
+      "individual_live_tool_approvals": false,
+      "exact_instance_abort_and_release": false,
+      "compiled_canvas_binary": false,
+      "normal_sdk_shutdown": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next_task": "Qualify initialized tools and first-message ambient behaviors, then cumulative request accounting, individual approvals, abort/cleanup and exact-instance model release before any live inference."
   }
 }

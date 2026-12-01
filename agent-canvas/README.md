@@ -2,7 +2,24 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current preflight — November 20, 2026 (America/Chicago)
+## Current preflight — SAT-B01l (November 20, 2026)
+
+The [application-session qualifier](APPLICATION-SESSION-QUALIFICATION.md) drove
+the genuine installed ASGI startup, all 22 fixed session/workspace requests,
+shutdown and final import inventory in a fresh owned CPU-only test container.
+The seventh native attempt passed in 47.203 seconds; earlier failures remain
+retained. The [public summary](application-session-qualification-20261120.json)
+records 153 source pins, zero model requests and SDK tool executions, and
+confirmed container/input cleanup. Linux tests passed 456/456; Windows passed
+443 with 13 explicit platform skips. See the
+[application-session checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-APPLICATION-SESSION.md).
+
+Application admission remains **BLOCKED**. Cookie deletion does not revoke
+a retained session key under the observed route behavior. Browser/TLS,
+initialized tools, first-message behavior, inference accounting, individual
+approvals, leases, compiled Canvas and normal SDK shutdown remain unqualified.
+
+## Previous preflight — SAT-B01k (November 20, 2026)
 
 SAT-B01k's [server-workspace qualifier](SERVER-WORKSPACE-QUALIFICATION.md) now
 exercises the real `ConversationService` dataclass factory in an owned CPU-only

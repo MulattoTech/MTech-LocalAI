@@ -268,7 +268,7 @@ def _owned(metadata, plan, container_id=None):
     _require(container_id is None or metadata["Id"] == container_id, "CONTAINER_ID_CHANGED")
     labels = metadata.get("Config", {}).get("Labels") or {}
     qualifier = plan.get("qualifier", "b01j")
-    _require(qualifier in ("b01j", "b01k"), "CONTAINER_QUALIFIER_INVALID")
+    _require(qualifier in ("b01j", "b01k", "b01l"), "CONTAINER_QUALIFIER_INVALID")
     _require(metadata.get("Name") == "/" + plan["name"] and labels.get(LABEL) == qualifier
              and labels.get(RUN_LABEL) == plan["run_id"], "CONTAINER_OWNERSHIP_UNPROVEN")
 

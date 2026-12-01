@@ -134,7 +134,11 @@ def _image_file_boundary(path):
     # Resolve filesystem aliases once, then compare complete path components.
     # Rebuilding a Path for every mount on every imported file was measurably
     # expensive under profiling in the native qualification process.
-    resolved = os.path.realpath(os.fspath(path))
+    _resolved_image_file_boundary(os.path.realpath(os.fspath(path)))
+
+
+def _resolved_image_file_boundary(resolved):
+    """Internal canonical-path check shared without repeating realpath work."""
     separator = os.sep
     roots = (str(root).rstrip(separator) for root in IMAGE_FILE_ROOTS)
     _require(any(resolved == root or resolved.startswith(root + separator) for root in roots),
@@ -189,14 +193,18 @@ def _read_regular(path, cap, *, expected_sha256=None, expected_bytes=None, pin_i
 
 def _hash_regular(path, cap=67108864):
     """Hash public installed code in bounded chunks rather than retaining it."""
-    path = Path(path)
+    path = os.fspath(path)
+    resolved = os.path.realpath(path)
     # Package/stdlib trees may contain installer-created hardlinks. They are
     # accepted only in the observed immutable image namespace. Public bind
     # inputs (including this probe) retain the default single-link rule.
-    image_file = any(path.resolve().is_relative_to(root) for root in IMAGE_FILE_ROOTS)
+    separator = os.sep
+    image_file = any(resolved == str(root).rstrip(separator)
+                     or resolved.startswith(str(root).rstrip(separator) + separator)
+                     for root in IMAGE_FILE_ROOTS)
     if image_file:
-        _image_file_boundary(path)
-    before = path.lstat()
+        _resolved_image_file_boundary(resolved)
+    before = os.lstat(path)
     _require(stat.S_ISREG(before.st_mode)
              and (before.st_nlink >= 1 if image_file else before.st_nlink == 1)
              and 0 <= before.st_size <= cap, "INVENTORY_FILE_INVALID")
@@ -215,7 +223,7 @@ def _hash_regular(path, cap=67108864):
                 _require(total <= cap, "INVENTORY_FILE_TOO_LARGE")
                 digest.update(data)
         _require(total == before.st_size and _identity(opened) == _identity(os.fstat(descriptor))
-                 == _identity(path.lstat()), "INVENTORY_FILE_CHANGED")
+                 == _identity(os.lstat(path)), "INVENTORY_FILE_CHANGED")
     finally:
         os.close(descriptor)
     return {"bytes": total, "sha256": digest.hexdigest()}
@@ -857,6 +865,10 @@ class EffectGuard:
         """No extension entry point is admitted by the original probe."""
         return {}
 
+    def before_application_imports(self):
+        """Trusted extensions may prepare fixed owned inputs; default is inert."""
+        return None
+
 
 def _safe_failure(exc):
     name = type(exc).__name__
@@ -1004,37 +1016,42 @@ def _local_conversation(request, launched, modules):
 
 def _module_inventory(additional_origins=None):
     additional_origins = {} if additional_origins is None else additional_origins
-    _require(type(additional_origins) is dict and len(additional_origins) <= 1
-             and all(path == "/opt/pilot/server_workspace_probe.py"
+    _require(type(additional_origins) is dict and len(additional_origins) <= 2
+             and all(path in {"/opt/pilot/server_workspace_probe.py", "/opt/pilot/application_session_probe.py"}
                      and type(digest) is str and HEX64.fullmatch(digest)
                      for path, digest in additional_origins.items()),
              "ADDITIONAL_MODULE_ORIGIN_INVALID")
     records, exposed, cache, total = [], [], {}, 0
+    separator = os.sep
+    site_root = str(SITE_PACKAGES).rstrip(separator)
+    stdlib_root = os.path.normpath("/usr/local/lib/python3.13").rstrip(separator)
+    # Keep genuine filesystem resolution and every per-module record. Public
+    # origin labels need only component-aware slicing of that canonical path;
+    # repeated pathlib constructors were the observed native deadline frame.
     for name, module in sorted(list(sys.modules.items())):
         origin = getattr(module, "__file__", None)
         if not isinstance(origin, str) or origin.startswith("<"):
             continue
-        path = Path(origin)
-        if not path.is_absolute():
+        if not os.path.isabs(origin):
             continue
         _require(MODULE_NAME.fullmatch(name), "MODULE_IDENTIFIER_INVALID")
-        path = path.resolve()
-        if str(path) not in cache:
+        path = os.path.realpath(origin)
+        if path not in cache:
             data = _hash_regular(path)
             total += data["bytes"]
             _require(total <= 536870912 and len(cache) < 8000, "MODULE_INVENTORY_LIMIT")
-            cache[str(path)] = data
-        value = cache[str(path)]
-        if path.is_relative_to(SITE_PACKAGES):
-            public_origin = "site-packages/" + path.relative_to(SITE_PACKAGES).as_posix()
-        elif path.is_relative_to(Path("/usr/local/lib/python3.13")):
-            public_origin = "stdlib/" + path.relative_to(Path("/usr/local/lib/python3.13")).as_posix()
-        elif path == Path("/opt/pilot/installed_runtime_probe.py"):
+            cache[path] = data
+        value = cache[path]
+        if path == site_root or path.startswith(site_root + separator):
+            public_origin = "site-packages/" + (path[len(site_root) + 1:].replace(separator, "/") or ".")
+        elif path == stdlib_root or path.startswith(stdlib_root + separator):
+            public_origin = "stdlib/" + (path[len(stdlib_root) + 1:].replace(separator, "/") or ".")
+        elif path == os.path.normpath("/opt/pilot/installed_runtime_probe.py"):
             public_origin = "probe/installed_runtime_probe.py"
-        elif str(path) in additional_origins:
-            _require(value["sha256"] == additional_origins[str(path)],
+        elif path in additional_origins:
+            _require(value["sha256"] == additional_origins[path],
                      "ADDITIONAL_MODULE_ORIGIN_CHANGED")
-            public_origin = "probe/server_workspace_probe.py"
+            public_origin = "probe/" + os.path.basename(path)
         else:
             raise ProbeError("IMPORTED_MODULE_ORIGIN_UNQUALIFIED")
         record = {"module": name, "origin": public_origin, **value}
@@ -1124,7 +1141,10 @@ def run_probe(*, guard=None):
             if ok:
                 sys.path.append(str(SITE_PACKAGES))
                 guard.install()
-                ok, modules = stage("installed_imports", lambda: _imports(guard))
+                def configured_imports():
+                    guard.before_application_imports()
+                    return _imports(guard)
+                ok, modules = stage("installed_imports", configured_imports)
                 report["qualifications"]["installed_imports_qualified"] = ok
                 if ok:
                     ok, request = stage("request_validation", lambda: _validate_request(candidate, modules))
