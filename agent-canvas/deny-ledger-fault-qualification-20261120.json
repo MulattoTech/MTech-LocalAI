@@ -1,0 +1,112 @@
+{
+  "application_admission": "BLOCKED",
+  "cases": {
+    "bad_audit_hash": {
+      "error_code": "LEDGER_AUDIT_HASH_CHAIN_INVALID",
+      "observation": "FAIL_CLOSED"
+    },
+    "bad_audit_sequence": {
+      "error_code": "LEDGER_AUDIT_SEQUENCE_UNSAFE",
+      "observation": "FAIL_CLOSED"
+    },
+    "bad_session_expiry_type": {
+      "error_code": "LEDGER_SESSION_INVALID",
+      "observation": "FAIL_CLOSED"
+    },
+    "clock_rollback": {
+      "actions_allowed": false,
+      "observation": "WALL_CLOCK_ROLLBACK_REVIVES_ACTIVE_STATUS"
+    },
+    "crash_after_replace": {
+      "audit_events_after_restart": 3,
+      "fault_point": "after_replace_before_dir_fsync",
+      "observation": "PROCESS_CRASH_RELOAD_VALID",
+      "physical_power_loss_qualified": false,
+      "stranded_temp_found": false
+    },
+    "crash_before_replace": {
+      "audit_events_after_restart": 2,
+      "fault_point": "before_replace",
+      "observation": "PROCESS_CRASH_RELOAD_VALID",
+      "physical_power_loss_qualified": false,
+      "stranded_temp_found": true
+    },
+    "crash_post_commit": {
+      "audit_events_after_restart": 3,
+      "fault_point": "post_commit",
+      "observation": "PROCESS_CRASH_RELOAD_VALID",
+      "physical_power_loss_qualified": false,
+      "stranded_temp_found": false
+    },
+    "duplicate_json_key": {
+      "error_code": "DUPLICATE_JSON_KEY",
+      "observation": "FAIL_CLOSED"
+    },
+    "invalid_utf8": {
+      "error_code": "LEDGER_BAD_JSON",
+      "observation": "FAIL_CLOSED"
+    },
+    "multi_link_inode": {
+      "error_code": "LEDGER_EXISTING_FILE_IDENTITY_UNSAFE",
+      "observation": "FAIL_CLOSED"
+    },
+    "nonfinite_json": {
+      "error_code": "INVALID_JSON_CONSTANT",
+      "observation": "FAIL_CLOSED"
+    },
+    "oversized_record": {
+      "error_code": "LEDGER_EXISTING_FILE_IDENTITY_UNSAFE",
+      "observation": "FAIL_CLOSED"
+    },
+    "symlink_ledger": {
+      "error_code": "LEDGER_EXISTING_FILE_IDENTITY_UNSAFE",
+      "observation": "FAIL_CLOSED"
+    },
+    "truncated_json": {
+      "error_code": "LEDGER_BAD_JSON",
+      "observation": "FAIL_CLOSED"
+    },
+    "unauthenticated_rewrite": {
+      "actions_allowed": false,
+      "observation": "UNKEYED_AUTHENTICITY_GAP_CONFIRMED"
+    },
+    "world_readable_mode": {
+      "error_code": "LEDGER_EXISTING_FILE_IDENTITY_UNSAFE",
+      "observation": "FAIL_CLOSED"
+    }
+  },
+  "clock_rollback_resistance_qualified": false,
+  "execution": {
+    "agent_runs": 0,
+    "model_requests": 0,
+    "public_listeners": 0,
+    "sdk_tool_actions": 0,
+    "terminal_actions": 0,
+    "user_shell_commands": 0
+  },
+  "hostile_same_uid_authenticity_qualified": false,
+  "milestone": "SAT-B01m2f-f-j",
+  "physical_power_loss_qualified": false,
+  "production_state_modified": false,
+  "ready_for_unattended_coding": false,
+  "result": "DURABLE_LEDGER_FAULTS_AND_LIMITATIONS_OBSERVED",
+  "source_sha256": "d1d5843e0cae1b331d450b173337bb5c642bbb38f41a0443360ef1aec59a1b96",
+  "test_case_count": 16,
+  "unclean_process_restart_only": true,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "parent_commit": "1649dff9fc0ef88916f53bf3f1c7c95197936664",
+  "probe_sha256": "994ec1d48ed1e36a363fe2f32e1106d0a76521c6979328150e40400464f72cd7",
+  "native_log_sha256": "9c9fc670ac0ccab7781a89dcdc94d3d03aa50f576f5a4d0477e3df7e2e6c98d5",
+  "owned_container_removed": true,
+  "private_case_trees_removed_on_normal_exit": true,
+  "network_disabled": true,
+  "read_only_root": true,
+  "backend_uid": 10002,
+  "backend_gid": 10003,
+  "native_attempt_number": 1,
+  "test_boundary": "actual_source_pinned_durable_ledger_only_not_real_AgentServerApp",
+  "SDK_terminal_backend_initialized": false,
+  "physical_power_loss_simulated": false,
+  "cross_host_security_qualified": false,
+  "production_session_revocation_qualified": false
+}

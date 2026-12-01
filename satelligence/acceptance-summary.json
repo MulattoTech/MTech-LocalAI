@@ -7211,5 +7211,64 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-j independently test damaged durable ledger handling, cross-restart crash and wall-clock rollback risks before any production lifecycle integration; no tool actions or inference."
+  },
+  "deny_only_durable_ledger_fault_injection_20261120": {
+    "milestone": "SAT-B01m2f-f-j",
+    "parent_commit": "1649dff9fc0ef88916f53bf3f1c7c95197936664",
+    "result": "DURABLE_LEDGER_FAULTS_AND_LIMITATIONS_OBSERVED",
+    "native": {
+      "fixed_source_ledger_fixture_only": true,
+      "owned_disposable_container": 1,
+      "isolated_uid": 10002,
+      "gid": 10003,
+      "corrupt_or_unsafe_records_fail_closed": 11,
+      "unclean_child_process_exit_boundaries": 3,
+      "hazards_reproduced": 2,
+      "total_scenarios": 16,
+      "previous_ledger_and_new_ledger_readable_as_expected": true,
+      "stranded_temp_after_pre_replace_exit": true,
+      "unkeyed_same_UID_semantic_rewrite_accepted": true,
+      "injected_clock_rollback_reactivates_expired_deny_only_status": true,
+      "owned_container_and_case_trees_removed": true,
+      "model_requests": 0,
+      "SDK_tool_actions": 0,
+      "user_shell_commands": 0,
+      "agent_runs": 0
+    },
+    "evidence": {
+      "public_result": "agent-canvas/deny-ledger-fault-qualification-20261120.json",
+      "public_result_sha256": "9ac5451b031aeec97f1599ca68c91705c05dd08c7aa7969ebc8bc0dea50bc106",
+      "source_contract": "satelligence/deny-ledger-fault-source-contract-20261120.json",
+      "source_contract_sha256": "41c96d854be91a0865772797ee8320744cae30428de9e0b604f33d95f00ea099",
+      "parent_source_sha256": "d1d5843e0cae1b331d450b173337bb5c642bbb38f41a0443360ef1aec59a1b96",
+      "native_log_sha256": "9c9fc670ac0ccab7781a89dcdc94d3d03aa50f576f5a4d0477e3df7e2e6c98d5"
+    },
+    "validation": {
+      "linux_total": 984,
+      "linux_passed": 984,
+      "linux_skipped": 0,
+      "prior_linux_UID10002_trial_skipped": 4,
+      "prior_linux_mismatched_GID_trial_errors": 1,
+      "windows_total": 984,
+      "windows_passed": 945,
+      "windows_skipped": 39,
+      "prior_windows_timing_budget_trial_failures": 1,
+      "prior_windows_focused_timing_retries_passed": 3,
+      "new_focused_tests": 17,
+      "failures": 0
+    },
+    "readiness": {
+      "production_session_authenticity": false,
+      "clock_rollback_resistance": false,
+      "physical_power_loss_recovery": false,
+      "two_real_AgentServerApp_instances": false,
+      "installed_lease_vulnerabilities_repaired": false,
+      "actual_tool_action_approval": false,
+      "real_user_key_revocation": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-k opt-in candidate for authenticated durable session integrity and rollback-resistant time handling, separately verified with no tool actions."
   }
 }
