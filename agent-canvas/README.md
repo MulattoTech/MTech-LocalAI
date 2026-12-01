@@ -2,7 +2,28 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current atomic lease-write security qualification - SAT-B01m2f-f-b (November 20, 2026)
+## Current strict native FileLock source qualification - SAT-B01m2f-f-c (November 20, 2026)
+
+The [strict-lock qualifier](STRICT-FILELOCK-QUALIFICATION.md) tests
+the installed Unix FileLock and a new **undeployed**
+[owned-lock candidate](../satelligence/strict_native_lease_lock.py)
+with native flock only, no soft fallback, and explicit descriptor/inode
+checks. Cooperative lease operations, a refused symlink path and an
+unsupported flock refusal all passed.
+
+The [public result](strict-filelock-qualification-20261120.json) and
+[checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-STRICT-FILELOCK.md)
+also document the **remaining pathname-replacement race**: a separate
+child acquired the replacement lock inode while the original holder
+still owned its earlier kernel lock. The candidate detected but
+could not prevent this noncooperative takeover. Linux 774/774 tests
+passed; Windows 739 passed, 35 platform skips.
+
+This is not a deployed fix or qualified full AgentServerApp multiprocess
+deployment. Application admission, inference, tools and unattended
+coding remain BLOCKED.
+
+## Previous atomic lease-write security qualification - SAT-B01m2f-f-b (November 20, 2026)
 
 The [atomic-write qualifier](LEASE-ATOMIC-WRITE-QUALIFICATION.md)
 reproduced the installed predictable-temp-file symlink overwrite in
