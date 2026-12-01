@@ -9,7 +9,9 @@ under the tool role. Docker parameters are exact, source pinned and bounded.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import ntpath
 from pathlib import Path
+import posixpath
 import re
 
 IMAGE = "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1"
@@ -130,13 +132,67 @@ def controller_exec(name: str, action: str) -> tuple[str, ...]:
         "/opt/pilot/uid_role_worker.py", "--" + action,
     )
 
-def assert_role_mounts(role: str, volume: str, mounts: list[dict]) -> None:
-    """Verify only one owned volume at /tmp and five exact read-only
-    source file binds. This is an admission check against the actual
-    Docker inspect view, not merely the launch arguments.
+
+def _canonical_inspect_source(
+    value: object, *, windows_checkout: bool = False
+) -> tuple[str, str] | None:
+    """Normalize the absolute host path spellings used by Docker inspect.
+
+    For a Windows checkout, Docker Desktop may report a source as either a
+    drive path or its Linux daemon mount path. POSIX sources retain literal
+    backslashes, and daemon-style prefixes remain POSIX when the checkout is
+    POSIX. Relative, dot-segment, and malformed spellings are rejected.
     """
+    if type(value) is not str or not value or any(c in value for c in "\0\r\n"):
+        return None
+    text = value.replace("\\", "/") if windows_checkout else value
+    if text.startswith("//"):
+        return None
+
+    if windows_checkout:
+        desktop_prefixes = (
+            ("/run/desktop/mnt/host/", r"/run/desktop/mnt/host/([A-Za-z])/(.+)"),
+            ("/host_mnt/", r"/host_mnt/([A-Za-z])/(.+)"),
+        )
+        for prefix, pattern in desktop_prefixes:
+            if text.startswith(prefix):
+                match = re.fullmatch(pattern, text)
+                if match is None:
+                    return None
+                text = f"{match.group(1).upper()}:/{match.group(2)}"
+                break
+
+    if re.match(r"^[A-Za-z]:/", text):
+        if not windows_checkout:
+            return None
+        parts = text[3:].split("/")
+        if not parts or any(part in ("", ".", "..") for part in parts):
+            return None
+        return ("windows", ntpath.normcase(ntpath.normpath(text)).replace("\\", "/"))
+
+    if not text.startswith("/"):
+        return None
+    parts = text[1:].split("/")
+    if any(part in ("", ".", "..") for part in parts):
+        return None
+    return ("posix", posixpath.normpath(text))
+
+
+def assert_role_mounts(
+    role: str, volume: str, mounts: list[dict], *, source_root: Path | None = None
+) -> None:
+    """Verify only one owned volume at /tmp and five exact read-only
+    source file binds. Check both sides of every bind against the expected
+    root and destination in the actual Docker inspect view.
+    """
+    _require(role in ("controller", "tool", "outsider"), "ROLE_NOT_ALLOWED")
+    if source_root is None:
+        source_root = Path(__file__).resolve().parent.parent
+    _require(isinstance(source_root, Path) and source_root.is_absolute(),
+             "ROOT_NOT_ABSOLUTE")
     _require(type(mounts) is list and len(mounts) == len(SOURCE_NAMES)+1,
              "UNEXPECTED_MOUNT_COUNT")
+    _require(all(type(mount) is dict for mount in mounts), "MOUNT_ROW_INVALID")
     states = [
         m for m in mounts if m.get("Type") == "volume"
         and m.get("Destination") == STATE_TARGET
@@ -150,6 +206,19 @@ def assert_role_mounts(role: str, volume: str, mounts: list[dict]) -> None:
     _require(all(m.get("Type")!="volume" or m is states[0]
                  for m in mounts),
              "ANONYMOUS_OR_UNEXPECTED_DOCKER_VOLUME")
+
+    expected = {}
+    windows_checkout = bool(source_root.drive)
+    for filename in SOURCE_NAMES:
+        path = source_root / "satelligence" / filename
+        try:
+            canonical = _canonical_inspect_source(
+                str(path.resolve(strict=True)), windows_checkout=windows_checkout
+            )
+        except (OSError, RuntimeError, ValueError):
+            canonical = None
+        _require(canonical is not None, "EXPECTED_SOURCE_PATH_INVALID")
+        expected[f"{INPUT_TARGET}/{filename}"] = canonical
     seen: set[str] = set()
     for mount in mounts:
         if mount is states[0]:
@@ -158,9 +227,17 @@ def assert_role_mounts(role: str, volume: str, mounts: list[dict]) -> None:
         _require(mount.get("Type") == "bind"
                  and mount.get("RW") is False
                  and type(target) is str
-                 and target.startswith(INPUT_TARGET + "/")
-                 and target.split("/")[-1] in SOURCE_NAMES
+                 and target in expected
                  and target not in seen,
                  "UNEXPECTED_FILE_MOUNT")
+        source = mount.get("Source")
+        _require(type(source) is str and source != "",
+                 "SOURCE_MOUNT_PATH_MISSING")
+        actual_source = _canonical_inspect_source(
+            source, windows_checkout=windows_checkout
+        )
+        _require(actual_source is not None, "SOURCE_MOUNT_PATH_INVALID")
+        _require(actual_source == expected[target],
+                 "SOURCE_MOUNT_PATH_MISMATCH")
         seen.add(target)
-    _require(len(seen) == len(SOURCE_NAMES), "PUBLIC_INPUTS_INCOMPLETE")
+    _require(seen == set(expected), "PUBLIC_INPUTS_INCOMPLETE")
