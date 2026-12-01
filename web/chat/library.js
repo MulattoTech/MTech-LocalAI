@@ -114,12 +114,27 @@
     if (window.SatelligenceChat?.getState()?.busy) { report("Wait for the current response to finish before opening a conversation."); return; }
     setOperation(true); report("Opening conversation…");
     try {
-      const result = await api({ action: "thread", id });
+      let result = await api({ action: "thread", id });
       if (!dialog.open) return;
-      if (!result.thread || !Array.isArray(result.thread.messages)) throw new Error("Invalid conversation response.");
+      const thread = result.thread;
+      if (!thread || thread.id !== id || typeof thread.title !== "string" || !Array.isArray(thread.messages)) throw new Error("Invalid conversation response.");
+      const pages = [thread.messages];
+      const seen = new Set();
+      let before = thread.before;
+      while (before !== null) {
+        if (!Number.isSafeInteger(before) || before <= 0 || seen.has(before)) throw new Error("Invalid archive page cursor; conversation was not opened.");
+        seen.add(before);
+        report(`Loading earlier messages (${pages.length} pages loaded)…`);
+        result = await api({ action: "thread", id, before });
+        if (!dialog.open) return;
+        const page = result.thread;
+        if (!page || page.id !== id || !Array.isArray(page.messages) || (page.before !== null && (!Number.isSafeInteger(page.before) || page.before <= 0 || page.before >= before))) throw new Error("Invalid archive page; conversation was not opened.");
+        pages.push(page.messages);
+        before = page.before;
+      }
       if (window.SatelligenceChat?.getState()?.busy) throw new Error("Wait for the current response to finish before opening a conversation.");
       if (!window.SatelligenceChat?.openArchived) throw new Error("Chat is not ready yet.");
-      window.SatelligenceChat.openArchived(result.thread);
+      window.SatelligenceChat.openArchived({ id: thread.id, title: thread.title, messages: pages.reverse().flat() });
       dialog.close();
     } catch (error) { if (dialog.open) report(`Could not open conversation: ${error.message}`); }
     finally { setOperation(false); }
