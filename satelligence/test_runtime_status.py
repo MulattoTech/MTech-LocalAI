@@ -11,6 +11,7 @@ import tempfile
 import threading
 import time
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 import runtime_status as rs
@@ -380,18 +381,39 @@ class RuntimeStatusTests(unittest.TestCase):
             self.assertEqual(result["http_status"], status)
             self.assertEqual(result["model"]["state"], "unknown")
 
-    def test_total_network_budget_reports_every_unattempted_probe(self):
-        with LocalServer(lambda _connection, _request, stop: stop.wait(1)) as server:
-            endpoints = tuple(rs.Endpoint(item.name, server.port, item.path, item.kind) for item in rs.ENDPOINTS)
-            with mock.patch.object(rs, "ENDPOINTS", endpoints):
-                start = time.monotonic()
-                report = rs.collect_report(EXPECTED, timeout=1, total_timeout=0.12)
-                self.assertLess(time.monotonic() - start, 0.8)
-            self.assertEqual(len(server.requests), 1)
-        self.assertEqual(len(report["probes"]), 5)
+    def test_total_network_budget_skips_probes_after_clock_reaches_deadline(self):
+        clock = [50.0]
+        attempted = []
+
+        def consume_budget(endpoint, _expected, deadline):
+            attempted.append(endpoint.name)
+            clock[0] = deadline
+            return {"name": endpoint.name, "endpoint": endpoint.url, "outcome": "timeout",
+                    "http_status": None, "signal": "unknown", "elapsed_ms": 120}
+
+        with mock.patch.object(rs, "time", SimpleNamespace(monotonic=lambda: clock[0])), \
+                mock.patch.object(rs, "probe", side_effect=consume_budget):
+            report = rs.collect_report(EXPECTED, timeout=1, total_timeout=0.12)
+
+        self.assertEqual(attempted, [rs.ENDPOINTS[0].name])
+        self.assertEqual(len(report["probes"]), len(rs.ENDPOINTS))
         self.assertEqual(report["collection"], "budget_exhausted")
         self.assertEqual(report["probes"][0]["outcome"], "timeout")
         self.assertTrue(all(item["outcome"] == "budget_exhausted" for item in report["probes"][1:]))
+
+    def test_stalled_probe_respects_wall_clock_budget(self):
+        with LocalServer(lambda _connection, _request, stop: stop.wait(1)) as server:
+            endpoints = (rs.Endpoint(rs.ENDPOINTS[0].name, server.port,
+                                     rs.ENDPOINTS[0].path, rs.ENDPOINTS[0].kind),)
+            with mock.patch.object(rs, "ENDPOINTS", endpoints):
+                start = time.monotonic()
+                report = rs.collect_report(EXPECTED, timeout=1, total_timeout=0.12)
+                elapsed = time.monotonic() - start
+            self.assertEqual(len(server.requests), 1)
+        self.assertLess(elapsed, 0.8)
+        self.assertEqual(len(report["probes"]), 1)
+        self.assertEqual(report["collection"], "complete")
+        self.assertEqual(report["probes"][0]["outcome"], "timeout")
 
     def test_failed_component_does_not_skip_other_independent_probes(self):
         def handler(connection, request, _stop):
