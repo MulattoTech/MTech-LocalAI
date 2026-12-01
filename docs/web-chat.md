@@ -29,7 +29,7 @@ That command unloads this deployment's model; LM Studio may remain open. The web
 ## Using chat and settings
 
 - Start a conversation, switch among saved conversations, or delete one from the history list. Responses stream as they are generated; **Stop** interrupts the browser request. An interrupted assistant response is shown but excluded from later conversation context.
-- The **Settings** dialog selects the local provider or, when configured on the server, the optional OpenAI provider. It also saves a maximum response-token setting (64–8192; default 1024). Settings are saved in this browser's site storage.
+- The **Settings** dialog selects the local provider or, when configured on the server, the optional OpenAI provider. It also saves a maximum response-token setting (64–3072; default 1024). Settings are saved in this browser's site storage.
 - The local Qwen provider is selected by default and makes no paid API request. If the local model is unavailable, chat remains unavailable until it is ready; there is no cloud fallback.
 
 ## Conversation storage and privacy
@@ -51,7 +51,7 @@ OpenAI API usage is billed to the API account/organization associated with the k
 The Python server always binds to loopback. The `--access-*` options let it validate requests arriving through a separately configured HTTPS gateway; they do not create a hostname, tunnel, Cloudflare resource, or Access policy. Use a real hostname, team domain, and Access application audience from the owner-managed configuration. For example, this is a placeholder template only:
 
 ```powershell
-python -B scripts/satelligence_web.py --port 8765 --access-host chat.example.invalid --access-team YOUR_TEAM.cloudflareaccess.com --access-aud YOUR_ACCESS_APPLICATION_AUDIENCE
+python -B scripts/satelligence_web.py --port 8765 --access-host chat.example.invalid --access-team YOUR_TEAM --access-aud YOUR_ACCESS_APPLICATION_AUDIENCE
 ```
 
-All three options are required together. Configure the gateway to proxy to the loopback server and configure Cloudflare Access to restrict the application to the owner’s identity before publishing any hostname. Verify that the policy and the protected HTTPS route work before sharing or enabling external access. Without that owner-only Access policy, do not publish the service. The configured gateway hostname has its own browser history because it is a different origin from `127.0.0.1`.
+For a gateway, install the optional signature-verification library in the same Python environment with `python -m pip install -r scripts/requirements-web-access.txt`. Local-only chat uses the Python standard library. All three Access options are required together. Configure the gateway to proxy to the loopback server and configure Cloudflare Access to restrict the application to the owner’s identity before publishing any hostname. Verify that the policy and the protected HTTPS route work before sharing or enabling external access. Without that owner-only Access policy, do not publish the service. The configured gateway hostname has its own browser history because it is a different origin from `127.0.0.1`.
