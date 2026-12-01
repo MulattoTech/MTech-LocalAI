@@ -1,4 +1,8 @@
-# M-TechLabs Local AI
+# Satelligence
+
+Chat with the Qwen model running on your PC. Satelligence can archive local conversations on your host, recall details in later chats, and use a Ralph Loop to critique an idea over several turns. The plugin library includes reusable prompts and an MTerm-CLI connection. An optional bring-your-own-key provider is available.
+
+[Open Satelligence](https://satelligence.m-techlabs.com) · [Run it locally and configure your provider](docs/web-chat.md)
 
 ## Qwen coding agent (November 13, 2026)
 

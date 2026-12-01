@@ -1,0 +1,57 @@
+.plugins-dialog {
+  width: min(760px, calc(100% - 28px));
+  max-height: min(860px, calc(100dvh - 28px));
+  overflow: auto;
+  border: 1px solid #cbd6d4;
+  border-radius: 16px;
+  padding: 0;
+  background: #fbfaf7;
+  color: var(--ink, #26343d);
+  box-shadow: 0 28px 90px #0b1c2d50;
+}
+
+.plugins-dialog::backdrop { background: #0b1c2d9c; }
+.plugins-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 21px 25px 17px; border-bottom: 1px solid var(--line, #dce1de); }
+.plugins-header h2 { margin: 0; font: 400 29px Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+.plugins-close { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 25px; }
+.plugins-close:hover { background: #e4eae8; }
+.plugins-body { padding: 18px 25px 25px; }
+.plugins-description, .plugins-help { margin: 0 0 13px; color: #65717a; font-size: 13px; line-height: 1.5; }
+.plugins-status { min-height: 20px; margin: 0 0 12px; color: #286469; font-size: 12px; }
+.plugin-list { display: grid; gap: 9px; }
+.plugin-empty { padding: 18px; border: 1px dashed #cbd6d4; border-radius: 10px; color: #65717a; text-align: center; font-size: 13px; }
+.plugin-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px; border: 1px solid #d6dcd9; border-radius: 11px; background: #fff; }
+.plugin-card-copy { min-width: 0; }
+.plugin-name { margin: 0 0 5px; font-size: 14px; }
+.plugin-description { margin: 0; color: #56636c; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.plugin-meta { margin: 7px 0 0; color: #728087; font-size: 11px; }
+.plugin-card-actions, .plugin-result-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.plugin-run-form { grid-column: 1 / -1; display: grid; gap: 10px; padding: 12px; border: 1px solid #d6dcd9; border-radius: 9px; background: #fbfaf7; }
+.plugin-button { min-height: 34px; padding: 7px 11px; border: 1px solid #cbd6d4; border-radius: 8px; background: #fff; color: #31444c; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
+.plugin-button:hover:not(:disabled) { background: #edf5f2; border-color: #82aaa7; }
+.plugin-button:disabled { opacity: .56; cursor: wait; }
+.plugin-button-primary { border-color: var(--sea, #236d70); background: var(--sea, #236d70); color: #fff; }
+.plugin-button-primary:hover:not(:disabled) { border-color: #12555a; background: #12555a; }
+.plugin-button-subtle { color: #56636c; }
+.plugin-button-danger { color: #8b3e36; border-color: #e5c7c1; }
+.plugins-section-title { margin: 24px 0 5px; font: 400 22px Georgia, "Times New Roman", serif; }
+.plugin-create-form { display: grid; gap: 11px; padding: 15px; border: 1px solid #d6dcd9; border-radius: 11px; background: #fff; }
+.plugin-field { display: grid; gap: 5px; color: #3e5058; font-size: 12px; font-weight: 650; }
+.plugin-field input, .plugin-field textarea { width: 100%; box-sizing: border-box; border: 1px solid #cbd6d4; border-radius: 8px; padding: 9px 10px; background: #fffdfa; color: var(--ink, #26343d); font: inherit; font-size: 13px; font-weight: 400; }
+.plugin-field select { width: 100%; box-sizing: border-box; border: 1px solid #cbd6d4; border-radius: 8px; padding: 9px 10px; background: #fffdfa; color: var(--ink, #26343d); font: inherit; font-size: 13px; }
+.plugin-field textarea { resize: vertical; line-height: 1.45; }
+.plugin-field input:focus, .plugin-field textarea:focus { outline: 3px solid #6fa5a42a; border-color: #6fa5a4; }
+.plugin-help-inline { margin: -4px 0 0; color: #718087; font-size: 11px; line-height: 1.45; }
+.plugin-error { margin: 0; color: #8b3e36; font-size: 12px; }
+.plugin-result { margin-top: 18px; padding: 15px; border: 1px solid #bfd5d1; border-radius: 11px; background: #f1f8f6; }
+.plugin-result .plugins-section-title { margin: 0 0 9px; }
+.plugin-result-output { max-height: 260px; overflow: auto; margin: 0 0 12px; padding: 12px; border-radius: 8px; background: #fff; color: #34434b; font: 13px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.plugin-result-actions { justify-content: flex-start; }
+.plugin-mterm-help { grid-column: 1 / -1; margin: -4px 0 0; }
+
+@media (max-width: 600px) {
+  .plugins-header { padding: 17px 17px 14px; }
+  .plugins-body { padding: 15px 17px 20px; }
+  .plugin-card { grid-template-columns: 1fr; }
+  .plugin-card-actions { justify-content: flex-start; }
+}
