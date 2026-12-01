@@ -1,6 +1,24 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence — SAT-B01m2b (November 20, 2026)
+## Latest bounded runtime evidence — SAT-B01m2c (November 20, 2026)
+
+The [terminal-backend qualifier](agent-canvas/TERMINAL-BACKEND-QUALIFICATION.md)
+has now verified genuine installed tmux auto-detection and **real pool startup**
+inside an owned, network-none, nonroot CPU-only container. The final native
+trial created one tmux server, called SDK close, and verified **zero surviving
+tmux/shell processes and sockets** after a strictly ownership-checked extra
+server kill and stale socket removal. The [sanitized result](agent-canvas/terminal-backend-owned-lifecycle-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-TERMINAL-BACKEND.md)
+preserve the negative trials and the cleanup limitation. Linux offline:
+541/541 passed; Windows: 525 passed, 16 platform-specific skips.
+
+**SDK-only shutdown did not qualify:** unmodified close left an owned tmux
+server/socket. The passing result depends on explicit test-only recovery.
+No agent shell command, model request or SDK tool action was submitted.
+Final initialized agent tools, first-message persistence, approvals, inference
+accounting, normal interpreter shutdown and unattended coding remain BLOCKED.
+
+## Previous bounded runtime evidence — SAT-B01m2b (November 20, 2026)
 
 Three genuine installed-SDK boundaries passed in fresh, isolated CPU-only
 containers: [ambient plugin discovery](agent-canvas/AMBIENT-TOOL-BOUNDARY.md),

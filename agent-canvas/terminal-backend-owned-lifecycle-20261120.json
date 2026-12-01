@@ -1,0 +1,89 @@
+{
+  "application_admission": "BLOCKED",
+  "cumulative_inference_accounting_qualified": false,
+  "effective_agent_tool_map_qualified": false,
+  "first_message_persistence_qualified": false,
+  "gate_3_qualified": false,
+  "individual_tool_approvals_qualified": false,
+  "milestone": "SAT-B01m2c",
+  "model_instance_release_qualified": false,
+  "next": "Qualify an owned source-bound production cleanup policy for each terminal backend and inspect genuinely initialized Terminal/Finish tool map without sending a user message, submitting inference or running agent actions.",
+  "normal_sdk_only_shutdown_qualified": false,
+  "parent_commit": "bc283e02dc190dd001108b4842ac43fffc8fd2d8",
+  "pinned_image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "pinned_libtmux_cleanup_source_sha256": "ad56040e6aed1bc48d9b80f9f6f14361475427e4b62c8fabc7540218f477ff1b",
+  "pinned_public_source_files": 10,
+  "pinned_tmux_binary": true,
+  "pool": {
+    "agent_shell_commands": 0,
+    "agent_terminal_panes_created": 0,
+    "container_init_reaped_child": true,
+    "model_requests": 0,
+    "native_receipt_sha256": "6d4fb057ab4383cfb14927654bcee693ab95a1c2c8202d762a97458a88b2db2e",
+    "owned_container_removed": true,
+    "owned_recovery_cleanup_qualified": true,
+    "owned_server_kill_required": true,
+    "owned_stale_unix_socket_removal_required": true,
+    "real_terminal_constructor_completed": true,
+    "real_tmux_session_created": true,
+    "remaining_tmux_or_shell_processes": 0,
+    "remaining_tmux_sockets": 0,
+    "result": "REAL_TMUX_POOL_WITH_EXPLICIT_OWNED_SERVER_KILL_QUALIFIED",
+    "reviewed_posix_spawn_calls": 42,
+    "sdk_only_cleanup_qualified": false,
+    "sdk_session_close_called": true,
+    "sdk_tool_actions": 0,
+    "source_sha256": "6d89129ba9d83786a8a1f1548d7d370bb891c47a8ee47d949def3dfe581b8d10",
+    "successful_attempt": 12,
+    "tmux_subcommand_counts": {
+      "-V": 2,
+      "has-session": 1,
+      "kill-server": 1,
+      "kill-session": 1,
+      "list-windows": 1,
+      "new-session": 1,
+      "set-environment": 34,
+      "set-option": 2
+    },
+    "unexpected_audited_process_or_network_effects": 0
+  },
+  "pre_session": {
+    "attempt": 1,
+    "native_receipt_sha256": "12fe35ad33a824b0835fabf9f7f5c7ff2c4f9241d8e15699e8f13a5391bebc99",
+    "one_version_child_process": true,
+    "owned_container_removed": true,
+    "real_terminal_constructor_entered": true,
+    "real_tmux_version_check": true,
+    "result": "TMUX_VERSION_AND_PRESESSION_BOUNDARY_QUALIFIED",
+    "session_creation_trapped": true,
+    "source_sha256": "32995d7862ae1f0f716689bc5755611ab4360500f64487aa536c26f87caac2b0",
+    "tmux_server_created": false
+  },
+  "previous_blocked_pool_attempts_preserved": 11,
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "scope": "real_installed_terminal_backend_pre_session_and_owned_tmux_pool_lifecycle",
+  "source_contract_sha256": "1dc1d9dd972b25f13a3719e80871d448459c361d53c586803d1ac8d2f17664f9",
+  "validation": {
+    "ignored_final_validation_receipt_sha256": "f3e455932414f57c2b67a78afb1f34a2b229dd489c5493d9f47b9fc06914286d",
+    "linux": {
+      "failures": 0,
+      "passed": 541,
+      "skipped": 0,
+      "total": 541
+    },
+    "python_ast_files": 77,
+    "source_sha256": {
+      "satelligence/terminal-backend-source-contract-20261120.json": "1dc1d9dd972b25f13a3719e80871d448459c361d53c586803d1ac8d2f17664f9",
+      "satelligence/terminal_backend_pool_probe.py": "6d89129ba9d83786a8a1f1548d7d370bb891c47a8ee47d949def3dfe581b8d10",
+      "satelligence/terminal_backend_presession_probe.py": "32995d7862ae1f0f716689bc5755611ab4360500f64487aa536c26f87caac2b0",
+      "satelligence/test_terminal_backend_lifecycle.py": "d2bce56e4b5340cd62a0ea880b93fc9c26f56091217f29279cacebdd32d08dd0"
+    },
+    "windows": {
+      "failures": 0,
+      "passed": 525,
+      "skipped": 16,
+      "total": 541
+    }
+  }
+}

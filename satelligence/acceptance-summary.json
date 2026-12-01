@@ -5912,5 +5912,67 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2c source/argv/cleanup qualification of owned terminal backend initialization, then effective tool map readback, separately from message persistence and inference."
+  },
+  "terminal_backend_owned_lifecycle_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2c",
+    "status": "OWNED_TMUX_BACKEND_LIFECYCLE_WITH_EXPLICIT_RECOVERY_QUALIFIED__SDK_ONLY_CLEANUP_BLOCKED",
+    "parent_commit": "bc283e02dc190dd001108b4842ac43fffc8fd2d8",
+    "development_branch": "satelligence/terminal-backend-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-TERMINAL-BACKEND.md",
+    "guide": "agent-canvas/TERMINAL-BACKEND-QUALIFICATION.md",
+    "public_result": "agent-canvas/terminal-backend-owned-lifecycle-20261120.json",
+    "public_result_sha256": "3769f82a6c024c219eaf5bc75c11bb049de62536a4322206381a39cdde15441a",
+    "source_contract": "satelligence/terminal-backend-source-contract-20261120.json",
+    "source_contract_sha256": "1dc1d9dd972b25f13a3719e80871d448459c361d53c586803d1ac8d2f17664f9",
+    "verified_native": {
+      "pre_session_attempt": 1,
+      "pre_session_receipt_sha256": "12fe35ad33a824b0835fabf9f7f5c7ff2c4f9241d8e15699e8f13a5391bebc99",
+      "pool_success_attempt": 12,
+      "pool_receipt_sha256": "6d4fb057ab4383cfb14927654bcee693ab95a1c2c8202d762a97458a88b2db2e",
+      "pool_failed_attempts_preserved": 11,
+      "tmux_binary_sha256": "2967b531cb415b19afbc153bc19eff1c2e461726781a36c27c855a166bb36d4b",
+      "real_tmux_session_created": true,
+      "sdk_only_server_cleanup_qualified": false,
+      "explicit_owned_server_kill_observed": true,
+      "explicit_owned_stale_socket_unlink_observed": true,
+      "owned_cleanup_verified": true,
+      "remaining_tmux_or_shell_processes": 0,
+      "remaining_tmux_socket_count": 0,
+      "model_requests": 0,
+      "sdk_tool_actions": 0,
+      "agent_shell_commands": 0,
+      "owned_containers_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 541,
+        "passed": 541,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 541,
+        "passed": 525,
+        "skipped": 16,
+        "failures": 0
+      },
+      "python_ast_parsed": 77,
+      "ignored_validation_receipt_sha256": "f3e455932414f57c2b67a78afb1f34a2b229dd489c5493d9f47b9fc06914286d"
+    },
+    "readiness": {
+      "application_admission": false,
+      "normal_sdk_only_terminal_cleanup": false,
+      "effective_agent_tool_map": false,
+      "first_message_persistence": false,
+      "all_attempt_inference_accounting": false,
+      "individual_tool_approvals": false,
+      "model_instance_cleanup": false,
+      "compiled_canvas": false,
+      "normal_sdk_interpreter_shutdown": false,
+      "gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2d owned backend cleanup policy with failure-path qualification, then exact initialized agent Terminal/Finish tool-map readback without user message or model/tool actions."
   }
 }
