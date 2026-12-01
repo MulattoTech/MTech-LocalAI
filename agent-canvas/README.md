@@ -2,7 +2,24 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current started EventService / lease qualification - SAT-B01m2f-a (November 20, 2026)
+## Current HTTP event-route / competing lease qualification - SAT-B01m2f-b (November 20, 2026)
+
+The [synthetic ASGI route qualifier](HTTP-ROUTE-LEASE-QUALIFICATION.md)
+uses the real OpenHands event router and session-key dependency to test
+five in-process POST requests. Four unauthorized header/cookie variants
+returned 401 without writing events; a valid synthetic header returned
+200 and persisted one user message, independently reloaded from disk.
+A real competing lease claimant was rejected until the original started
+EventService released its lease. The [public result](http-event-route-lease-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-HTTP-LEASE.md)
+retain the six blocked native attempts and final cross-platform evidence:
+624/624 Linux tests, 601 Windows passes plus 23 platform skips.
+
+The synthetic wrapper is **not** full AgentServerApp startup or real
+ConversationService request routing. No user model, agent run, tool action
+or live deployment occurred. Application admission remains BLOCKED.
+
+## Previous started EventService / lease qualification - SAT-B01m2f-a (November 20, 2026)
 
 The [started-service test](STARTED-EVENT-SERVICE-QUALIFICATION.md)
 executed actual EventService.start() with a synthetic, owned lease;

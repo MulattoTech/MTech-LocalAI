@@ -1,0 +1,54 @@
+{
+  "application_admission": "BLOCKED",
+  "files": [
+    {
+      "bytes": 38412,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/api.py",
+      "sha256": "8b8647463a2c85f52d63681d7f46bb8995a775e9135a110f50d71d4815ff3901"
+    },
+    {
+      "bytes": 36141,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_router.py",
+      "sha256": "7586400a561ff00f472e5caf453c6e95e753bf9ccd4661b3aebecd611ea489f1"
+    },
+    {
+      "bytes": 11529,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/event_router.py",
+      "sha256": "28ee7da487f6247e55dfd77c010c13d9c4e0a878d551d519059ca4c004344751"
+    },
+    {
+      "bytes": 5615,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/dependencies.py",
+      "sha256": "f5f513621df584fe56920c133c137598eb2c81cdd7521e281a914ceff46d5a15"
+    },
+    {
+      "bytes": 3179,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_registry.py",
+      "sha256": "4a4793917a9966029fecb27ace00199653521585982d708aeb5bed9d57f4ef36"
+    },
+    {
+      "bytes": 21703,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/request.py",
+      "sha256": "25f337e10d69093bda30880de8327e9074b390efd14caeee89a2bcf86a74553b"
+    },
+    {
+      "bytes": 613,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/message_request.py",
+      "sha256": "edab8b23a7ce87f6985c11318f0c6a38696259fb65a3ec4d7d45708b9ea5781a"
+    }
+  ],
+  "full_AgentServerApp_lifespan_qualified": false,
+  "image": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "message_route": "/api/conversations/{conversation_id}/events",
+  "milestone": "SAT-B01m2f-b",
+  "model_requests_allowed": false,
+  "parent": "326458a8b4ef0f1dbf6c716b8c33d494f2c408f5",
+  "purpose": "Source-bound real API event_router/header-only authentication and competing-owner lease refusal using a synthetic in-process ASGI adapter; full AgentServerApp startup and HTTP routing not qualified by source review alone",
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "sdk_run_allowed": false,
+  "synthetic_header_auth_only": true,
+  "tool_actions_allowed": false,
+  "upstream_started_service_contract_sha256": "e7e0120e3171a4feecf6b699f1d310dbfb6016658759fe1f06fb3528c1bba1b3",
+  "workspace_cookie_must_be_rejected": true
+}
