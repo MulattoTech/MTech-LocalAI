@@ -107,6 +107,32 @@ def _exchange(expression):
         tools = listing.get("tools")
         bridge._need(type(tools) is list and len(tools) <= 256 and
                      not listing.get("nextCursor"), "invalid tool catalog")
+        if expression == "project":
+            matches = [x for x in tools if type(x) is dict and x.get("name") == "read_file"]
+            bridge._need(len(matches) == 1, "project overview unavailable")
+            schema = matches[0].get("inputSchema")
+            bridge._need(type(schema) is dict and schema.get("type") == "object" and
+                         schema.get("additionalProperties") is False and
+                         schema.get("required") == ["path"] and
+                         type(schema.get("properties")) is dict and
+                         schema["properties"].get("path", {}).get("type") == "string" and
+                         schema["properties"].get("length", {}).get("type") == "number" and
+                         schema["properties"].get("offset", {}).get("type") == "number",
+                         "project overview schema changed")
+            # Fixed relative to the running deployment, never selected by the caller.
+            readme = Path(__file__).resolve().parent.parent / "README.md"
+            answer = rpc.call("tools/call", {"name": "read_file", "arguments": {
+                "path": str(readme), "offset": 0, "length": 25}})
+            bridge._need(answer.get("isError") is not True and
+                         type(answer.get("content")) is list and len(answer["content"]) == 1 and
+                         type(answer["content"][0]) is dict and
+                         answer["content"][0].get("type") == "text" and
+                         type(answer["content"][0].get("text")) is str and
+                         0 < len(answer["content"][0]["text"]) <= 8192,
+                         "project overview denied or too large")
+            result = "Satelligence overview - README, first 25 lines:\n\n" + answer["content"][0]["text"]
+            rpc.finish()
+            return result
         matches = [x for x in tools if type(x) is dict and x.get("name") == _TOOL]
         bridge._need(len(matches) == 1, "calculator not available")
         schema = matches[0].get("inputSchema")
@@ -140,10 +166,10 @@ def _exchange(expression):
 
 
 def run(value: str) -> str:
-    """Return live status for empty input, or evaluate one owner-entered expression."""
+    """Return live status, the fixed project overview, or an arithmetic result."""
     if type(value) is not str or len(value) > 500 or "\x00" in value:
         raise MTermUnavailable("Enter a mathematical expression of at most 500 characters.")
     try:
         return _exchange(value.strip())
     except (bridge.ToolDenied, OSError, ValueError, RecursionError, KeyError, TypeError):
-        raise MTermUnavailable("MTerm calculator is unavailable or rejected the expression.") from None
+        raise MTermUnavailable("MTerm could not complete the requested local operation.") from None
