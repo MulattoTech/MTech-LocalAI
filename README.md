@@ -1,6 +1,29 @@
 # M-TechLabs Local AI
 
-## Latest bounded real terminal/backend isolation - SAT-B01m2f-f-g (November 20, 2026)
+## Latest bounded authenticated deny-only terminal handshake - SAT-B01m2f-f-h (November 20, 2026)
+
+The [local deny-only handshake qualifier](agent-canvas/DENY-ONLY-IPC-QUALIFICATION.md)
+now tests a real OpenHands TerminalTool with an injected **deny-only**
+ToolExecutor in UID 10001 against a separately initialized real idle
+TerminalExecutor backend in UID 10002. A private AF_UNIX socket and
+Linux SO_PEERCRED authenticate peer UIDs/GIDs; one fresh HELLO receives
+DENY_ALL_ACTIONS. Replayed nonces, action-shaped requests, oversized
+requests and unauthorized UID 10003 receive explicit refusal. The
+outsider also cannot replace the backend-owned socket. Two native
+attempts passed with exact container and volume cleanup.
+
+The [public result](agent-canvas/deny-only-ipc-handshake-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-DENY-ONLY-IPC.md)
+pin 12 installed sources and raw native receipts. Linux **921/921
+passed**; Windows **882 passed + 39 platform skips**.
+
+**No TerminalAction or user command was routed or executed.** This is a
+same-host kernel-credential handshake with a backend-process-only
+replay cache, not production cryptographic authentication, persistent
+revocation or a usable remote shell. Application admission and
+unattended coding remain BLOCKED.
+
+## Previous bounded real terminal/backend isolation - SAT-B01m2f-f-g (November 20, 2026)
 
 The [real backend isolation qualifier](agent-canvas/REAL-BACKEND-BOUNDARY-QUALIFICATION.md)
 used the real installed OpenHands TerminalTool.create with an injected

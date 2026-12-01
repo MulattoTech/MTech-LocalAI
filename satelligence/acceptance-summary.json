@@ -7048,5 +7048,85 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-h source-bind a deny-only authenticated control handshake with no user actions, then verify approval, action routing and audit in later separate gates."
+  },
+  "deny_only_authenticated_unix_PEERCRED_handshake_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-h",
+    "status": "REAL_INSTALLED_TERMINAL_INJECTION_AND_KERNEL_AUTHENTICATED_DENY_ONLY_UNIX_HANDSHAKE_FIVE_CASES_PASSED_NO_ACTIONS",
+    "parent_commit": "141e2e9f6219b2264a9d15cd6fbc505da16d8712",
+    "branch": "satelligence/deny-only-ipc-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-DENY-ONLY-IPC.md",
+    "operator_guide": "agent-canvas/DENY-ONLY-IPC-QUALIFICATION.md",
+    "public_result": "agent-canvas/deny-only-ipc-handshake-qualification-20261120.json",
+    "public_result_sha256": "df4190a2f819b510e409527952b28e4ee785b4af92e2272294788d704b4d84be",
+    "source_contract": "satelligence/deny-only-ipc-source-contract-20261120.json",
+    "source_contract_sha256": "0a1bae8c35f97e5eb42c93e475e8afa90b992301992e5ec3a725c240b6c40a56",
+    "native": {
+      "passing_attempts": 2,
+      "final_native_receipt_sha256": "e58beb92ce50cd93c6f4081050c9ecb4333b9f3f75aa29f321864602c0068310",
+      "worker_source_sha256": "70875ea20478b62dc92bd152687cafc3819c919c1ca80cda9ee97f859947deaf",
+      "controller_UID": 10001,
+      "backend_UID": 10002,
+      "outsider_UID": 10003,
+      "source_pinned_real_TerminalTool_injected_deny_only_ToolExecutor": true,
+      "source_pinned_idle_real_TerminalExecutor_backend": true,
+      "different_controller_backend_mount_namespaces": true,
+      "local_kernel_SO_PEERCRED_mutual_peer_UID_GID_auth": true,
+      "only_successful_request_returns_DENY_ALL_ACTIONS": true,
+      "fresh_128_bit_nonce_echo": true,
+      "single_backend_process_replay_nonce_refused": true,
+      "action_bearing_schema_refused": true,
+      "oversized_input_refused": true,
+      "unauthorized_other_UID_refused": true,
+      "socket_directory_0710_and_socket_0660": true,
+      "local_AF_UNIX_socket_only_no_TCP_public_listener": true,
+      "five_connections_observed": 5,
+      "no_user_TerminalAction_or_shell_commands": true,
+      "SDK_tool_actions": 0,
+      "agent_runs": 0,
+      "model_requests": 0,
+      "real_backend_closed": true,
+      "all_six_owned_containers_and_two_IPC_volumes_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 921,
+        "passed": 921,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 921,
+        "passed": 882,
+        "skipped": 39,
+        "failures": 0
+      },
+      "focused_regressions": 37,
+      "python_AST_files": 116,
+      "final_ignored_validator_sha256": "98681118c4e9b6d1e574204a7f08d10ff0a73ad9d5d41c868c460bf77725e7b3",
+      "prior_fixture_files_hash_preserved": 348,
+      "windows_platform_path_assertion_negative_preserved": true,
+      "first_independent_validator_refusal_preserved": true
+    },
+    "readiness": {
+      "local_deny_only_authenticated_handshake_source_pinned_synthetic": true,
+      "action_transport_or_real_terminal_execute": false,
+      "persistent_cross_restart_replay_and_revocation": false,
+      "live_IPC_and_tool_UID_isolation_deployed": false,
+      "per_action_approval_authentication_and_audit": false,
+      "two_full_AgentServerApp_instances": false,
+      "installed_lease_parser_temp_file_security_fixes": false,
+      "same_UID_hostile_or_distributed_fencing": false,
+      "retained_session_key_revocation": false,
+      "real_user_plugins_hooks_policy": false,
+      "cumulative_inference_accounting": false,
+      "normal_full_app_SDK_only_terminal_shutdown": false,
+      "exact_model_instance_release": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-i source-verify deny-only IPC session lifecycle, timeout, peer auth revocation and restart replay refusal with no tool execution or model calls."
   }
 }

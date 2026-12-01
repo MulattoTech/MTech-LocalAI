@@ -2,7 +2,27 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current real terminal backend isolation initialization - SAT-B01m2f-f-g (November 20, 2026)
+## Current authenticated DENY-ONLY IPC qualification - SAT-B01m2f-f-h (November 20, 2026)
+
+The [local Unix-socket handshake qualifier](DENY-ONLY-IPC-QUALIFICATION.md)
+verifies Linux SO_PEERCRED mutual peer UID/GID checks between the
+real installed TerminalTool's injected deny-only controller executor
+(UID 10001) and an idle real TerminalExecutor backend (UID 10002).
+One fresh HELLO produces DENY_ALL_ACTIONS; replay, action-shaped schema,
+oversized payload and outsider UID 10003 are refused. The socket is
+backend-owned, local-only and non-writable by the outsider.
+Both passing native trials removed all owned containers and IPC volumes.
+
+The [fixed-field evidence](deny-only-ipc-handshake-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-DENY-ONLY-IPC.md)
+record exact source hashes and results: Linux 921/921, Windows 882
+passed plus 39 platform skips.
+
+**This is not authenticated TerminalAction routing, production shell
+execution or persistent session revocation.** No user commands, model
+requests or SDK tool actions ran. Application admission remains BLOCKED.
+
+## Previous real terminal backend isolation initialization - SAT-B01m2f-f-g (November 20, 2026)
 
 The [source-pinned real backend qualifier](REAL-BACKEND-BOUNDARY-QUALIFICATION.md)
 shows actual OpenHands TerminalTool.create accepting a custom

@@ -1,0 +1,103 @@
+{
+  "SDK_terminal_actions_allowed": false,
+  "actual_remote_terminal_action_transport_implemented": false,
+  "agent_runs_allowed": false,
+  "application_admission": "BLOCKED",
+  "authentication": "Linux_kernel_SO_PEERCRED_uid_gid",
+  "backend_socket_mode_oct": "0660",
+  "backend_socket_parent_mode_oct": "0710",
+  "backend_uid": 10002,
+  "controller_uid": 10001,
+  "expected_socket_connections": 5,
+  "fresh_client_nonce_hex_chars": 32,
+  "full_AgentServerApp_two_instances_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "installed_source_count": 12,
+  "installed_source_files": [
+    {
+      "bytes": 11817,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/tmux_pane_pool.py",
+      "sha256": "69d8886a27477a1712d45ed7e0f2c41e775243f64c7832e1524ca2fd5642b794"
+    },
+    {
+      "bytes": 6400,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/factory.py",
+      "sha256": "7597ce1549fe19ea95b497b153d2d1caed28d66a2a074e888aca9b0b357e6a55"
+    },
+    {
+      "bytes": 19897,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/subprocess_terminal.py",
+      "sha256": "ca67ff05fed0a0bcd992a91e05e7abdb8b89419b97c28a5a607674b385a71461"
+    },
+    {
+      "bytes": 32279,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/terminal_session.py",
+      "sha256": "72504a4d34aa571ded0e56ff2c765cc09acab23df789d0fa9237a86ae5d8e1e0"
+    },
+    {
+      "bytes": 14322,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/terminal/tmux_terminal.py",
+      "sha256": "5329e37a03c985d50b95f76b80b343ae1fea540fd15c41f8e5257efc729ad133"
+    },
+    {
+      "bytes": 24261,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/impl.py",
+      "sha256": "e2a9aa8414e2f604bf9b6f06d463df7233ed68e7225d1958920badb885dec599"
+    },
+    {
+      "bytes": 14969,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/definition.py",
+      "sha256": "a978161b8512762607288fe1e3459dfd9b9d3ed79f46b6495cda9d5d2da6e3a3"
+    },
+    {
+      "bytes": 3009,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/tools/terminal/env.py",
+      "sha256": "6b152263c31f2ca660f6c70498ebbb64035775a19898e6d1020a56d937f071bd"
+    },
+    {
+      "bytes": 43729,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/agent/base.py",
+      "sha256": "0f0f29c1340a190d4ac02049aadb7a8d7ceb837c90caa170f894d3a59d52b4c4"
+    },
+    {
+      "bytes": 156560,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/impl/local_conversation.py",
+      "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854"
+    },
+    {
+      "bytes": 36435,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/tool.py",
+      "sha256": "a64a09f179873de01dea635d315923453c8fe0f90ea7ca2c13404c1334d43c32"
+    },
+    {
+      "bytes": 1668,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/__init__.py",
+      "sha256": "7ff1b2745fc2308e4531c96b395c46066b00356879a0dcb9eb0a4684d1842a79"
+    }
+  ],
+  "ipc_group_gid": 10003,
+  "live_isolation_deployed": false,
+  "milestone": "SAT-B01m2f-f-h",
+  "model_requests_allowed": false,
+  "outsider_uid": 10003,
+  "parent_commit": "141e2e9f6219b2264a9d15cd6fbc505da16d8712",
+  "prior_terminal_boundary_source_contract_sha256": "4c9da1e3b1e7f2f1a3f4e0cdbd1d6d3fa059359d74ceb288a00d66a0a2434a03",
+  "private_controller_and_backend_workspaces_only_in_container_tmpfs": true,
+  "protocol": "SAT-B01m2f-f-h/1",
+  "ready_for_unattended_coding": false,
+  "replay_cache_per_backend_process": true,
+  "request_max_bytes": 192,
+  "root_mount_volume_only_for_IPC": true,
+  "schema_version": 1,
+  "total_expected_connections": 5,
+  "transport": "AF_UNIX_filesystem_on_new_named_disposable_volume",
+  "user_actions_allowed": false,
+  "worker_bytes": 16726,
+  "worker_roles": [
+    "controller",
+    "backend",
+    "outsider",
+    "backend-stop"
+  ],
+  "worker_sha256": "70875ea20478b62dc92bd152687cafc3819c919c1ca80cda9ee97f859947deaf"
+}
