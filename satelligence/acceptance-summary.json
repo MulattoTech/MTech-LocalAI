@@ -5822,5 +5822,95 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2b genuine ambient resource/tool initialization qualification without inference, followed by server-level no-run first message, approvals/accounting and exact cleanup."
+  },
+  "ambient_tool_boundary_qualification_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2b",
+    "status": "THREE_NATIVE_DISCOVERY_AND_TERMINAL_ENTRY_BOUNDARIES_QUALIFIED__TOOLMAP_BLOCKED",
+    "published_parent": "222b7d66c5451d9d1276d072b1170f268fe96d2d",
+    "development_branch": "satelligence/ambient-tool-init-20261120",
+    "report": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AMBIENT-TOOL.md",
+    "guide": "agent-canvas/AMBIENT-TOOL-BOUNDARY.md",
+    "public_result": "agent-canvas/ambient-tool-boundary-qualification-20261120.json",
+    "public_result_sha256": "65ce5a2af555425ead5cc35b00ac4026f8fa8381b369a2fb3f20c81c5575752e",
+    "additional_source_review": "satelligence/ambient-tool-source-pins-20261120.json",
+    "additional_source_review_sha256": "cebf229841b2e645394ed6f9e2c5e9f304b7aa6c765abceaea2b672191abdca5",
+    "source_pins": {
+      "additional": 7,
+      "previous": 8
+    },
+    "native": {
+      "passed_stages": 3,
+      "retained_negative_ambient_trials": 2,
+      "native_source_receipts": [
+        {
+          "attempt": 3,
+          "container_removed": true,
+          "probe_sha256": "44c7b1df3c778f7219eb92f4811eaeb7f70c6933f66fac35b91bb18c27912537",
+          "receipt_sha256": "f4e1fa39e9200b06c993f8726e57487fd1dea4d367d9bfa8fce45829bd92d519",
+          "result": "FIRST_MESSAGE_REAL_AMBIENT_DISCOVERY_OBSERVED",
+          "stage": "b01m2b"
+        },
+        {
+          "attempt": 1,
+          "container_removed": true,
+          "probe_sha256": "14f16416804b0e0323d5e13db9ac81b401e670916d4f2c3989dd74a815ffb549",
+          "receipt_sha256": "c1ecfb8013089f7c0b6ad76e16695422f065d59b76fe5445ecb90bb69424b3b2",
+          "result": "FIRST_MESSAGE_AMBIENT_AND_FILE_AGENTS_PRE_TOOL_OBSERVED",
+          "stage": "b01m2b-files"
+        },
+        {
+          "attempt": 1,
+          "container_removed": true,
+          "probe_sha256": "3d7c559c62c48851bb4a105aae926e2b03d3151ce43a75c3087d2144cc779c4d",
+          "receipt_sha256": "15da4f1a4a99d5ed477be3e47553c43d2957ef25895eab5b355cefbce32f0c0c",
+          "result": "FIRST_MESSAGE_TERMINAL_BACKEND_TRAP_OBSERVED",
+          "stage": "b01m2b-terminal"
+        }
+      ],
+      "real_ambient_plugin_discovery": true,
+      "discovered_ambient_plugins_in_owned_state": 0,
+      "real_file_agent_discovery": true,
+      "discovered_file_agents_in_owned_state": 0,
+      "terminal_constructor_entry_reached": true,
+      "terminal_backend_initialized": false,
+      "effective_tool_map_qualified": false,
+      "first_message_persisted": false,
+      "model_requests": 0,
+      "sdk_tool_execution": 0,
+      "owned_container_cleanup_confirmed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 519,
+        "passed": 519,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 519,
+        "passed": 504,
+        "skipped": 15,
+        "failures": 0
+      },
+      "python_ast_parsed": 74,
+      "ignored_validation_receipt_sha256": "9fa99728373fe3e40affa4f4d90522323cc90fcfa8eb21fdbafa390b7ea24292"
+    },
+    "readiness": {
+      "application_admission": false,
+      "effective_runtime_tool_map": false,
+      "real_terminal_backend_startup": false,
+      "nonempty_ambient_plugin_or_hooks": false,
+      "server_send_message_run_false": false,
+      "first_message_persisted": false,
+      "all_attempt_inference_accounting": false,
+      "individual_tool_approvals": false,
+      "exact_model_instance_cleanup": false,
+      "compiled_canvas": false,
+      "normal_sdk_shutdown": false,
+      "gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2c source/argv/cleanup qualification of owned terminal backend initialization, then effective tool map readback, separately from message persistence and inference."
   }
 }

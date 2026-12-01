@@ -2,7 +2,23 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current guarded first-message boundary — SAT-B01m2a (November 20, 2026)
+## Current guarded discovery/tool boundary — SAT-B01m2b (November 20, 2026)
+
+The [native ambient/tool boundary qualifier](AMBIENT-TOOL-BOUNDARY.md) now
+executes real installed ambient plugin discovery and file-agent registration
+in isolated empty state. It proceeds through actual agent tool resolution
+until `TerminalExecutor.__init__` is reached, then deliberately blocks the
+shell backend. All three owned native stages passed with no model or tool
+actions. The [public record](ambient-tool-boundary-qualification-20261120.json)
+and [engineering checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AMBIENT-TOOL.md)
+document the source pins, blocked earlier attempts, cleanup and final
+519-test Linux/Windows suites.
+
+Application admission remains **BLOCKED**; effective tools, message
+persistence, live tool approvals, inference and unattended operation remain
+unqualified.
+
+## Previous guarded first-message boundary — SAT-B01m2a (November 20, 2026)
 
 The [direct SDK first-message entry probe](FIRST-MESSAGE-ENTRY-BOUNDARY.md)
 stopped `LocalConversation.send_message` at its real ambient-initialization
