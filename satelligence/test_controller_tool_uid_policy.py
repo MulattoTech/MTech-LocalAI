@@ -18,9 +18,9 @@ WORKER=HERE/"uid_role_worker.py"
 MANIFEST=HERE/"uid-isolation-source-contract-20261120.json"
 NATIVE=ROOT/".state/b01m2f-f-e-native"
 
-SHA_SOURCE="56e1c38e06a6a046ac464669cdde22a815cdfa9544b136c8ca43a20e11302a72"
+SHA_SOURCE="91c2ac5859e0f84785fcaa8d8c8ac35bb9d218d17b5d14766d1908a867a20598"
 SHA_WORKER="e9dd12cd6c53baf55d38a3d71f8a04d0661752ede53936a9ab177e4e2235d2a4"
-SHA_MANIFEST="d0e9f10a9903dcd50e38b26813080daa7fa7eddd5cb15ddcffc182d7219c11b7"
+SHA_MANIFEST="4c8897f8ff536b69ed653b10daf3450e3e93dd3f603346fdbd5290d7290427d5"
 HISTORICAL_NATIVE_POLICY_SHA="7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b"
 HISTORICAL_NATIVE_MANIFEST_SHA="caa855c059a28f96af9d88f8919ee5eeb5f9c17efae3d678f6025be6e8b59b9a"
 SHA_STRICT="d22a98b79905e65a446da8e1d330f8ae1fd1e8022a4fb6f0ea52e2c3b7f7d3fb"
@@ -31,6 +31,7 @@ def sha(raw):return hashlib.sha256(raw).hexdigest()
 sys.path.insert(0,str(HERE))
 from controller_tool_uid_policy import (
    owned_names,make_plan,controller_exec,assert_role_mounts,SOURCE_NAMES,
+   _canonical_inspect_source,
 )
 
 def read(n):
@@ -150,6 +151,39 @@ class ContractTests(unittest.TestCase):
         assert_role_mounts("outsider",owner["controller_volume"],
                            mock_mounts(owner["controller_volume"],read_only=True),
                            source_root=ROOT)
+
+    def test_mounts_default_to_module_checkout_for_legacy_callers(self):
+        volume=owned_names(4)["tool_volume"]
+        assert_role_mounts("tool",volume,mock_mounts(volume))
+
+    def test_docker_desktop_inspect_source_spellings_compare_canonically(self):
+        windows=r"C:\Tools\Dev\MTech-LocalAI-Satelligence-20261114\satelligence\uid_role_worker.py"
+        daemon="/run/desktop/mnt/host/c/Tools/Dev/MTech-LocalAI-Satelligence-20261114/satelligence/uid_role_worker.py"
+        legacy_daemon="/host_mnt/c/Tools/Dev/MTech-LocalAI-Satelligence-20261114/satelligence/uid_role_worker.py"
+        self.assertEqual(_canonical_inspect_source(windows),
+                         _canonical_inspect_source(daemon))
+        self.assertEqual(_canonical_inspect_source(windows),
+                         _canonical_inspect_source(legacy_daemon))
+
+    def test_mounts_reject_relative_or_dot_segment_sources(self):
+        volume=owned_names(4)["tool_volume"]
+        for source in ("satelligence/uid_role_worker.py",
+                       r"C:\Tools\..\uid_role_worker.py",
+                       "/run/desktop/mnt/host/c/Tools/../uid_role_worker.py"):
+            with self.subTest(source=source):
+                bad=mock_mounts(volume)
+                bad[1]["Source"]=source
+                with self.assertRaises(ValueError):
+                    assert_role_mounts("tool",volume,bad,source_root=ROOT)
+
+    def test_mounts_reject_malformed_mount_rows_predictably(self):
+        volume=owned_names(4)["tool_volume"]
+        for malformed in (None,"not-a-mount",["not-a-mount"]):
+            with self.subTest(malformed=malformed):
+                bad=mock_mounts(volume)
+                bad[1]=malformed
+                with self.assertRaisesRegex(ValueError,"MOUNT_ROW_INVALID"):
+                    assert_role_mounts("tool",volume,bad,source_root=ROOT)
 
     def test_mounts_refuse_anonymous_and_wrong_controller_volume(self):
         owner=owned_names(4)
