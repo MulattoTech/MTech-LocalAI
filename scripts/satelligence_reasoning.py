@@ -29,7 +29,7 @@ _TEMPLATE_HEADROOM = 1024
 _ALIAS = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", re.ASCII)
 # Existing, separately verified Windows deployment; any revision requires review.
 _CONFIG_SHA256 = "3ae61a579c03acd3223f2bb3354dfc210dedb51258faeb29b3f0599ccd1a5455"
-_TRANSPORT_SHA256 = "043d0a5a0e228200434841cec381d83769c1607856ed0cec39f0db39bba3d3b5"
+_TRANSPORT_SHA256 = "871f367282f998e42c227d80695f907cedb2fa941225c953225c6af7d0d0e1f2"
 
 
 class RouteDenied(RuntimeError):

@@ -33,8 +33,8 @@ CONTEXTS=(24576,12288)
 PORT=1234
 PROFILE="balanced"
 PINS={"config/deployment.json":"3ae61a579c03acd3223f2bb3354dfc210dedb51258faeb29b3f0599ccd1a5455",
-      "scripts/satelligence_local_chat.py":"043d0a5a0e228200434841cec381d83769c1607856ed0cec39f0db39bba3d3b5",
-      "scripts/satelligence_reasoning.py":"8f5e1086f9aaa9bd92c96c4d91766d2d44c7f9e8091f168a3ecf2452031dcd99",
+      "scripts/satelligence_local_chat.py":"871f367282f998e42c227d80695f907cedb2fa941225c953225c6af7d0d0e1f2",
+      "scripts/satelligence_reasoning.py":"235d18aa5db94664b5cca21f4f9c01277a9cb7b649a83f8294d1a8192050084c",
       "scripts/satelligence_eval_cases.json":"b04f228c02c4a073c5f5d5854c9d02466ecfc300b0e0924b4af95f370884498d"}
 ALIAS_RE=re.compile(r"satelligence-slice15-[a-f0-9]{12}",re.ASCII)
 FLAGS=getattr(subprocess,"CREATE_NO_WINDOW",0)
