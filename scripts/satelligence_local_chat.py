@@ -9,7 +9,9 @@ import argparse
 import http.client
 import json
 from pathlib import Path
+import socket
 import sys
+import threading
 import time
 from typing import Iterator
 
@@ -53,8 +55,8 @@ def stream_chat(messages: list[dict], *, port: int, model: str,
 
     This transport only connects to IPv4 loopback. No tool definitions or
     credentials are sent. Closing the iterator closes the connection; server
-    cancellation is not independently guaranteed. Timeout checks are cooperative
-    between reads, with a socket idle timeout to bound stalled reads.
+    cancellation is not independently guaranteed. The total deadline interrupts
+    stalled reads, while the idle timeout bounds time between received bytes.
     """
     if type(port) is not int or not 1 <= port <= 65535:
         raise LocalChatError("invalid local port")
@@ -68,10 +70,23 @@ def stream_chat(messages: list[dict], *, port: int, model: str,
     event_lines: list[bytes] = []
     connection = http.client.HTTPConnection("127.0.0.1", port,
         timeout=min(idle_timeout, total_timeout))
+    active_socket = [None]
+    def expire_connection() -> None:
+        sock = connection.sock or active_socket[0]
+        if sock is not None:
+            try:
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+        connection.close()
+    deadline_timer = threading.Timer(total_timeout, expire_connection)
+    deadline_timer.daemon = True
     try:
+        deadline_timer.start()
         connection.request("POST", "/v1/chat/completions", body=body,
                            headers={"Content-Type": "application/json",
                                     "Accept": "text/event-stream"})
+        active_socket[0] = connection.sock
         with connection.getresponse() as response:
             if response.status != 200:
                 raise LocalChatError(f"local inference HTTP status {response.status}")
@@ -135,6 +150,7 @@ def stream_chat(messages: list[dict], *, port: int, model: str,
     except (OSError, http.client.HTTPException, UnicodeError, ValueError, RecursionError):
         raise LocalChatError("local inference unavailable or malformed stream") from None
     finally:
+        deadline_timer.cancel()
         connection.close()
 
 def main() -> int:
