@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "change": "SAT-REVIEW-AUTHORITY-HARDENING-20261201",
+  "base_commit": "8ef37b2a54119e685af27faa4707d49e23a42e49",
+  "historical_candidate_sha256": "0a3ea952fc04cf9974561fd5d6c1aa6af35746c65f8f5d8c67942b8195a9b81d",
+  "candidate_sha256": "70d580fa385ff009acc5aa133f517dba79420cb196ccd4ad87d343bc27db947a",
+  "scope": "authenticate status bearer before trusted-anchor mutation",
+  "native_qualification": "NOT_RUN",
+  "actions_allowed": false,
+  "application_admission": "BLOCKED"
+}

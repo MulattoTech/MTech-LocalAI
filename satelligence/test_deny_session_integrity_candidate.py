@@ -26,10 +26,12 @@ HERE = ROOT / "satelligence"
 CANDIDATE = HERE / "deny_session_integrity_candidate.py"
 WORKER = HERE / "deny_session_authority_probe.py"
 CONTRACT = HERE / "deny-session-authority-source-contract-20261120.json"
+CURRENT_PIN = HERE / "deny-session-authority-hardening-source-pin-20261201.json"
 PUBLIC = ROOT / "agent-canvas/deny-session-authority-qualification-20261120.json"
 PARENT_COMMIT = "9d03917b9c6f49a276c3c9db4d3730e4989b3ad5"
 IMAGE = "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1"
 LEGACY_HASH = "d1d5843e0cae1b331d450b173337bb5c642bbb38f41a0443360ef1aec59a1b96"
+HISTORICAL_CANDIDATE_HASH = "0a3ea952fc04cf9974561fd5d6c1aa6af35746c65f8f5d8c67942b8195a9b81d"
 
 EXPECTED_CASES = {
     "altered_mac", "auth_refused", "backwards_observation_before_expiry",
@@ -78,8 +80,17 @@ class SourceAndNativeContract(unittest.TestCase):
 
     def test_exact_candidate_worker_source_hashes(self):
         c=load(CONTRACT)
-        self.assertEqual(c["candidate_sha256"],sha(CANDIDATE))
+        self.assertEqual(c["candidate_sha256"],HISTORICAL_CANDIDATE_HASH)
         self.assertEqual(c["native_worker_sha256"],sha(WORKER))
+
+    def test_hardening_source_pin_matches_current_candidate(self):
+        pin=load(CURRENT_PIN)
+        self.assertEqual(pin["base_commit"],"8ef37b2a54119e685af27faa4707d49e23a42e49")
+        self.assertEqual(pin["candidate_sha256"],sha(CANDIDATE))
+        self.assertEqual(pin["scope"],"authenticate status bearer before trusted-anchor mutation")
+        self.assertEqual(pin["historical_candidate_sha256"],HISTORICAL_CANDIDATE_HASH)
+        self.assertEqual(pin["native_qualification"],"NOT_RUN")
+        self.assertFalse(pin["actions_allowed"])
 
     def test_contract_explicitly_blocks_execution_and_release(self):
         c=load(CONTRACT)
@@ -118,7 +129,7 @@ class SourceAndNativeContract(unittest.TestCase):
         self.assertEqual(d["native_attempt"],2)
         self.assertEqual(d["source_pinned_native_cases"],20)
         self.assertEqual(set(d["cases"]),EXPECTED_CASES)
-        self.assertEqual(d["candidate_sha256"],sha(CANDIDATE))
+        self.assertEqual(d["candidate_sha256"],HISTORICAL_CANDIDATE_HASH)
         self.assertEqual(d["worker_sha256"],sha(WORKER))
         self.assertEqual(d["source_contract_sha256"],sha(CONTRACT))
         self.assertEqual(d["parent_commit"],PARENT_COMMIT)
@@ -256,6 +267,13 @@ class InMemoryCandidate(unittest.TestCase):
         key,a,blob,issued,now=fresh()
         out=a.status(blob,issued["session_id"],"0"*64,now)
         self.assertEqual(out,{"status":"AUTH_REFUSED","actions_allowed":False})
+
+    def test_rejected_status_request_does_not_mutate_trusted_anchor(self):
+        key,a,blob,issued,now=fresh(ttl="short")
+        original=a.anchor
+        out=a.status(blob,issued["session_id"],"0"*64,now+60_000)
+        self.assertEqual(out,{"status":"AUTH_REFUSED","actions_allowed":False})
+        self.assertEqual(a.anchor,original)
 
     def test_active_session_still_deny_only(self):
         key,a,blob,issued,now=fresh()
