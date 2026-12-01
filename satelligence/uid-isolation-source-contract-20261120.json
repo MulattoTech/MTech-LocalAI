@@ -23,7 +23,7 @@
   "no_new_privileges": true,
   "outsider_readonly_controller_volume_negative_test": true,
   "parent_commit": "0379653b42802b9fc8371f0d9841e2d70ed185a4",
-  "policy_sha256": "7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b",
+  "policy_sha256": "f48427a8fbdefba5200a416ec90a1a9d2a654337872ddcefe826a48d3aa62761",
   "read_only_root": true,
   "ready_for_unattended_coding": false,
   "schema_version": 1,
