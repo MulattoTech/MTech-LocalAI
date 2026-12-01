@@ -1,0 +1,31 @@
+{
+  "Docker_volume_created_for_trial_only": true,
+  "Docker_volume_removed_on_success_or_failure": true,
+  "agent_runs_allowed": false,
+  "allow_untrusted_other_uid_access": false,
+  "allowed_fixed_roles": [
+    "controller",
+    "outside-uid",
+    "same-uid"
+  ],
+  "application_admission": "BLOCKED",
+  "atomic_candidate_sha256": "2c754274c995ea569d45ed500e681cd36660ed91a1f48e63ff4bf18890c105a2",
+  "controller_uid": 10001,
+  "cross_host_filesystem_fencing_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "maximum_test_containers": 3,
+  "milestone": "SAT-B01m2f-f-d",
+  "model_requests_allowed": false,
+  "namespace": "synthetic owned Docker named volume only",
+  "parent_commit": "f47c7f3bcbb2bbca91f902428f6c04aee6a2a989",
+  "policy_sha256": "e53a9123154464629ba4c1fa80c4c730d0d890f66ad2d748bebe31361a89d026",
+  "ready_for_unattended_coding": false,
+  "same_uid_lock_path_replacement_prevented": false,
+  "schema_version": 1,
+  "sdk_tool_actions_allowed": false,
+  "strict_candidate_sha256": "d22a98b79905e65a446da8e1d330f8ae1fd1e8022a4fb6f0ea52e2c3b7f7d3fb",
+  "trusted_ROOT": "/tmp/sat-b01m2f-f-d",
+  "two_full_AgentServerApp_instances_qualified": false,
+  "untrusted_uid": 10002,
+  "worker_sha256": "f760dbafeca3848043922d2d534ea6e2c6a4d39063385cbd05c198414e1196e7"
+}

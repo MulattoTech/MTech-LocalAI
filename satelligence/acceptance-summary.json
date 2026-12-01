@@ -6745,5 +6745,78 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-d validate trusted directory/UID lock ownership boundary and then actual two-process AgentServerApp without relaxing baseline guards."
+  },
+  "owned_directory_UID_boundary_same_UID_counterexample_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-d",
+    "status": "REAL_DIFFERENT_UID_PRIVATE_DIR_ACCESS_DENIAL_QUALIFIED_SAME_UID_LOCK_REPLACEMENT_REPRODUCED",
+    "parent_commit": "f47c7f3bcbb2bbca91f902428f6c04aee6a2a989",
+    "branch": "satelligence/trusted-lease-directory-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-TRUSTED-UID.md",
+    "operator_guide": "agent-canvas/TRUSTED-LEASE-UID-BOUNDARY.md",
+    "public_result": "agent-canvas/trusted-lease-uid-boundary-qualification-20261120.json",
+    "public_result_sha256": "4dda8fb4a0d37edcdeedc75878fcb96126d0c3fad1cbee2b442e2dff6890180f",
+    "source_contract": "satelligence/trusted-directory-source-contract-20261120.json",
+    "source_contract_sha256": "e899d1f4869c3d120ad49add02a23f1976e1b67dcbf97405b3bce3efa7405bd3",
+    "native": {
+      "successful_attempt": 2,
+      "passing_receipt_sha256": "a89b254027a21d4a32afc10a7eaf6c8c54bfd947da715bd051cde38a1341f845",
+      "refused_attempt_one_sha256": "89883c3070b3a48243d711a0faff2f0563ccf42b11c3baeb4f6954e21dd6f977",
+      "controller_uid": 10001,
+      "outsider_uid": 10002,
+      "actual_isolated_containers": 3,
+      "three_level_owned_private_directory_0700": true,
+      "sticky_root_owned_parent_tmp": true,
+      "real_strict_native_lease_claim_generation": 1,
+      "six_different_UID_access_and_mutation_denials": true,
+      "same_UID_separate_process_can_replace_lock_after_controller_exit": true,
+      "same_UID_untrusted_excluded": false,
+      "lock_inodes_and_no_follow_checked_in_fixture": true,
+      "all_native_containers_and_volumes_removed": true,
+      "agent_runs": 0,
+      "sdk_tool_actions": 0,
+      "model_requests": 0
+    },
+    "validation": {
+      "linux": {
+        "total": 797,
+        "passed": 797,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 797,
+        "passed": 758,
+        "skipped": 39,
+        "failures": 0
+      },
+      "new_focused_regressions": 23,
+      "python_ast_files": 107,
+      "final_ignored_validator_sha256": "ae547cc67ae13940b0c958df48190c60386d13812c37cb0c0a7d1b5e18f2d2c1",
+      "prior_synthetic_fixtures_sha256_copied": 274
+    },
+    "readiness": {
+      "different_UID_DAC_private_directory_isolation_in_fixture": true,
+      "trusted_controller_private_directory_and_sticky_ancestor_in_fixture": true,
+      "static_preflight_prevents_future_same_UID_path_replacement": false,
+      "controller_and_untrusted_tool_separate_UIDs_deployed": false,
+      "two_full_AgentServerApp_processes": false,
+      "noncooperating_same_UID_writer_fencing": false,
+      "cross_host_or_distributed_filesystem_fencing": false,
+      "original_installed_lease_parser_and_writer_fixed": false,
+      "production_lease_security_admission": false,
+      "real_user_ambient_plugins_hooks": false,
+      "session_key_revocation": false,
+      "tool_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "normal_SDK_only_terminal_shutdown": false,
+      "normal_interpreter_shutdown": false,
+      "exact_model_instance_release": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-e source-pin and enforce separate controller vs untrusted-tool UID, then test two real full AgentServerApp instances under verified trusted state without relaxing baseline source and no-inference guards."
   }
 }

@@ -2,7 +2,27 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current strict native FileLock source qualification - SAT-B01m2f-f-c (November 20, 2026)
+## Current private controller UID boundary qualification - SAT-B01m2f-f-d (November 20, 2026)
+
+The [private lease-directory test](TRUSTED-LEASE-UID-BOUNDARY.md)
+uses three real isolated Docker containers sharing one disposable
+named volume. Controller UID 10001 creates an owned 0700 hierarchy and
+claims a strict native lease; UID 10002 is denied six lease-directory
+access/mutation operations. A third independent process under the
+**same UID 10001** can replace the lock inode after controller exit,
+demonstrating why static permissions do not exclude same-UID writers.
+
+The [fixed-field public result](trusted-lease-uid-boundary-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-TRUSTED-UID.md)
+record SHA-verified native evidence. Linux 797/797 passed; Windows
+758 passed with 39 platform skips. Both native test volumes and all
+native containers were removed.
+
+**No live tool UID isolation, full AgentServerApp two-instance
+qualifier, or installed lease security fix is deployed.** Application
+admission and unattended coding remain BLOCKED.
+
+## Previous strict native FileLock source qualification - SAT-B01m2f-f-c (November 20, 2026)
 
 The [strict-lock qualifier](STRICT-FILELOCK-QUALIFICATION.md) tests
 the installed Unix FileLock and a new **undeployed**
