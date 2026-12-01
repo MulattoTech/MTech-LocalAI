@@ -133,32 +133,38 @@ def controller_exec(name: str, action: str) -> tuple[str, ...]:
     )
 
 
-def _canonical_inspect_source(value: object) -> tuple[str, str] | None:
+def _canonical_inspect_source(
+    value: object, *, windows_checkout: bool = False
+) -> tuple[str, str] | None:
     """Normalize the absolute host path spellings used by Docker inspect.
 
-    Docker Desktop may report a Windows source as either a drive path or its
-    Linux daemon mount path. Relative, dot-segment, and malformed spellings
-    are rejected instead of being resolved against the caller's cwd.
+    For a Windows checkout, Docker Desktop may report a source as either a
+    drive path or its Linux daemon mount path. POSIX sources retain literal
+    backslashes, and daemon-style prefixes remain POSIX when the checkout is
+    POSIX. Relative, dot-segment, and malformed spellings are rejected.
     """
     if type(value) is not str or not value or any(c in value for c in "\0\r\n"):
         return None
-    text = value.replace("\\", "/")
+    text = value.replace("\\", "/") if windows_checkout else value
     if text.startswith("//"):
         return None
 
-    desktop_prefixes = (
-        ("/run/desktop/mnt/host/", r"/run/desktop/mnt/host/([A-Za-z])/(.+)"),
-        ("/host_mnt/", r"/host_mnt/([A-Za-z])/(.+)"),
-    )
-    for prefix, pattern in desktop_prefixes:
-        if text.startswith(prefix):
-            match = re.fullmatch(pattern, text)
-            if match is None:
-                return None
-            text = f"{match.group(1).upper()}:/{match.group(2)}"
-            break
+    if windows_checkout:
+        desktop_prefixes = (
+            ("/run/desktop/mnt/host/", r"/run/desktop/mnt/host/([A-Za-z])/(.+)"),
+            ("/host_mnt/", r"/host_mnt/([A-Za-z])/(.+)"),
+        )
+        for prefix, pattern in desktop_prefixes:
+            if text.startswith(prefix):
+                match = re.fullmatch(pattern, text)
+                if match is None:
+                    return None
+                text = f"{match.group(1).upper()}:/{match.group(2)}"
+                break
 
     if re.match(r"^[A-Za-z]:/", text):
+        if not windows_checkout:
+            return None
         parts = text[3:].split("/")
         if not parts or any(part in ("", ".", "..") for part in parts):
             return None
@@ -202,10 +208,13 @@ def assert_role_mounts(
              "ANONYMOUS_OR_UNEXPECTED_DOCKER_VOLUME")
 
     expected = {}
+    windows_checkout = bool(source_root.drive)
     for filename in SOURCE_NAMES:
         path = source_root / "satelligence" / filename
         try:
-            canonical = _canonical_inspect_source(str(path.resolve(strict=True)))
+            canonical = _canonical_inspect_source(
+                str(path.resolve(strict=True)), windows_checkout=windows_checkout
+            )
         except (OSError, RuntimeError, ValueError):
             canonical = None
         _require(canonical is not None, "EXPECTED_SOURCE_PATH_INVALID")
@@ -224,7 +233,9 @@ def assert_role_mounts(
         source = mount.get("Source")
         _require(type(source) is str and source != "",
                  "SOURCE_MOUNT_PATH_MISSING")
-        actual_source = _canonical_inspect_source(source)
+        actual_source = _canonical_inspect_source(
+            source, windows_checkout=windows_checkout
+        )
         _require(actual_source is not None, "SOURCE_MOUNT_PATH_INVALID")
         _require(actual_source == expected[target],
                  "SOURCE_MOUNT_PATH_MISMATCH")

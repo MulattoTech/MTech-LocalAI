@@ -18,9 +18,9 @@ WORKER=HERE/"uid_role_worker.py"
 MANIFEST=HERE/"uid-isolation-source-contract-20261120.json"
 NATIVE=ROOT/".state/b01m2f-f-e-native"
 
-SHA_SOURCE="91c2ac5859e0f84785fcaa8d8c8ac35bb9d218d17b5d14766d1908a867a20598"
+SHA_SOURCE="f48427a8fbdefba5200a416ec90a1a9d2a654337872ddcefe826a48d3aa62761"
 SHA_WORKER="e9dd12cd6c53baf55d38a3d71f8a04d0661752ede53936a9ab177e4e2235d2a4"
-SHA_MANIFEST="4c8897f8ff536b69ed653b10daf3450e3e93dd3f603346fdbd5290d7290427d5"
+SHA_MANIFEST="87eacc5377c7d1b82e465f3685e66d304179e18290c68012fbf8689de78dcd26"
 HISTORICAL_NATIVE_POLICY_SHA="7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b"
 HISTORICAL_NATIVE_MANIFEST_SHA="caa855c059a28f96af9d88f8919ee5eeb5f9c17efae3d678f6025be6e8b59b9a"
 SHA_STRICT="d22a98b79905e65a446da8e1d330f8ae1fd1e8022a4fb6f0ea52e2c3b7f7d3fb"
@@ -160,10 +160,22 @@ class ContractTests(unittest.TestCase):
         windows=r"C:\Tools\Dev\MTech-LocalAI-Satelligence-20261114\satelligence\uid_role_worker.py"
         daemon="/run/desktop/mnt/host/c/Tools/Dev/MTech-LocalAI-Satelligence-20261114/satelligence/uid_role_worker.py"
         legacy_daemon="/host_mnt/c/Tools/Dev/MTech-LocalAI-Satelligence-20261114/satelligence/uid_role_worker.py"
-        self.assertEqual(_canonical_inspect_source(windows),
-                         _canonical_inspect_source(daemon))
-        self.assertEqual(_canonical_inspect_source(windows),
-                         _canonical_inspect_source(legacy_daemon))
+        self.assertEqual(_canonical_inspect_source(windows,windows_checkout=True),
+                         _canonical_inspect_source(daemon,windows_checkout=True))
+        self.assertEqual(_canonical_inspect_source(windows,windows_checkout=True),
+                         _canonical_inspect_source(legacy_daemon,windows_checkout=True))
+
+    def test_posix_inspect_sources_keep_backslash_as_a_literal(self):
+        literal="/tmp/satelligence\\uid_role_worker.py"
+        separated="/tmp/satelligence/uid_role_worker.py"
+        self.assertNotEqual(_canonical_inspect_source(literal),
+                            _canonical_inspect_source(separated))
+
+    def test_desktop_drive_mapping_is_only_for_windows_checkouts(self):
+        daemon="/run/desktop/mnt/host/c/Tools/Dev/Satelligence/uid_role_worker.py"
+        self.assertEqual(_canonical_inspect_source(daemon),
+                         ("posix",daemon))
+        self.assertIsNone(_canonical_inspect_source("C:/Tools/Dev/Satelligence/uid_role_worker.py"))
 
     def test_mounts_reject_relative_or_dot_segment_sources(self):
         volume=owned_names(4)["tool_volume"]

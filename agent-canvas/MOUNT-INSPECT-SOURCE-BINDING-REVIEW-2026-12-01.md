@@ -19,16 +19,16 @@ The historical SAT-B01m2f-f-e receipt and native logs are unchanged. They pin
 the pre-correction policy SHA-256
 `7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b` and remain
 evidence only for those original bytes. The updated policy SHA-256 is
-`91c2ac5859e0f84785fcaa8d8c8ac35bb9d218d17b5d14766d1908a867a20598`; the
+`f48427a8fbdefba5200a416ec90a1a9d2a654337872ddcefe826a48d3aa62761`; the
 updated source-contract SHA-256 is
-`4c8897f8ff536b69ed653b10daf3450e3e93dd3f603346fdbd5290d7290427d5`.
+`87eacc5377c7d1b82e465f3685e66d304179e18290c68012fbf8689de78dcd26`.
 
 Local source-only verification:
 
 ```powershell
-python -B -m unittest satelligence.test_controller_tool_uid_policy.ContractTests.test_mounts_exact_control_group satelligence.test_controller_tool_uid_policy.ContractTests.test_mounts_refuse_anonymous_and_wrong_controller_volume satelligence.test_controller_tool_uid_policy.ContractTests.test_mounts_refuse_writable_source_or_missing_source satelligence.test_controller_tool_uid_policy.ContractTests.test_mounts_refuse_unpinned_host_source satelligence.test_controller_tool_uid_policy.ContractTests.test_mounts_refuse_nested_target_with_expected_basename -v
+python -B -m unittest satelligence.test_controller_tool_uid_policy.ContractTests -v
 ```
 
-The 23 source-only contract checks passed. No container, Docker command, SDK,
+The 25 source-only contract checks passed. No container, Docker command, SDK,
 model, or native qualification was run. This correction does not change the
 historical fixture's admission status or establish production isolation.
