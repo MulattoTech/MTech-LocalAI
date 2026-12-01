@@ -218,6 +218,14 @@ class DenyOnlyAuthority:
         require(valid_time(observed_ms), "TIME_OBSERVATION_INVALID")
         require(observed_ms >= self._anchor.highwater_ms,
                 "CLOCK_ROLLBACK_REFUSED")
+        record = state["sessions"].get(session_id) if exact_hex(session_id, 32) else None
+        if (
+            record is None or not exact_hex(token, 64)
+            or not secrets.compare_digest(
+                legacy.digest(token), record["token_hash"]
+            )
+        ):
+            return {"status": "AUTH_REFUSED", "actions_allowed": False}
         expired = set(self._anchor.expired_ids)
         revoked = set(self._anchor.revoked_ids)
         expired.update(sid for sid, item in state["sessions"].items()
@@ -229,15 +237,7 @@ class DenyOnlyAuthority:
             expired_ids=tuple(sorted(expired)),
             revoked_ids=tuple(sorted(revoked)),
         )
-        record = state["sessions"].get(session_id) if exact_hex(session_id, 32) else None
-        if (
-            record is None or not exact_hex(token, 64)
-            or not secrets.compare_digest(
-                legacy.digest(token), record["token_hash"]
-            )
-        ):
-            label = "AUTH_REFUSED"
-        elif session_id in revoked:
+        if session_id in revoked:
             label = "SESSION_REVOKED"
         elif session_id in expired:
             label = "SESSION_EXPIRED"
