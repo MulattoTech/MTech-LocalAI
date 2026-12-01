@@ -130,11 +130,16 @@ def controller_exec(name: str, action: str) -> tuple[str, ...]:
         "/opt/pilot/uid_role_worker.py", "--" + action,
     )
 
-def assert_role_mounts(role: str, volume: str, mounts: list[dict]) -> None:
+def assert_role_mounts(
+    role: str, volume: str, mounts: list[dict], *, source_root: Path
+) -> None:
     """Verify only one owned volume at /tmp and five exact read-only
-    source file binds. This is an admission check against the actual
-    Docker inspect view, not merely the launch arguments.
+    source file binds. Check both sides of every bind against the expected
+    root and destination in the actual Docker inspect view.
     """
+    _require(role in ("controller", "tool", "outsider"), "ROLE_NOT_ALLOWED")
+    _require(isinstance(source_root, Path) and source_root.is_absolute(),
+             "ROOT_NOT_ABSOLUTE")
     _require(type(mounts) is list and len(mounts) == len(SOURCE_NAMES)+1,
              "UNEXPECTED_MOUNT_COUNT")
     states = [
@@ -150,6 +155,12 @@ def assert_role_mounts(role: str, volume: str, mounts: list[dict]) -> None:
     _require(all(m.get("Type")!="volume" or m is states[0]
                  for m in mounts),
              "ANONYMOUS_OR_UNEXPECTED_DOCKER_VOLUME")
+
+    expected = {
+        f"{INPUT_TARGET}/{filename}":
+            (source_root / "satelligence" / filename).resolve(strict=True)
+        for filename in SOURCE_NAMES
+    }
     seen: set[str] = set()
     for mount in mounts:
         if mount is states[0]:
@@ -158,9 +169,17 @@ def assert_role_mounts(role: str, volume: str, mounts: list[dict]) -> None:
         _require(mount.get("Type") == "bind"
                  and mount.get("RW") is False
                  and type(target) is str
-                 and target.startswith(INPUT_TARGET + "/")
-                 and target.split("/")[-1] in SOURCE_NAMES
+                 and target in expected
                  and target not in seen,
                  "UNEXPECTED_FILE_MOUNT")
+        source = mount.get("Source")
+        _require(type(source) is str and source != "",
+                 "SOURCE_MOUNT_PATH_MISSING")
+        try:
+            actual_source = Path(source).resolve(strict=True)
+        except (OSError, RuntimeError):
+            raise ValueError("SOURCE_MOUNT_PATH_INVALID") from None
+        _require(actual_source == expected[target],
+                 "SOURCE_MOUNT_PATH_MISMATCH")
         seen.add(target)
-    _require(len(seen) == len(SOURCE_NAMES), "PUBLIC_INPUTS_INCOMPLETE")
+    _require(seen == set(expected), "PUBLIC_INPUTS_INCOMPLETE")

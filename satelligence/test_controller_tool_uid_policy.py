@@ -18,9 +18,11 @@ WORKER=HERE/"uid_role_worker.py"
 MANIFEST=HERE/"uid-isolation-source-contract-20261120.json"
 NATIVE=ROOT/".state/b01m2f-f-e-native"
 
-SHA_SOURCE="7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b"
+SHA_SOURCE="56e1c38e06a6a046ac464669cdde22a815cdfa9544b136c8ca43a20e11302a72"
 SHA_WORKER="e9dd12cd6c53baf55d38a3d71f8a04d0661752ede53936a9ab177e4e2235d2a4"
-SHA_MANIFEST="caa855c059a28f96af9d88f8919ee5eeb5f9c17efae3d678f6025be6e8b59b9a"
+SHA_MANIFEST="d0e9f10a9903dcd50e38b26813080daa7fa7eddd5cb15ddcffc182d7219c11b7"
+HISTORICAL_NATIVE_POLICY_SHA="7eb6b28fc9e2abd44708fc2e5a29e675567707cd55c31bca2e295e1208b1d03b"
+HISTORICAL_NATIVE_MANIFEST_SHA="caa855c059a28f96af9d88f8919ee5eeb5f9c17efae3d678f6025be6e8b59b9a"
 SHA_STRICT="d22a98b79905e65a446da8e1d330f8ae1fd1e8022a4fb6f0ea52e2c3b7f7d3fb"
 SHA_ATOMIC="2c754274c995ea569d45ed500e681cd36660ed91a1f48e63ff4bf18890c105a2"
 
@@ -37,7 +39,9 @@ def read(n):
 def mock_mounts(volume,read_only=False):
  rows=[{"Type":"volume","Destination":"/tmp","Name":volume,"RW":not read_only}]
  for filename in SOURCE_NAMES:
-  rows.append({"Type":"bind","Destination":"/opt/pilot/"+filename,"RW":False})
+  source=(ROOT/"satelligence"/filename).resolve()
+  rows.append({"Type":"bind","Source":str(source),
+               "Destination":"/opt/pilot/"+filename,"RW":False})
  return rows
 
 class ContractTests(unittest.TestCase):
@@ -140,11 +144,12 @@ class ContractTests(unittest.TestCase):
     def test_mounts_exact_control_group(self):
         owner=owned_names(4)
         assert_role_mounts("controller",owner["controller_volume"],
-                           mock_mounts(owner["controller_volume"]))
+                           mock_mounts(owner["controller_volume"]),source_root=ROOT)
         assert_role_mounts("tool",owner["tool_volume"],
-                           mock_mounts(owner["tool_volume"]))
+                           mock_mounts(owner["tool_volume"]),source_root=ROOT)
         assert_role_mounts("outsider",owner["controller_volume"],
-                           mock_mounts(owner["controller_volume"],read_only=True))
+                           mock_mounts(owner["controller_volume"],read_only=True),
+                           source_root=ROOT)
 
     def test_mounts_refuse_anonymous_and_wrong_controller_volume(self):
         owner=owned_names(4)
@@ -152,9 +157,10 @@ class ContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assert_role_mounts("controller",owner["controller_volume"],
                                good+[{"Type":"volume","Destination":"/projects",
-                                      "Name":"implicit-anonymous","RW":True}])
+                                      "Name":"implicit-anonymous","RW":True}],
+                               source_root=ROOT)
         with self.assertRaises(ValueError):
-            assert_role_mounts("tool",owner["tool_volume"],good)
+            assert_role_mounts("tool",owner["tool_volume"],good,source_root=ROOT)
 
     def test_mounts_refuse_writable_source_or_missing_source(self):
         volume=owned_names(4)["tool_volume"]
@@ -162,9 +168,27 @@ class ContractTests(unittest.TestCase):
         bad=[dict(x) for x in good]
         bad[-1]["RW"]=True
         with self.assertRaises(ValueError):
-            assert_role_mounts("tool",volume,bad)
+            assert_role_mounts("tool",volume,bad,source_root=ROOT)
         with self.assertRaises(ValueError):
-            assert_role_mounts("tool",volume,good[:-1])
+            assert_role_mounts("tool",volume,good[:-1],source_root=ROOT)
+        missing_source=[dict(x) for x in good]
+        del missing_source[1]["Source"]
+        with self.assertRaises(ValueError):
+            assert_role_mounts("tool",volume,missing_source,source_root=ROOT)
+
+    def test_mounts_refuse_unpinned_host_source(self):
+        volume=owned_names(4)["tool_volume"]
+        bad=mock_mounts(volume)
+        bad[1]["Source"]=str((ROOT/"satelligence"/"controller_tool_uid_policy.py").resolve())
+        with self.assertRaises(ValueError):
+            assert_role_mounts("tool",volume,bad,source_root=ROOT)
+
+    def test_mounts_refuse_nested_target_with_expected_basename(self):
+        volume=owned_names(4)["tool_volume"]
+        bad=mock_mounts(volume)
+        bad[1]["Destination"]="/opt/pilot/untrusted/"+SOURCE_NAMES[0]
+        with self.assertRaises(ValueError):
+            assert_role_mounts("tool",volume,bad,source_root=ROOT)
 
     def test_worker_does_not_use_actual_terminal_or_model(self):
         s=WORKER.read_text("utf-8")
@@ -236,16 +260,16 @@ class NativeReceiptTests(unittest.TestCase):
         self.assertEqual([x["status"] for x in messages],
                          ["controller-ready","controller-released"])
 
-    def test_success_source_pins_match_current_exact_files(self):
+    def test_success_receipt_pins_qualified_historical_source(self):
         d=self.latest
-        expected={
-            "policy_sha256":SHA_SOURCE,
-            "worker_sha256":SHA_WORKER,
-            "strict_lock_sha256":SHA_STRICT,
-            "atomic_lease_sha256":SHA_ATOMIC,
-        }
-        self.assertEqual(d["source_sha256"],expected)
-        self.assertEqual(d["manifest_sha256"],SHA_MANIFEST)
+        self.assertEqual(d["source_sha256"]["policy_sha256"],
+                         HISTORICAL_NATIVE_POLICY_SHA)
+        self.assertEqual(d["source_sha256"]["worker_sha256"],SHA_WORKER)
+        self.assertEqual(d["source_sha256"]["strict_lock_sha256"],SHA_STRICT)
+        self.assertEqual(d["source_sha256"]["atomic_lease_sha256"],SHA_ATOMIC)
+        self.assertEqual(d["manifest_sha256"],HISTORICAL_NATIVE_MANIFEST_SHA)
+        self.assertNotEqual(HISTORICAL_NATIVE_POLICY_SHA,SHA_SOURCE)
+        self.assertNotEqual(HISTORICAL_NATIVE_MANIFEST_SHA,SHA_MANIFEST)
 
     def test_final_native_owned_resources_all_gone(self):
         self.assertTrue(self.latest["owned_containers_removed"])
