@@ -9,7 +9,9 @@ import argparse
 import http.client
 import json
 from pathlib import Path
+import socket
 import sys
+import threading
 import time
 from typing import Iterator
 
@@ -53,8 +55,8 @@ def stream_chat(messages: list[dict], *, port: int, model: str,
 
     This transport only connects to IPv4 loopback. No tool definitions or
     credentials are sent. Closing the iterator closes the connection; server
-    cancellation is not independently guaranteed. Timeout checks are cooperative
-    between reads, with a socket idle timeout to bound stalled reads.
+    cancellation is not independently guaranteed. The total deadline interrupts
+    stalled reads, while the idle timeout bounds time between received bytes.
     """
     if type(port) is not int or not 1 <= port <= 65535:
         raise LocalChatError("invalid local port")
@@ -68,19 +70,48 @@ def stream_chat(messages: list[dict], *, port: int, model: str,
     event_lines: list[bytes] = []
     connection = http.client.HTTPConnection("127.0.0.1", port,
         timeout=min(idle_timeout, total_timeout))
+    deadline_timer = None
     try:
+        connection.connect()
+        sock = connection.sock
+        if sock is None:
+            raise LocalChatError("local inference connection unavailable")
+        sock.settimeout(idle_timeout)
+        remaining = total_timeout - (time.monotonic() - start)
+        if remaining <= 0:
+            raise LocalChatError("local inference deadline exceeded")
+        deadline_expired = threading.Event()
+        def expire_socket() -> None:
+            deadline_expired.set()
+            try:
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+        deadline_timer = threading.Timer(remaining, expire_socket)
+        deadline_timer.daemon = True
+        deadline_timer.start()
         connection.request("POST", "/v1/chat/completions", body=body,
                            headers={"Content-Type": "application/json",
                                     "Accept": "text/event-stream"})
+        remaining = total_timeout - (time.monotonic() - start)
+        if remaining <= 0:
+            raise LocalChatError("local inference deadline exceeded")
+        sock.settimeout(min(idle_timeout, remaining))
         with connection.getresponse() as response:
+            if deadline_expired.is_set() or time.monotonic() - start >= total_timeout:
+                raise LocalChatError("local inference deadline exceeded")
             if response.status != 200:
                 raise LocalChatError(f"local inference HTTP status {response.status}")
             if response.getheader("Content-Type", "").split(";")[0].strip().lower() != "text/event-stream":
                 raise LocalChatError("expected local event stream")
             while True:
-                if time.monotonic() - start >= total_timeout:
+                remaining = total_timeout - (time.monotonic() - start)
+                if deadline_expired.is_set() or remaining <= 0:
                     raise LocalChatError("local inference deadline exceeded")
+                sock.settimeout(min(idle_timeout, remaining))
                 line = response.readline(MAX_LINE_BYTES + 1)
+                if deadline_expired.is_set() or time.monotonic() - start >= total_timeout:
+                    raise LocalChatError("local inference deadline exceeded")
                 total_bytes += len(line)
                 if len(line) > MAX_LINE_BYTES or total_bytes > MAX_STREAM_BYTES:
                     raise LocalChatError("local event stream exceeds byte budget")
@@ -135,6 +166,8 @@ def stream_chat(messages: list[dict], *, port: int, model: str,
     except (OSError, http.client.HTTPException, UnicodeError, ValueError, RecursionError):
         raise LocalChatError("local inference unavailable or malformed stream") from None
     finally:
+        if deadline_timer is not None:
+            deadline_timer.cancel()
         connection.close()
 
 def main() -> int:
