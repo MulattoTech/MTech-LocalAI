@@ -36,7 +36,7 @@ That command unloads this deployment's model; LM Studio may remain open. The web
 
 Conversation history and preferences are stored in this browser profile's `localStorage`, under the Satelligence origin. History is capped at 100 conversations. It is not stored in a Satelligence server-side conversation database. Deleting a conversation removes it from the site's browser storage; clearing browser site data also removes the saved history and preferences.
 
-Browser storage is scoped to an origin (scheme, host, and port). The loopback URL above, `http://localhost:8765`, and a future HTTPS gateway hostname each have separate history and settings. Anyone who can use the same browser profile and origin may be able to read that browser's saved conversations, so use browser/device access controls appropriate for the content.
+Browser storage is scoped to an origin (scheme, host, and port). The loopback URL above, `http://localhost:8765`, and the HTTPS gateway hostname each have separate history and settings. Anyone who can use the same browser profile and origin may be able to read that browser's saved conversations, so use browser/device access controls appropriate for the content.
 
 With the local provider, each submitted turn and the conversation context needed for the response go to the local Satelligence server and then the configured loopback LM Studio endpoint. With the optional OpenAI provider, that context is sent from the server to the OpenAI API. Do not select that provider for content you do not want sent to OpenAI. The API key is held by the server process and is never entered into or saved by the browser.
 
@@ -47,6 +47,8 @@ This provider is disabled unless the **server process** has both `SATELLIGENCE_O
 OpenAI API usage is billed to the API account/organization associated with the key and may incur charges for the key owner. ChatGPT subscription credits or usage should not be assumed to cover API requests; any API credit benefit must be explicitly available in the configured API organization. See [OpenAI's billing guidance](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform). The local Qwen provider remains the default and has no cloud fallback.
 
 ## Optional Cloudflare Access gateway
+
+The M-TechLabs instance uses [satelligence.m-techlabs.com](https://satelligence.m-techlabs.com). Access is restricted to the owner. The PC must stay awake with the local model, web server and tunnel running. The browser sends remote chat traffic through Cloudflare. Model generation takes place on the PC with the local provider selected.
 
 The Python server always binds to loopback. The `--access-*` options let it validate requests arriving through a separately configured HTTPS gateway; they do not create a hostname, tunnel, Cloudflare resource, or Access policy. Use a real hostname, team domain, and Access application audience from the owner-managed configuration. For example, this is a placeholder template only:
 

@@ -2,7 +2,7 @@
 
 Chat with the Qwen model running on your PC. Satelligence streams replies, keeps conversations in your browser, and offers an optional bring-your-own-key provider.
 
-[Start the browser chat and configure your provider](docs/web-chat.md)
+[Open Satelligence](https://satelligence.m-techlabs.com) · [Run it locally and configure your provider](docs/web-chat.md)
 
 ## Qwen coding agent (November 13, 2026)
 
