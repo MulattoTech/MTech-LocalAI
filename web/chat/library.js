@@ -12,17 +12,17 @@
   const dialog = document.createElement("dialog");
   dialog.className = "library-dialog";
   dialog.setAttribute("aria-labelledby", "library-title");
-  dialog.innerHTML = `<div class="library-head"><div><p>YOUR WORKSPACE</p><h2 id="library-title">Memory &amp; archive</h2></div><button type="button" class="library-close" aria-label="Close memory and archive">×</button></div>
+  dialog.innerHTML = `<div class="library-head"><h2 id="library-title">Memory &amp; archive</h2><button type="button" class="library-close" aria-label="Close memory and archive">×</button></div>
     <div class="library-body"><p class="library-intro">Choose what to save and revisit conversations stored on this host.</p>
     <fieldset class="library-preferences"><legend>For new local conversations</legend>
       <label><input type="checkbox" name="archive"><span><strong>Archive conversations</strong><small>Save local conversations to this host.</small></span></label>
-      <label><input type="checkbox" name="recall"><span><strong>Use saved memory</strong><small>Allow saved memories to be included in local chats.</small></span></label>
+      <label><input type="checkbox" name="recall"><span><strong>Use memory and archive for recall</strong><small>Include relevant saved memories and human messages from archived conversations in local chats.</small></span></label>
       <p>Both are on by default in this browser. These choices do not import older browser history or remove anything already saved.</p></fieldset>
     <p class="library-status" role="status" aria-live="polite"></p>
     <section aria-labelledby="library-threads-title"><h3 id="library-threads-title">Archived conversations</h3>
       <form class="library-search"><label for="library-query">Search archive</label><div><input id="library-query" type="search" placeholder="Search conversations"><button type="submit">Search</button></div></form>
       <div class="library-threads" aria-live="polite"></div></section>
-    <section aria-labelledby="library-memories-title"><h3 id="library-memories-title">Saved memory</h3><p class="library-help">Add details you want available to future local conversations.</p>
+    <section aria-labelledby="library-memories-title"><h3 id="library-memories-title">Saved memory</h3><p class="library-help">Add details you want available to future local conversations. Removing a saved memory does not remove the original human messages in archived conversations; delete those conversations separately to remove those sources.</p>
       <form class="library-add"><label for="library-memory">New memory</label><div><input id="library-memory" type="text" required placeholder="Something to remember"><button type="submit">Add memory</button></div></form>
       <div class="library-memories" aria-live="polite"></div></section></div>`;
   document.body.append(dialog);
@@ -140,6 +140,7 @@
   }
   function savePreferences() {
     preferences = { archive: archiveOption.checked, recall: recallOption.checked };
+    document.dispatchEvent(new CustomEvent("satelligence:library"));
     try { localStorage.setItem(KEY, JSON.stringify(preferences)); report("Preferences saved in this browser."); }
     catch { report("Preferences apply for this session, but could not be saved in this browser."); }
   }
