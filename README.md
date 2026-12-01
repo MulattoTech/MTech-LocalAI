@@ -1,6 +1,30 @@
 # M-TechLabs Local AI
 
-## Latest bounded authenticated deny-only terminal handshake - SAT-B01m2f-f-h (November 20, 2026)
+## Latest bounded durable deny-only session lifecycle - SAT-B01m2f-f-i (November 20, 2026)
+
+The [deny-only session lifecycle qualification](agent-canvas/DENY-SESSION-LIFECYCLE-QUALIFICATION.md)
+now tests a private backend-owned session ledger across **one graceful
+restart of the real idle TerminalExecutor backend**. It persistently
+rejects replay of the original request nonce, honors explicit session
+revocation, keeps revoked status denied, enforces a short-lived session
+expiry and refuses an unauthorized UID. The ledger uses a bounded
+schema, hashes of synthetic nonces/tokens, atomic no-follow/fsync
+writes and an **unkeyed SHA-256 audit chain**. The exact persisted
+audit contains nine fixed events across both backend boots.
+
+The [public fixed-field evidence](agent-canvas/deny-session-lifecycle-qualification-20261120.json)
+and [engineering checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-DENY-SESSION-LIFECYCLE.md)
+record original native attempts and cleanup. Linux **967/967 passed**;
+Windows **928 passed + 39 platform skips**.
+
+**This is not production authentication or durable crash recovery.**
+An unkeyed audit can be rewritten by a malicious same-UID process,
+expiry depends on wall-clock time, and the native test covers only
+one graceful restart. There is no command transport, TerminalAction,
+model request, cloud fallback, deployment, or unattended coding.
+Application admission remains BLOCKED.
+
+## Previous bounded authenticated deny-only terminal handshake - SAT-B01m2f-f-h (November 20, 2026)
 
 The [local deny-only handshake qualifier](agent-canvas/DENY-ONLY-IPC-QUALIFICATION.md)
 now tests a real OpenHands TerminalTool with an injected **deny-only**

@@ -7128,5 +7128,88 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-f-i source-verify deny-only IPC session lifecycle, timeout, peer auth revocation and restart replay refusal with no tool execution or model calls."
+  },
+  "durable_deny_only_session_cross_restart_replay_revoke_expiry_audit_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-f-i",
+    "status": "DURABLE_DENY_ONLY_SESSION_GRACEFUL_RESTART_REPLAY_REVOKE_EXPIRY_HASH_AUDIT_QUALIFIED_SYNTHETIC_ONLY",
+    "parent_commit": "18ff6e34a033be955494750a1975ab503d4e6ea3",
+    "branch": "satelligence/deny-session-lifecycle-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-DENY-SESSION-LIFECYCLE.md",
+    "operator_guide": "agent-canvas/DENY-SESSION-LIFECYCLE-QUALIFICATION.md",
+    "public_result": "agent-canvas/deny-session-lifecycle-qualification-20261120.json",
+    "public_result_sha256": "0e970cadcdd61c7cb2b6c9871e4c4beb697d010ff4c3aa6eefdcd4bbeca59f32",
+    "source_contract": "satelligence/deny-session-lifecycle-source-contract-20261120.json",
+    "source_contract_sha256": "3019bed1ceb7e78e974bfefff9c1439743276d9d976c201d28e97b53050e86b4",
+    "native": {
+      "passing_attempt": 4,
+      "passing_native_receipt_sha256": "015e67216d3df32e997df5bfc1a6611246843bcaadda180205f9e74025aff362",
+      "actual_idle_installed_TerminalExecutor_backend_processes": 2,
+      "controller_UID": 10001,
+      "backend_UID": 10002,
+      "outsider_UID": 10003,
+      "one_disposable_IPC_named_volume": true,
+      "one_graceful_backend_restart": true,
+      "nonsecret_nonce_hashes_persisted": 2,
+      "backend_boot_audit_events": 2,
+      "audit_events_total": 9,
+      "private_0700_ledger_and_0600_file": true,
+      "exclusive_nofollow_fsynced_atomic_ledger_replacement": true,
+      "SHA256_unkeyed_audit_chain_verified": true,
+      "cross_restart_nonce_replay_refused": true,
+      "explicit_valid_session_token_revoked": true,
+      "revoked_status_remains_denied": true,
+      "short_TTL_expired_after_wall_clock": true,
+      "unauthorized_UID_denied_and_cannot_read_backend_ledger": true,
+      "synthetic_controller_secret_deleted": true,
+      "both_real_idle_backend_executors_closed": true,
+      "all_owned_native_containers_and_volume_removed": true,
+      "TerminalAction_or_user_command_executed": false,
+      "SDK_tool_actions": 0,
+      "model_requests": 0,
+      "agent_runs": 0
+    },
+    "validation": {
+      "linux": {
+        "total": 967,
+        "passed": 967,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 967,
+        "passed": 928,
+        "skipped": 39,
+        "failures": 0
+      },
+      "new_focused_regressions": 46,
+      "python_AST_files": 119,
+      "ignored_final_validator_sha256": "6e8e3f5ccf93bbbb5c3fa51b724681e88f4348594f8abbf68c98401913b49802",
+      "prior_historical_fixture_files_hash_verified": 365,
+      "preflight_and_native_refusals_retained": true
+    },
+    "readiness": {
+      "graceful_restart_durable_replay_and_revocation_fixture_only": true,
+      "test_only_expiry_after_real_clock": true,
+      "unkeyed_hash_chain_append_only_during_cooperative_backend_lifecycle": true,
+      "tamperproof_signed_audit_or_hostile_same_UID": false,
+      "unclean_crash_recovery_and_clock_rollback": false,
+      "cross_host_session_authentication": false,
+      "production_session_storage_or_revocation_deployed": false,
+      "per_action_approvals_and_real_terminal_action_transport": false,
+      "two_real_full_AgentServerApp_processes": false,
+      "installed_lease_parser_and_writer_fixed": false,
+      "same_UID_hostile_or_distributed_file_fencing": false,
+      "retained_actual_user_keys_revoked": false,
+      "real_user_plugin_hook_policy": false,
+      "all_attempt_inference_accounting": false,
+      "normal_SDK_only_multi_session_shutdown": false,
+      "exact_model_instance_release": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f-j independently test damaged durable ledger handling, cross-restart crash and wall-clock rollback risks before any production lifecycle integration; no tool actions or inference."
   }
 }
