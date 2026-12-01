@@ -6042,5 +6042,73 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2e source/side-effect-guarded real server send_message(run=False) and first-message persistence in owned state without agent runs or inference; followed by separate approvals/accounting/release gates."
+  },
+  "server_no_run_message_qualification_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2e",
+    "status": "REAL_EVENT_SERVICE_RUN_FALSE_WITH_DURABLE_SYNTHETIC_USER_EVENT_QUALIFIED",
+    "parent_commit": "ea5429931e8a33388bbeb426ae012e043566bd2d",
+    "development_branch": "satelligence/server-message-no-run-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-SERVER-NO-RUN.md",
+    "guide": "agent-canvas/SERVER-NO-RUN-QUALIFICATION.md",
+    "public_result": "agent-canvas/server-no-run-message-qualification-20261120.json",
+    "public_result_sha256": "07ce8e9b62f32f28f54c0c02edd8befb5ae8a64c778468351e93618b7f6c488f",
+    "source_contract": "satelligence/server-message-source-contract-20261120.json",
+    "source_contract_sha256": "fb9aebed2ce6cdebce4e75a60c7ff8b0de7f79029d4b88b07bffcda004738e61",
+    "native": {
+      "success_attempt": 4,
+      "blocked_attempts_preserved": 3,
+      "native_receipt_sha256": "5603c07a7c1fce475349c32e3fe05db58088c6977667101fbb829330073fff6f",
+      "source_sha256": "91232458de9308eda14c9eb3811f621c5078b99ba965dc369f1261a0d5cbefbc",
+      "actual_EventService_send_message_run_false": true,
+      "real_application_start_called": false,
+      "real_HTTP_message_endpoint_called": false,
+      "synthetic_user_message_events": 1,
+      "independent_durable_EventLog_readback": true,
+      "server_run_branch_calls": 0,
+      "synthetic_owned_effective_tool_names": [
+        "finish",
+        "terminal"
+      ],
+      "asyncio_self_pipe_sockets_closed": 4,
+      "tmux_resources_remaining": 0,
+      "owned_container_removed": true,
+      "model_requests": 0,
+      "sdk_tool_actions": 0,
+      "agent_runs": 0
+    },
+    "validation": {
+      "linux": {
+        "total": 589,
+        "passed": 589,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 589,
+        "passed": 567,
+        "skipped": 22,
+        "failures": 0
+      },
+      "python_ast_parses": 84,
+      "ignored_validation_receipt_sha256": "1a97b6e8e18d7033c0a1a0ca7ae22c1d93eab33d8f379b13e024fe8ada1d98f2"
+    },
+    "readiness": {
+      "synthetic_EventService_method_run_false": true,
+      "real_application_start_and_HTTP_message_route": false,
+      "real_user_ambient_resources": false,
+      "normal_sdk_only_terminal_shutdown": false,
+      "production_owned_cleanup_deployed": false,
+      "live_message_approvals": false,
+      "agent_tool_execution": false,
+      "all_attempt_inference_accounting": false,
+      "exact_model_release": false,
+      "normal_interpreter_shutdown": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f bounded actual service startup, ownership and authenticated HTTP message delivery with run=False in owned state; leave inference/actions disabled."
   }
 }

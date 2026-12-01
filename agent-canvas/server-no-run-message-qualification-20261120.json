@@ -1,0 +1,79 @@
+{
+  "added_eventloop_stdlib_source_pins": 2,
+  "added_installed_source_pins": 6,
+  "additional_server_source_contract_sha256": "fb9aebed2ce6cdebce4e75a60c7ff8b0de7f79029d4b88b07bffcda004738e61",
+  "all_attempt_inference_accounting_qualified": false,
+  "application_admission": "BLOCKED",
+  "compiled_canvas_qualified": false,
+  "full_SAT_B01_accepted": false,
+  "full_application_startup_for_message_qualified": false,
+  "gate3_accepted": false,
+  "http_message_endpoint_authentication_qualified": false,
+  "message_approval_and_tool_action_qualified": false,
+  "milestone": "SAT-B01m2e",
+  "model_instance_release_qualified": false,
+  "native": {
+    "actual_EventService_send_message_run_false_executed": true,
+    "agent_runs": 0,
+    "asyncio_local_selfpipe_sockets_created_and_closed": 4,
+    "container_removed": true,
+    "effective_owned_tool_names": [
+      "finish",
+      "terminal"
+    ],
+    "fresh_disk_EventLog_readback_passed": true,
+    "full_EventService_start_or_http_route_qualified": false,
+    "model_requests": 0,
+    "native_receipt_sha256": "5603c07a7c1fce475349c32e3fe05db58088c6977667101fbb829330073fff6f",
+    "passed_attempt": 4,
+    "probe_source_sha256": "91232458de9308eda14c9eb3811f621c5078b99ba965dc369f1261a0d5cbefbc",
+    "qualified_result": "REAL_SERVER_NO_RUN_USER_EVENT_DURABLY_PERSISTED",
+    "real_ambient_discovery_calls": 1,
+    "real_file_agent_discovery_calls": 1,
+    "remaining_tmux_processes_and_sockets": 0,
+    "sdk_tool_actions": 0,
+    "server_run_branch_calls": 0,
+    "synthetic_EventService_closed": true,
+    "synthetic_user_message_events_added": 1,
+    "tmux_cleanup_recovery_passed": true
+  },
+  "negative_attempt_receipt_sha256": [
+    "42fad444f3577d804eb32e02a2c2f4909123949b4d141b69711daa1c741394b9",
+    "81d1ba45c65291fcc261a4574b6735f8270be0fc3a660711d4f60566b38e6f27",
+    "986d0e20741c3993b84e7f3a93f70197d2fdad10697ab236b557b9e45bd4ceb8"
+  ],
+  "negative_attempts_retained": 3,
+  "next": "SAT-B01m2f bounded actual agent-server startup and authenticated HTTP no-run message delivery with durable event readback and safe owned cleanup, then nonempty ambient and separate approval/accounting gates.",
+  "normal_interpreter_shutdown_qualified": false,
+  "parent_commit": "ea5429931e8a33388bbeb426ae012e043566bd2d",
+  "pinned_image": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "ready_for_unattended_coding": false,
+  "real_user_ambient_plugins_and_hooks_qualified": false,
+  "reusable_owned_cleanup_deployed_to_live_runtime": false,
+  "schema_version": 1,
+  "scope": "actual_installed_EventService_send_message_run_false_attached_real_LocalConversation",
+  "sdk_only_terminal_cleanup_qualified": false,
+  "validation": {
+    "ignored_final_validation_receipt_sha256": "1a97b6e8e18d7033c0a1a0ca7ae22c1d93eab33d8f379b13e024fe8ada1d98f2",
+    "linux": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 589,
+      "skipped": 0,
+      "total": 589
+    },
+    "python_ast_files": 84,
+    "tested_source_sha256": {
+      "satelligence/server-message-source-contract-20261120.json": "fb9aebed2ce6cdebce4e75a60c7ff8b0de7f79029d4b88b07bffcda004738e61",
+      "satelligence/server_no_run_message_probe.py": "91232458de9308eda14c9eb3811f621c5078b99ba965dc369f1261a0d5cbefbc",
+      "satelligence/test_server_no_run_message.py": "9381a2f022b981b6ea17d6e9ac44731d638d2ffd108c3a2be5d742e8c14e6ede"
+    },
+    "windows": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 567,
+      "skipped": 22,
+      "total": 589
+    }
+  }
+}
