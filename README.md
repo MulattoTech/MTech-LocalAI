@@ -1,6 +1,6 @@
 # M-TechLabs Local AI
 
-## Current engineering state — November 20, 2026 (America/Chicago)
+## Supervised engineering checkpoint of November 20, 2026
 
 SAT-B01k qualifies the [real installed service factory](agent-canvas/SERVER-WORKSPACE-QUALIFICATION.md)
 in a separately owned CPU-only container. The actual `ConversationService`
@@ -123,16 +123,12 @@ GET endpoints without starting services or loading a model. Exit 0 means a
 report was produced; it does not mean the deployment is ready. See the
 [runtime report guide](satelligence/RUNTIME-STATUS.md).
 
-Server-workspace development uses `satelligence/server-workspace-20261120`
-on published installed-runtime commit `87d8ab0b2adb7188e0f007c056c7f3d8ba4cc16d`.
-The earlier development branches and historical evidence remain separate.
-The executable launch source remains pinned to verification commit
-`8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0` and its separate Windows checkout. Main and recovery remain at
-`6e90491aaf4e79d54f4c57b4e69dc6f5eb15c463` and
-`e8e552c2a9f424eda4f6cee58b185704aa01529b`; PR #1 stays draft and unmerged.
-Historical Gates 0–2 remain recorded; Gate 3 is **not certified**.
-The dated setup sections below describe prior delivery and tests, not current
-service readiness.
+The November 20 server-workspace checkpoint used installed-runtime commit
+`87d8ab0b2adb7188e0f007c056c7f3d8ba4cc16d` and a separate Windows
+verification checkout at `8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0`.
+The dated setup records below describe observations from those revisions.
+[Issue #2](https://github.com/MulattoTech/Satelligence/issues/2) tracks the
+remaining engineering acceptance work, including Gate 3.
 
 See the [supervised verification checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md),
 [managed-model preflight checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md),
