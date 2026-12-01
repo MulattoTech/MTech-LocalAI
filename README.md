@@ -1,6 +1,31 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence - SAT-B01m2f-d (November 20, 2026)
+## Latest bounded runtime evidence - SAT-B01m2f-e (November 20, 2026)
+
+The [independent-process lease qualifier](agent-canvas/MULTIPROCESS-LEASE-QUALIFICATION.md)
+now validates the **actual installed OpenHands ConversationLease**
+across five distinct OS processes in a new, network-disabled Linux
+container. A live owner renewed twice; a competitor remained refused
+beyond the original TTL, then took generation 2 after the exact
+original child process was killed and reaped, before the renewed expiry.
+A stale owner could not write, renew or release the successor lease.
+Separately, an **alive but expired** owner was fenced out after
+another process took generation 2. Both synthetic leases were released.
+
+The [sanitized public result](agent-canvas/multiprocess-lease-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-MULTIPROCESS-LEASE.md)
+pin the installed source, child scripts and native receipts. Final
+Linux offline tests: **698/698 passed**; Windows: **675 passes + 23
+platform skips**.
+
+**Application admission remains BLOCKED.** These are separate local
+processes exercising the installed *lease class*, not multiple running
+AgentServerApp instances or cross-host/distributed fencing. Malformed
+lease records, session revocation, action approvals, normal SDK-only
+cleanup, inference budgets and unattended coding remain unqualified.
+Nothing was deployed and no model or SDK tool action ran.
+
+## Previous bounded runtime evidence - SAT-B01m2f-d (November 20, 2026)
 
 The [full-app lease qualifier](agent-canvas/FULL-APP-LEASE-QUALIFICATION.md)
 now proves a **real 60-second conversation lease inside the installed

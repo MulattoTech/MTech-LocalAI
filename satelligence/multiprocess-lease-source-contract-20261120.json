@@ -1,0 +1,53 @@
+{
+  "agent_runs_allowed": false,
+  "agent_tool_actions_allowed": false,
+  "application_admission": "BLOCKED",
+  "bounded_test_policy": {
+    "allowed_command_ops": [
+      "claim",
+      "renew",
+      "guard",
+      "release",
+      "stop"
+    ],
+    "fixed_child_roles": [
+      "owner-a",
+      "owner-b",
+      "owner-stale",
+      "owner-live",
+      "owner-expire"
+    ],
+    "kill_only_owned_exact_child_process": true,
+    "maximum_child_processes": 5,
+    "maximum_lease_TTL_seconds": 2.8,
+    "network": "none",
+    "nonroot_uid": 10001,
+    "only_child_entry": "/opt/pilot/multiprocess_lease_child.py",
+    "only_program": "/usr/local/bin/python3.13",
+    "owned_tmpfs_root": "/tmp/sat-b01m2f-e",
+    "read_only_root": true,
+    "time_budget_seconds": 65
+  },
+  "child_source_bytes": 4536,
+  "child_source_sha256": "ca9bd3fd35e6f626a36b556de18c954036cf4cce785c5583f96ab09b90d851d2",
+  "cross_host_distributed_lease_qualified": false,
+  "full_AgentServerApp_multiple_processes_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "lease_source_path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_lease.py",
+  "lease_source_sha256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43",
+  "milestone": "SAT-B01m2f-e",
+  "model_requests_allowed": false,
+  "parent_commit": "59e9d23f6df0ce128323e683115a4ecbdc197e8d",
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "scope": "synthetic_same_host_different_OS_processes_in_one_network_none_container",
+  "source_review": {
+    "claim_line": 122,
+    "dead_owner_detection": "owner_host_and_owner_pid",
+    "guarded_write_line": 197,
+    "installed_class": "ConversationLease",
+    "owner_generation_fences_stale_write_and_renew": true,
+    "release_line": 203,
+    "renew_line": 187
+  }
+}

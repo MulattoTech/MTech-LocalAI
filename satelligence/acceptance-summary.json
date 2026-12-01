@@ -6455,5 +6455,79 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-e source-bound independent-process lease-owner-loss, renew/takeover and crash failure path tests; then session revocation, approvals and inference/accounting gates."
+  },
+  "independent_process_lease_renew_crash_expiry_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-e",
+    "status": "REAL_INSTALLED_LEASE_SAME_HOST_SEPARATE_PROCESS_RENEW_CRASH_EXPIRY_PASSED_SYNTHETIC",
+    "parent_commit": "59e9d23f6df0ce128323e683115a4ecbdc197e8d",
+    "branch": "satelligence/multiprocess-lease-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-MULTIPROCESS-LEASE.md",
+    "operator_guide": "agent-canvas/MULTIPROCESS-LEASE-QUALIFICATION.md",
+    "public_result": "agent-canvas/multiprocess-lease-qualification-20261120.json",
+    "public_result_sha256": "123410d72dcda54f1df57c11dd3aea1d88a6215f701855c6cdd63b743ca47dd2",
+    "source_contract": "satelligence/multiprocess-lease-source-contract-20261120.json",
+    "source_contract_sha256": "a0136bec19ab54f9b997e0364c033f6a4557a226e49e9e511cf45efa6515b88f",
+    "native": {
+      "successful_attempt": 2,
+      "native_receipt_sha256": "41c15396acd53daa4c56eb5e50e65da0fdd4d1c38ba911ab1cd614451e9b0573",
+      "native_probe_source_sha256": "e52cff95b2e7975b9711521814864a1ed17e16402f910cb9678af4635889f1f2",
+      "native_child_source_sha256": "ca9bd3fd35e6f626a36b556de18c954036cf4cce785c5583f96ab09b90d851d2",
+      "blocked_attempt_retained": 1,
+      "separate_OS_process_count": 5,
+      "renewal_extended_expiry_twice": true,
+      "competitor_refused_while_original_pid_live": true,
+      "competitor_refused_past_original_TTL_after_renewal": true,
+      "exact_owned_child_crash_and_reap": true,
+      "dead_owner_takeover_before_renewed_expiry_generation": 2,
+      "stale_owner_write_and_renew_refused": true,
+      "stale_owner_release_noop": true,
+      "still_alive_owner_expiry_takeover_generation": 2,
+      "live_stale_owner_fenced_after_expiry": true,
+      "all_child_processes_reaped": true,
+      "remaining_lease_files": 0,
+      "model_requests": 0,
+      "sdk_tool_actions": 0,
+      "agent_runs": 0,
+      "owned_test_container_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 698,
+        "passed": 698,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 698,
+        "passed": 675,
+        "skipped": 23,
+        "failures": 0
+      },
+      "focused_new_tests_passed": 27,
+      "python_AST_files": 95,
+      "ignored_final_receipt_sha256": "6831adc7224bffecb59e32555012b3120661ac96c71dc8d963ad35aee5b105d4",
+      "initial_windows_timing_test_flake_log_retained": true
+    },
+    "readiness": {
+      "installed_lease_cross_process_same_host": true,
+      "full_AgentServerApp_separate_process_instances": false,
+      "cross_host_or_distributed_filesystem_fencing": false,
+      "corrupt_lease_payload_fail_closed": false,
+      "full_application_crash_takeover": false,
+      "real_user_ambient_plugins_or_hooks": false,
+      "session_key_revocation": false,
+      "public_listener_tls_browser": false,
+      "normal_sdk_only_terminal_shutdown": false,
+      "individual_tool_action_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "exact_model_instance_release": false,
+      "normal_interpreter_shutdown": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-f distinct AgentServerApp processes, lease-loss and malformed record failure behavior in owned no-inference environment; separate session revocation/approvals/accounting."
   }
 }

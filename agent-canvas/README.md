@@ -2,7 +2,27 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current full-app nonzero lease qualification - SAT-B01m2f-d (November 20, 2026)
+## Current independent-process lease qualification - SAT-B01m2f-e (November 20, 2026)
+
+The [same-host cross-process lease qualifier](MULTIPROCESS-LEASE-QUALIFICATION.md)
+exercises the genuine installed ConversationLease with **five distinct
+OS child processes**. It verifies two renewals and competitor refusal
+past the original TTL, dead-owner takeover at generation 2 before the
+renewed expiry, stale-generation fencing, and expiry takeover while
+the previous owner is still alive. All synthetic lease files were
+released and all child PIDs reaped.
+
+The [public result](multiprocess-lease-qualification-20261120.json) and
+[checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-MULTIPROCESS-LEASE.md)
+record exact installed/child source hashes and one retained refusal.
+Linux 698/698 passed; Windows 675 passed, 23 platform-specific skips.
+
+This is **not** multiple full AgentServerApp processes, distributed
+fencing, production session-key revocation or autonomous readiness.
+No live model/tool activity or deployment change occurred.
+Application admission remains BLOCKED.
+
+## Previous full-app nonzero lease qualification - SAT-B01m2f-d (November 20, 2026)
 
 The [owned full-app lease qualification](FULL-APP-LEASE-QUALIFICATION.md)
 now tests the real installed AgentServerApp with a synthetic 60-second
