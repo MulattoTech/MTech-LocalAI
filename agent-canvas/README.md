@@ -2,27 +2,177 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Open it
+## Current preflight — November 20, 2026 (America/Chicago)
+
+SAT-B01k's [server-workspace qualifier](SERVER-WORKSPACE-QUALIFICATION.md) now
+exercises the real `ConversationService` dataclass factory in an owned CPU-only
+container. Its first guarded native trial created one conversation without a
+message and completed explicit service, executor and event-loop cleanup in
+35.781 seconds. The [actual report](server-workspace-qualification-20261120.json)
+confirms all 80 pins, one real Git repository check, a bounded Unix socketpair,
+zero model requests or SDK tool executions, and exact container/input cleanup.
+The full offline suite passed 364/364 on Linux; Windows recorded 352 passes and
+12 explicit platform skips. See the
+[server-workspace checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-SERVER-WORKSPACE.md).
+
+Application admission remains **BLOCKED**. The direct service factory does not
+qualify `get_instance`, FastAPI, HTTP authentication, lease lifecycle, lazy tool
+initialization, first-message behavior, inference, compiled Canvas or normal SDK
+shutdown. No desktop shortcut or live-workload release follows from this result.
+
+The earlier SAT-B01j [installed-runtime qualifier](INSTALLED-RUNTIME-QUALIFICATION.md) imports
+the real pinned SDK, validates the fixed candidate and constructs/closes an empty
+LocalConversation in a new CPU-only container. Its
+[actual report](installed-runtime-qualification-20261120.json) confirms all 67
+source/metadata pins, scoped kernel boundaries and exact cleanup, with zero
+model requests or SDK tool executions. Its default launcher remains independent
+and retains the original direct-conversation scope and unrun server stage. See the
+[installed-runtime checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md).
+Application admission remains **BLOCKED**.
+
+The [offline pilot builder](OFFLINE-PILOT-BUILDER.md) now creates a fixed public
+inline-settings candidate and materializes the four-file source-derived corpus
+only in owned test storage. A fresh-process harness executes pinned upstream
+function bodies with explicit synthetic dependencies, including selected lazy
+plugin/file-agent paths. That historical harness does not itself qualify the
+installed SDK or operating-system isolation. The [corpus prompt](prompts/PILOT_CORPUS_READONLY.md)
+accurately describes its fixture and has not been submitted to a model.
+See the [pilot-builder checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md).
+Startup admission remains **BLOCKED**.
+
+The [joint-policy preview](JOINT-POLICY-PREVIEW.md) combines the dated saved LLM
+and agent observations with explicit public policy intentions. Its 32
+comparisons retain 16 matches, 11 mismatches and 5 unknowns; they do not represent
+a current joint runtime capture. The [isolated pilot plan](ISOLATED-PILOT-PLAN.md)
+specifies fresh home, state and workspace construction and a distinct inline
+agent-settings path to qualify. See the
+[joint-policy checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-JOINT-POLICY.md).
+Neither artifact applies settings or releases startup; admission stays **BLOCKED**.
+
+The [saved agent-profile guide](AGENT-PROFILE-OBSERVATION.md) describes bounded
+in-memory catalog acquisition, complete identity validation and exact saved-UUID
+resolution. It compares the selected LLM reference and fifteen saved controls;
+an empty skill exclusion list does not disable skill discovery. The
+[agent-profile checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md)
+records the observation and validation evidence. Effective conversation policy
+and runtime loading remain unqualified; startup admission remains **BLOCKED**.
+
+The [saved LLM-profile guide](LLM-PROFILE-OBSERVATION.md) describes a bounded
+observation of one selected file at the captured state-volume root. It checks
+parent-directory metadata and repeated source/settings/profile evidence, then
+reports selected nonsecret comparisons. Runtime path resolution, credentials,
+agent-profile selection and effective conversation policy remain separate.
+The [LLM-profile checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md)
+records its actual results. Startup admission remains **BLOCKED**.
+
+The [policy proposal and background-control guide](POLICY-PROPOSAL.md) adds a
+non-executable review of six proposed policy groups and selected Git-sync,
+stream and retention checks. Both saved profile references remain unresolved.
+The [policy checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-POLICY-PROPOSAL.md)
+records actual observations, tests and preservation evidence. These diagnostics
+keep startup admission BLOCKED and do not apply settings or launch a conversation.
+
+The [offline admission diagnostic](OFFLINE-ADMISSION.md) now provides bounded
+exact-file capture and conditional saved-state projection from the stopped
+container. It always reports admission as BLOCKED. Read the
+[admission checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md)
+for actual observations and unresolved conversation, retention, runtime-policy,
+accounting and cleanup prerequisites.
+
+The first proposed live probe now has a [reviewed runbook](LIVE-QUALIFICATION.md),
+[explicit scope/budgets](qualification-plan.json), and a
+[read-only task prompt](prompts/SUPERVISED_QUALIFICATION_READONLY.md).
+Saved-state admission, effective confirmations, cumulative inference accounting
+and exact-instance cleanup remain unresolved release prerequisites. No runtime
+was activated by the plan or offline inspection. Use that plan's gates and exact source path
+for qualification; the dated desktop workflow below is not the pilot procedure.
+
+Read the [supervised preflight guide](PREFLIGHT.md) and
+[verification checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md)
+before a workload. The development scripts now check exact runtime configuration,
+individual command results and `/ready` initialization. Start also requires the
+managed model and reported load profile. A read-only helper inspection matched
+the stopped metadata at 00:38:17 CST; it did not launch services, load a model,
+read private settings or qualify a supervised coding task. Full SAT-B01 remains
+open. Existing desktop shortcuts still target older recovery/primary checkouts
+and do not activate these repairs.
+
+## Satelligence Prompt Studio (supervised, locally hosted)
+
+This supervised interface was delivered November 16; it is not the hardened Satelligence
+Gate 2/3 controller. It allows local Qwen development inside a separate
+MTerm-CLI clone with visible, manually approved tool actions. Recheck that
+checkout's branch, HEAD and clean status before each approved task.
+
+- Open on this PC: http://127.0.0.1:18330/canvas
+- During an approved workload window, **Satelligence - Prompt Studio** starts
+  the managed model if needed and opens Canvas; it is not a read-only check.
+  Verify its script target before use. **Satelligence - Stop Prompt Studio**
+  stops Canvas without unloading LM Studio.
+- Open **Satelligence - Starter Prompt.txt** from the Desktop, or copy the
+  [versioned local iteration prompt](prompts/SATELLIGENCE_LOCAL_ITERATION.md)
+  into a fresh Canvas conversation.
+- Replace the final task line with one small improvement. With no task specified,
+  it proposes a narrow read-only plan and asks for approval.
+- Review its plan, then reply **Yes, I approve, continue** for that one change.
+  Approve individual tool actions in OpenHands when required.
+- Review actual Git diff and test evidence before authorizing any commit.
+
+The **only writable Windows project bind** is
+`C:\Tools\Dev\MTech-Qwen-Agent\projects\MTerm-CLI` to
+`/projects/MTerm-CLI`. The OpenHands image also declares a Docker-managed
+anonymous scratch volume at `/projects`; this is NOT a bind of the Windows
+parent projects directory. Conversation/settings data remains in the named
+`mtech-qwen-agent-state` volume.
+
+The UI binds to Windows loopback only. Its Docker bridge network is **not**
+egress-blocked, however, and this supervised UI is **not** governed by the
+host-owned Gate 2/3 action admission and independent test contract. Never
+paste secrets, allow network deployment, grant broad host folders, or trust
+unreviewed model edits. Use the separate authorized controller for hardened
+bounded engineering. Do not publish port 18330 through Cloudflare without a
+separate authentication and isolation review.
+
+Check the UI's selected model is `openai/mtech-local` and the base URL is
+`http://host.docker.internal:1234/v1` if any older saved settings appear.
+Keep confirmations on and never supply a real OpenAI billing key.
+
+## Inspect first; start only for an approved workload
+
+- Read-only runtime observations: `python -B satelligence/runtime_status.py --json` from the repository root; exit 0 means a report, not readiness.
 - UI: http://127.0.0.1:18330/canvas (accessible on this Windows computer only)
 - Desktop: **Start Qwen Engineering Agent** (launch/opens UI)
 - Desktop: **Stop Qwen Engineering Agent** (stops only this Docker container)
-- Verification: `pwsh -File .\agent-canvas\Verify-Qwen-Agent.ps1` from repository root
-- Manual start: `pwsh -File .\agent-canvas\Start-Qwen-Agent.ps1`
-- Use **Local AI - Release GPU** separately to unload the Qwen model before gaming.
+- Read-only verification from the reviewed checkout: `pwsh -NoProfile -File .\agent-canvas\Verify-Qwen-Agent.ps1`. It requires the existing container to be running, validates its exact configuration before HTTP or container commands, and checks repository access, inventory routes, Canvas HTML and backend initialization. Its scoped PASS marker does not certify a loaded model, inference or browser interaction; see [the limits](PREFLIGHT.md#verification-and-readiness-limits).
+- Qualification startup: satisfy the [runbook's release gates](LIVE-QUALIFICATION.md), then use its exact reviewed Start command once without automatic browser opening.
+- Qualification cleanup: use captured-container stopped readback and the verified exact-instance release procedure in that runbook. The existing Release GPU shortcut can unload every instance matching the managed model path and is outside this pilot's narrowly owned cleanup.
 
-## Verified components
-- Qwen3.8-27B Q4_K_M, loaded as `mtech-local` on LM Studio localhost:1234; context **24,576** tokens, no idle timeout.
-- OpenHands provider is `openai/mtech-local`, base URL `http://host.docker.internal:1234/v1`, placeholder key `local-llm`. Initial hosted-model default was replaced and read back. No hosted provider key or cloud fallback was added.
+The current reviewed worktree is
+`C:\Tools\Dev\MTech-LocalAI-Verification-20261120`; confirm its published commit
+against the checkpoint before use. Start refuses unsupported Compose settings
+or an unsafe existing container before invoking the model launcher. It uses the
+existing pinned image with no build or pull, then waits for `/ready` before
+opening a browser when explicitly requested. The 120-second readiness polling budget permits normal
+cancellation/scheduling overhead and does not bound Docker or Python execution.
+A readiness failure can leave Canvas and the model running;
+inspect the dedicated service and use explicit stop/release actions.
+
+## Configured components and dated observations
+
+- Expected model: Qwen3.8-27B Q4_K_M, key `qwen3.8-27b`, alias `mtech-local` on LM Studio localhost:1234; context **24,576**, parallel capacity **1**, no idle timeout. Loaded state and active settings require fresh observations.
+- Expected OpenHands provider: `openai/mtech-local`, base URL `http://host.docker.internal:1234/v1`, nonsecret placeholder key `local-llm`. Historical profile readback established these values. SAT-B01a/b preflight did not read private settings or per-conversation selection; SAT-B01d now projects selected saved fields, while effective conversation settings remain unqualified.
 - Dedicated container `mtech-qwen-agent-canvas` on Docker's default bridge, host port **127.0.0.1:18330**, CPU cap 2, memory cap 4 GiB; no Docker socket, privileged mode, or host production source mount.
-- Only writable host project mapping: `C:\Tools\Dev\MTech-Qwen-Agent\projects` → `/projects`. The clean `MTerm-CLI` clone under this directory originates from `MulattoTech/MTerm-CLI` main.
+- The only writable HOST project bind is the clean `MTerm-CLI` checkout at `/projects/MTerm-CLI`; the image-managed anonymous scratch volume at `/projects` is not a Windows host bind.
 - Persistent Docker volume `mtech-qwen-agent-state` holds OpenHands settings and conversations; do not commit or publish this volume.
 
-## First real tool test
-A read-only Phase 00 agent conversation was created with a six-step cap and risky-action confirmation. Qwen invoked a genuine terminal tool, and its initial `pwd/ls/git` command executed with returned evidence. Its next read-only directory command was waiting for confirmation; an attempted remote approval was blocked and intentionally not bypassed. Open the Agent Canvas UI and review the pending confirmation yourself. The pilot conversation ID is recorded locally in ignored `.state/qwen-agent-pilot-id.txt`.
+## Historical first real tool test
+
+A read-only Phase 00 agent conversation was created with a six-step cap and risky-action confirmation. Qwen invoked a genuine terminal tool, and its initial `pwd/ls/git` command executed with returned evidence. At that checkpoint its next directory command awaited confirmation; an attempted remote approval was blocked and was not bypassed. This does not establish a current pending action. Review the chosen conversation and exact action during an approved workload rather than resuming from these historical notes. The historical pilot identifier remains in ignored local evidence.
 
 The small initial prompt is `prompts/00_READ_ONLY_PRECHECK.md`. For later phases, use `prompts/01_TINY_PATCH.md` and `prompts/02_REVIEW_HANDOFF.md`. Paste one prompt at a time.
 
 ## Security and GitHub policy
+
 1. The older Windows checkout `C:\Tools\Dev\MTerm-CLI` is dirty and **not** mounted. Production MTerm and unrelated MJobs/Cloudflare services are outside the sandbox.
 2. No Github credentials, browser secrets, cloud tokens, or Docker daemon socket were mounted inside the agent. Git inside the sandbox can inspect and prepare local changes, but cannot automatically publish private GitHub changes. Use a reviewed, owner-authorized PR workflow later.
 3. Git `safe.directory` is configured for **only** `/projects/MTerm-CLI`, not wildcard directories.
@@ -31,15 +181,18 @@ The small initial prompt is `prompts/00_READ_ONLY_PRECHECK.md`. For later phases
 6. Avoid automatically starting multiple Qwen workers. GPU inference is shared with the gaming PC and other local applications.
 
 ## Networking
-Docker's automatic subnet pool was exhausted by existing Docker networks. The Compose service therefore reuses Docker's existing default `bridge` rather than creating or pruning networks. The Windows Docker host's `host.docker.internal:1234` path was tested successfully (HTTP 200) with LM Studio still bound to 127.0.0.1. The Agent Canvas web UI is likewise published to loopback only; do not expose it through Cloudflare without a separate authentication and isolation review.
+Docker's automatic subnet pool was exhausted by existing Docker networks. The Compose service therefore reuses Docker's existing default `bridge` rather than creating or pruning networks. A historical Windows test reached `host.docker.internal:1234` with HTTP 200 while LM Studio was bound to 127.0.0.1; that result does not establish current route availability. The Agent Canvas web UI is likewise published to loopback only; do not expose it through Cloudflare without a separate authentication and isolation review.
 
 ## Operational status and limits
-- Initial OpenHands settings now use a local Qwen model and a 12-iteration default with confirmation enabled. The pilot was individually capped at 6.
+
+- The initial 12-iteration default and six-step pilot are historical. The tracked corrected profile in `satelligence/apply_profile.py` sets **8 iterations**, confirmations enabled, input **24,576**, output **4,096**, a 12,000-token condenser threshold and one tool at a time. The offline diagnostic compared selected saved fields and found eight pilot mismatches; effective runtime settings remain unqualified. See the [current checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md). Do not apply a profile merely to resume a conversation.
+- The separate LM Studio desktop preset uses a 3,072-token output cap and a 1,024-token thinking budget. OpenHands supplies its own request settings; these two configuration layers must not be presented as one freshly observed active profile.
 - OpenHands can issue shell/editor tool calls, but this **does not** prove it can reliably complete the entire 1,190-line Astra Pro engineering mission.
 - No agent training/fine-tuning, automatic GitHub publishing, production MTerm source edits, CI schedule, autonomous unattended fleet, or Cloudflare deployment has been performed.
 - If the first-run UI displays a different model, open Settings, select the custom OpenAI-compatible model `openai/mtech-local`, and set the base URL above. Never enter a real OpenAI API key for this local model.
 
 ## Sources
+
 - https://github.com/OpenHands/OpenHands/blob/main/README.windows.md
 - https://github.com/OpenHands/OpenHands/blob/main/README.md
 - https://docs.openhands.dev/openhands/usage/llms/local-llms

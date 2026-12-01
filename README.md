@@ -4,6 +4,161 @@ Chat with the Qwen model running on your PC. Satelligence can archive local conv
 
 [Open Satelligence](https://satelligence.m-techlabs.com) · [Run it locally and configure your provider](docs/web-chat.md)
 
+## Supervised engineering checkpoint of November 20, 2026
+
+SAT-B01k qualifies the [real installed service factory](agent-canvas/SERVER-WORKSPACE-QUALIFICATION.md)
+in a separately owned CPU-only container. The actual `ConversationService`
+entered, created one fresh conversation without a message, and completed explicit
+service, executor and event-loop cleanup. The first guarded native trial passed
+in 35.781 seconds against 80 source/metadata/executable pins, with one genuine
+Git repository check and a bounded Unix socketpair. The
+[actual report](agent-canvas/server-workspace-qualification-20261120.json)
+records zero model requests, SDK tool executions and unexpected guard denials,
+plus confirmed owned-container and input cleanup. The full offline suite passed
+364/364 on Linux; Windows recorded 352 passes and 12 explicit platform skips.
+See the [server-workspace checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-SERVER-WORKSPACE.md).
+
+Application admission remains **BLOCKED**. This is the direct dataclass service
+factory, not qualification of `get_instance`, FastAPI, HTTP authentication, lease
+lifecycle, lazy tool initialization, first-message behavior, inference or normal
+SDK shutdown. The compiled Canvas route and unattended operation remain
+unqualified.
+
+SAT-B01j retains the earlier [installed Python SDK evidence](agent-canvas/INSTALLED-RUNTIME-QUALIFICATION.md)
+in a separately owned CPU-only container. Real imports, full request validation,
+launch resolution, Agent construction and an empty LocalConversation with
+explicit close passed against 67 source/metadata pins. The probe observed the
+required kernel boundaries and the host confirmed exact container/input cleanup.
+The [actual report](agent-canvas/installed-runtime-qualification-20261120.json)
+records zero model requests, SDK tool executions and unexpected guard denials.
+Its independent default launcher retains the original direct-conversation scope
+and unrun server stage. See the
+[installed-runtime checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md).
+Application admission remains **BLOCKED**.
+
+SAT-B01i implements the [offline pilot constructor and guarded reference-function
+harness](agent-canvas/OFFLINE-PILOT-BUILDER.md). It constructs explicit public
+inline settings and an owned four-file corpus, then exercises pinned upstream
+launch, constructor and selected lazy-discovery functions with named synthetic
+dependencies. It retains the terminal specification and built-in Finish control,
+rejects candidate drift and records bounded guard evidence. That historical
+reference-function evidence does not itself qualify installed validators,
+runtime behavior, actual tool materialization or platform isolation. See the
+[pilot-builder checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md).
+Startup admission remains **BLOCKED**.
+
+SAT-B01h adds a [joint saved-policy preview](agent-canvas/JOINT-POLICY-PREVIEW.md)
+and an [isolated pilot construction plan](agent-canvas/ISOLATED-PILOT-PLAN.md).
+The preview combines 32 dated Boolean/null comparisons into 16 historical
+matches, 11 mismatches and 5 unknowns, with fixed public policy intentions.
+It reads a pinned public ledger, refreshes no private observation, and emits no
+replacement settings or launch request. The plan isolates future home, state
+and workspace construction from existing profiles and ambient discovery.
+See the [joint-policy checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-JOINT-POLICY.md).
+Startup admission remains **BLOCKED**.
+
+SAT-B01g adds a [bounded saved agent-profile catalog observer](agent-canvas/AGENT-PROFILE-OBSERVATION.md).
+It validates the complete accepted catalog before resolving the settings UUID,
+compares the selected agent's LLM reference with the saved top-level selection,
+and projects fifteen saved controls without filling defaults. Paired in-memory
+directory captures preserve existing state; skill discovery and effective
+conversation policy remain unqualified. See the
+[agent-profile checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md).
+Startup admission remains **BLOCKED**.
+
+SAT-B01f adds a [bounded saved LLM-profile observation](agent-canvas/LLM-PROFILE-OBSERVATION.md).
+It derives one canonical filename from the verified settings snapshot, checks
+the fixed parent directories, and requires matching source/settings/profile
+observations from the stopped target. Selected flat-profile fields are compared
+without loading application code or decrypting credentials. Evidence at the
+captured state-volume root does not establish the effective runtime profile.
+See the [profile checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md).
+Startup admission remains **BLOCKED**.
+
+SAT-B01e adds a [reviewable new-conversation policy proposal](agent-canvas/POLICY-PROPOSAL.md)
+and a bounded background-control projection. The proposal simulates six fixed
+control groups while preserving both saved profile references. It emits no
+settings replacement or executable launch request. The background diagnostic
+separately resolves selected Git-sync, stream and retention controls, with an
+optional stopped-container re-observation against the existing private snapshot.
+See the [policy checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-POLICY-PROPOSAL.md)
+for actual results. Startup admission remains **BLOCKED**.
+
+SAT-B01d adds a [bounded offline saved-state collector](agent-canvas/OFFLINE-ADMISSION.md)
+for the stopped Canvas container. It verifies installed source fingerprints,
+checks all observed containers sharing the state volume, and requires two
+matching exact-file captures before projecting selected settings and automation
+database fields. The diagnostic always reports startup admission as **BLOCKED**:
+conversation/action evidence, complete retention effects, effective runtime
+policy, cumulative accounting and exact-instance cleanup remain unqualified.
+See the [offline admission checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md).
+
+SAT-B01c prepared a [bounded live qualification plan](agent-canvas/LIVE-QUALIFICATION.md),
+a [machine-readable scope and budget](agent-canvas/qualification-plan.json), and
+a [read-only development prompt](agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md).
+The first proposed task reads contributor guidance and proposes one README link
+improvement in the conversation; it applies no edit. The plan is not released
+for execution. The partial offline report does not close its release gates.
+See the [plan checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-QUALIFICATION-PLAN.md).
+
+SAT-B01b makes supervised startup and verification report checked evidence.
+A shared guard validates the exact Compose and runtime configuration before
+model startup or commands inside the container. Native command failures stop
+verification, and initialization requires `/ready` with the expected JSON.
+All 142 offline guard cases passed on Windows after reproducing the original
+failures. The actual stopped configuration passed read-only checks; the real
+verifier correctly refused to report success while the container was stopped.
+
+SAT-B01a's managed model key, unique instance and reported context/parallel
+checks remain in place, including native readback after loading. These repairs
+are verified development code; existing desktop shortcuts still invoke older
+checkouts. See the [supervised preflight guide](agent-canvas/PREFLIGHT.md).
+
+SAT-A02 adds a bounded, read-only report for LM Studio, supervised Canvas and
+hardened management:
+
+```powershell
+python -B satelligence/runtime_status.py --json
+```
+
+The report distinguishes loaded-instance evidence, route availability, server
+startup signals and checks that remain untested. It contacts five fixed loopback
+GET endpoints without starting services or loading a model. Exit 0 means a
+report was produced; it does not mean the deployment is ready. See the
+[runtime report guide](satelligence/RUNTIME-STATUS.md).
+
+The November 20 server-workspace checkpoint used installed-runtime commit
+`87d8ab0b2adb7188e0f007c056c7f3d8ba4cc16d` and a separate Windows
+verification checkout at `8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0`.
+The dated setup records below describe observations from those revisions.
+[Issue #2](https://github.com/MulattoTech/Satelligence/issues/2) tracks the
+remaining engineering acceptance work, including Gate 3.
+
+See the [supervised verification checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md),
+[managed-model preflight checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md),
+[runtime diagnostics checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md),
+[previous controller-status checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-19.md)
+and [prioritized engineering backlog](satelligence/ENGINEERING-BACKLOG.md).
+
+## Satelligence supervised local prompt interface (November 16, 2026)
+
+For the **supervised workflow delivered November 16**, open
+http://127.0.0.1:18330/canvas using the **Satelligence - Prompt Studio**
+desktop shortcut. The pinned OpenHands frontend uses local LM Studio Qwen and
+now mounts only the clean development MTerm-CLI clone, not the parent folder
+containing Satelligence recovery worktrees. Begin with the
+[reusable supervised engineering prompt](agent-canvas/prompts/SATELLIGENCE_LOCAL_ITERATION.md).
+Tool confirmations and human review are required; this interface is not
+certified for unattended coding, cloud publishing or deployment. See
+[supervised Canvas instructions](agent-canvas/README.md) and the [verified Prompt Studio delivery report](agent-canvas/PROMPT-STUDIO-DELIVERY-2026-11-16.md).
+
+The hardened Gate 2 read-only continuity qualification passed, but the first
+Gate 3 coding task remains recorded as blocked after a verifier handoff issue.
+Its independently GREEN one-line credential-filter change was separately
+preserved as a local MTerm commit
+`6df495494a6f7b3ef6cfec5093f9d3344e86b9e7`. Do not requeue the failed
+task or claim unattended coding certification based on that salvage.
+
 ## Qwen coding agent (November 13, 2026)
 
 An isolated OpenHands Agent Canvas installation now lives under [agent-canvas/](agent-canvas/README.md). Its image, Compose settings, launcher, verification scripts and bounded prompts are versioned. The working copy of MTerm-CLI in the agent's Docker mount is **separate** from the developer's existing production/dirty checkout. The agent is configured with local-only `openai/mtech-local` through LM Studio; no hosted API billing key is supplied. Default agent runs have 12 iterations and ask for confirmation.
@@ -95,3 +250,21 @@ See [homelab migration](docs/homelab-migration.md), [cleanup scope](docs/cleanup
 - https://huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF
 
 Third-party model/runtime/application licenses remain their respective owners' licenses. Model weights and application binaries are not redistributed here.
+
+## Satelligence recovery and bounded controller
+
+The explicitly authorized Satelligence recovery is documented in [the November 15 recovery record](satelligence/RECOVERY-2026-11-15.md), [operations and recovery](satelligence/README.md), and [machine-readable acceptance](satelligence/acceptance-summary.json). Phase 01 installation and the complete repository check passed (1,570 tests passed, 12 skipped). The isolated controller, relay and runtime boundary checks are implemented and tested.
+
+The [progress recovery record](satelligence/PROGRESS-RECOVERY-2026-11-15.md) adds host-owned milestone receipts and approval decisions that survive conversation condensation and controller interruption. A live read-only qualification completed four inspections, crossed two actual condensations, survived a killed controller process and reached FINISHED after recorded development corrections.
+
+**Satelligence remains NOT READY for unattended coding.** In the November 15
+recovery record, the separately released smaller helper task failed its first
+GREEN check and then hit the repeated-inspection guard in its second attempt.
+Those two coding task records remain blocked, with their histories and budgets
+preserved; that checkpoint produced no MTerm source commit or PR. The later
+[November 16 verifier recovery](satelligence/GATE3-VERIFIER-RECOVERY-2026-11-16.md)
+separately preserved the reviewed credential-filter edit as local MTerm commit
+`6df495494a6f7b3ef6cfec5093f9d3344e86b9e7`, while leaving its original Gate 3
+task blocked. That salvage does not certify the autonomous coding loop. No
+production deployment, automatic merge, unrestricted host execution or Windows
+startup task was added by these recovery steps.

@@ -1,0 +1,114 @@
+# Satelligence engineering backlog
+
+Reconciled November 20, 2026 (America/Chicago). Source of current implementation and preservation observations:
+[server-workspace checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-SERVER-WORKSPACE.md).
+The [installed-runtime checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-INSTALLED-RUNTIME.md)
+retains the earlier direct-conversation qualification and its independent default launcher.
+The [pilot-builder checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PILOT-BUILDER.md)
+retains the prior offline constructor and reference-function evidence.
+The [joint-policy checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-JOINT-POLICY.md)
+retains the prior preview and construction specification. The
+[saved LLM-profile checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md)
+retains the dated selected LLM-profile observation.
+The [policy-proposal checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-POLICY-PROPOSAL.md)
+retains the in-memory proposal and selected background-control evidence.
+The [offline admission checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-OFFLINE-ADMISSION.md)
+retains the initial stopped-container capture.
+The [qualification-plan checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-QUALIFICATION-PLAN.md)
+retains the unreleased live plan.
+The [supervised verification checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-VERIFICATION.md)
+retains SAT-B01b's implementation and test evidence.
+The [managed-model preflight checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-PREFLIGHT.md)
+retains SAT-B01a's evidence.
+The [runtime diagnostics checkpoint](ENGINEERING-CHECKPOINT-2026-11-19-READINESS.md)
+retains SAT-A02's evidence; the
+[prior controller-status checkpoint](ENGINEERING-CHECKPOINT-2026-11-19.md)
+retains SAT-A01's evidence. Satelligence /
+MTech-LocalAI is the primary project; MTerm is an integration dependency.
+GitHub tracker: [issue #2](https://github.com/MulattoTech/MTech-LocalAI/issues/2).
+Historical Gates 0–2 remain recorded; Gate 3 is not certified. Recovery PR #1
+remains draft. Implementation, deterministic tests, real sandbox/model tests,
+independent acceptance, and release must be reported separately.
+
+## Immediate work
+
+### SAT-A01 — Make controller status read-only — implemented and verified; integration pending
+
+- **Problem / outcome:** The prior status command initialized missing state and took the controller execution lock. The repair reads existing task state without task, schema, or budget mutation; SQLite coordination sidecars may be maintained.
+- **Acceptance:** Existing state is inspected without that lock; missing state does not create directories or a database; focused regression tests prove both behaviors and preserve mutation-command protection.
+- **Dependencies:** Existing recovery branch; CPU-only implementation and independent review. Final controller suites passed 216/216 on Windows and Linux, with independent review and a preserved-state live read. See the prior controller-status checkpoint for source hashes and integration state.
+
+### SAT-A02 — Bounded runtime readiness diagnostics — implemented and verified; integration pending
+
+- **Problem / outcome:** Stopped or unreachable components make availability unclear; provide a read-only report distinguishing LM Studio, supervised Canvas, and hardened management.
+- **Acceptance:** Bounded probes classify refusal, timeout, malformed responses, and usable endpoints; failures identify an actionable next step without exposing credentials. HTTP health is never reported as inference acceptance.
+- **Implementation:** Standalone `runtime_status.py`, five fixed loopback GETs, finite per-probe/shared deadlines, bounded wire/body/configuration reads, native loaded-instance identity checks, and safe next steps. Independent review and all 28 fixtures passed on Windows and Linux. The ten-second live report recorded five timeouts and unknown model state; protected files and stopped containers were unchanged. See [the report guide](RUNTIME-STATUS.md) and runtime diagnostics checkpoint for exact tested hashes and results. No automatic startup, loading, or state repair.
+
+### SAT-B01 — Recover the supervised development workflow — startup and verification repairs verified; live acceptance pending
+
+- **Problem / outcome:** Prior inspections found unreachable endpoints and stopped containers; establish the on-demand startup prerequisites and restore a usable supervised local session during an approved workload window. A stopped service alone does not establish a defect.
+- **Acceptance:** Scoped mounts and local-only model configuration verified; start/stop and conversation recovery checked; one authorized supervised task completes with receipts and manual tool approvals.
+- **Dependencies:** SAT-A02, observed runtime diagnostics, available GPU and approved inference workload. Preserve existing conversations and unrelated containers.
+- **SAT-B01a completed:** Native model key/type/unique alias and reported context/parallel settings now gate reuse and post-load success. PowerShell delegates once before Compose. Thirty Python tests passed on Windows and Linux; two offline PowerShell guard cases passed after reproducing the old bypass. Fresh stopped-container configuration, exact supervised workspace, local image and shortcut targets were inspected. Existing shortcuts still point to older code; no runtime was started. See [the preflight guide](../agent-canvas/PREFLIGHT.md).
+- **SAT-B01b completed:** Shared checks enforce the full allowed host path, exact volumes/ports, pinned local image, effective environment and configured security/resource constraints. Startup validates before model/Compose mutation, forbids image build/pull, and waits for initialization. Verify checks each captured-ID Git/curl result and HTTP response before its scoped PASS. All 142 offline Windows guard cases passed; the original source failed 138 of those cases. Four Windows policy checks passed. The reviewed helper matched actual stopped metadata; real Verify exited 1 without a PASS because Canvas was stopped. These results do not qualify live inference or a supervised task.
+- **SAT-B01c completed:** Prepared an exact-source [runbook](../agent-canvas/LIVE-QUALIFICATION.md), [structured plan](../agent-canvas/qualification-plan.json), and [read-only prompt](../agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md). The first probe reads bounded contributor/README content and proposes a one-line link improvement without applying it. One attempt/conversation, cumulative operator ceilings of eight agent steps, ten inference requests, four external reads, six approvals overall, and twenty minutes including five for cleanup are explicit; runtime enforcement and all-attempt accounting remain unqualified. No live execution or source-editing acceptance was awarded.
+- **SAT-B01d implemented partial evidence; complete admission pending:** The [offline collector](../agent-canvas/OFFLINE-ADMISSION.md) pins installed public code, the stopped target and local state volume; inventories observed shared writers; and requires two matching bounded captures of settings, automation DB and sidecars. Conditional selected-field/table projections reject unknown schema and preserve source files while reading WAL through an owned disposable copy. The report always remains BLOCKED. Installed package/source evidence does not attest to the compiled agent server, and a known-file HEAD interface does not enumerate unknown conversation/workspace children.
+- **SAT-B01e implemented partial policy/background evidence:** The [policy review](../agent-canvas/POLICY-PROPOSAL.md) proposes six fixed control groups through seven in-memory assignments, preserves both saved profile references, and emits no settings replacement or launch request. The separate background diagnostic projects bounded private overrides and selected configured environment values under pinned public mappings. Optional stopped-container observation rechecks nineteen public files and requires two fresh private-file passes to match the earlier snapshot under four guards. Automatic Git-sync eligibility, stream-supervisor selection and retention settings remain separate from startup effects and full runtime qualification.
+- **SAT-B01f implemented partial saved-profile evidence:** The [LLM-profile observer](../agent-canvas/LLM-PROFILE-OBSERVATION.md) derives exactly one canonical filename from the verified settings reference and inspects it at the captured state-volume root. Separate metadata-only parent-directory checks, four matching guards and paired source/settings/profile reads constrain acquisition. Seventeen core flat-profile comparisons preserve missing-field uncertainty; provider connections, credentials, agent-profile catalog resolution and effective runtime selection remain separate. No profile-store import, secret decryption, catalog search, private profile artifact or application occurs.
+- **SAT-B01g implemented partial saved agent-profile evidence:** The [agent-profile observer](../agent-canvas/AGENT-PROFILE-OBSERVATION.md) reads a bounded directory archive into memory, validates every accepted schema-4 identity and resolves the saved UUID uniquely. It compares the selected LLM reference with the existing settings selection and projects fifteen saved controls. Fixed parent-directory HEADs, four guards and two matching catalog/source/settings observations constrain acquisition. No catalog is extracted or persisted, and no profile store is imported. Public/user/project skill discovery, whole-profile loadability and effective conversation behavior remain unqualified; null resource selectors and empty exclusion lists never count as disabled resources.
+- **SAT-B01h implemented offline joint review and isolated construction specification:** The [joint preview](../agent-canvas/JOINT-POLICY-PREVIEW.md) reads a pinned public ledger derived from the two prior safe receipts and pairs 32 dated comparisons with explicit public intentions. The historical total is 16 matches, 11 mismatches and 5 unknowns, with no current joint binding or simulated-after score. The [isolated plan](../agent-canvas/ISOLATED-PILOT-PLAN.md) separates saved-schema targets from future inline construction, stored memory, ambient plugins/hooks/file agents and cumulative accounting. No private observation is refreshed or runtime created.
+- **SAT-B01i implemented offline constructor and selected reference-function qualification:** The [builder and harness](../agent-canvas/OFFLINE-PILOT-BUILDER.md) produce strict explicit public inputs, materialize the exact four-file corpus in owned test storage and execute pinned upstream launch/finalization/settings plus selected lazy plugin/file-agent bodies in a fresh guarded Python child. Named synthetic models replace full SDK construction; terminal plus Finish is constructor intent, not a fully initialized tool map. The new corpus prompt replaces full-checkout assumptions while preserving the prior read commands. No SDK server, model or conversation is activated.
+- **SAT-B01j implemented and qualified the guarded installed direct-conversation route:** The [installed-runtime qualifier](../agent-canvas/INSTALLED-RUNTIME-QUALIFICATION.md) verifies 67 pins, imports actual packages, validates the real request, resolves/finalizes the inline launch and constructs/closes a fresh empty LocalConversation. A separately owned network-none, read-only, nonprivileged CPU container supplies observed kernel boundaries; exact-ID cleanup is confirmed. Source-bound IPv6 and disposable hard-link capability checks preserve real results and cleanup. Its historical native report has zero model/tool requests, subprocess attempts or unexpected guard denials. Its independent default launcher retains an unrun server stage because that original corpus requires a Git prerequisite; SAT-B01k qualifies a separate owned-workspace route below. Its historical 336-test suite passed on Linux; Windows recorded 332 passes and four explicit platform skips.
+- **SAT-B01k implemented and qualified the installed no-message service factory:** The [server-workspace qualifier](../agent-canvas/SERVER-WORKSPACE-QUALIFICATION.md) preserves the B01j baseline and adds an owned four-file workspace with a minimal real Git repository. The actual `ConversationService` dataclass entered, created one conversation without a message, and completed explicit service, executor and event-loop cleanup. The first guarded native trial passed in 35.781 seconds, verified all 80 pins, performed one genuine Git check and one bounded Unix socketpair, and confirmed exact container/input cleanup. The [native report](../agent-canvas/server-workspace-qualification-20261120.json) records zero model requests, SDK tool executions or unexpected guard denials. Final offline suites recorded 364/364 passes on Linux and 352 passes with 12 explicit platform skips on Windows. `get_instance`, FastAPI, HTTP authentication, lease lifecycle, lazy tools, first-message behavior, inference, compiled Canvas and normal SDK shutdown remain unqualified; application admission stays **BLOCKED**.
+- **Next bounded preparation:** Qualify the application-entry and fresh-session authentication path in an owned fixture, then separately qualify lazy tool initialization and first-message ambient behavior. Retain the observed no-message factory and workspace result rather than repeating the resolved Git prerequisite. Establish cumulative all-attempt inference accounting, individual approvals and exact-instance abort/cleanup before a live model request. The compiled Canvas route and normal SDK/interpreter shutdown still need separate evidence. See the [server-workspace checkpoint](ENGINEERING-CHECKPOINT-2026-11-20-SERVER-WORKSPACE.md).
+- **SAT-B01d/e/f/g/h/i/j/k remaining:** For reuse of the existing Canvas deployment, qualify conversation catalog, interrupted-state/pending-action associations and workspace retention effects. The isolated direct-conversation and direct service-factory boundaries are now observed; application entry, authentication, initialized tools, first-message behavior and old-state exclusion through those later branches remain unqualified. Both paths still require effective live policy, cumulative all-request accounting, individual approvals and exact-instance cleanup before live release. No service boot, model load, database migration, settings repair or job clearing is authorized merely to complete an inspection.
+- **Later live acceptance:** After release prerequisites and a fresh authorized GPU/workload window are satisfied, execute the read-only probe with model/profile readback, real per-action approvals, passive conversation recovery, unchanged source and confirmed stop/release receipts. A later applied development task must separately satisfy MTerm provenance/handoff/roadmap policy. The read-only proposal does not substitute for source-editing acceptance; full SAT-B01 remains pending.
+
+## Capability acceptance
+
+### SAT-C01 — Prove actual read-only Qwen/OpenHands MCP integration — pending
+
+- **Problem / outcome:** SDK-client compatibility does not establish local-model interoperability; connect the installed OpenHands MCP client to scoped MTerm tools.
+- **Acceptance:** A real Qwen session discovers tools, completes an allowed read, receives an outside-root denial, and records truthful tool/error receipts without source changes.
+- **Dependencies:** SAT-B01, installed-client transport verification, a qualifying MTerm version and clean allowed root. Writes and execution remain separately controlled.
+
+### SAT-D01 — Certify a distinct complete Gate 3 pilot — pending
+
+- **Problem / outcome:** The prior model edit was salvaged after `blocked_isolation`; the complete autonomous verification/commit path remains unproven.
+- **Acceptance:** A new independently reviewed task on a pinned baseline demonstrates RED, bounded model edit, external GREEN, independent diff review, host-controlled local commit, and restart handling without duplicate commits or reset budgets.
+- **Dependencies:** Fresh sandbox attestation, exact edit scope, finite time/inference budgets, authorized GPU availability. Preserve all old terminal task records; do not reuse the credential-filter task as proof.
+
+### SAT-E01 — Extend bounded autonomy and then self-improvement — pending
+
+- **Problem / outcome:** Broader unattended work needs reliable task ownership, persistence, interruption, and acceptance before Satelligence edits its own source.
+- **Acceptance:** Queue/checkpoint/retry behavior survives bounded failure tests; a later non-critical self-improvement runs in a separate clean clone, passes external review, and never gains access to trusted live controller state or credentials.
+- **Dependencies:** SAT-D01 and sufficient distinct pilot evidence. Independent review is required for controller, isolation, relay, and authorization changes.
+
+## Independent preparation and later deployment
+
+### SAT-G01 — Reproducible model and tool-calling benchmarks — pending
+
+- **Problem / outcome:** Performance and quality comparisons need repeatable evidence on this hardware.
+- **Acceptance:** Offline fixtures define coding, tool-call, arithmetic, retention, latency, and token-throughput measurements; live results name model, runtime, settings, resource use, and limitations.
+- **Dependencies:** Offline preparation can proceed now; measurements require available GPU and approved workload. No silent model replacement, large download, or cloud fallback.
+
+### SAT-H01 — Truthful read-only observability — pending
+
+- **Problem / outcome:** Operators need component readiness, task phase, budgets, stale workers, and real tool activity in one understandable view.
+- **Acceptance:** Every displayed metric identifies its source and freshness; unknown usage stays unavailable; MCP calls are not presented as tokens, cost, GPU use, or task completion.
+- **Dependencies:** SAT-A01/A02 and supported controller interfaces. Reuse MTerm fleet work only after verifying its current source and qualification; keep the interface local and read-only.
+
+### SAT-J01 — Authenticated remote access — deferred
+
+- **Problem / outcome:** Remote status and bounded approvals need a separate, scoped control plane.
+- **Acceptance:** Reviewed authentication, authorization, revocation, origin protection, auditability, and bounded operations; explicit release decision before activation.
+- **Dependencies:** Reliable local operation and verified current Cloudflare capabilities. Never directly publish ports 1234, 18330, 18331, or 18735.
+
+### SAT-K01 — Reproducible homelab migration — deferred
+
+- **Problem / outcome:** A dedicated host needs portable configuration, durable storage, recovery, and resource planning.
+- **Acceptance:** A reviewed migration/rollback plan and tested backup restoration support a separate deployment without disrupting existing M-TechLabs services.
+- **Dependencies:** Stable local baseline, suitable target hardware, and an explicit deployment decision. Documentation and offline recovery fixtures may advance earlier.
+
+Advance independent deterministic work when a live-model dependency is blocked.
+Do not convert backlog entries or historical test passes into fresh acceptance.

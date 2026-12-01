@@ -1,0 +1,28 @@
+{
+  "id": "npm12-bootstrap-v1",
+  "objective": "Read AGENTS.md and docs/execution/READ_FIRST.md, then make the orchestration bootstrap compatible with npm12's remote dependency default. Derive npm's major version from the package.json beside the resolved canonical npm-cli.js without executing an untrusted CLI merely to query its version. For npm12 and later, add only --allow-remote=root to the existing npm ci invocation. Preserve npm11 argument behavior, integrity checks, ignore-scripts policy, lockfile bytes and all existing flags. Add focused dry-run regression coverage proving the npm11 and npm12 argv and that the fake CLI is not invoked. Follow the repository's existing change metadata, handoff and roadmap review requirements using the permitted files. Do not report unavailable broader validation as passed. Baseline is commit 15dd5de8387507774f6471e4b34d108a492393dc; npm12.2.2 dependencies are already installed and baseline npm run check passed 1570 tests with12 skips and0 failures. Do not reinstall or contact the network. Establish a failing focused regression BEFORE changing source, then demonstrate it passes. Also test missing/malformed package metadata fails clearly before any CLI execution. Read docs/ai change record instructions and existing examples. Record actual model mtech-local (Qwen3.8-27B via local LM Studio), base revision, RED/GREEN commands and observed outcomes. Review CLI-149, CLI-175 and mandatory CLI-291, CLI-292, CLI-297, CLI-300 without stage inflation. Run roadmap --review --change 2026-11-15-satelligence-npm12-bootstrap, --render and --check, and format only changed files. You have eight agent iterations, so bundle related read-only inspection into one terminal operation and keep tool output focused. Preserve existing tests and docs; append concise handoff facts. The host separately runs fixed validators and commits. End with a complete handoff that distinguishes your actual tests from the baseline.",
+  "allowed_paths": [
+    "scripts/orchestration/post-create.mjs",
+    "tests/orchestration.test.mjs",
+    "docs/ai/changes/2026-11-15-satelligence-npm12-bootstrap.json",
+    "docs/HANDOFF.md",
+    "docs/roadmap/review.json"
+  ],
+  "validators": [
+    "orchestration",
+    "typecheck",
+    "roadmap_check",
+    "build"
+  ],
+  "strategies": [
+    {
+      "name": "resolved_package_metadata",
+      "approach": "Inspect the canonical npm entrypoint resolver and existing dry-run test harness. Read adjacent npm package metadata with a narrowly scoped helper, preserve the existing argv for npm11, and add the root opt-in only when the verified major version is at least 12. Reuse the existing subprocess dry-run test style; preserve baseline assertions and add regression cases. Stop if the package version cannot be determined safely."
+    }
+  ],
+  "max_iterations": 8,
+  "max_seconds": 900,
+  "max_requests": 16,
+  "max_tokens": 262144,
+  "relay_run_id": "satelligence-npm12-bootstrap-v1"
+}

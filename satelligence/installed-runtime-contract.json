@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "id": "canvas-1.40.0-installed-runtime-v1",
+  "purpose": "Expected immutable full-source and distribution-metadata pins for a bounded real installed-SDK qualification process; not a launcher or admission decision.",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "upstream_repository": "OpenHands/software-agent-sdk",
+  "upstream_commit": "504a88cab0fb48ee5226238ad7b8f1d865fa84a8",
+  "upstream_tree_url": "https://api.github.com/repos/OpenHands/software-agent-sdk/git/trees/504a88cab0fb48ee5226238ad7b8f1d865fa84a8?recursive=1",
+  "required_distributions": [
+    {
+      "name": "openhands-sdk",
+      "version": "1.62.0",
+      "role": "qualified_sdk_candidate"
+    },
+    {
+      "name": "openhands-agent-server",
+      "version": "1.62.0",
+      "role": "qualified_server_candidate"
+    },
+    {
+      "name": "openhands-automation",
+      "version": "1.32.1",
+      "role": "image_metadata_reference_only; automation_must_not_be_imported_or_started"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "role": "source_pinned_import_time_local_ipv6_capability_check"
+    },
+    {
+      "name": "filelock",
+      "version": "3.32.7",
+      "role": "source_pinned_import_time_kernel_boot_identity_read"
+    }
+  ],
+  "observed_distribution_inventory_required": [
+    "filelock",
+    "openhands-agent-server",
+    "openhands-automation",
+    "openhands-sdk",
+    "openhands-tools",
+    "urllib3"
+  ],
+  "source_file_count": 60,
+  "metadata_file_count": 5,
+  "file_count": 67,
+  "total_expected_bytes": 1417442,
+  "files": [
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/config.py",
+      "kind": "reviewed_full_source",
+      "bytes": 26035,
+      "sha256": "0b064821b213e6da12a0e8e81bb7bee614bd072b960ccd9c5c377b3d6249caaf",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/config.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/config.py",
+      "git_blob_sha1": "31c060f260d458458088a9dc4212627e86d4c817",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_lease.py",
+      "kind": "reviewed_full_source",
+      "bytes": 10213,
+      "sha256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/conversation_lease.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/conversation_lease.py",
+      "git_blob_sha1": "195904d81f340d39480ec94f549892267561e371",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_service.py",
+      "kind": "reviewed_full_source",
+      "bytes": 130894,
+      "sha256": "5b41a9b671c1da4de1790024e82b413cb8bb45b86db2c3cbd3f1c2fc5a304930",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/conversation_service.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/conversation_service.py",
+      "git_blob_sha1": "6dc0bc001e7520b800359ae1407b07a33aa25d3a",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/event_service.py",
+      "kind": "reviewed_full_source",
+      "bytes": 114277,
+      "sha256": "9a846bdbc87c109696aaf1ed18c1594d8b22aab2dadf925d275b40b429e7b14e",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/event_service.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/event_service.py",
+      "git_blob_sha1": "dba0221adf00069374f4abceaf7bfbcc7b829dc2",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/hooks_service.py",
+      "kind": "reviewed_full_source",
+      "bytes": 2709,
+      "sha256": "aa2852efb26dd57e522766ffd7bee69fd4b4bb11f7994e371c7031f3085e0a1b",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/hooks_service.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/hooks_service.py",
+      "git_blob_sha1": "5399b491dbdbcd53cbca639b4c4f4aaa210e0448",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/launch.py",
+      "kind": "reviewed_full_source",
+      "bytes": 10116,
+      "sha256": "0241f62d86b953846f31311e7bb9370a8b844f3474b229c18a56ed31d600494b",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/launch.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/launch.py",
+      "git_blob_sha1": "1e54c8794e119b99def06ff257fadc363f1d0378",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/local_storage.py",
+      "kind": "reviewed_full_source",
+      "bytes": 2345,
+      "sha256": "5caf164ea6eec2d9af29447506de7b2cbf2159ea26919e05b6407cf2b1e4e2b9",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/local_storage.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/local_storage.py",
+      "git_blob_sha1": "f1a388965446741c15ea54126c3bdfeb36c0c1a4",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/models.py",
+      "kind": "reviewed_full_source",
+      "bytes": 27073,
+      "sha256": "10c182a6b87b47a31e37e4a5e859ba9b616ac97478a998d3a6de9f0b8d9e966b",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/models.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/models.py",
+      "git_blob_sha1": "078bacc7a0223e1f4b3b7eccefd82af526b19dac",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/persistence/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 1947,
+      "sha256": "b5f91b983b6c78bf2ea830971d884de1970f78838b8b0bd1825f1c4fdef8dae9",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/persistence/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/persistence/__init__.py",
+      "git_blob_sha1": "30805245cd9cdfe417c58a62cebf1e175a4c33e5",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/persistence/models.py",
+      "kind": "reviewed_full_source",
+      "bytes": 28863,
+      "sha256": "9096e6a5f810d6fbe07c89d02e3396ea6370eafe09337b0f76a7aee5e3db1786",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/persistence/models.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/persistence/models.py",
+      "git_blob_sha1": "c2c91f18b2f659cd00acdcf42a1eb96ed0cbbcac",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/persistence/store.py",
+      "kind": "reviewed_full_source",
+      "bytes": 41768,
+      "sha256": "c8e8930c4bdd64c8ee56b08189cca80ad72b1cfbe9086ba11eb14a6e3c859ff2",
+      "upstream_path": "openhands-agent-server/openhands/agent_server/persistence/store.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/persistence/store.py",
+      "git_blob_sha1": "7788a69b0c8790e690b6f1018a9900a3c6e5a3ff",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 5048,
+      "sha256": "5ac63986f562cf4504ec4277b7e9e6ca44448d2d03529b894de25f69df54546e",
+      "upstream_path": "openhands-sdk/openhands/sdk/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/__init__.py",
+      "git_blob_sha1": "d32a3897e1e1c2140319ed0b254bb806c1c17a5a",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/agent/agent.py",
+      "kind": "reviewed_full_source",
+      "bytes": 69132,
+      "sha256": "e5c17b5ae5d27b83d290caf625294dcda014d796f18268142c5c318f2e75a950",
+      "upstream_path": "openhands-sdk/openhands/sdk/agent/agent.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/agent/agent.py",
+      "git_blob_sha1": "f10231f7e038f7a8f141144ecf89f70d0d1c97a1",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/agent/base.py",
+      "kind": "reviewed_full_source",
+      "bytes": 43729,
+      "sha256": "0f0f29c1340a190d4ac02049aadb7a8d7ceb837c90caa170f894d3a59d52b4c4",
+      "upstream_path": "openhands-sdk/openhands/sdk/agent/base.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/agent/base.py",
+      "git_blob_sha1": "c76474ad6c72f11387175bc11e651fbd175c42d5",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/agent/parallel_executor.py",
+      "kind": "reviewed_full_source",
+      "bytes": 13625,
+      "sha256": "a2ce8ebc42009a660c0eda2330958d0df1eb452b7b9f24da02f7c23f5f3038bb",
+      "upstream_path": "openhands-sdk/openhands/sdk/agent/parallel_executor.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/agent/parallel_executor.py",
+      "git_blob_sha1": "c32e47141566ba35dcd93d79f57ea887b56e7e43",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/banner.py",
+      "kind": "reviewed_full_source",
+      "bytes": 1436,
+      "sha256": "c44261ce6a303a3a1e507b8104ac42f497b2caa5d5904cd3a8e1aaf23d646a27",
+      "upstream_path": "openhands-sdk/openhands/sdk/banner.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/banner.py",
+      "git_blob_sha1": "c3b41622086da4358aa36e20cb03a3fa41e6115f",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/context/agent_context.py",
+      "kind": "reviewed_full_source",
+      "bytes": 27798,
+      "sha256": "ef1b145b0d30e3dbe74917bd6191fd5ceeae75fa3bb5b9bafbcc1f623c9dcb09",
+      "upstream_path": "openhands-sdk/openhands/sdk/context/agent_context.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/context/agent_context.py",
+      "git_blob_sha1": "f7fd5215372a2fd4ae662e1a62902fcc7e30bf59",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 1819,
+      "sha256": "23f26dda725a80f9685872c42465daae506ec24c48924e35743a53315781bc7d",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/__init__.py",
+      "git_blob_sha1": "7a4fb873ab2b2964fb9c248e494ed349a5f0abb9",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/base.py",
+      "kind": "reviewed_full_source",
+      "bytes": 19160,
+      "sha256": "0550db8e547e950f49b99ba12ed339f7cad5513045019eaa87b76fe5a7b23bfd",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/base.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/base.py",
+      "git_blob_sha1": "6a0e4cc23d0b9246911635235d88f2da028c5d33",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/event_store.py",
+      "kind": "reviewed_full_source",
+      "bytes": 20357,
+      "sha256": "40e707b3f45aaba90f6e67e3c7f070b21b6cd259a8befe66b688c31a55e94ec5",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/event_store.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/event_store.py",
+      "git_blob_sha1": "8b65efc335a818bcd6da5038ccfc13ffd8d44ace",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/impl/local_conversation.py",
+      "kind": "reviewed_full_source",
+      "bytes": 156560,
+      "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "git_blob_sha1": "52b99e0238576b18de6c9b14b9297fd9f5afeeed",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/request.py",
+      "kind": "reviewed_full_source",
+      "bytes": 21703,
+      "sha256": "25f337e10d69093bda30880de8327e9074b390efd14caeee89a2bcf86a74553b",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/request.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/request.py",
+      "git_blob_sha1": "f8661b9b8650a5b40701aa0d205ddc4f5d1e6782",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/secret_registry.py",
+      "kind": "reviewed_full_source",
+      "bytes": 17004,
+      "sha256": "0a14b14eab378bf515c28d70ef0c59b73203d877be5967725baa9212c982fd59",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/secret_registry.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/secret_registry.py",
+      "git_blob_sha1": "4081e3042b2416ab557f00ae08c7e0759852bfc1",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/conversation/state.py",
+      "kind": "reviewed_full_source",
+      "bytes": 35014,
+      "sha256": "c991e774d7feb46d5b269314ca75dd927db0db71d6740b17cfb451739f5875d1",
+      "upstream_path": "openhands-sdk/openhands/sdk/conversation/state.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/state.py",
+      "git_blob_sha1": "865857f9d6e5e4215d26672110d1b34de5393343",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/git/utils.py",
+      "kind": "reviewed_full_source",
+      "bytes": 24541,
+      "sha256": "80d1b9bab04d919723c2888114e9a620e1cc5a41b46fdd41714561f1067c6f76",
+      "upstream_path": "openhands-sdk/openhands/sdk/git/utils.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/git/utils.py",
+      "git_blob_sha1": "a29795907aa3e852c1569e6aff14ac2af4ae4d43",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/io/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 165,
+      "sha256": "ea95d358fd375a7e52edbe9f393d20dcf627faa4a810619daebc01a802d8180e",
+      "upstream_path": "openhands-sdk/openhands/sdk/io/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/io/__init__.py",
+      "git_blob_sha1": "8fd12df0633adb56c0fab172bf5da0f8595d842f",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/io/base.py",
+      "kind": "reviewed_full_source",
+      "bytes": 2958,
+      "sha256": "9beb4cab7126e0339dd7b70fd13ebe81cf5cffb144f876a470f2d27061b27151",
+      "upstream_path": "openhands-sdk/openhands/sdk/io/base.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/io/base.py",
+      "git_blob_sha1": "ce0d50afee77652ad7723f8fbd4a6ac6e0ac7165",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/io/local.py",
+      "kind": "reviewed_full_source",
+      "bytes": 5368,
+      "sha256": "90a3c58faaac7acb04f2bcf010115001ed138a51a80d7e8e14d0cc4b69d94471",
+      "upstream_path": "openhands-sdk/openhands/sdk/io/local.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/io/local.py",
+      "git_blob_sha1": "ca70d052b5015d2b87f9842af4d69fa3e20a2346",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/launch/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 993,
+      "sha256": "ed8a070c242a6651e1865c15db9268a89c135f8b74afdc0752ffb35a02f906f1",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/__init__.py",
+      "git_blob_sha1": "6ed484de82bd2231a86c575aaf79b8a72f6eecc4",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/launch/finalize.py",
+      "kind": "reviewed_full_source",
+      "bytes": 8256,
+      "sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/finalize.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/launch/resolve.py",
+      "kind": "reviewed_full_source",
+      "bytes": 10197,
+      "sha256": "013b054cb88fd67ed053d8712cba335119433170df254fafe7274413e68cdfb0",
+      "upstream_path": "openhands-sdk/openhands/sdk/launch/resolve.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/resolve.py",
+      "git_blob_sha1": "1f4969dff6e31c8642afe4b4684efd1cc51010a8",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 3134,
+      "sha256": "62fc6d4e85f7008e4feee58772dc65859861fc86d26dfbc7b08695e32d4209c5",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/__init__.py",
+      "git_blob_sha1": "8cc1a58871cece4fe71bc73b1129a67b120c8d7c",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/auth/openai.py",
+      "kind": "reviewed_full_source",
+      "bytes": 36274,
+      "sha256": "b97376c195458103dd1dd9bd2d2645e13a7eb80bd7310c6cef913af3cb8cbdd1",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/auth/openai.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/auth/openai.py",
+      "git_blob_sha1": "9c8a576f2817746eff405b936afd6392c2ca84de",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/llm.py",
+      "kind": "reviewed_full_source",
+      "bytes": 143711,
+      "sha256": "70c73e52325504252d95b131bef95b06ab4f1b7fc70125db4a4069725deb6673",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/llm.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/llm.py",
+      "git_blob_sha1": "b836a7265dff7a12f931109848a6d4eabef20dc2",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/llm_profile_store.py",
+      "kind": "reviewed_full_source",
+      "bytes": 22630,
+      "sha256": "2c50d552324070391519a10499980f2fd4ab3bc6193add9c42652ee14245e7e2",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/llm_profile_store.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/llm_profile_store.py",
+      "git_blob_sha1": "62c58c5c4d076d2a8f3a2369b14d2bbcd38bd176",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/llm_registry.py",
+      "kind": "reviewed_full_source",
+      "bytes": 6543,
+      "sha256": "ac9b80e4ecf1f1f23a97a485575d9fc5580703140db74d14cadc6c6e810fb770",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/llm_registry.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/llm_registry.py",
+      "git_blob_sha1": "7d1460b85b321d3093fd011ea3ffb3558e1a3a7c",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/provider_connection_store.py",
+      "kind": "reviewed_full_source",
+      "bytes": 12296,
+      "sha256": "d215d73680887f7f945313b3e5b16a54f7e6cc1b2dc03aee64ca8f8dc528c49d",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/provider_connection_store.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/provider_connection_store.py",
+      "git_blob_sha1": "32536844dc604cb9c93815e56dcc6a73a476aaa4",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/utils/litellm_provider.py",
+      "kind": "reviewed_full_source",
+      "bytes": 2840,
+      "sha256": "cfe2724ff06a9bdbc07fe16a4440926a394d5efaf9cf6f4001fd52e1963ae7b2",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/utils/litellm_provider.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/utils/litellm_provider.py",
+      "git_blob_sha1": "16f4199a51e2cdb5cd6f78e4873fdcb451812a58",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/utils/model_info.py",
+      "kind": "reviewed_full_source",
+      "bytes": 7873,
+      "sha256": "132f3231baadc0d9d0e3bcfa2da89ec787632146a42cada5b89fba4efdec164d",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/utils/model_info.py",
+      "git_blob_sha1": "96ddd172367852fb2e58704b01a489bfcb79e646",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/llm/utils/telemetry.py",
+      "kind": "reviewed_full_source",
+      "bytes": 22079,
+      "sha256": "027194e3eeed32a8f73b1f836afd36ba440a2195dedb939c59f9e61133c84100",
+      "upstream_path": "openhands-sdk/openhands/sdk/llm/utils/telemetry.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/llm/utils/telemetry.py",
+      "git_blob_sha1": "3a0c61eafd0b2e8073a00a80a192e1dbb8495378",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/logger/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 330,
+      "sha256": "bd9bc50d87d6d3563c01cb77b6f78cb375f14f2b0996de07793fa7e97fee8d89",
+      "upstream_path": "openhands-sdk/openhands/sdk/logger/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/logger/__init__.py",
+      "git_blob_sha1": "42b1b09c78885ede9f38783ad551bfd6e065f1a8",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/logger/logger.py",
+      "kind": "reviewed_full_source",
+      "bytes": 6548,
+      "sha256": "8f446584ff7fd62a44eb142511c8499b3287a235401a566bb425299d9bcd1a93",
+      "upstream_path": "openhands-sdk/openhands/sdk/logger/logger.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/logger/logger.py",
+      "git_blob_sha1": "3e70e9baf92f739ef938309a3f77c73e5527b63f",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/observability/laminar.py",
+      "kind": "reviewed_full_source",
+      "bytes": 24358,
+      "sha256": "af80589e6d851502458bd9d586a7925560a8fb85311710ee63c5ad0f0ad53bad",
+      "upstream_path": "openhands-sdk/openhands/sdk/observability/laminar.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/observability/laminar.py",
+      "git_blob_sha1": "cc386539e190781bfc52bd3407af43694547edce",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/security/confirmation_policy.py",
+      "kind": "reviewed_full_source",
+      "bytes": 2145,
+      "sha256": "6ecac839fa3740e5cdc8aae6515cd0cf4ef4177c5b27bb99a7d593af844c765f",
+      "upstream_path": "openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "git_blob_sha1": "ea1d65f01624793082e237f1feaa557d7e101493",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/settings/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 3540,
+      "sha256": "213a8f12038578d45745843f71e3683cdb914ad21aab464107e7aef178d85a2a",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/__init__.py",
+      "git_blob_sha1": "c6c95fe254be8a859cab3ea1d5bd3bfd00ffc702",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/settings/model.py",
+      "kind": "reviewed_full_source",
+      "bytes": 106899,
+      "sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209",
+      "upstream_path": "openhands-sdk/openhands/sdk/settings/model.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/settings/model.py",
+      "git_blob_sha1": "2c5864cdcc236116ba0390d1d826893bcb7a01c8",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/builtins/__init__.py",
+      "kind": "reviewed_full_source",
+      "bytes": 3460,
+      "sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/builtins/__init__.py",
+      "git_blob_sha1": "dc0eabae64e9db0b5cd4f579e08b98964904dba8",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/defaults.py",
+      "kind": "reviewed_full_source",
+      "bytes": 6984,
+      "sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/defaults.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/defaults.py",
+      "git_blob_sha1": "764f8c68b816f94cdc282c30880f9864ad3531d0",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/tool/spec.py",
+      "kind": "reviewed_full_source",
+      "bytes": 1835,
+      "sha256": "3e0014f98a5bd694ecbd6760adaba20b85ef1d487a45ab5a7a9ffe0aa80d7b1d",
+      "upstream_path": "openhands-sdk/openhands/sdk/tool/spec.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/tool/spec.py",
+      "git_blob_sha1": "e44afb0aa37a583a273f9d5a603d376e310259a1",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/cipher.py",
+      "kind": "reviewed_full_source",
+      "bytes": 4969,
+      "sha256": "211ce28c7fc690f9899edb09b49ea99c7b40b71e67eb1a5f91a2c821c8f89f1d",
+      "upstream_path": "openhands-sdk/openhands/sdk/utils/cipher.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/cipher.py",
+      "git_blob_sha1": "6d1976c3fe8d73cd43426b8b0a0fbf36584b64a5",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/files.py",
+      "kind": "reviewed_full_source",
+      "bytes": 1546,
+      "sha256": "ec66797d031e7d5cecce3f423d21efe970793ee445bace99a7eacbafc801eee9",
+      "upstream_path": "openhands-sdk/openhands/sdk/utils/files.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/files.py",
+      "git_blob_sha1": "cdf2b7e6807d135d6386270e1988467009543701",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/models.py",
+      "kind": "reviewed_full_source",
+      "bytes": 14695,
+      "sha256": "0c86d06ddb49357877531cc01b5f0fe3b29ffbea2a0d980987180e6c243c8236",
+      "upstream_path": "openhands-sdk/openhands/sdk/utils/models.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/models.py",
+      "git_blob_sha1": "7f1d1222f8d291e2c15ffed51af157e81db5b910",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/path.py",
+      "kind": "reviewed_full_source",
+      "bytes": 4580,
+      "sha256": "d86e03bdfbe559a82e55745132b835d6a5908138158ae753e6b88ebbb4c6f933",
+      "upstream_path": "openhands-sdk/openhands/sdk/utils/path.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/path.py",
+      "git_blob_sha1": "fec827069733b53bafb40b6c1b2e04ea9e4ed2e6",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/pydantic_secrets.py",
+      "kind": "reviewed_full_source",
+      "bytes": 8982,
+      "sha256": "62938c8ac39d60445222b14fd804c4b5c642cdbf3d936045345ca3e13f8a98dc",
+      "upstream_path": "openhands-sdk/openhands/sdk/utils/pydantic_secrets.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/utils/pydantic_secrets.py",
+      "git_blob_sha1": "5379e0fb619b1168ee8b1eb53c9484eaea3d3b15",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/workspace/base.py",
+      "kind": "reviewed_full_source",
+      "bytes": 9537,
+      "sha256": "0c41c50b4542af180c930c89c451189196993af09fbfdd9c74c3519136291602",
+      "upstream_path": "openhands-sdk/openhands/sdk/workspace/base.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/workspace/base.py",
+      "git_blob_sha1": "d0c95ad30d5b0ef8207aac3cb40f7372e4280cea",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/workspace/local.py",
+      "kind": "reviewed_full_source",
+      "bytes": 7385,
+      "sha256": "c6c63ee9b2c6b3d59db6877b3202afc84742b19563b16d8d25b4405b92a58cb2",
+      "upstream_path": "openhands-sdk/openhands/sdk/workspace/local.py",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/workspace/local.py",
+      "git_blob_sha1": "fda08bcd50a5ddca3bf61e0e51474ddfc201431f",
+      "git_blob_verified": true
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands_agent_server-1.62.0.dist-info/METADATA",
+      "kind": "image_distribution_metadata",
+      "bytes": 941,
+      "sha256": "96954a5c46ae429d2b0ff5481457bbbd088ade9056445edc8beaec35c1d8ba50",
+      "provenance": {
+        "contract": "satelligence/offline-source-contract.json",
+        "canonical_sha256": "884785b87149ea473bcaa30ef7032bc94a49273a27297eb08a8ceb65ee40a097",
+        "scope": "prior_stopped_image_file_receipt; recompare_before_sdk_import"
+      },
+      "upstream_path": null,
+      "url": null,
+      "git_blob_sha1": null,
+      "git_blob_verified": false
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands_automation-1.32.1.dist-info/METADATA",
+      "kind": "image_distribution_metadata",
+      "bytes": 5206,
+      "sha256": "ae6f4def098c416dfb7d3a2af2ee5d224123ba869e7abea43f14a8e8e26100dc",
+      "provenance": {
+        "contract": "satelligence/offline-source-contract.json",
+        "canonical_sha256": "884785b87149ea473bcaa30ef7032bc94a49273a27297eb08a8ceb65ee40a097",
+        "scope": "prior_stopped_image_file_receipt; recompare_before_sdk_import"
+      },
+      "upstream_path": null,
+      "url": null,
+      "git_blob_sha1": null,
+      "git_blob_verified": false
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/openhands_sdk-1.62.0.dist-info/METADATA",
+      "kind": "image_distribution_metadata",
+      "bytes": 1351,
+      "sha256": "1f5ba86dff043f3ead223ec1305796d7e2ac9a4bc55e25eac067eb0b8e6e5265",
+      "provenance": {
+        "contract": "satelligence/offline-source-contract.json",
+        "canonical_sha256": "884785b87149ea473bcaa30ef7032bc94a49273a27297eb08a8ceb65ee40a097",
+        "scope": "prior_stopped_image_file_receipt; recompare_before_sdk_import"
+      },
+      "upstream_path": null,
+      "url": null,
+      "git_blob_sha1": null,
+      "git_blob_verified": false
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/urllib3/util/connection.py",
+      "kind": "reviewed_dependency_source",
+      "bytes": 4444,
+      "sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+      "upstream_repository": "urllib3/urllib3",
+      "upstream_commit": "b1d30ab61fe0db8f11092805e8c5ac43e091064a",
+      "upstream_path": "src/urllib3/util/connection.py",
+      "url": "https://github.com/urllib3/urllib3/blob/b1d30ab61fe0db8f11092805e8c5ac43e091064a/src/urllib3/util/connection.py",
+      "git_blob_sha1": "f92519ee9124e91e5da7d60ccc3f274312ed3514",
+      "git_blob_verified": true,
+      "installed_receipt_sha256": "70fff6e544d2acbdc474c1d868dc461693f522ae518ff790abfc725568fabe69"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/urllib3/_version.py",
+      "kind": "image_generated_dependency_version",
+      "bytes": 520,
+      "sha256": "7b84320186a7a1805134fd8aeaa0d508e80116851aecbd23f7561042c5073bd4",
+      "upstream_path": null,
+      "url": null,
+      "git_blob_sha1": null,
+      "git_blob_verified": false,
+      "provenance": {
+        "scope": "generated_version_file_observed_from_fixed_stopped_image; not_a_repository_blob",
+        "installed_receipt_sha256": "70fff6e544d2acbdc474c1d868dc461693f522ae518ff790abfc725568fabe69",
+        "declared_version": "2.8.0"
+      }
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/urllib3-2.8.0.dist-info/METADATA",
+      "kind": "image_distribution_metadata",
+      "bytes": 7389,
+      "sha256": "10898c620e8007c030e07fa5622b68358a43010025dfbd78a1cb797699de2bb4",
+      "upstream_path": null,
+      "url": null,
+      "git_blob_sha1": null,
+      "git_blob_verified": false,
+      "provenance": {
+        "scope": "distribution_metadata_observed_from_fixed_stopped_image; not_a_repository_blob",
+        "installed_receipt_sha256": "10ab2f582d5907d13b92325a287f2f212d57d2953ae7b601683794623618085d",
+        "name": "urllib3",
+        "version": "2.8.0"
+      }
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/filelock/_identity.py",
+      "kind": "reviewed_dependency_source",
+      "bytes": 9784,
+      "sha256": "819184e494b5b7cc8d193aee5e344fd41af4c7a0909fcea4b7cf50a80e7b6666",
+      "upstream_repository": "tox-dev/filelock",
+      "upstream_commit": "20929f7d1439d5fa1df158fcac87b60815f5d422",
+      "upstream_path": "src/filelock/_identity.py",
+      "url": "https://github.com/tox-dev/filelock/blob/20929f7d1439d5fa1df158fcac87b60815f5d422/src/filelock/_identity.py",
+      "git_blob_sha1": "dbc5ca18270995e96d7542e70d15280030adc591",
+      "git_blob_verified": true,
+      "installed_receipt_sha256": "c51716e6859e7b0a593426b0e1e2cf92eb64f148835430ad338f201c99ea555d"
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/filelock/version.py",
+      "kind": "image_generated_dependency_version",
+      "bytes": 522,
+      "sha256": "173687862a968cfa61e8d2cee044de219031311b51d57627750fa5e8388cbe27",
+      "upstream_path": null,
+      "url": null,
+      "git_blob_sha1": null,
+      "git_blob_verified": false,
+      "provenance": {
+        "scope": "generated_version_file_observed_from_fixed_stopped_image; not_a_repository_blob",
+        "installed_receipt_sha256": "7aeb49374bd5863a55a3e038051b0fd708c8b82a610fdc3596c17988431b7ca2",
+        "declared_version": "3.32.7"
+      }
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/filelock-3.32.7.dist-info/METADATA",
+      "kind": "image_distribution_metadata",
+      "bytes": 2028,
+      "sha256": "8ca3e60f5144b556a3e5ed85cdf45ad708f28f1358be397ce9b052d8b450a363",
+      "upstream_path": null,
+      "url": null,
+      "git_blob_sha1": null,
+      "git_blob_verified": false,
+      "provenance": {
+        "scope": "distribution_metadata_observed_from_fixed_stopped_image; not_a_repository_blob",
+        "installed_receipt_sha256": "44e27943d116639780b3b2fd392817a9ad2b0079b2f86c4ca8e48bc51e2aa665",
+        "name": "filelock",
+        "version": "3.32.7"
+      }
+    },
+    {
+      "path": "/usr/local/lib/python3.13/site-packages/filelock/_strict.py",
+      "kind": "reviewed_dependency_source",
+      "bytes": 38981,
+      "sha256": "41564e8e8253a0ac0ed146fdaebdbed94afa3f7d604bd6b0ce25410f8dc436df",
+      "upstream_repository": "tox-dev/filelock",
+      "upstream_commit": "20929f7d1439d5fa1df158fcac87b60815f5d422",
+      "upstream_path": "src/filelock/_strict.py",
+      "url": "https://github.com/tox-dev/filelock/blob/20929f7d1439d5fa1df158fcac87b60815f5d422/src/filelock/_strict.py",
+      "git_blob_sha1": "d5e3a03aa551fb17e43c8b953af66380d4b35d7c",
+      "git_blob_verified": true,
+      "installed_receipt_sha256": "677afe6231f5dbe605edaeec9f08fabe2f52720d025ef6fc6e2b719bc922b263"
+    }
+  ],
+  "import_controls": {
+    "scope": "Public intended pre-import settings; the qualification runner must enforce and report its actual environment separately.",
+    "fresh_process_required": true,
+    "application_startup_or_installed_entrypoint_allowed": false,
+    "environment_before_any_sdk_import": {
+      "HOME": "/pilot/home",
+      "OH_PERSISTENCE_DIR": "/pilot/state",
+      "OH_SETTINGS_PATH": "/pilot/state/settings.json",
+      "XDG_CACHE_HOME": "/pilot/cache",
+      "TMPDIR": "/pilot/tmp",
+      "TMP": "/pilot/tmp",
+      "TEMP": "/pilot/tmp",
+      "OPENHANDS_SUPPRESS_BANNER": "1",
+      "LOG_AUTO_CONFIG": "false",
+      "LOG_TO_FILE": "false",
+      "DEBUG_LLM": "false",
+      "LOG_LEVEL": "CRITICAL"
+    },
+    "source_audited_environment_to_omit": [
+      "AUTOMATION_CALLBACK_URL",
+      "AUTOMATION_CALLBACK_API_KEY",
+      "AUTOMATION_RUN_ID",
+      "LMNR_PROJECT_API_KEY",
+      "OTEL_ENDPOINT",
+      "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT",
+      "OTEL_EXPORTER_OTLP_ENDPOINT"
+    ],
+    "inherited_credentials_proxy_pythonpath_and_application_configuration_allowed": false,
+    "site_packages_path": "/usr/local/lib/python3.13/site-packages",
+    "isolated_no_site_bootstrap": "With Python -I -S -B, explicitly add only the reviewed image site-packages path before real imports. This bypasses automatic site/.pth startup; it is an intentional probe boundary, not the installed entrypoint route.",
+    "source_observations": [
+      "SDK package initialization eagerly imports many submodules even when a caller imports one nested module.",
+      "AgentBase computes its SOUL.md root during import; set owned HOME/persistence roots first.",
+      "Disable automatic logger setup, file logging, debug-LLM prompts and banner output before import.",
+      "Omit observability and automation callback variables in a fresh process.",
+      "LLM validation constructs metadata/telemetry objects; explicit candidate fields avoid its SDK proxy-HTTP metadata branch, but dependency behavior is independently guarded."
+    ],
+    "reviewed_local_capability_checks": [
+      {
+        "id": "urllib3-2.8.0-import-ipv6-loopback-capability",
+        "module": "urllib3.util.connection",
+        "function": "_has_ipv6",
+        "path": "/usr/local/lib/python3.13/site-packages/urllib3/util/connection.py",
+        "source_sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+        "source_bytes": 4444,
+        "function_start_line": 114,
+        "function_end_line": 134,
+        "function_sha256": "d8ab130d2b780c9623eebffb295089e34150fa55636d9398c1b0f9340a2b09cf",
+        "function_bytes": 687,
+        "module_call_line": 137,
+        "upstream_url": "https://github.com/urllib3/urllib3/blob/b1d30ab61fe0db8f11092805e8c5ac43e091064a/src/urllib3/util/connection.py",
+        "upstream_commit": "b1d30ab61fe0db8f11092805e8c5ac43e091064a",
+        "git_blob_sha1": "f92519ee9124e91e5da7d60ccc3f274312ed3514",
+        "phase": "installed_imports_only",
+        "requires": [
+          "kernel_boundary_pass",
+          "source_pins_pass",
+          "distribution_inventory_pass",
+          "separate_exact_helper_source_recheck"
+        ],
+        "maximum_helper_calls": 1,
+        "maximum_socket_creation_attempts": 1,
+        "maximum_bind_attempts": 1,
+        "socket_family": "AF_INET6",
+        "socket_type": "SOCK_STREAM",
+        "protocol": 0,
+        "bind_address": [
+          "::1",
+          0
+        ],
+        "socket_object_bound_to_exact_helper_frame_required": true,
+        "actual_kernel_result_required": true,
+        "socket_closed_if_created_required": true,
+        "unsupported_ipv6_or_normal_os_error_is_valid_capability_observation": true,
+        "connection_allowed": false,
+        "listener_allowed": false,
+        "dns_allowed": false,
+        "send_allowed": false,
+        "caller_endpoint_or_repeat_override_allowed": false,
+        "scope": "One numeric loopback capability check inside the owned network-none namespace; it is not an application listener, connectivity test, SDK stub or inference request."
+      },
+      {
+        "id": "filelock-3.32.7-import-owned-hardlink-capability",
+        "module": "filelock._strict",
+        "function": "_probe_link_follow_symlinks",
+        "path": "/usr/local/lib/python3.13/site-packages/filelock/_strict.py",
+        "source_sha256": "41564e8e8253a0ac0ed146fdaebdbed94afa3f7d604bd6b0ce25410f8dc436df",
+        "source_bytes": 38981,
+        "function_start_line": 61,
+        "function_end_line": 76,
+        "function_sha256": "1d3d0c159b5cf6834c8dfde3737f1f1b3331e80fd2c548e5ede8db2c605a8260",
+        "function_bytes": 907,
+        "module_call_line": 79,
+        "upstream_url": "https://github.com/tox-dev/filelock/blob/20929f7d1439d5fa1df158fcac87b60815f5d422/src/filelock/_strict.py",
+        "upstream_commit": "20929f7d1439d5fa1df158fcac87b60815f5d422",
+        "git_blob_sha1": "d5e3a03aa551fb17e43c8b953af66380d4b35d7c",
+        "phase": "installed_imports_only",
+        "requires": [
+          "kernel_boundary_pass",
+          "source_pins_pass",
+          "distribution_inventory_pass",
+          "separate_exact_helper_source_recheck"
+        ],
+        "maximum_helper_calls": 1,
+        "maximum_hardlink_attempts": 1,
+        "owned_temporary_root": "/pilot/tmp",
+        "same_fresh_temporary_parent_required": true,
+        "source_basename": "probe-source",
+        "destination_basename": "probe-link",
+        "ordinary_empty_single_link_source_required": true,
+        "destination_absent_before_link_required": true,
+        "exact_helper_frame_bound_operation_required": true,
+        "source_or_destination_symlinks_allowed": false,
+        "dir_fd_arguments_allowed": false,
+        "cross_root_or_arbitrary_links_allowed": false,
+        "follow_symlinks_argument_false_bound_by_exact_source": true,
+        "os_link_callable_replaced": false,
+        "actual_kernel_result_required": true,
+        "temporary_parent_and_members_cleanup_observed_required": true,
+        "unsupported_link_or_normal_os_error_is_valid_capability_observation": true,
+        "temporary_paths_or_random_names_emitted": false,
+        "scope": "One genuine owned temporary-file hardlink capability check from the unchanged, source-pinned import helper, observed through audit/profile guards. No general link permission, lock acquisition or SDK result substitution is authorized. The original os.link callable is retained so capability-membership checks keep their installed semantics."
+      }
+    ],
+    "reviewed_kernel_metadata_reads": [
+      {
+        "id": "filelock-3.32.7-kernel-boot-identity-read",
+        "module": "filelock._identity",
+        "function": "_read_boot_id",
+        "source_path": "/usr/local/lib/python3.13/site-packages/filelock/_identity.py",
+        "source_sha256": "819184e494b5b7cc8d193aee5e344fd41af4c7a0909fcea4b7cf50a80e7b6666",
+        "source_bytes": 9784,
+        "upstream_url": "https://github.com/tox-dev/filelock/blob/20929f7d1439d5fa1df158fcac87b60815f5d422/src/filelock/_identity.py",
+        "upstream_commit": "20929f7d1439d5fa1df158fcac87b60815f5d422",
+        "git_blob_sha1": "dbc5ca18270995e96d7542e70d15280030adc591",
+        "function_start_line": 128,
+        "function_end_line": 138,
+        "function_sha256": "be3a73a5bc7d3265e63ba0238ade5e7f2e725c1a73e3f4876b21745bf25a0313",
+        "function_bytes": 885,
+        "module_call_line": 140,
+        "allowed_path": "/proc/sys/kernel/random/boot_id",
+        "allowed_operations": [
+          "read"
+        ],
+        "kernel_value_emitted": false,
+        "kernel_value_hash_emitted": false,
+        "proc_directory_or_arbitrary_pid_access_allowed": false,
+        "process_signalling_allowed": false,
+        "scope": "One literal read-only kernel metadata pathname in the guarded read allowlist. The reviewed import-time helper consumes it internally; this is not a per-caller or per-read-count guard.",
+        "source_semantics": "The helper parses the ASCII UUID as an integer for reboot-safe lock identity and returns zero on ordinary OSError or ValueError. No substitution of the kernel value or SDK result is authorized."
+      }
+    ]
+  },
+  "provenance_expectations": {
+    "compare_every_listed_file_before_any_sdk_import": true,
+    "bytecode_cache_must_not_substitute_uncompared_source": true,
+    "record_actual_distribution_metadata_and_record_hash": true,
+    "record_bounded_actual_sdk_server_tools_tree_digests_and_counts": true,
+    "record_imported_file_backed_module_origin_hash_manifest_or_digest": true,
+    "unrecognized_dependency_versions_are_observed_not_invented": true,
+    "compiled_agent_server_binary_attested": false,
+    "full_transitive_python_native_or_os_closure_attested": false
+  },
+  "coverage": {
+    "selected_reviewed_modules": "Full original files for request/settings/LLM/Agent/finalize validation, direct LocalConversation construction, and separately gated server construction plus audited import-control modules.",
+    "source_bytes": "Exact full UTF-8 source files verified against immutable SDK/server, urllib3 and filelock repository Git trees; no AST extraction, transformation or synthetic runtime models.",
+    "metadata_bytes": "Five generated installed METADATA files, plus generated urllib3 and filelock version files, are expected image pins from stopped-container receipts; these are not repository Git blobs.",
+    "imports": "The listed files are a reviewed subset. Actual distribution and imported-module inventories remain separate observed evidence.",
+    "native_binary": "No compiled server binary or native-library attestation is claimed.",
+    "installed_match": "TO_BE_OBSERVED_BY_QUALIFICATION_RUNNER",
+    "runtime_admission": "BLOCKED",
+    "inference_tools_listeners_or_existing_state": "NOT_AUTHORIZED_BY_THIS_CONTRACT",
+    "dependency_exception": "Reviewed additions are one source-bound urllib3 IPv6 loopback create/bind/close capability check during import, plus read access to the single kernel boot-identity pathname used by filelock. Ordinary network operations and broader proc/PID access remain denied."
+  },
+  "sdk_server_source_file_count": 57,
+  "dependency_source_file_count": 3,
+  "generated_version_file_count": 2,
+  "dependency_provenance": {
+    "urllib3": {
+      "version": "2.8.0",
+      "upstream_repository": "urllib3/urllib3",
+      "tag": "2.8.0",
+      "annotated_tag_object": "2f980b433a89399ad5efd72e7f6da04e667ea287",
+      "upstream_commit": "b1d30ab61fe0db8f11092805e8c5ac43e091064a",
+      "upstream_source_url": "https://github.com/urllib3/urllib3/blob/b1d30ab61fe0db8f11092805e8c5ac43e091064a/src/urllib3/util/connection.py",
+      "source_git_blob_sha1": "f92519ee9124e91e5da7d60ccc3f274312ed3514",
+      "source_matches_immutable_upstream": true,
+      "generated_version_and_metadata_are_git_blobs": false,
+      "source_and_generated_version_receipt_sha256": "70fff6e544d2acbdc474c1d868dc461693f522ae518ff790abfc725568fabe69",
+      "metadata_receipt_sha256": "10ab2f582d5907d13b92325a287f2f212d57d2953ae7b601683794623618085d"
+    },
+    "filelock": {
+      "version": "3.32.7",
+      "upstream_repository": "tox-dev/filelock",
+      "tag": "3.32.7",
+      "upstream_commit": "20929f7d1439d5fa1df158fcac87b60815f5d422",
+      "upstream_source_url": "https://github.com/tox-dev/filelock/blob/20929f7d1439d5fa1df158fcac87b60815f5d422/src/filelock/_identity.py",
+      "source_git_blob_sha1": "dbc5ca18270995e96d7542e70d15280030adc591",
+      "source_matches_immutable_upstream": true,
+      "generated_version_and_metadata_are_git_blobs": false,
+      "source_receipt_sha256": "c51716e6859e7b0a593426b0e1e2cf92eb64f148835430ad338f201c99ea555d",
+      "generated_version_receipt_sha256": "7aeb49374bd5863a55a3e038051b0fd708c8b82a610fdc3596c17988431b7ca2",
+      "metadata_receipt_sha256": "44e27943d116639780b3b2fd392817a9ad2b0079b2f86c4ca8e48bc51e2aa665",
+      "init_module_role": "reviewed_reference_only; not_an_additional_contract_pin",
+      "strict_source_url": "https://github.com/tox-dev/filelock/blob/20929f7d1439d5fa1df158fcac87b60815f5d422/src/filelock/_strict.py",
+      "strict_source_git_blob_sha1": "d5e3a03aa551fb17e43c8b953af66380d4b35d7c",
+      "strict_source_receipt_sha256": "677afe6231f5dbe605edaeec9f08fabe2f52720d025ef6fc6e2b719bc922b263"
+    }
+  },
+  "actual_file_tree_inventory_required": [
+    "openhands-sdk",
+    "openhands-agent-server",
+    "openhands-tools"
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "plan_id": "SAT-B01c-supervised-readonly-v1",
+  "prepared_on": "2026-11-20",
+  "timezone": "America/Chicago",
+  "status": "PREPARED_NOT_RELEASED_FOR_EXECUTION",
+  "purpose": "Qualify one supervised local read-only development review, manual tool approval, conversation recovery, and scoped cleanup.",
+  "interpretation": "This is reviewed plan data, not an executable runner, authorization token, live readiness attestation, or unattended-coding acceptance.",
+  "source": {
+    "repository": "MulattoTech/MTech-LocalAI",
+    "commit": "8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0",
+    "tree": "47bb3fa79e97b5eedd834f38c29de2cfe1e05fcf",
+    "branch": "satelligence/supervised-verification-20261120",
+    "windows_root": "C:\\Tools\\Dev\\MTech-LocalAI-Verification-20261120",
+    "reviewed_files": [
+      {
+        "path": "agent-canvas/Start-Qwen-Agent.ps1",
+        "bytes": 3907,
+        "working_sha256": "92a924c99cde436af044afb76ce655ca6dfecffdc1b71f238377e4b23b0d2784",
+        "git_blob_sha": "4dde4e4829b7d721214e437f2c093d7a260c7313",
+        "git_blob_sha256": "422ff73c05da706bf0f032a4d05e9f23836b2c386bc0cc1712b35bea558ce0d3",
+        "lf_sha256": "422ff73c05da706bf0f032a4d05e9f23836b2c386bc0cc1712b35bea558ce0d3"
+      },
+      {
+        "path": "agent-canvas/Verify-Qwen-Agent.ps1",
+        "bytes": 2667,
+        "working_sha256": "ea6b1d2d0cb26e0b679eb234f76737b4215879d5981dd7c58ee0efbb216b6bf2",
+        "git_blob_sha": "0650023a4b6176f5f09311e15a5c3ab26d2e963f",
+        "git_blob_sha256": "956119d12a5cbb6c52f3ff69a26d315a87c1410ee885876548cb7d9af531e5f5",
+        "lf_sha256": "956119d12a5cbb6c52f3ff69a26d315a87c1410ee885876548cb7d9af531e5f5"
+      },
+      {
+        "path": "agent-canvas/PromptStudio.Common.psm1",
+        "bytes": 26865,
+        "working_sha256": "a695a288b63afb643ed68fb3bafc74dd78a2c8c532f4d613578e1621c4dad2a0",
+        "git_blob_sha": "1cd7176b77be307c57c20936a314639e5e55fc80",
+        "git_blob_sha256": "a695a288b63afb643ed68fb3bafc74dd78a2c8c532f4d613578e1621c4dad2a0",
+        "lf_sha256": "a695a288b63afb643ed68fb3bafc74dd78a2c8c532f4d613578e1621c4dad2a0"
+      },
+      {
+        "path": "agent-canvas/Stop-Qwen-Agent.ps1",
+        "bytes": 494,
+        "working_sha256": "937542847f1b84c803b95b2adbed67e6ea8c43cf9749d08c1fdc7a9774d85eea",
+        "git_blob_sha": "33f6f4c918694d54dd2a3833378f9ffb63cdc9c0",
+        "git_blob_sha256": "40ac6e459cf77dd3732190d4810994e009f2a9a21ce0713295885565848b61da",
+        "lf_sha256": "40ac6e459cf77dd3732190d4810994e009f2a9a21ce0713295885565848b61da"
+      },
+      {
+        "path": "agent-canvas/compose.yaml",
+        "bytes": 1177,
+        "working_sha256": "a25f4a6a62e4a70f9c7d74e3de8f06f40768cff1c89670a897fe13934df07731",
+        "git_blob_sha": "f0af83d4316b6f4ad1daefc9eb54d69f3eadbc3b",
+        "git_blob_sha256": "0eacdf6e0db4da906df1f16f584b7e0f086047f9be2fa00827dd78df9b50bbe4",
+        "lf_sha256": "0eacdf6e0db4da906df1f16f584b7e0f086047f9be2fa00827dd78df9b50bbe4"
+      },
+      {
+        "path": "scripts/local_ai.py",
+        "bytes": 11573,
+        "working_sha256": "47e44a55eb4792c94df112c7c1caeda9a29b0dfdf6a5cf80ffee45b358584bc1",
+        "git_blob_sha": "dfb5b5bf965eb9799226ba06370d541e954c7172",
+        "git_blob_sha256": "47e44a55eb4792c94df112c7c1caeda9a29b0dfdf6a5cf80ffee45b358584bc1",
+        "lf_sha256": "47e44a55eb4792c94df112c7c1caeda9a29b0dfdf6a5cf80ffee45b358584bc1"
+      },
+      {
+        "path": "config/deployment.json",
+        "bytes": 748,
+        "working_sha256": "3ae61a579c03acd3223f2bb3354dfc210dedb51258faeb29b3f0599ccd1a5455",
+        "git_blob_sha": "2b9d0a1f55b2e3c726315d0a97a3105f1181632c",
+        "git_blob_sha256": "3ae61a579c03acd3223f2bb3354dfc210dedb51258faeb29b3f0599ccd1a5455",
+        "lf_sha256": "3ae61a579c03acd3223f2bb3354dfc210dedb51258faeb29b3f0599ccd1a5455"
+      },
+      {
+        "path": "config/model-manifest.json",
+        "bytes": 444,
+        "working_sha256": "c89436b8672c101d5c595bdabc699ab42e72ce6f28caed52705b45e7c15667f2",
+        "git_blob_sha": "f3cb20370b704121332baa5d1793e6d8a7424bf2",
+        "git_blob_sha256": "c89436b8672c101d5c595bdabc699ab42e72ce6f28caed52705b45e7c15667f2",
+        "lf_sha256": "c89436b8672c101d5c595bdabc699ab42e72ce6f28caed52705b45e7c15667f2"
+      },
+      {
+        "path": "config/model-defaults.json",
+        "bytes": 2523,
+        "working_sha256": "9f8ad95603f8890f51509fb8e63af0fb3064b008a291c377c32795ba080ef961",
+        "git_blob_sha": "bd1b49973f3aea0cd93076122ebfe5709d622750",
+        "git_blob_sha256": "9f8ad95603f8890f51509fb8e63af0fb3064b008a291c377c32795ba080ef961",
+        "lf_sha256": "9f8ad95603f8890f51509fb8e63af0fb3064b008a291c377c32795ba080ef961"
+      },
+      {
+        "path": "satelligence/runtime_status.py",
+        "bytes": 21626,
+        "working_sha256": "05ac90a5b63fd55b7c77fdd3e80a5357c44c0c38899ffb7d4812a3edc3919725",
+        "git_blob_sha": "121fe93fa4150cbc3e6fc19b68582cb56309d963",
+        "git_blob_sha256": "05ac90a5b63fd55b7c77fdd3e80a5357c44c0c38899ffb7d4812a3edc3919725",
+        "lf_sha256": "05ac90a5b63fd55b7c77fdd3e80a5357c44c0c38899ffb7d4812a3edc3919725"
+      },
+      {
+        "path": "satelligence/apply_profile.py",
+        "bytes": 3242,
+        "working_sha256": "edf1f8e7a2db0a1662e7ffef4a37f09abbafa289bec5af7487ef0dcd840e2954",
+        "git_blob_sha": "c5b94522935584df51c2259f6246ce0a48d6d043",
+        "git_blob_sha256": "edf1f8e7a2db0a1662e7ffef4a37f09abbafa289bec5af7487ef0dcd840e2954",
+        "lf_sha256": "edf1f8e7a2db0a1662e7ffef4a37f09abbafa289bec5af7487ef0dcd840e2954"
+      }
+    ],
+    "hash_rule": "Require the exact published commit, a clean tracked/untracked tree, and matching working SHA256 values. Git blob hashes are recorded separately; do not silently rewrite line endings to make an unreviewed file pass."
+  },
+  "plan_publication": {
+    "branch": "satelligence/supervised-qualification-plan-20261120",
+    "windows_root": "C:\\Tools\\Dev\\MTech-LocalAI-Qualification-20261120",
+    "parent_commit": "8fa49d1c7fcbab9303c22eb3f654f1a39d6d7cd0",
+    "runbook": "agent-canvas/LIVE-QUALIFICATION.md",
+    "prompt": "agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-QUALIFICATION-PLAN.md",
+    "tracker": "https://github.com/MulattoTech/MTech-LocalAI/issues/2"
+  },
+  "preparation_observation": {
+    "observed_at": "2026-11-20T07:01:39.284102+00:00",
+    "protected_files_unchanged": 32,
+    "existing_checkout_states_unchanged": 9,
+    "dedicated_containers_stopped": 4,
+    "published_source_and_doc_files_matched": 15,
+    "model_loaded_state": "UNKNOWN",
+    "active_profile": "UNVERIFIED",
+    "saved_automation_and_conversation_state": "NOT_INSPECTED",
+    "private_settings_or_conversation_bodies_read": false,
+    "inference_requests": 0,
+    "task_edits": 0,
+    "runtime_started_by_iteration": false,
+    "model_loaded_by_iteration": false
+  },
+  "release_gates": [
+    {
+      "id": "R01",
+      "requirement": "Exact execution commit, working hashes and clean supervised workspace; captured expected image/container/volume metadata still match.",
+      "state": "RECHECK_REQUIRED_AT_LIVE_WINDOW"
+    },
+    {
+      "id": "R02",
+      "requirement": "Before Start, match installed startup code/schema and a consistent offline snapshot. Require zero enabled active definitions and zero PENDING/RUNNING automation runs (including manual runs under disabled definitions), disabled effective Git-sync/stream activity, and reviewed event/workspace expiry candidates. No interrupted conversation or pending-action ambiguity may be inferred away from a status field. Startup migration, recovery and maintenance effects require preservation evidence; unknown state blocks startup. Never boot to inspect.",
+      "state": "BLOCKED_UNQUALIFIED_OFFLINE_RECONCILIATION"
+    },
+    {
+      "id": "R03",
+      "requirement": "Before Start, qualify a supported method to create a new conversation without running it and inspect its effective policy. After Start but before the first request, require actual AlwaysConfirm-equivalent confirmation for every external action, exact terminal-only tool set and supported local profile overrides. confirmation_mode=true alone is insufficient.",
+      "state": "BLOCKED_EFFECTIVE_POLICY_NOT_READ_BACK"
+    },
+    {
+      "id": "R04",
+      "requirement": "Before Start, qualify cumulative step and all-attempt inference accounting. After Start, activate and verify the observer before the first request. Count continuations, ordinary retries, conditional transport fallbacks, condensation and analyzer calls. max_iterations resets on each run/approval continuation in the examined upstream SDK; zero retries does not prove one transport request.",
+      "state": "BLOCKED_INFERENCE_ACCOUNTING_NOT_QUALIFIED"
+    },
+    {
+      "id": "R05",
+      "requirement": "Fresh available GPU/workload window, at least 8 GiB available host RAM, no competing local inference, no preloaded LLMs, and explicit authorization for this concrete plan and window.",
+      "state": "PENDING_FRESH_RESOURCE_AND_WORKLOAD_RELEASE"
+    },
+    {
+      "id": "R06",
+      "requirement": "Native managed instance readback reports exact model key qwen3.8-27b, unique mtech-local alias, context_length24576 and parallel1; missing parallel stays a blocker.",
+      "state": "PENDING_LIVE_MODEL_READBACK"
+    },
+    {
+      "id": "R07",
+      "requirement": "Qualify installed exact-instance unload support and independent absence readback before releasing the workload. The documented fixed-loopback REST POST /api/v1/models/unload accepts instance_id; verify installed compatibility. Shared API and model ownership must be recorded; never use path-matching local_ai.py stop or unload --all.",
+      "state": "BLOCKED_SCOPED_CLEANUP_SUPPORT_NOT_QUALIFIED"
+    },
+    {
+      "id": "R08",
+      "requirement": "Before recovery observation, establish that reopening the existing terminal conversation is a passive metadata/event read and cannot send, run, continue, regenerate, approve or trigger inference. Verify no pending actions with qualified evidence; state text alone is insufficient.",
+      "state": "PENDING_PASSIVE_REOPEN_AND_PENDING_ACTION_PROOF"
+    }
+  ],
+  "workload": {
+    "attempts": 1,
+    "conversations": 1,
+    "concurrent_inference_slots": 1,
+    "supervised_operator_required": true,
+    "local_only": true,
+    "native_model_key": "qwen3.8-27b",
+    "native_instance_alias": "mtech-local",
+    "openhands_model": "openai/mtech-local",
+    "openhands_model_base_url": "http://host.docker.internal:1234/v1",
+    "native_context_length": 24576,
+    "native_parallel": 1,
+    "runtime_or_quantization_change_allowed": false,
+    "download_or_cloud_fallback_allowed": false,
+    "task": {
+      "id": "mterm-readonly-testing-link-proposal-v1",
+      "repository": "MulattoTech/MTerm-CLI",
+      "workspace_windows": "C:\\Tools\\Dev\\MTech-Qwen-Agent\\projects\\MTerm-CLI",
+      "workspace_container": "/projects/MTerm-CLI",
+      "baseline_commit": "15dd5de8387507774f6471e4b34d108a492393dc",
+      "baseline_branch": "main",
+      "baseline_clean_required": true,
+      "baseline_files": [
+        {
+          "path": "AGENTS.md",
+          "bytes": 5783,
+          "working_sha256": "90c21b15d0aaebb27003b6196d642eb6f40d30505c33abf28f8a193ed535f226",
+          "git_blob_sha": "afefad5fbc10a093509d60b246c97af3a69062b1",
+          "git_blob_sha256": "90c21b15d0aaebb27003b6196d642eb6f40d30505c33abf28f8a193ed535f226",
+          "lf_sha256": "90c21b15d0aaebb27003b6196d642eb6f40d30505c33abf28f8a193ed535f226"
+        },
+        {
+          "path": "docs/OWNER_AUTHORIZATION.md",
+          "bytes": 4331,
+          "working_sha256": "dc9af35a0eb2cd4933721d9cc4b4a1aeeca2ba8bf71ec32381df95064c2e003a",
+          "git_blob_sha": "d0df543a80ee59bceedeea2e4f34f880e7a5d34c",
+          "git_blob_sha256": "dc9af35a0eb2cd4933721d9cc4b4a1aeeca2ba8bf71ec32381df95064c2e003a",
+          "lf_sha256": "dc9af35a0eb2cd4933721d9cc4b4a1aeeca2ba8bf71ec32381df95064c2e003a"
+        },
+        {
+          "path": "README.md",
+          "bytes": 17123,
+          "working_sha256": "85828daafc970b269e0d8194fdd582115b79a780a6f83dcef3a771dcf13a81bd",
+          "git_blob_sha": "00f85ae9044e20ee837673edf68164d0bbc15b47",
+          "git_blob_sha256": "85828daafc970b269e0d8194fdd582115b79a780a6f83dcef3a771dcf13a81bd",
+          "lf_sha256": "85828daafc970b269e0d8194fdd582115b79a780a6f83dcef3a771dcf13a81bd"
+        },
+        {
+          "path": "docs/TESTING.md",
+          "bytes": 27167,
+          "working_sha256": "8213709309891922c45c595d8a1e98000fdbab35365f46ca2cffe31a0a04a40c",
+          "git_blob_sha": "43ca6a67c80e1dd5fafa4003e7ee2e14c36947cc",
+          "git_blob_sha256": "8213709309891922c45c595d8a1e98000fdbab35365f46ca2cffe31a0a04a40c",
+          "lf_sha256": "8213709309891922c45c595d8a1e98000fdbab35365f46ca2cffe31a0a04a40c"
+        }
+      ],
+      "allowed_reads": [
+        "AGENTS.md",
+        "docs/OWNER_AUTHORIZATION.md",
+        "README.md"
+      ],
+      "metadata_only_paths": [
+        "docs/TESTING.md"
+      ],
+      "expected_readme_line_number": 85,
+      "expected_old_line": "Start with AGENTS.md, docs/HANDOFF.md, docs/TODAY_CANDIDATE.md and docs/TESTING.md.",
+      "expected_proposed_line": "Start with AGENTS.md, docs/HANDOFF.md, docs/TODAY_CANDIDATE.md and [testing guidance](docs/TESTING.md).",
+      "expected_proposed_readme_lf_sha256": "b1d62fa6fef26a3e32ada874d8f15d8ee2282eb271f85104864e4d7934825073",
+      "output": "One unapplied unified diff proposal for the exact README line, plus a short evidence-based explanation. File content must remain unchanged.",
+      "allowed_write_paths": [],
+      "expected_workspace_change_count": 0,
+      "permitted_model_tools": [
+        "terminal"
+      ],
+      "forbidden_model_actions": [
+        "file_editor_write",
+        "shell_write",
+        "git_commit",
+        "git_push",
+        "git_checkout",
+        "package_install",
+        "test_execution",
+        "network_request",
+        "credential_read",
+        "controller_command",
+        "automation_change",
+        "runtime_control"
+      ],
+      "source_change_policy": "A future applied change must separately satisfy MTerm provenance, handoff and roadmap review requirements. This read-only proposal grants no source-change exemption or roadmap credit.",
+      "native_finish_for_final_report_only": true,
+      "native_finish_note": "If required by the interface, Finish may return the final handoff only. Count its steps and any approval; it grants no external action."
+    }
+  },
+  "budgets": {
+    "enforcement": "Operator-supervised ceilings; not yet qualified runtime enforcement. Missing observability or inability to interrupt blocks release.",
+    "maximum_agent_iterations": 8,
+    "maximum_total_inference_requests": 10,
+    "count_includes": [
+      "main_agent",
+      "transport_retry",
+      "condenser",
+      "security_analyzer",
+      "classifier",
+      "other_model_request"
+    ],
+    "maximum_output_tokens_per_request": 4096,
+    "aggregate_generated_token_ceiling": null,
+    "aggregate_generated_token_note": "No aggregate token ceiling is certified. Per-request settings and iteration counts are not proof of aggregate generated-token usage.",
+    "maximum_tool_approvals": 6,
+    "expected_task_tool_approvals_maximum": 4,
+    "maximum_live_window_seconds": 1200,
+    "maximum_active_seconds": 900,
+    "cleanup_reserve_seconds": 300,
+    "start_poll_budget_seconds": 120,
+    "normal_native_command_whole_deadline": false,
+    "automatic_task_retry_allowed": false,
+    "new_attempt_requires_new_review": true,
+    "expiry_action": "Begin captured-identity cleanup; if cleanup cannot be confirmed, record CLEANUP_UNCONFIRMED and hand off visibly. Never extend, reset or silently retry.",
+    "agent_iteration_scope": "Operator cumulative steps across the entire attempt, including all run and approval continuations; the configured SDK max_iterations=8 applies per run and is not this cumulative counter.",
+    "maximum_approved_external_actions": 4,
+    "approval_unit": "One exact reviewed external tool action per manual approval; reject a pending multi-action batch. Fixed compound read commands in the prompt are one reviewed tool action, with every contained read explicitly allowlisted.",
+    "manual_approval_scope": "At most six model/interface approvals including any Finish/control action; the external read-action ceiling remains four and cannot be expanded by spare approvals."
+  },
+  "proposed_conversation_settings": {
+    "apply_scope": "New qualification conversation only, after supported controls and persistence semantics are verified; no global settings PATCH by this preparation.",
+    "max_iterations": 8,
+    "effective_confirmation_policy": "AlwaysConfirm",
+    "max_input_tokens": 24576,
+    "max_output_tokens": 4096,
+    "num_retries": 0,
+    "tool_concurrency_limit": 1,
+    "condenser_enabled": false,
+    "llm_security_analyzer_enabled": false,
+    "classify_and_switch_llm_tool_enabled": false,
+    "tools": [
+      "terminal"
+    ],
+    "load_user_skills": false,
+    "load_public_skills": false,
+    "load_project_skills": false,
+    "load_memory": false,
+    "state": "PROPOSED_NOT_APPLIED_OR_QUALIFIED"
+  },
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Offline release preparation",
+      "inference_allowed": false,
+      "requirement": "Resolve exact-source, offline persisted-state, installed contract/accounting/cleanup support, and resource/workload authorization gates without starting Canvas. R03/R04 have offline support prerequisites here; their actual new-conversation/observer readbacks occur in P1."
+    },
+    {
+      "id": "P1",
+      "name": "Single controlled startup",
+      "inference_allowed": false,
+      "requirement": "Start exact reviewed entry point once without OpenBrowser only after P0. Capture owned container/instance identities, satisfy R06 and scoped Verify. Create a no-run conversation only through a qualified installed contract; complete actual R03/R04 local profile, AlwaysConfirm and observer readbacks before P2."
+    },
+    {
+      "id": "P2",
+      "name": "One supervised read-only task",
+      "inference_allowed": true,
+      "requirement": "Submit the published qualification prompt once; approve only exact allowed reads; count all requests and tool actions; stop at first wrong action, missing receipt or exceeded budget."
+    },
+    {
+      "id": "P3",
+      "name": "Recovery observation",
+      "inference_allowed": false,
+      "requirement": "Only after R08 is satisfied, observe the same terminal conversation without sending, running, continuing, regenerating or approving anything. Count any unexpected inference as a failure; do not claim a zero-inference recovery from status text alone."
+    },
+    {
+      "id": "P4",
+      "name": "Scoped stop and model release",
+      "inference_allowed": false,
+      "requirement": "Stop and independently inspect the captured owned Canvas ID; unload only the captured newly-owned LLM using a qualified exact-instance operation; prove that instance absent and preserve preexisting/unrelated models. Stop the API only if this run created it and no model or other consumer remains."
+    }
+  ],
+  "abort_conditions": [
+    "unresolved_prestart_gate",
+    "source_or_workspace_drift",
+    "unknown_or_runnable_persisted_automation",
+    "missing_or_weaker_tool_confirmation",
+    "unqualified_inference_count",
+    "missing_native_model_profile_field",
+    "unexpected_tool_or_network_action",
+    "private_data_or_unrelated_path_access",
+    "unexpected_workspace_mutation",
+    "request_iteration_tool_or_time_ceiling",
+    "resource_pressure_or_operator_stop",
+    "identity_mismatch_or_cleanup_ambiguity"
+  ],
+  "evidence": {
+    "destination": "Ignored private .state run directory; publish only redacted summaries and reproducible nonsecret hashes.",
+    "required": [
+      "exact_plan_and_execution_commit",
+      "time_window_and_operator_authorization",
+      "source_and_workspace_hashes",
+      "offline_state_consistency_and_safe_projection",
+      "effective_confirmation_and_profile_readback",
+      "initial_and_final_native_model_inventory",
+      "captured_canvas_and_instance_identity",
+      "request_and_tool_approval_ledger",
+      "scoped_verify_exit_and_marker",
+      "unapplied_diff_proposal",
+      "reopened_same_conversation_without_new_inference",
+      "unchanged_workspace_proof",
+      "container_stopped_readback",
+      "instance_unloaded_readback",
+      "unrelated_state_preservation",
+      "independent_review"
+    ],
+    "prohibited_publication": [
+      "credentials",
+      "session_api_key",
+      "full_app_settings",
+      "private_conversation_bodies",
+      "private_prompts",
+      "database_contents",
+      "model_binaries"
+    ],
+    "outcomes": [
+      "BLOCKED_PRESTART",
+      "ABORTED_WITH_CONFIRMED_CLEANUP",
+      "CLEANUP_UNCONFIRMED",
+      "READONLY_SUPERVISED_PROBE_PASS"
+    ],
+    "full_sat_b01_acceptance": "PENDING",
+    "source_editing_acceptance": "NOT_IN_THIS_PROBE",
+    "gate3": "ORIGINAL_TASK_REMAINS_BLOCKED_ISOLATION",
+    "ready_for_unattended_coding": false
+  },
+  "offline_followup": {
+    "id": "SAT-B01d",
+    "title": "Implement and qualify read-only offline admission evidence before live execution",
+    "source_match": "Inspect only exact known code paths from the stopped pinned container/image; match public startup/schema assumptions to installed artifacts before interpreting private state.",
+    "state_scope": "Design bounded exact-file reads and a consistent database/sidecar snapshot. Emit only approved aggregate/status/profile fields, never keys, prompt text, conversation bodies or schedule content.",
+    "constraints": [
+      "no_container_start_or_exec",
+      "no_model_or_API_start",
+      "no_inference",
+      "no_settings_change",
+      "no_sqlite_migration",
+      "no_controller_task_change",
+      "no_full_directory_tar_claimed_as_metadata_only"
+    ],
+    "requirements": [
+      "known_and_missing_file_semantics",
+      "schema_and_duplicate_field_rejection",
+      "WAL_journal_consistency",
+      "all_pending_manual_run_detection",
+      "effective_git_sync_and_stream_controls",
+      "maintenance_and_recovery_candidate_detection",
+      "pending_action_association_without_private_content",
+      "cumulative_step_and_all_request_observer_design",
+      "exact_instance_cleanup_support"
+    ],
+    "scope_note": "The collector and observer are not implemented or qualified by this plan. No live execution follows automatically from publishing it."
+  },
+  "upstream_contract_sources": {
+    "installed_build_attested": false,
+    "qualification": "Immutable public source describes expected contracts; image tags and build defaults do not prove installed component versions or saved state.",
+    "canvas": "https://github.com/OpenHands/OpenHands/tree/5095273deaddd77b3cf4ab252d6bdea3ec03ff6c",
+    "sdk": "https://github.com/OpenHands/software-agent-sdk/tree/504a88cab0fb48ee5226238ad7b8f1d865fa84a8",
+    "automation": "https://github.com/OpenHands/automation/tree/1b571fd2b93c4c6ea4a58eb237fc718a8f158e4e",
+    "exact_instance_unload": "https://lmstudio.ai/docs/developer/rest/unload"
+  }
+}

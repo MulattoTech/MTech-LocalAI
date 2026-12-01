@@ -1,0 +1,393 @@
+{
+  "admission": "BLOCKED",
+  "application_scope": "future_new_isolated_conversation_only",
+  "candidate_document_validated": false,
+  "comparison_scope": "historical_saved_fields_not_a_simulated_document",
+  "construction_plan": "agent-canvas/isolated-pilot-plan.json",
+  "construction_plan_installed_semantics_qualified": false,
+  "dependencies": [
+    {
+      "code": "EXPLICIT_INLINE_SCHEMA_TRANSLATION_NOT_QUALIFIED",
+      "status": "unresolved"
+    },
+    {
+      "code": "ISOLATED_HOME_STATE_WORKSPACE_NOT_CONSTRUCTED",
+      "status": "unresolved"
+    },
+    {
+      "code": "AMBIENT_PLUGINS_HOOKS_FILE_AGENTS_NOT_QUALIFIED",
+      "status": "unresolved"
+    },
+    {
+      "code": "STORED_MEMORY_AND_SERVER_DEFAULTS_NOT_QUALIFIED",
+      "status": "unresolved"
+    },
+    {
+      "code": "ACTIVE_BINARY_AND_EFFECTIVE_CONSTRUCTION_NOT_QUALIFIED",
+      "status": "unresolved"
+    },
+    {
+      "code": "CUMULATIVE_REQUEST_BUDGET_AND_ACTION_APPROVALS_NOT_QUALIFIED",
+      "status": "unresolved"
+    },
+    {
+      "code": "OWNED_RUNTIME_ABORT_CLEANUP_AND_RECOVERY_NOT_QUALIFIED",
+      "status": "unresolved"
+    }
+  ],
+  "errors": [],
+  "evidence": "pinned_public_projection_of_two_dated_safe_receipts",
+  "executable": false,
+  "existing_refs_modified": false,
+  "historical_counts": {
+    "matched_fields": 16,
+    "mismatched_fields": 11,
+    "unverified_fields": 5
+  },
+  "historical_receipt_files_read": false,
+  "joint_snapshot_binding_verified": false,
+  "ledger_integrity_verified": true,
+  "mode": "offline_joint_policy_preview",
+  "preview_completed": true,
+  "preview_id": "sat-b01h-joint-policy-v1",
+  "private_files_read": false,
+  "raw_profile_values_reconstructed": false,
+  "request_submitted": false,
+  "rows": [
+    {
+      "comparison": "local_model_matches",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "model",
+      "proposed_value": "openai/mtech-local",
+      "review_action": "retain_policy_intent",
+      "source": "llm"
+    },
+    {
+      "comparison": "local_base_url_matches",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "base_url",
+      "proposed_value": "http://host.docker.internal:1234/v1",
+      "review_action": "retain_policy_intent",
+      "source": "llm"
+    },
+    {
+      "comparison": "chat_api_explicit",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "api_mode",
+      "proposed_value": "chat",
+      "review_action": "propose_explicit_target",
+      "source": "llm"
+    },
+    {
+      "comparison": "direct_api_auth",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "auth_type",
+      "proposed_value": "api_key",
+      "review_action": "retain_policy_intent",
+      "source": "llm"
+    },
+    {
+      "comparison": "subscription_disabled",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "is_subscription",
+      "proposed_value": false,
+      "review_action": "retain_policy_intent",
+      "source": "llm"
+    },
+    {
+      "comparison": "input_limit_matches",
+      "historical_comparison_matched": null,
+      "proposed_saved_field": "max_input_tokens",
+      "proposed_value": 24576,
+      "review_action": "explicit_target_before_unknown",
+      "source": "llm"
+    },
+    {
+      "comparison": "output_limit_matches",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "max_output_tokens",
+      "proposed_value": 4096,
+      "review_action": "propose_explicit_target",
+      "source": "llm"
+    },
+    {
+      "comparison": "message_limit_matches",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "max_message_chars",
+      "proposed_value": 8000,
+      "review_action": "propose_explicit_target",
+      "source": "llm"
+    },
+    {
+      "comparison": "normal_retries_disabled",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "num_retries",
+      "proposed_value": 0,
+      "review_action": "propose_explicit_target",
+      "source": "llm"
+    },
+    {
+      "comparison": "request_timeout_matches",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "timeout",
+      "proposed_value": 180,
+      "review_action": "propose_explicit_target",
+      "source": "llm"
+    },
+    {
+      "comparison": "streaming_disabled",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "stream",
+      "proposed_value": false,
+      "review_action": "retain_policy_intent",
+      "source": "llm"
+    },
+    {
+      "comparison": "prompt_cache_disabled",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "caching_prompt",
+      "proposed_value": false,
+      "review_action": "propose_explicit_target",
+      "source": "llm"
+    },
+    {
+      "comparison": "native_tool_calls_enabled",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "native_tool_calling",
+      "proposed_value": true,
+      "review_action": "retain_policy_intent",
+      "source": "llm"
+    },
+    {
+      "comparison": "provider_connection_absent",
+      "historical_comparison_matched": null,
+      "proposed_saved_field": "provider_connection_id",
+      "proposed_value": null,
+      "review_action": "explicit_target_before_unknown",
+      "source": "llm"
+    },
+    {
+      "comparison": "subscription_vendor_absent",
+      "historical_comparison_matched": null,
+      "proposed_saved_field": "subscription_vendor",
+      "proposed_value": null,
+      "review_action": "explicit_target_before_unknown",
+      "source": "llm"
+    },
+    {
+      "comparison": "extra_headers_empty",
+      "historical_comparison_matched": null,
+      "proposed_saved_field": "extra_headers",
+      "proposed_value": {},
+      "review_action": "explicit_target_before_unknown",
+      "source": "llm"
+    },
+    {
+      "comparison": "extra_body_empty",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "litellm_extra_body",
+      "proposed_value": {},
+      "review_action": "retain_policy_intent",
+      "source": "llm"
+    },
+    {
+      "comparison": "openhands_agent",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "agent_kind",
+      "proposed_value": "openhands",
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "expected_agent_class",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "agent",
+      "proposed_value": "CodeActAgent",
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "terminal_spec_only",
+      "historical_comparison_matched": null,
+      "proposed_saved_field": "tools",
+      "proposed_value": [
+        {
+          "name": "terminal",
+          "params": {}
+        }
+      ],
+      "review_action": "explicit_target_before_unknown",
+      "source": "agent"
+    },
+    {
+      "comparison": "one_tool_at_a_time",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "tool_concurrency_limit",
+      "proposed_value": 1,
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "classifier_disabled",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "enable_classify_and_switch_llm_tool",
+      "proposed_value": false,
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "meta_profile_reference_absent",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "meta_profile_ref",
+      "proposed_value": null,
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "mcp_server_selection_empty",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "mcp_server_refs",
+      "proposed_value": [],
+      "review_action": "propose_explicit_target",
+      "source": "agent"
+    },
+    {
+      "comparison": "secret_selection_empty",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "secret_refs",
+      "proposed_value": [],
+      "review_action": "propose_explicit_target",
+      "source": "agent"
+    },
+    {
+      "comparison": "integration_selection_empty",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "integration_refs",
+      "proposed_value": [],
+      "review_action": "propose_explicit_target",
+      "source": "agent"
+    },
+    {
+      "comparison": "persona_override_absent",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "persona",
+      "proposed_value": null,
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "system_suffix_absent",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "system_message_suffix",
+      "proposed_value": null,
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "condenser_has_no_llm_under_reference_mapping",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "condenser",
+      "proposed_value": {
+        "condenser_kind": "no_op",
+        "enabled": false
+      },
+      "review_action": "propose_explicit_target",
+      "source": "agent"
+    },
+    {
+      "comparison": "critic_disabled",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "verification.critic_enabled",
+      "proposed_value": false,
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "iterative_refinement_disabled",
+      "historical_comparison_matched": true,
+      "proposed_saved_field": "verification.enable_iterative_refinement",
+      "proposed_value": false,
+      "review_action": "retain_policy_intent",
+      "source": "agent"
+    },
+    {
+      "comparison": "public_skill_selection_empty",
+      "historical_comparison_matched": false,
+      "proposed_saved_field": "public_skills",
+      "proposed_value": [],
+      "review_action": "propose_explicit_target",
+      "source": "agent"
+    }
+  ],
+  "runtime_freshness_verified": false,
+  "schema_version": 1,
+  "settings_applied": false,
+  "sources": {
+    "agent": {
+      "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+      "checkpoint_url": "https://github.com/MulattoTech/MTech-LocalAI/blob/cfbcfa91107fccb17a2a258bfc29695cba4f701a/satelligence/ENGINEERING-CHECKPOINT-2026-11-20-AGENT-PROFILE.md",
+      "counts": {
+        "matched_fields": 9,
+        "mismatched_fields": 5,
+        "unverified_fields": 1
+      },
+      "historical_effective_profile_verified": false,
+      "historical_settings_binding_verified": true,
+      "installed_public_files_matched": 25,
+      "narrow_observations": {
+        "all_skill_loading_disabled_verified": false,
+        "canonical_reference_matches_settings": true,
+        "effective_endpoint_qualified": false,
+        "llm_profile_body_read": false,
+        "no_discovered_skill_exclusions": true,
+        "public_catalog_disabled": false,
+        "reference_mapping_loads_project_skills": true,
+        "skill_catalog_read": false
+      },
+      "observed_end": "2026-11-20T09:37:29.708653+00:00",
+      "observed_start": "2026-11-20T09:36:49.520847+00:00",
+      "observer_source_sha256": "4d0941a3615adabc95d643921223736785b0bcb96123f4692e77790efb6c0807",
+      "publication_commit": "cfbcfa91107fccb17a2a258bfc29695cba4f701a",
+      "receipt_sha256": "72e4eff629ff71412c3aac3c47a9de4a894fe61f67bf69a96c96ed9ebda3d58c",
+      "saved_schema_version": 4,
+      "slice": "SAT-B01g",
+      "source_contract_id": "canvas-1.40.0-agent-profile-v1",
+      "source_contract_sha256": "0e3eb8eadf30b5aacc64c733f1345fba10cae5d6d94a8bdbb7c009ce200e001a"
+    },
+    "llm": {
+      "capture_evidence": "two_matching_stopped_observations_not_atomic_or_runtime_attested",
+      "checkpoint_url": "https://github.com/MulattoTech/MTech-LocalAI/blob/5adfecbc708e53a04553a56960ab619e1a4d6f66/satelligence/ENGINEERING-CHECKPOINT-2026-11-20-LLM-PROFILE.md",
+      "counts": {
+        "matched_fields": 7,
+        "mismatched_fields": 6,
+        "unverified_fields": 4
+      },
+      "historical_effective_profile_verified": false,
+      "historical_settings_binding_verified": true,
+      "installed_public_files_matched": 19,
+      "narrow_observations": {
+        "connection_file_read": false,
+        "effective_endpoint_qualified": false,
+        "lookup_performed": false,
+        "reference_field_present": false,
+        "reference_present": false
+      },
+      "observed_end": "2026-11-20T09:09:38.316100+00:00",
+      "observed_start": "2026-11-20T09:09:01.013145+00:00",
+      "observer_source_sha256": "19e38544063c0bae5bebd231a6174ad1c8a6d130c1b6e288a10db1e48a6eefea",
+      "publication_commit": "5adfecbc708e53a04553a56960ab619e1a4d6f66",
+      "receipt_sha256": "1f08a4568c4b3bf2a86d8ff0d63d67eba2983fd190166fe626c77e71cca6b509",
+      "saved_schema_version": 1,
+      "slice": "SAT-B01f",
+      "source_contract_id": "canvas-1.40.0-llm-profile-v1",
+      "source_contract_sha256": "54604bf09e119e50d85410d1dc6c21598b3db5502b2bb38e30fd24eeb6879c5d"
+    }
+  },
+  "status": "review_only",
+  "target_coverage": {
+    "agent": 15,
+    "llm": 17,
+    "total": 32
+  },
+  "target_scope": "saved_schema_comparison_values_not_a_launch_schema"
+}

@@ -1,0 +1,14 @@
+{
+  "mode": "inference",
+  "listen_host": "10.254.250.2",
+  "listen_port": 8080,
+  "upstream_host": "host.docker.internal",
+  "upstream_port": 1234,
+  "model": "mtech-local",
+  "run_id": "owner-issued-run-001",
+  "state_dir": "/relay-state",
+  "max_requests": 16,
+  "max_seconds": 900,
+  "max_output_tokens": 4096,
+  "request_timeout_seconds": 180
+}

@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "plan_id": "SAT-B01h-isolated-pilot-spec-v1",
+  "status": "PREPARED_NOT_RELEASED_FOR_CONSTRUCTION",
+  "executable": false,
+  "admission": "BLOCKED",
+  "runtime_constructed": false,
+  "application_request_emitted": false,
+  "installed_factory_qualified": false,
+  "purpose": "Specify a future isolated, supervised, read-only pilot while preparing the joint saved-policy review now.",
+  "basis": {
+    "repository": "MulattoTech/MTech-LocalAI",
+    "published_parent": "cfbcfa91107fccb17a2a258bfc29695cba4f701a",
+    "parent_tree": "1fa4a8f36e36aaa9550ace8dcdd6866c9fb81b10",
+    "historical_ledger": "satelligence/joint-policy-evidence-20261120.json",
+    "preview_tool": "satelligence/offline_joint_policy.py",
+    "preview_guide": "agent-canvas/JOINT-POLICY-PREVIEW.md",
+    "preview_report": "agent-canvas/joint-policy-preview-20261120.json",
+    "prior_live_plan": "agent-canvas/qualification-plan.json",
+    "historical_source_counts": {
+      "llm": 17,
+      "agent": 15,
+      "matched": 16,
+      "mismatched": 11,
+      "unverified": 5
+    },
+    "freshness_verified": false,
+    "joint_snapshot_binding": false,
+    "simulated_after_score": null,
+    "interpretation": "Separate historical Boolean observations support fixed public policy intentions, not current private values, a joint snapshot, application validity or runtime behavior."
+  },
+  "current_slice": {
+    "permitted_outputs": [
+      "fixed_public_policy_preview",
+      "non_executable_construction_specification",
+      "public_source_reference_analysis",
+      "offline_synthetic_validation"
+    ],
+    "permitted_private_reads": [],
+    "permitted_native_runtime_actions": [],
+    "settings_or_profile_mutation": false,
+    "pilot_directory_or_volume_creation": false,
+    "model_load_or_inference": false,
+    "conversation_creation_or_submission": false
+  },
+  "route": {
+    "proposal": "A separately owned runtime with a fresh standalone agent-server process and explicit inline agent settings.",
+    "source_selection": "Use inline agent_settings only; no agent_profile_id, no preconstructed agent and no per-launch LLM profile reference.",
+    "existing_canvas_route_reused": false,
+    "existing_start_compose_scripts_reused": false,
+    "existing_canvas_ui_acceptance_claimed": false,
+    "launcher_command": null,
+    "submit_ready_request": null,
+    "factory_translation_status": "TO_BE_BUILT_AND_QUALIFIED_OFFLINE",
+    "reason": "The normal Canvas route selects saved profiles and can migrate them. Inline settings avoid that selection, but stored memory preferences and ambient discovery still require construction isolation."
+  },
+  "logical_roots": {
+    "interpretation": "Proposed absolute paths inside a future separately owned runtime namespace, not host paths to create now.",
+    "home": "/pilot/home",
+    "persistence": "/pilot/state",
+    "working_directory": "/projects/MTerm-CLI",
+    "process_cwd": "/pilot/service",
+    "temporary": "/pilot/tmp",
+    "cache": "/pilot/cache",
+    "conversations": "/pilot/state/conversations",
+    "bash_events": "/pilot/state/bash-events",
+    "requirements": [
+      "Create fresh owned roots only after a separate construction scope is approved; bind all of them before the first SDK or server import.",
+      "No existing state, home, credential, profile, conversation, repository-root, Docker socket or broad host mount is inherited.",
+      "Use a fresh process, not an existing server with environment changed after imports; several path constants and registries are cached.",
+      "Verify ordinary owned directories, absence of symlink/hardlink escapes, and no enclosing .git entry for the task corpus.",
+      "Keep model files and original MTerm checkout outside the runtime; task input is a separately verified read-only corpus."
+    ]
+  },
+  "environment_and_server_requirements": [
+    {
+      "field": "environment",
+      "intent": "Explicit allowlist set before imports; no ambient proxy, cloud credential, tracing/exporter, extension, PYTHONPATH or unreviewed OH_* override inheritance."
+    },
+    {
+      "field": "HOME and OH_PERSISTENCE_DIR",
+      "intent": "Explicit fresh absolute roots above; do not infer home from absent Docker environment."
+    },
+    {
+      "field": "server configuration precedence",
+      "intent": "Bind the reviewed config path and environment together; OH_* overrides can replace file values."
+    },
+    {
+      "field": "Config.conversation_runtime",
+      "intent": "local inside the isolated runtime; conversation_runtime_selectable=false; no nested Docker execution."
+    },
+    {
+      "field": "Config.conversations_path / workspace_path / bash_events_dir",
+      "intent": "Explicit absolute owned paths above."
+    },
+    {
+      "field": "Config.webhooks",
+      "intent": "Explicit empty list; creating a conversation otherwise can notify subscribers even with no initial message."
+    },
+    {
+      "field": "Config.enable_browser / enable_vscode",
+      "intent": "Both false; no browser/editor side services for this pilot."
+    },
+    {
+      "field": "Config.max_concurrent_runs",
+      "intent": "One."
+    },
+    {
+      "field": "Config.preload_tools",
+      "intent": "Explicitly disabled for the qualified factory, then separately verify the exact allowed terminal implementation without broad dynamic imports."
+    },
+    {
+      "field": "Config.telemetry.exporter",
+      "intent": "none; separately exclude Laminar/OTel/completion exporters through the explicit environment and factory readback."
+    },
+    {
+      "field": "server settings memory preference",
+      "intent": "Fresh isolated persistence, with no inherited settings; qualify the effective load_memory overlay as false."
+    },
+    {
+      "field": "session authentication",
+      "intent": "Fresh run-scoped authentication material supplied privately to the isolated operator client; no empty authentication list or inherited existing secret."
+    },
+    {
+      "field": "entrypoint and packages",
+      "intent": "Choose and qualify an exact standalone factory/import path and interpreter/package identity. Existing compiled-server or whole-Canvas entrypoint behavior is not presumed."
+    },
+    {
+      "field": "runtime boundaries",
+      "intent": "Nonroot process, no added privileges or Docker socket, drop capabilities, read-only task input, bounded owned write areas, restart disabled; concrete platform enforcement remains to be qualified."
+    },
+    {
+      "field": "reference resource ceilings",
+      "intent": "Do not exceed the existing supervised allocation of 2 CPUs, 4 GiB RAM and 256 PIDs without a separately reviewed change."
+    },
+    {
+      "field": "network and workload",
+      "intent": "A reviewed local-only control channel and fixed local LM route, with no cloud fallback/download or general outbound integration. Qualify actual enforcement and a fresh exclusive model/resource window before activation."
+    }
+  ],
+  "reference_request_requirements": [
+    {
+      "field": "agent_settings",
+      "intent": "Explicit supported inline agent schema10; translate fixed public LLM and agent policy intentions with an offline validated factory."
+    },
+    {
+      "field": "agent / agent_profile_id",
+      "intent": "Absent; these must not compete with the sole inline source."
+    },
+    {
+      "field": "agent_launch_additions",
+      "intent": "Absent/null; no appended skills/suffix and no llm_profile_ref override."
+    },
+    {
+      "field": "workspace",
+      "intent": "The read-only source-derived corpus at the proposed working directory."
+    },
+    {
+      "field": "worktree / worktree_options",
+      "intent": "false and absent/null; no implicit Git checkout/worktree creation."
+    },
+    {
+      "field": "conversation_id / parent_conversation_id",
+      "intent": "A fresh captured pilot identity, no parent or reuse of an existing conversation."
+    },
+    {
+      "field": "confirmation_policy",
+      "intent": "An explicitly constructed AlwaysConfirm policy, never the request default NeverConfirm; serialization shape awaits factory qualification."
+    },
+    {
+      "field": "security_analyzer",
+      "intent": "Explicit null; no LLM analyzer."
+    },
+    {
+      "field": "initial_message",
+      "intent": "Explicit null for the create-and-inspect stage; no task submission until release and effective-policy readback."
+    },
+    {
+      "field": "autotitle / title_llm_profile / prompt",
+      "intent": "false / null / null to avoid title-generation inference or profile lookup."
+    },
+    {
+      "field": "max_iterations / stuck_detection",
+      "intent": "8 / true; max_iterations is per run, not the cumulative attempt budget."
+    },
+    {
+      "field": "secrets / secrets_encrypted",
+      "intent": "Empty request secret map / false; no inherited or encrypted secret input."
+    },
+    {
+      "field": "plugins / hook_config",
+      "intent": "Empty explicit plugin list / null; these do not independently disable ambient discovery."
+    },
+    {
+      "field": "client_tools / tool_module_qualnames / agent_definitions",
+      "intent": "Empty lists/maps; no client-side executors, arbitrary import registrations or supplied delegate agents."
+    },
+    {
+      "field": "conversation_runtime / container",
+      "intent": "Explicit local-runtime intent, no nested conversation-container request."
+    },
+    {
+      "field": "user_id / observability inputs",
+      "intent": "No user correlation or parent trace input; empty optional metadata/tags consistent with the qualified factory."
+    }
+  ],
+  "saved_to_inline_translation": [
+    {
+      "source": "saved LLM schema1 targets",
+      "target": "agent_settings.llm",
+      "rule": "Construct explicit supported values from the public intentions; do not copy a private profile or infer unknown historical fields."
+    },
+    {
+      "source": "agent kind/class/tools/concurrency/condenser/verification/classifier",
+      "target": "corresponding explicit agent schema10 fields",
+      "rule": "Use terminal name plus empty params, no-op condenser kind with enabled=false, critic/refinement/classifier disabled; validate exact factory types."
+    },
+    {
+      "source": "mcp_server_refs=[]",
+      "target": "agent_settings.mcp_config={}",
+      "rule": "Also require no plugin/client/runtime MCP additions and verify empty effective MCP configuration."
+    },
+    {
+      "source": "secret_refs=[]",
+      "target": "request.secrets={} and agent_context.secrets={}",
+      "rule": "No inherited credential stores, mounts or environment; the saved selector itself is not an inline-settings field."
+    },
+    {
+      "source": "integration_refs=[]",
+      "target": null,
+      "rule": "No direct inline selector is established; construction must supply no integrations/capabilities and prove that boundary separately."
+    },
+    {
+      "source": "meta_profile_ref=null",
+      "target": "active_meta_profile=null, meta_profile=null, meta_profile_llms={}",
+      "rule": "Classifier disabled independently; null alone can allow first-meta fallback when routing is enabled."
+    },
+    {
+      "source": "public_skills=[] and no discovered exclusions",
+      "target": "explicit empty AgentContext with all load flags false",
+      "rule": "Use skills=[], registered_marketplaces=[], secrets={}, null custom suffixes and load_user_skills/load_public_skills/load_project_skills/load_memory=false. Empty disabled_skills is not a disable switch."
+    },
+    {
+      "source": "saved profile identity/revision/name",
+      "target": null,
+      "rule": "Do not carry private identifiers into a new inline object; preserve original saved profiles untouched."
+    }
+  ],
+  "ambient_discovery_controls": [
+    {
+      "surface": "user and installed plugins",
+      "paths": [
+        "HOME/.agents/plugins",
+        "OH_PERSISTENCE_DIR/plugins",
+        "OH_PERSISTENCE_DIR/plugins/installed"
+      ],
+      "requirement": "Fresh roots and no inherited installed-plugin store; existence/emptiness and effective additions require factory verification."
+    },
+    {
+      "surface": "project plugins",
+      "paths": [
+        "workspace/.agents/plugins",
+        "workspace/.openhands/plugins",
+        "enclosing_git_root/.agents/plugins",
+        "enclosing_git_root/.openhands/plugins"
+      ],
+      "requirement": "No such corpus entries and no enclosing Git root; plugins=[] alone is insufficient."
+    },
+    {
+      "surface": "file agents",
+      "paths": [
+        "workspace/.agents/agents",
+        "workspace/.openhands/agents",
+        "HOME/.agents/agents",
+        "OH_PERSISTENCE_DIR/agents"
+      ],
+      "requirement": "No user/project agent definitions; a fresh process prevents prior dynamic registry additions."
+    },
+    {
+      "surface": "user and project hooks",
+      "paths": [
+        "workspace/.openhands/hooks.json",
+        "OH_PERSISTENCE_DIR/hooks.json"
+      ],
+      "requirement": "Absent in owned roots; no request hooks or plugin-provided hooks. Hook-service discovery is a separate source, not proof of unconditional loading in every route."
+    },
+    {
+      "surface": "skills and marketplaces",
+      "paths": [
+        "HOME/.agents/skills",
+        "OH_PERSISTENCE_DIR/skills",
+        "OH_PERSISTENCE_DIR/microagents",
+        "workspace/.agents/skills",
+        "workspace/.openhands/skills",
+        "workspace/.openhands/microagents"
+      ],
+      "requirement": "Disable explicit load flags and marketplace registrations; isolate roots. AGENTS.md remains a manually approved task read, not automatically ingested project-skill evidence."
+    }
+  ],
+  "task": {
+    "id": "mterm-readonly-testing-link-proposal-v1",
+    "source_repository": "MulattoTech/MTerm-CLI",
+    "source_commit": "15dd5de8387507774f6471e4b34d108a492393dc",
+    "corpus_kind": "source_derived_four_file_readonly_fixture_not_a_full_checkout",
+    "corpus_files": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 5783,
+        "sha256": "90c21b15d0aaebb27003b6196d642eb6f40d30505c33abf28f8a193ed535f226"
+      },
+      {
+        "path": "docs/OWNER_AUTHORIZATION.md",
+        "bytes": 4331,
+        "sha256": "dc9af35a0eb2cd4933721d9cc4b4a1aeeca2ba8bf71ec32381df95064c2e003a"
+      },
+      {
+        "path": "README.md",
+        "bytes": 17123,
+        "sha256": "85828daafc970b269e0d8194fdd582115b79a780a6f83dcef3a771dcf13a81bd"
+      },
+      {
+        "path": "docs/TESTING.md",
+        "bytes": 27167,
+        "sha256": "8213709309891922c45c595d8a1e98000fdbab35365f46ca2cffe31a0a04a40c"
+      }
+    ],
+    "total_file_bytes": 54404,
+    "creation_performed": false,
+    "original_checkout_mounted": false,
+    "allowed_content_reads": [
+      "AGENTS.md",
+      "docs/OWNER_AUTHORIZATION.md",
+      "README.md"
+    ],
+    "metadata_only_target": "docs/TESTING.md",
+    "expected_readme_line": 85,
+    "expected_old_line": "Start with AGENTS.md, docs/HANDOFF.md, docs/TODAY_CANDIDATE.md and docs/TESTING.md.",
+    "expected_proposed_line": "Start with AGENTS.md, docs/HANDOFF.md, docs/TODAY_CANDIDATE.md and [testing guidance](docs/TESTING.md).",
+    "output": "One unapplied exact line diff and short rationale, returned in the conversation; no file writes or source-editing acceptance.",
+    "approval_contract": "Three separately reviewed terminal reads plus at most one optional README verification read, using the existing pinned prompt after validating its compatibility with the corpus. One exact action per approval, no pending batch.",
+    "prompt_reference": "agent-canvas/prompts/SUPERVISED_QUALIFICATION_READONLY.md",
+    "forbidden": [
+      "writes",
+      "Git commands",
+      "tests",
+      "package installation",
+      "model-initiated network",
+      "browser",
+      "extra paths",
+      "background tasks",
+      "commits",
+      "pushes"
+    ],
+    "corpus_qualification": "Verify hashes, byte lengths, ordinary nonsymlink/nonhardlinked files, read-only mounting and safe ancestors before the future pilot. Keep the original repository unchanged."
+  },
+  "budgets": {
+    "attempts": 1,
+    "conversations": 1,
+    "inference_slots": 1,
+    "maximum_cumulative_agent_iterations": 8,
+    "maximum_total_inference_requests": 10,
+    "maximum_external_read_approvals": 4,
+    "maximum_total_tool_or_control_approvals": 6,
+    "maximum_output_tokens_per_request": 4096,
+    "maximum_active_seconds": 900,
+    "cleanup_reserve_seconds": 300,
+    "aggregate_generated_token_ceiling": null,
+    "automatic_retry": false,
+    "enforcement_status": "NOT_QUALIFIED",
+    "requirements": [
+      "Count every transport attempt, fallback, continuation, analyzer, title, classifier and condenser request; settings that disable features do not substitute for accounting.",
+      "Qualify an observer/interruption mechanism before the first request; operator ceilings are not runtime guarantees.",
+      "Reject pending multi-action batches. AlwaysConfirm covers the SDK confirmation decision, not startup hooks, ambient side effects or an OS sandbox.",
+      "max_iterations resets per run/continuation, and max_budget_per_run is a post-step cost check; neither proves a ten-request ceiling.",
+      "Expired budget starts captured-identity cleanup; never reset counters or silently extend/retry."
+    ]
+  },
+  "future_model_and_cleanup": {
+    "native_model_key": "qwen3.8-27b",
+    "native_instance_alias": "mtech-local",
+    "context_length": 24576,
+    "parallel": 1,
+    "openhands_model": "openai/mtech-local",
+    "openhands_base_url": "http://host.docker.internal:1234/v1",
+    "actual_route_tested": false,
+    "precondition": "Fresh resource window, no preloaded LLM or competing inference, original protected runtime unchanged.",
+    "ownership": "Capture the new runtime identity, owned paths/volumes and newly loaded native instance identity; never select cleanup only by display name or model path.",
+    "stop": "Stop only the captured owned runtime, enforce a bounded deadline and confirm stable stopped flags by independent readback.",
+    "model_release": "Qualify exact-instance unload and absence readback; never use path-wide local_ai.py stop, unload --all, or release another session's model.",
+    "retention": "Preserve scoped private receipts and remove only proven owned disposable resources after the retention decision; no global cleanup.",
+    "cleanup_qualified": false
+  },
+  "next_engineering_slice": {
+    "title": "Offline isolated-pilot builder and factory qualification",
+    "outputs": [
+      "A pure deterministic builder translating this public specification into a private future-run candidate only in owned test storage; no submit/start path.",
+      "A source/interpreter/import manifest and exact factory-route selection, with installed binding explicitly separate from public source hashes.",
+      "Synthetic fresh-process tests permitting only declared read-only pinned interpreter, standard-library, package and bootstrap paths; deny application-state access outside owned fixtures and all unapproved writes. The harness owns fresh-process setup; network and subprocess calls made by the tested factory remain denied, with no inference during construction.",
+      "Guarded synthetic coverage of lazy plugin-loading and file-agent-registration first-use branches without inference or actual hook/tool execution; pre-message object construction alone does not qualify this behavior.",
+      "Readback assertions for effective confirmation, tools, MCP, hooks, skills, memory, title settings, runtime paths and control registration before any first message, complemented by the separate guarded first-use branch tests.",
+      "Adversarial tests for inherited environment, ancestor Git discovery, injected plugin/hook/agent files, unknown shapes, stale identities and cleanup ambiguity."
+    ],
+    "not_required_to_publish_current_preview": [
+      "new_private_catalog_reads",
+      "existing_conversation_cleanup",
+      "existing_settings_repair",
+      "service_start",
+      "model_load",
+      "live_inference"
+    ],
+    "release_for_activation": false
+  },
+  "primary_sources": [
+    {
+      "id": "request_schema",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/request.py",
+      "git_blob_sha1": "f8661b9b8650a5b40701aa0d205ddc4f5d1e6782",
+      "sha256": "25f337e10d69093bda30880de8327e9074b390efd14caeee89a2bcf86a74553b",
+      "bytes": 21703,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "server_launch",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/launch.py",
+      "git_blob_sha1": "1e54c8794e119b99def06ff257fadc363f1d0378",
+      "sha256": "0241f62d86b953846f31311e7bb9370a8b844f3474b229c18a56ed31d600494b",
+      "bytes": 10116,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "launch_finalize",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/launch/finalize.py",
+      "git_blob_sha1": "1296ee2074e998f107a671019c267ca489bded37",
+      "sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be",
+      "bytes": 8256,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "agent_context",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/context/agent_context.py",
+      "git_blob_sha1": "f7fd5215372a2fd4ae662e1a62902fcc7e30bf59",
+      "sha256": "ef1b145b0d30e3dbe74917bd6191fd5ceeae75fa3bb5b9bafbcc1f623c9dcb09",
+      "bytes": 27798,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "conversation_service",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/conversation_service.py",
+      "git_blob_sha1": "6dc0bc001e7520b800359ae1407b07a33aa25d3a",
+      "sha256": "5b41a9b671c1da4de1790024e82b413cb8bb45b86db2c3cbd3f1c2fc5a304930",
+      "bytes": 130894,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "local_conversation",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py",
+      "git_blob_sha1": "52b99e0238576b18de6c9b14b9297fd9f5afeeed",
+      "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854",
+      "bytes": 156560,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "plugin_discovery",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/discovery.py",
+      "git_blob_sha1": "2172ea2ac1f6bc9be5e4bad1e7c09ec3b06e7896",
+      "sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790",
+      "bytes": 7416,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "installed_plugins",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/plugin/installed.py",
+      "git_blob_sha1": "833aa58297fc6c9a8ee2c885ea41d8fd72e3e4b2",
+      "sha256": "979109c849e3c4cc01f49f5831890b39b9e4977aff2f09f865350d5b033ff8e0",
+      "bytes": 4277,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "skill_discovery",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/skills/skill.py",
+      "git_blob_sha1": "0b51a1e9695b3a0f116a9bedaeec39c43fc43120",
+      "sha256": "362d38917cf77ea45c3ae6173008dd501871b458c44bf6733e85cd8ae356b411",
+      "bytes": 60895,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "file_agents",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/subagent/load.py",
+      "git_blob_sha1": "c32816e737862c83f3535ea14a4da964f6ea03e8",
+      "sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c",
+      "bytes": 7667,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "confirmation",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/security/confirmation_policy.py",
+      "git_blob_sha1": "ea1d65f01624793082e237f1feaa557d7e101493",
+      "sha256": "6ecac839fa3740e5cdc8aae6515cd0cf4ef4177c5b27bb99a7d593af844c765f",
+      "bytes": 2145,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "server_config",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/config.py",
+      "git_blob_sha1": "31c060f260d458458088a9dc4212627e86d4c817",
+      "sha256": "0b064821b213e6da12a0e8e81bb7bee614bd072b960ccd9c5c377b3d6249caaf",
+      "bytes": 26035,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "user_project_hooks",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/hooks_service.py",
+      "git_blob_sha1": "5399b491dbdbcd53cbca639b4c4f4aaa210e0448",
+      "sha256": "aa2852efb26dd57e522766ffd7bee69fd4b4bb11f7994e371c7031f3085e0a1b",
+      "bytes": 2709,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "hook_config",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-sdk/openhands/sdk/hooks/config.py",
+      "git_blob_sha1": "458a894305a6efafde0f426eeb642775b5f2e904",
+      "sha256": "41f8a59239deb776159f7df161eee154851ad996e78a50adb8382224de411c45",
+      "bytes": 15798,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "event_service",
+      "url": "https://github.com/OpenHands/software-agent-sdk/blob/504a88cab0fb48ee5226238ad7b8f1d865fa84a8/openhands-agent-server/openhands/agent_server/event_service.py",
+      "git_blob_sha1": "dba0221adf00069374f4abceaf7bfbcc7b829dc2",
+      "sha256": "9a846bdbc87c109696aaf1ed18c1594d8b22aab2dadf925d275b40b429e7b14e",
+      "bytes": 114277,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    },
+    {
+      "id": "canvas_launch",
+      "url": "https://github.com/OpenHands/OpenHands/blob/5095273deaddd77b3cf4ab252d6bdea3ec03ff6c/src/hooks/mutation/resolve-conversation-launch.ts",
+      "git_blob_sha1": "dad3da9e12dcce8324e0aae77fe118d5566c39ef",
+      "sha256": "4106ef98100a40454869b198e16c2203034edb56c3159972b643aeab9418e7f9",
+      "bytes": 10468,
+      "qualification": "PUBLIC_REFERENCE_ONLY"
+    }
+  ]
+}

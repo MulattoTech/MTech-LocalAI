@@ -1,0 +1,247 @@
+{
+  "description": "Synthetic offline contract data; preserves inspected field shapes, not live state.",
+  "runtime": {
+    "Id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "Name": "/mtech-qwen-agent-canvas",
+    "Image": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "Dead": false,
+      "Pid": 1,
+      "ExitCode": 0
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Source": "/var/lib/docker/volumes/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/_data",
+        "Destination": "/projects",
+        "Driver": "local",
+        "Mode": "",
+        "RW": true,
+        "Propagation": ""
+      },
+      {
+        "Type": "bind",
+        "Source": "C:/Tools/Dev/MTech-Qwen-Agent/projects/MTerm-CLI",
+        "Destination": "/projects/MTerm-CLI",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "volume",
+        "Name": "mtech-qwen-agent-state",
+        "Source": "/var/lib/docker/volumes/mtech-qwen-agent-state/_data",
+        "Destination": "/home/openhands/.openhands",
+        "Driver": "local",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": ""
+      }
+    ],
+    "HostConfig": {
+      "Binds": [
+        "C:/Tools/Dev/MTech-Qwen-Agent/projects/MTerm-CLI:/projects/MTerm-CLI:rw",
+        "mtech-qwen-agent-state:/home/openhands/.openhands:rw"
+      ],
+      "Mounts": null,
+      "PortBindings": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18330"
+          }
+        ]
+      },
+      "NetworkMode": "bridge",
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": null,
+      "SecurityOpt": [
+        "no-new-privileges:true"
+      ],
+      "Memory": 4294967296,
+      "MemorySwap": 8589934592,
+      "NanoCpus": 2000000000,
+      "PidsLimit": 256,
+      "RestartPolicy": {
+        "Name": "no",
+        "MaximumRetryCount": 0
+      },
+      "ReadonlyRootfs": false,
+      "Devices": null,
+      "DeviceRequests": null,
+      "PidMode": "",
+      "IpcMode": "private",
+      "UsernsMode": "",
+      "UTSMode": "",
+      "LogConfig": {
+        "Type": "json-file",
+        "Config": {
+          "max-file": "3",
+          "max-size": "10m"
+        }
+      }
+    },
+    "NetworkSettings": {
+      "Ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18330"
+          }
+        ]
+      },
+      "Networks": {
+        "bridge": {
+          "NetworkID": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "EndpointID": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "IPAddress": "172.17.0.2",
+          "Gateway": "172.17.0.1"
+        }
+      }
+    },
+    "Config": {
+      "Image": "ghcr.io/openhands/agent-canvas:1.40.0@sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+      "User": "openhands",
+      "Volumes": {
+        "/home/openhands/.openhands": {},
+        "/projects": {}
+      },
+      "Cmd": null,
+      "Entrypoint": [
+        "tini",
+        "--",
+        "/opt/agent-canvas/entrypoint.sh"
+      ],
+      "WorkingDir": "/",
+      "Labels": {
+        "com.docker.compose.project": "mtech-qwen-agent",
+        "com.docker.compose.service": "canvas"
+      },
+      "Env": [
+        "PATH=/fixture/bin",
+        "LANG=C.UTF-8",
+        "AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true",
+        "GIT_CONFIG_COUNT=1",
+        "GIT_CONFIG_KEY_0=safe.directory",
+        "GIT_CONFIG_VALUE_0=/projects/MTerm-CLI",
+        "LLM_API_KEY=local-llm",
+        "LLM_BASE_URL=http://host.docker.internal:1234/v1",
+        "LLM_MODEL=openai/mtech-local",
+        "NO_PROXY=localhost,127.0.0.1,host.docker.internal"
+      ]
+    }
+  },
+  "compose": {
+    "name": "mtech-qwen-agent",
+    "services": {
+      "canvas": {
+        "restart": "no",
+        "container_name": "mtech-qwen-agent-canvas",
+        "cap_drop": [
+          "ALL"
+        ],
+        "cpus": 2,
+        "command": null,
+        "entrypoint": null,
+        "environment": {
+          "AGENT_CANVAS_ALLOW_LAN_SESSION_KEY": "true",
+          "GIT_CONFIG_COUNT": "1",
+          "GIT_CONFIG_KEY_0": "safe.directory",
+          "GIT_CONFIG_VALUE_0": "/projects/MTerm-CLI",
+          "LLM_API_KEY": "local-llm",
+          "LLM_BASE_URL": "http://host.docker.internal:1234/v1",
+          "LLM_MODEL": "openai/mtech-local",
+          "NO_PROXY": "localhost,127.0.0.1,host.docker.internal"
+        },
+        "image": "ghcr.io/openhands/agent-canvas:1.40.0@sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+        "logging": {
+          "driver": "json-file",
+          "options": {
+            "max-file": "3",
+            "max-size": "10m"
+          }
+        },
+        "mem_limit": "4294967296",
+        "network_mode": "bridge",
+        "pids_limit": 256,
+        "security_opt": [
+          "no-new-privileges:true"
+        ],
+        "volumes": [
+          {
+            "type": "volume",
+            "source": "agent_state",
+            "target": "/home/openhands/.openhands",
+            "volume": {}
+          },
+          {
+            "type": "bind",
+            "source": "C:/Tools/Dev/MTech-Qwen-Agent/projects/MTerm-CLI",
+            "target": "/projects/MTerm-CLI"
+          }
+        ],
+        "ports": [
+          {
+            "mode": "ingress",
+            "host_ip": "127.0.0.1",
+            "target": 8000,
+            "published": "18330",
+            "protocol": "tcp"
+          }
+        ]
+      }
+    },
+    "volumes": {
+      "agent_state": {
+        "name": "mtech-qwen-agent-state"
+      }
+    }
+  },
+  "image": {
+    "Id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+    "RepoDigests": [
+      "ghcr.io/openhands/agent-canvas@sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1"
+    ],
+    "Config": {
+      "User": "openhands",
+      "Volumes": {
+        "/home/openhands/.openhands": {},
+        "/projects": {}
+      },
+      "Entrypoint": [
+        "tini",
+        "--",
+        "/opt/agent-canvas/entrypoint.sh"
+      ],
+      "WorkingDir": "/",
+      "Env": [
+        "PATH=/fixture/bin",
+        "LANG=C.UTF-8"
+      ]
+    }
+  },
+  "volumes": [
+    {
+      "Name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "Driver": "local",
+      "Scope": "local",
+      "Options": null,
+      "Mountpoint": "/var/lib/docker/volumes/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/_data"
+    },
+    {
+      "Name": "mtech-qwen-agent-state",
+      "Driver": "local",
+      "Scope": "local",
+      "Options": null,
+      "Mountpoint": "/var/lib/docker/volumes/mtech-qwen-agent-state/_data"
+    }
+  ]
+}

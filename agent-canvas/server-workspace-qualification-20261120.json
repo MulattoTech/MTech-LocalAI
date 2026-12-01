@@ -1,0 +1,3215 @@
+{
+  "activation_released": false,
+  "admission": "BLOCKED",
+  "application_listener_started": false,
+  "boundary": {
+    "binds": [
+      {
+        "destination": "/opt/pilot",
+        "owned_public_input": true,
+        "read_only": true
+      },
+      {
+        "destination": "/projects/MTerm-CLI",
+        "owned_public_input": true,
+        "read_only": true
+      }
+    ],
+    "capabilities_dropped": "ALL",
+    "command": [
+      "-i",
+      "DEBUG_LLM=false",
+      "DO_NOT_TRACK=1",
+      "GIT_CONFIG_GLOBAL=/dev/null",
+      "GIT_CONFIG_NOSYSTEM=1",
+      "GIT_PYTHON_REFRESH=quiet",
+      "HF_HUB_OFFLINE=1",
+      "HOME=/pilot/home",
+      "LANG=C.UTF-8",
+      "LC_ALL=C.UTF-8",
+      "LITELLM_LOCAL_MODEL_COST_MAP=true",
+      "LOG_AUTO_CONFIG=false",
+      "LOG_LEVEL=CRITICAL",
+      "LOG_TO_FILE=false",
+      "OH_PERSISTENCE_DIR=/pilot/state",
+      "OH_SETTINGS_PATH=/pilot/state/settings.json",
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "OPENHANDS_SUPPRESS_BANNER=1",
+      "OTEL_SDK_DISABLED=true",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "TEMP=/pilot/tmp",
+      "TIKTOKEN_CACHE_DIR=/pilot/cache/tiktoken",
+      "TMP=/pilot/tmp",
+      "TMPDIR=/pilot/tmp",
+      "TRANSFORMERS_OFFLINE=1",
+      "XDG_CACHE_HOME=/pilot/cache",
+      "XDG_CONFIG_HOME=/pilot/home/.config",
+      "XDG_DATA_HOME=/pilot/home/.local/share",
+      "/usr/local/bin/python3.13",
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/pilot/cache/pyc",
+      "/opt/pilot/server_workspace_probe.py",
+      "--json"
+    ],
+    "entrypoint": [
+      "/usr/bin/env"
+    ],
+    "existing_volumes_used": false,
+    "healthcheck_disabled": true,
+    "image_environment_values_cleared": [
+      "ACP_NODE_DIR",
+      "AGENT_CANVAS_BASE_PATH",
+      "AGENT_CANVAS_BUILD_GIT_REF",
+      "AGENT_CANVAS_BUILD_GIT_SHA",
+      "CHROME_BIN",
+      "CHROMIUM_FLAGS",
+      "CODE_SERVER_ROOT",
+      "EDITOR",
+      "GIT_EDITOR",
+      "LANG",
+      "LC_ALL",
+      "LD_LIBRARY_PATH",
+      "LOG_JSON",
+      "OH_ACP_SKILL_SOURCING",
+      "OH_ENABLE_VSCODE",
+      "OPENHANDS_BUILD_GIT_REF",
+      "OPENHANDS_BUILD_GIT_SHA",
+      "PATH",
+      "PUPPETEER_EXECUTABLE_PATH",
+      "VISUAL",
+      "VITE_POSTHOG_API_KEY"
+    ],
+    "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+    "memory_bytes": 4294967296,
+    "memory_plus_swap_bytes": 4294967296,
+    "nano_cpus": 2000000000,
+    "network": "none",
+    "no_new_privileges": true,
+    "pids_limit": 256,
+    "ports_published": false,
+    "process_environment": {
+      "DEBUG_LLM": "false",
+      "DO_NOT_TRACK": "1",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_PYTHON_REFRESH": "quiet",
+      "HF_HUB_OFFLINE": "1",
+      "HOME": "/pilot/home",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LITELLM_LOCAL_MODEL_COST_MAP": "true",
+      "LOG_AUTO_CONFIG": "false",
+      "LOG_LEVEL": "CRITICAL",
+      "LOG_TO_FILE": "false",
+      "OH_PERSISTENCE_DIR": "/pilot/state",
+      "OH_SETTINGS_PATH": "/pilot/state/settings.json",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OPENHANDS_SUPPRESS_BANNER": "1",
+      "OTEL_SDK_DISABLED": "true",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "TEMP": "/pilot/tmp",
+      "TIKTOKEN_CACHE_DIR": "/pilot/cache/tiktoken",
+      "TMP": "/pilot/tmp",
+      "TMPDIR": "/pilot/tmp",
+      "TRANSFORMERS_OFFLINE": "1",
+      "XDG_CACHE_HOME": "/pilot/cache",
+      "XDG_CONFIG_HOME": "/pilot/home/.config",
+      "XDG_DATA_HOME": "/pilot/home/.local/share"
+    },
+    "read_only_root": true,
+    "tmpfs": [
+      {
+        "bytes": 1048576,
+        "destination": "/home/openhands/.openhands",
+        "mode": 448
+      },
+      {
+        "bytes": 134217728,
+        "destination": "/pilot",
+        "mode": 1023
+      },
+      {
+        "bytes": 1048576,
+        "destination": "/projects",
+        "mode": 1023
+      },
+      {
+        "bytes": 16777216,
+        "destination": "/tmp",
+        "mode": 1023
+      }
+    ],
+    "user": "10001:10001"
+  },
+  "cleanup_confirmed": true,
+  "completed": true,
+  "container_created": true,
+  "container_creation_attempted": true,
+  "container_exit_code": 0,
+  "container_id": "104ba889d441b64c5196b9450aca063c37e1ce2ce49abb239a258a038a362ac3",
+  "container_started": true,
+  "daemon": {
+    "id": "22c98dab-de05-4792-b6f0-92d32bb92f54",
+    "os": "linux",
+    "version": "29.9.3"
+  },
+  "error_code": null,
+  "input_cleanup_confirmed": true,
+  "input_files": [
+    {
+      "bytes": 8700,
+      "name": "candidate.json",
+      "sha256": "0de9932bec1d5a1d726348272e60840e9f8c04140be5b136b622e472b7c2dd26"
+    },
+    {
+      "bytes": 61742,
+      "name": "installed_runtime_probe.py",
+      "sha256": "ce1cb77961a10f73ec972ce0035280409bd642f1e278923af8d4646ef3f89990"
+    },
+    {
+      "bytes": 54249,
+      "name": "public-source-pins.json",
+      "sha256": "8b93570bc72936d3a7f7373857a5a8aa102075be507c80d934b5191747ebd688"
+    },
+    {
+      "bytes": 47858,
+      "name": "server_workspace_probe.py",
+      "sha256": "4e596397918b8eca248621340ca9e9e4fd459fbe0b824a9a68a9d95ccf2ce3de"
+    },
+    {
+      "bytes": 17284,
+      "name": "server-source-pins.json",
+      "sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8"
+    }
+  ],
+  "model_requests": 0,
+  "native_observation": {
+    "finished_at": "2026-11-20T12:26:02.927349+00:00",
+    "raw_probe_stream_retained_locally": true,
+    "source_files": [
+      {
+        "bytes": 52897,
+        "path": "satelligence/installed_runtime.py",
+        "sha256": "07c96186ce6c8dea2316d727309a8b4ede7a220926ffec8f22690e7e9f252244"
+      },
+      {
+        "bytes": 61742,
+        "path": "satelligence/installed_runtime_probe.py",
+        "sha256": "ce1cb77961a10f73ec972ce0035280409bd642f1e278923af8d4646ef3f89990"
+      },
+      {
+        "bytes": 26442,
+        "path": "satelligence/server_workspace.py",
+        "sha256": "00b1d97e8e22a95524d18d7497a8ef2c243f6d2ec4675fbf5bc9b4ac131c9ba9"
+      },
+      {
+        "bytes": 47858,
+        "path": "satelligence/server_workspace_probe.py",
+        "sha256": "4e596397918b8eca248621340ca9e9e4fd459fbe0b824a9a68a9d95ccf2ce3de"
+      },
+      {
+        "bytes": 17284,
+        "path": "satelligence/server-workspace-contract.json",
+        "sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8"
+      }
+    ],
+    "source_snapshots_retained": true,
+    "started_at": "2026-11-20T12:25:27.154543+00:00"
+  },
+  "owned_input_retained": false,
+  "phase": "complete",
+  "probe": {
+    "activation_released": false,
+    "admission": "BLOCKED",
+    "baseline": {
+      "activation_released": false,
+      "admission": "BLOCKED",
+      "candidate_sha256": "0de9932bec1d5a1d726348272e60840e9f8c04140be5b136b622e472b7c2dd26",
+      "captured_output": {
+        "hashed_prefix_bytes": 0,
+        "observed_bytes": 0,
+        "overflow": false,
+        "raw_content_emitted": false,
+        "scope": "python_stdout_and_stderr_streams",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "completed": true,
+      "contract_sha256": "8b93570bc72936d3a7f7373857a5a8aa102075be507c80d934b5191747ebd688",
+      "controls": {
+        "agent": {
+          "agent_not_initialized": true,
+          "all_skill_sources_and_memory_disabled": true,
+          "condenser_disabled": true,
+          "context_secrets_empty": true,
+          "critic_disabled": true,
+          "explicit_skills_empty": true,
+          "final_materialized_tool_map_qualified": false,
+          "finish_only_default_control": true,
+          "local_model_route_matches": true,
+          "mcp_empty": true,
+          "no_model_retries": true,
+          "nonstreaming": true,
+          "not_subscription": true,
+          "prompt_guidance_is_request_analyzer": false,
+          "prompt_security_guidance_present": true,
+          "real_agent_class": true,
+          "single_terminal_spec": true,
+          "token_limits_match": true,
+          "tool_concurrency_one": true
+        },
+        "local_conversation": {
+          "agent_not_ready": true,
+          "always_confirm": true,
+          "closed_without_message_or_run": true,
+          "events_empty": true,
+          "fresh_owned_persistence_created": true,
+          "hook_processor_not_created": true,
+          "plugins_not_loaded": true,
+          "real_local_conversation": true,
+          "security_analyzer_none": true,
+          "tools_not_initialized": true
+        }
+      },
+      "effects": {
+        "fresh_owned_local_persistence_requested": true,
+        "model_request_submitted": false,
+        "saved_application_state_requested": false,
+        "sdk_tool_execution_requested": false,
+        "server_listener_requested": false
+      },
+      "elapsed_ms": 26749.063,
+      "error_code": null,
+      "guard": {
+        "all_filesystem_metadata_calls_intercepted": false,
+        "application_methods_stubbed_to_success": false,
+        "bootstrap_filelock_link": {
+          "capability_result": true,
+          "completed": true,
+          "helper_calls": 1,
+          "link_attempts": 1,
+          "source_sha256": "41564e8e8253a0ac0ed146fdaebdbed94afa3f7d604bd6b0ce25410f8dc436df",
+          "source_verified": true,
+          "temporary_directory_attempts": 1,
+          "temporary_directory_removed": true,
+          "window_closed": true
+        },
+        "bootstrap_ipv6": {
+          "bind_attempts": 1,
+          "capability_result": true,
+          "closed_or_never_opened": true,
+          "completed": true,
+          "helper_calls": 1,
+          "socket_creation_attempts": 1,
+          "source_sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+          "source_verified": true,
+          "window_closed": true
+        },
+        "counts": {},
+        "process_attempts": [],
+        "python_interception_is_os_sandbox": false,
+        "sdk_effectful_call_tripwires": true,
+        "unexpected_denials": 0
+      },
+      "image_id_expected": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+      "image_identity_verified_by_host_not_process": true,
+      "interpreter": {
+        "implementation": "cpython",
+        "version": "3.13.15"
+      },
+      "limits": {
+        "cooperative_seconds": 60.0,
+        "host_deadline_and_container_cleanup_required": true,
+        "python_log_bytes": 262144,
+        "report_bytes": 131072
+      },
+      "os_boundary": {
+        "cpu_quota_cores": 2,
+        "disposable_tmpfs_roots": true,
+        "docker_host_configuration_attested_by_probe": false,
+        "effective_and_permitted_capabilities_zero": true,
+        "gid": 10001,
+        "memory_bytes": 4294967296,
+        "network_connection_attempted": false,
+        "network_interfaces_loopback_only": true,
+        "no_new_privileges": true,
+        "pids_max": 256,
+        "read_only_root_and_input_mounts": true,
+        "readonly_write_refusals": 2,
+        "seccomp_filter_present": true,
+        "uid": 10001
+      },
+      "provenance": {
+        "distributions": [
+          {
+            "name": "filelock",
+            "record_bytes": 2205,
+            "record_sha256": "8f0ee1fa6b924397282699a0ab7a5c65f8f4f49a694c4cbbd7df9a0fe78037ba",
+            "version": "3.32.7",
+            "version_expected_by_contract": true
+          },
+          {
+            "actual_file_tree": {
+              "hashed_bytes": 1481849,
+              "hashed_files": 104,
+              "manifest_sha256": "d75ac1ee8209960d0177dc7f2454f899f182e542b1f712aa6e3d65229e36b9b3",
+              "scope": "observed_regular_files_in_fixed_package_tree_including_existing_cache"
+            },
+            "name": "openhands-agent-server",
+            "record_bytes": 11123,
+            "record_sha256": "7d587c2a199de3f85e012bc2c1b538c0feac913c15136f11832d9cdd96acf86d",
+            "version": "1.62.0",
+            "version_expected_by_contract": true
+          },
+          {
+            "name": "openhands-automation",
+            "record_bytes": 16495,
+            "record_sha256": "bf91a83b08219897f7266a96d0037fa24a6762d9aff1c244e0326733a5c55131",
+            "version": "1.32.1",
+            "version_expected_by_contract": true
+          },
+          {
+            "actual_file_tree": {
+              "hashed_bytes": 3275089,
+              "hashed_files": 323,
+              "manifest_sha256": "68206a29777b50101e7c27f9f334647f69f76ecec7e28d5815aa41c009cde41c",
+              "scope": "observed_regular_files_in_fixed_package_tree_including_existing_cache"
+            },
+            "name": "openhands-sdk",
+            "record_bytes": 31173,
+            "record_sha256": "203adee67cebbb46631d92979613c6aacddc084c4632e3ac6a0cf9d2c6a2ac29",
+            "version": "1.62.0",
+            "version_expected_by_contract": true
+          },
+          {
+            "actual_file_tree": {
+              "hashed_bytes": 686251,
+              "hashed_files": 110,
+              "manifest_sha256": "a3ab7c84db7bfbd4aa8aa8214001c77aa2af95e36db01c7f0bfa4aa7bd1db5c7",
+              "scope": "observed_regular_files_in_fixed_package_tree_including_existing_cache"
+            },
+            "name": "openhands-tools",
+            "record_bytes": 11218,
+            "record_sha256": "e1bd6020667b03e6c3ccbbce5bfbfe384998415f9096e102f78a2b7b0615ce82",
+            "version": "1.62.0",
+            "version_expected_by_contract": false
+          },
+          {
+            "name": "urllib3",
+            "record_bytes": 3625,
+            "record_sha256": "1753d325c8936a612ecdc947e686ade56b21f591fbb7518330cb0f2f7619c330",
+            "version": "2.8.0",
+            "version_expected_by_contract": true
+          }
+        ],
+        "imported_modules": {
+          "file_backed_module_count": 3894,
+          "hashed_bytes": 103576529,
+          "manifest_sha256": "cf12cef309fcf78b50e498c44323011501d3960c22cf0e8c3b18dee851cea962",
+          "native_library_and_frozen_module_closure_qualified": false,
+          "normal_site_and_pth_startup_executed": false,
+          "other_module_records_emitted": false,
+          "sdk_server_tools_modules": [
+            {
+              "bytes": 0,
+              "module": "openhands.agent_server",
+              "origin": "site-packages/openhands/agent_server/__init__.py",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "bytes": 26035,
+              "module": "openhands.agent_server.config",
+              "origin": "site-packages/openhands/agent_server/config.py",
+              "sha256": "0b064821b213e6da12a0e8e81bb7bee614bd072b960ccd9c5c377b3d6249caaf"
+            },
+            {
+              "bytes": 10213,
+              "module": "openhands.agent_server.conversation_lease",
+              "origin": "site-packages/openhands/agent_server/conversation_lease.py",
+              "sha256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43"
+            },
+            {
+              "bytes": 47,
+              "module": "openhands.agent_server.docker_runtime",
+              "origin": "site-packages/openhands/agent_server/docker_runtime/__init__.py",
+              "sha256": "fca27ccedc355422e0655ac7620125db7c9392b56c2a836fea665a0088ae9de2"
+            },
+            {
+              "bytes": 823,
+              "module": "openhands.agent_server.docker_runtime.mediation",
+              "origin": "site-packages/openhands/agent_server/docker_runtime/mediation.py",
+              "sha256": "c229c3ee79c7f0fe307335714009c4339b15a69591e08bfae107ab9f7b911c05"
+            },
+            {
+              "bytes": 17184,
+              "module": "openhands.agent_server.env_parser",
+              "origin": "site-packages/openhands/agent_server/env_parser.py",
+              "sha256": "b6bc2133a472458dd0e27bf563fcf71ca8c14deb4e8f4d917a814430a20cce8f"
+            },
+            {
+              "bytes": 10116,
+              "module": "openhands.agent_server.launch",
+              "origin": "site-packages/openhands/agent_server/launch.py",
+              "sha256": "0241f62d86b953846f31311e7bb9370a8b844f3474b229c18a56ed31d600494b"
+            },
+            {
+              "bytes": 1947,
+              "module": "openhands.agent_server.persistence",
+              "origin": "site-packages/openhands/agent_server/persistence/__init__.py",
+              "sha256": "b5f91b983b6c78bf2ea830971d884de1970f78838b8b0bd1825f1c4fdef8dae9"
+            },
+            {
+              "bytes": 28863,
+              "module": "openhands.agent_server.persistence.models",
+              "origin": "site-packages/openhands/agent_server/persistence/models.py",
+              "sha256": "9096e6a5f810d6fbe07c89d02e3396ea6370eafe09337b0f76a7aee5e3db1786"
+            },
+            {
+              "bytes": 41768,
+              "module": "openhands.agent_server.persistence.store",
+              "origin": "site-packages/openhands/agent_server/persistence/store.py",
+              "sha256": "c8e8930c4bdd64c8ee56b08189cca80ad72b1cfbe9086ba11eb14a6e3c859ff2"
+            },
+            {
+              "bytes": 28319,
+              "module": "openhands.agent_server.skills_service",
+              "origin": "site-packages/openhands/agent_server/skills_service.py",
+              "sha256": "2f9594e9faecf8781eb56be30d3d206eb3d36b5917266a9548a0317d9c0f1a54"
+            },
+            {
+              "bytes": 73,
+              "module": "openhands.agent_server.telemetry_types",
+              "origin": "site-packages/openhands/agent_server/telemetry_types.py",
+              "sha256": "60c572ceb05c530f633172fc9a9709cd36b70ecc5b4aa60588ca327cfd93ff25"
+            },
+            {
+              "bytes": 5048,
+              "module": "openhands.sdk",
+              "origin": "site-packages/openhands/sdk/__init__.py",
+              "sha256": "5ac63986f562cf4504ec4277b7e9e6ca44448d2d03529b894de25f69df54546e"
+            },
+            {
+              "bytes": 678,
+              "module": "openhands.sdk.agent",
+              "origin": "site-packages/openhands/sdk/agent/__init__.py",
+              "sha256": "f9627b3d4ec5b637402249e68864024f3b38082799605be36a27a999e23a8b77"
+            },
+            {
+              "bytes": 229219,
+              "module": "openhands.sdk.agent.acp_agent",
+              "origin": "site-packages/openhands/sdk/agent/acp_agent.py",
+              "sha256": "0186adb760103c70761b9bf65335b4a7060e387c6b3f4dda73fcb486bdc1d568"
+            },
+            {
+              "bytes": 15181,
+              "module": "openhands.sdk.agent.acp_contracts",
+              "origin": "site-packages/openhands/sdk/agent/acp_contracts.py",
+              "sha256": "0d5d8a169c0b93c74aadc23e154b9838996696e95c1d7df26562634b369e43e8"
+            },
+            {
+              "bytes": 20932,
+              "module": "openhands.sdk.agent.acp_file_credentials",
+              "origin": "site-packages/openhands/sdk/agent/acp_file_credentials.py",
+              "sha256": "8bae6d1b8059ec139c9b104025136981d8d11071a7625c2e056549d3dc3536f0"
+            },
+            {
+              "bytes": 7349,
+              "module": "openhands.sdk.agent.acp_models",
+              "origin": "site-packages/openhands/sdk/agent/acp_models.py",
+              "sha256": "c8c950802dff95b5f320564b96d2bc5060fcdc6fa2d78dbb21f3a62812c45504"
+            },
+            {
+              "bytes": 2328,
+              "module": "openhands.sdk.agent.acp_skills",
+              "origin": "site-packages/openhands/sdk/agent/acp_skills.py",
+              "sha256": "992ee29cfa9fd2b1e601830e64940755909da7eeafd3543fcde69270862b5b97"
+            },
+            {
+              "bytes": 10582,
+              "module": "openhands.sdk.agent.acp_tracing",
+              "origin": "site-packages/openhands/sdk/agent/acp_tracing.py",
+              "sha256": "bc32b7f26dae98f68c01d75440304a4fa36d0b6146c3aad2b66fb42d3afa0d5c"
+            },
+            {
+              "bytes": 69132,
+              "module": "openhands.sdk.agent.agent",
+              "origin": "site-packages/openhands/sdk/agent/agent.py",
+              "sha256": "e5c17b5ae5d27b83d290caf625294dcda014d796f18268142c5c318f2e75a950"
+            },
+            {
+              "bytes": 43729,
+              "module": "openhands.sdk.agent.base",
+              "origin": "site-packages/openhands/sdk/agent/base.py",
+              "sha256": "0f0f29c1340a190d4ac02049aadb7a8d7ceb837c90caa170f894d3a59d52b4c4"
+            },
+            {
+              "bytes": 5171,
+              "module": "openhands.sdk.agent.critic_mixin",
+              "origin": "site-packages/openhands/sdk/agent/critic_mixin.py",
+              "sha256": "d70de96971c3cb037b7ee40a7a4576afb652b4009cd48173f38e0f1f7ce02c0f"
+            },
+            {
+              "bytes": 13625,
+              "module": "openhands.sdk.agent.parallel_executor",
+              "origin": "site-packages/openhands/sdk/agent/parallel_executor.py",
+              "sha256": "a2ce8ebc42009a660c0eda2330958d0df1eb452b7b9f24da02f7c23f5f3038bb"
+            },
+            {
+              "bytes": 14698,
+              "module": "openhands.sdk.agent.response_dispatch",
+              "origin": "site-packages/openhands/sdk/agent/response_dispatch.py",
+              "sha256": "8702fa1e053eafdd0c9e4e9a67967a38978f86bac1691e468d2cc1195d89dd30"
+            },
+            {
+              "bytes": 11312,
+              "module": "openhands.sdk.agent.stream_context",
+              "origin": "site-packages/openhands/sdk/agent/stream_context.py",
+              "sha256": "4bef8a42cf9f7a7a89a713dc23b0381d4cc687ef632453efa0a58bd6f65b3e43"
+            },
+            {
+              "bytes": 25660,
+              "module": "openhands.sdk.agent.utils",
+              "origin": "site-packages/openhands/sdk/agent/utils.py",
+              "sha256": "e764cf65d58114e35e6a32cfd766912f57fc4c15e3697b47dfad60552af16dac"
+            },
+            {
+              "bytes": 1436,
+              "module": "openhands.sdk.banner",
+              "origin": "site-packages/openhands/sdk/banner.py",
+              "sha256": "c44261ce6a303a3a1e507b8104ac42f497b2caa5d5904cd3a8e1aaf23d646a27"
+            },
+            {
+              "bytes": 730,
+              "module": "openhands.sdk.context",
+              "origin": "site-packages/openhands/sdk/context/__init__.py",
+              "sha256": "2c5aa54638915982868e7d775aaacf004bda72b3055875377ac1c21b12761ffb"
+            },
+            {
+              "bytes": 27798,
+              "module": "openhands.sdk.context.agent_context",
+              "origin": "site-packages/openhands/sdk/context/agent_context.py",
+              "sha256": "ef1b145b0d30e3dbe74917bd6191fd5ceeae75fa3bb5b9bafbcc1f623c9dcb09"
+            },
+            {
+              "bytes": 616,
+              "module": "openhands.sdk.context.condenser",
+              "origin": "site-packages/openhands/sdk/context/condenser/__init__.py",
+              "sha256": "bef82cc40feefce68ce6e413bcefc6cb2b8e0c426393e4ff9860c81f80ee589c"
+            },
+            {
+              "bytes": 10196,
+              "module": "openhands.sdk.context.condenser.base",
+              "origin": "site-packages/openhands/sdk/context/condenser/base.py",
+              "sha256": "32e9e4c9baf3e796093302c8c35493c698107aaaf92720c54a8a58011756d0d9"
+            },
+            {
+              "bytes": 23439,
+              "module": "openhands.sdk.context.condenser.llm_summarizing_condenser",
+              "origin": "site-packages/openhands/sdk/context/condenser/llm_summarizing_condenser.py",
+              "sha256": "506805abd8f117f87a953181e0778ae55322a1734c3f124902bee6ae2f8b3899"
+            },
+            {
+              "bytes": 474,
+              "module": "openhands.sdk.context.condenser.no_op_condenser",
+              "origin": "site-packages/openhands/sdk/context/condenser/no_op_condenser.py",
+              "sha256": "4fcedb4ed270e1daa538865967847f2453d7792ca60ea95bb19b47ea783b3751"
+            },
+            {
+              "bytes": 2559,
+              "module": "openhands.sdk.context.condenser.pipeline_condenser",
+              "origin": "site-packages/openhands/sdk/context/condenser/pipeline_condenser.py",
+              "sha256": "46a94fb2cc4ebc2bf906a89812c0fb94a1ce5a381ef230e5b62c2dd8fe004552"
+            },
+            {
+              "bytes": 6488,
+              "module": "openhands.sdk.context.condenser.utils",
+              "origin": "site-packages/openhands/sdk/context/condenser/utils.py",
+              "sha256": "b5a4b232710cf62c613118d4a24901f4459b048eb47c7d520795cd264521d583"
+            },
+            {
+              "bytes": 4326,
+              "module": "openhands.sdk.context.memory",
+              "origin": "site-packages/openhands/sdk/context/memory.py",
+              "sha256": "a6689139d83713560d67b075cc74ee59bff6da3201cf026d93fe610e227fa4cf"
+            },
+            {
+              "bytes": 426,
+              "module": "openhands.sdk.context.prompts",
+              "origin": "site-packages/openhands/sdk/context/prompts/__init__.py",
+              "sha256": "72d7d238d9d5889fe04af95cbea886afe34de080915d5e361ef27a385ef4b270"
+            },
+            {
+              "bytes": 5078,
+              "module": "openhands.sdk.context.prompts.presets",
+              "origin": "site-packages/openhands/sdk/context/prompts/presets.py",
+              "sha256": "0ad581412b42b1b63a3312f9db953b8b7b1bff3ba6b80e4b5e4b247bde75e86c"
+            },
+            {
+              "bytes": 3776,
+              "module": "openhands.sdk.context.prompts.prompt",
+              "origin": "site-packages/openhands/sdk/context/prompts/prompt.py",
+              "sha256": "8411f63ef8095c4827851d77d3c7c8f9943fe99bea105af8cca7a4957b87f4a4"
+            },
+            {
+              "bytes": 2207,
+              "module": "openhands.sdk.context.prompts.registry",
+              "origin": "site-packages/openhands/sdk/context/prompts/registry.py",
+              "sha256": "b9b21d22a6993804b572acbfcb0672f8b85d8c2c05b9a5c45461fdc360a2f70d"
+            },
+            {
+              "bytes": 5589,
+              "module": "openhands.sdk.context.prompts.section",
+              "origin": "site-packages/openhands/sdk/context/prompts/section.py",
+              "sha256": "05abc8960b09f3abd1f3757c5d9c6163e567e4698b150b24c9c2e47a52da4d4c"
+            },
+            {
+              "bytes": 1993,
+              "module": "openhands.sdk.context.prompts.sections",
+              "origin": "site-packages/openhands/sdk/context/prompts/sections/__init__.py",
+              "sha256": "fc156c01c65928fe01824aea9647e8af8401dd2bd122b07d943201588b6f27f9"
+            },
+            {
+              "bytes": 10180,
+              "module": "openhands.sdk.context.prompts.sections.dynamic",
+              "origin": "site-packages/openhands/sdk/context/prompts/sections/dynamic.py",
+              "sha256": "ca053d8b7796fd310cf1108d542eaa161e515a1e38596e39a33feabf3cce934a"
+            },
+            {
+              "bytes": 6705,
+              "module": "openhands.sdk.context.prompts.sections.planning",
+              "origin": "site-packages/openhands/sdk/context/prompts/sections/planning.py",
+              "sha256": "2a00ce3b1ca89a8d91eb15ea25ce030e0d8ac2312fb1d18b7e5970041dfd1793"
+            },
+            {
+              "bytes": 28481,
+              "module": "openhands.sdk.context.prompts.sections.static",
+              "origin": "site-packages/openhands/sdk/context/prompts/sections/static.py",
+              "sha256": "3b6f427927dcadad6361288f07e110508f6fc30138e36040d9d20e356edc5fb0"
+            },
+            {
+              "bytes": 173,
+              "module": "openhands.sdk.context.view",
+              "origin": "site-packages/openhands/sdk/context/view/__init__.py",
+              "sha256": "3a653501391ecd9644efaa9c2b16554f66d695618ef4e6fc0bd1cbe1bcc4f430"
+            },
+            {
+              "bytes": 1850,
+              "module": "openhands.sdk.context.view.manipulation_indices",
+              "origin": "site-packages/openhands/sdk/context/view/manipulation_indices.py",
+              "sha256": "4f51b63452d5c59f6704bfd937bf4bc9ee8a67576e6730667937a7da8e33ce41"
+            },
+            {
+              "bytes": 894,
+              "module": "openhands.sdk.context.view.properties",
+              "origin": "site-packages/openhands/sdk/context/view/properties/__init__.py",
+              "sha256": "6d6cfbdb46f4f6731e0d3314240a1d1984a539bc9239e37a1b3285668fd6e5ce"
+            },
+            {
+              "bytes": 2385,
+              "module": "openhands.sdk.context.view.properties.base",
+              "origin": "site-packages/openhands/sdk/context/view/properties/base.py",
+              "sha256": "b50db10a27634942a85994e044833c85846bff6ba70a8c4d3518e1b64a8ff693"
+            },
+            {
+              "bytes": 3827,
+              "module": "openhands.sdk.context.view.properties.batch_atomicity",
+              "origin": "site-packages/openhands/sdk/context/view/properties/batch_atomicity.py",
+              "sha256": "dae3c1975597ca838afad550955ca6a03b6c34287a064ffdd6a71928cc690f32"
+            },
+            {
+              "bytes": 2832,
+              "module": "openhands.sdk.context.view.properties.observation_uniqueness",
+              "origin": "site-packages/openhands/sdk/context/view/properties/observation_uniqueness.py",
+              "sha256": "749247266839b6bb5f1238ebff5886f30e86da2a4a9e68eeab02f6bbcdef74e4"
+            },
+            {
+              "bytes": 4015,
+              "module": "openhands.sdk.context.view.properties.tool_call_matching",
+              "origin": "site-packages/openhands/sdk/context/view/properties/tool_call_matching.py",
+              "sha256": "926140448643daa89b7aff1a73bc10b1cfcc16860d4348a39710995bf3cc3d97"
+            },
+            {
+              "bytes": 5098,
+              "module": "openhands.sdk.context.view.properties.tool_loop_atomicity",
+              "origin": "site-packages/openhands/sdk/context/view/properties/tool_loop_atomicity.py",
+              "sha256": "ba95591837c194a69d3f2deefb72a115095e472bc17907c53f7174e387a0c775"
+            },
+            {
+              "bytes": 6127,
+              "module": "openhands.sdk.context.view.view",
+              "origin": "site-packages/openhands/sdk/context/view/view.py",
+              "sha256": "3d31709f284b40e41bf1d12ef53d34662339757902ce06df3765be272531b45f"
+            },
+            {
+              "bytes": 1819,
+              "module": "openhands.sdk.conversation",
+              "origin": "site-packages/openhands/sdk/conversation/__init__.py",
+              "sha256": "23f26dda725a80f9685872c42465daae506ec24c48924e35743a53315781bc7d"
+            },
+            {
+              "bytes": 19160,
+              "module": "openhands.sdk.conversation.base",
+              "origin": "site-packages/openhands/sdk/conversation/base.py",
+              "sha256": "0550db8e547e950f49b99ba12ed339f7cad5513045019eaa87b76fe5a7b23bfd"
+            },
+            {
+              "bytes": 1146,
+              "module": "openhands.sdk.conversation.cancellation",
+              "origin": "site-packages/openhands/sdk/conversation/cancellation.py",
+              "sha256": "67cd4a054dd0cfbc1c488bf24625a877a2dc1263e4beff986bcf3af1f760f49f"
+            },
+            {
+              "bytes": 10284,
+              "module": "openhands.sdk.conversation.conversation",
+              "origin": "site-packages/openhands/sdk/conversation/conversation.py",
+              "sha256": "4c482186ecb5105c472c6410e167b00c4d9c841762d3086850571f38d37f46c2"
+            },
+            {
+              "bytes": 3038,
+              "module": "openhands.sdk.conversation.conversation_stats",
+              "origin": "site-packages/openhands/sdk/conversation/conversation_stats.py",
+              "sha256": "66543df64806e58542ad9e2ba8996aeb725a8889f15fc8eabfeab9952ed137af"
+            },
+            {
+              "bytes": 20357,
+              "module": "openhands.sdk.conversation.event_store",
+              "origin": "site-packages/openhands/sdk/conversation/event_store.py",
+              "sha256": "40e707b3f45aaba90f6e67e3c7f070b21b6cd259a8befe66b688c31a55e94ec5"
+            },
+            {
+              "bytes": 544,
+              "module": "openhands.sdk.conversation.events_list_base",
+              "origin": "site-packages/openhands/sdk/conversation/events_list_base.py",
+              "sha256": "9488af45e2bac0e912e059350c59a46b54f68393e87a68836ab8e5693838d8ab"
+            },
+            {
+              "bytes": 3386,
+              "module": "openhands.sdk.conversation.exceptions",
+              "origin": "site-packages/openhands/sdk/conversation/exceptions.py",
+              "sha256": "4f1174f9d9ee1fc38d9c15fdd939afd32c09d439a0f9ee0fa28ed8bde15d4bd0"
+            },
+            {
+              "bytes": 5416,
+              "module": "openhands.sdk.conversation.fifo_lock",
+              "origin": "site-packages/openhands/sdk/conversation/fifo_lock.py",
+              "sha256": "e83fb2790b6ef40b4c4f791b5fbc88938fe24fe74ecb2dca20fc4dd3e5afcfe8"
+            },
+            {
+              "bytes": 220,
+              "module": "openhands.sdk.conversation.impl",
+              "origin": "site-packages/openhands/sdk/conversation/impl/__init__.py",
+              "sha256": "0e60c5c8d478454f1e88ca1c29fda3f5e050a268a93feaeb2605352e85564c30"
+            },
+            {
+              "bytes": 156560,
+              "module": "openhands.sdk.conversation.impl.local_conversation",
+              "origin": "site-packages/openhands/sdk/conversation/impl/local_conversation.py",
+              "sha256": "1a272a4c714652a554bbd602cfe825a5044c412b1da7101e5e02403b4c413854"
+            },
+            {
+              "bytes": 84272,
+              "module": "openhands.sdk.conversation.impl.remote_conversation",
+              "origin": "site-packages/openhands/sdk/conversation/impl/remote_conversation.py",
+              "sha256": "cc6ba037567f039c6b12325bd379ab133ba27f8d0289599a88d212b632616630"
+            },
+            {
+              "bytes": 613,
+              "module": "openhands.sdk.conversation.message_request",
+              "origin": "site-packages/openhands/sdk/conversation/message_request.py",
+              "sha256": "edab8b23a7ce87f6985c11318f0c6a38696259fb65a3ec4d7d45708b9ea5781a"
+            },
+            {
+              "bytes": 300,
+              "module": "openhands.sdk.conversation.persistence_const",
+              "origin": "site-packages/openhands/sdk/conversation/persistence_const.py",
+              "sha256": "c39a9ffe25149e14f87e6822d5747c87a50c59bde130869e51a5b3bf309c6516"
+            },
+            {
+              "bytes": 21703,
+              "module": "openhands.sdk.conversation.request",
+              "origin": "site-packages/openhands/sdk/conversation/request.py",
+              "sha256": "25f337e10d69093bda30880de8327e9074b390efd14caeee89a2bcf86a74553b"
+            },
+            {
+              "bytes": 4115,
+              "module": "openhands.sdk.conversation.resource_lock_manager",
+              "origin": "site-packages/openhands/sdk/conversation/resource_lock_manager.py",
+              "sha256": "cfbe93b802b3aabe816d5d9ffe574ee33f0220a95cfe36f2d42a43ca732f2dfa"
+            },
+            {
+              "bytes": 1918,
+              "module": "openhands.sdk.conversation.response_utils",
+              "origin": "site-packages/openhands/sdk/conversation/response_utils.py",
+              "sha256": "a38396fa79365c2132417f974520a942d79d568a97871a0f9ae0a8d24f6894d5"
+            },
+            {
+              "bytes": 17004,
+              "module": "openhands.sdk.conversation.secret_registry",
+              "origin": "site-packages/openhands/sdk/conversation/secret_registry.py",
+              "sha256": "0a14b14eab378bf515c28d70ef0c59b73203d877be5967725baa9212c982fd59"
+            },
+            {
+              "bytes": 35014,
+              "module": "openhands.sdk.conversation.state",
+              "origin": "site-packages/openhands/sdk/conversation/state.py",
+              "sha256": "c991e774d7feb46d5b269314ca75dd927db0db71d6740b17cfb451739f5875d1"
+            },
+            {
+              "bytes": 20280,
+              "module": "openhands.sdk.conversation.stuck_detector",
+              "origin": "site-packages/openhands/sdk/conversation/stuck_detector.py",
+              "sha256": "f7ff4b2a6d857028e41bfaa92cbfb877b6c342447c7425c794fb149114c2bfb2"
+            },
+            {
+              "bytes": 8731,
+              "module": "openhands.sdk.conversation.title_utils",
+              "origin": "site-packages/openhands/sdk/conversation/title_utils.py",
+              "sha256": "aa0e7ad540f2ae27acb49b76cca658a0e6137774fdc76873925dba01d1acbb92"
+            },
+            {
+              "bytes": 5405,
+              "module": "openhands.sdk.conversation.types",
+              "origin": "site-packages/openhands/sdk/conversation/types.py",
+              "sha256": "d5e955b491e9decc987595d4a61803368c2f7fdf9b6cceded60f753a5b6d34ef"
+            },
+            {
+              "bytes": 275,
+              "module": "openhands.sdk.conversation.visualizer",
+              "origin": "site-packages/openhands/sdk/conversation/visualizer/__init__.py",
+              "sha256": "d0b5e92a5b7678972ba8fd73ea340ffe72f1db757c12b9d090a612c6f529d3f0"
+            },
+            {
+              "bytes": 3198,
+              "module": "openhands.sdk.conversation.visualizer.base",
+              "origin": "site-packages/openhands/sdk/conversation/visualizer/base.py",
+              "sha256": "a0c83e26f41cdf879b61d0b727d8ad1eb6a8076bb731d43a13bec02a24e6bb7d"
+            },
+            {
+              "bytes": 17871,
+              "module": "openhands.sdk.conversation.visualizer.default",
+              "origin": "site-packages/openhands/sdk/conversation/visualizer/default.py",
+              "sha256": "b4a1e4eb21560c44f8481241731ed16b222aa5e41e87d1b0df56872a2ebc3587"
+            },
+            {
+              "bytes": 5588,
+              "module": "openhands.sdk.credential",
+              "origin": "site-packages/openhands/sdk/credential.py",
+              "sha256": "b2cb93a526e71f16b75940227a2bac16c450a73843cfbe35fed56c81b34dcec3"
+            },
+            {
+              "bytes": 480,
+              "module": "openhands.sdk.critic",
+              "origin": "site-packages/openhands/sdk/critic/__init__.py",
+              "sha256": "8addc06a09fcf7f2b9bea8bbe9ba738c72b6a0432781ebfe6001c61b78c6ebeb"
+            },
+            {
+              "bytes": 4203,
+              "module": "openhands.sdk.critic.base",
+              "origin": "site-packages/openhands/sdk/critic/base.py",
+              "sha256": "73e1dd5c5435fd03227cbf7c84e7e46a506ee8c6654b29097647ffb7813f089b"
+            },
+            {
+              "bytes": 403,
+              "module": "openhands.sdk.critic.impl",
+              "origin": "site-packages/openhands/sdk/critic/impl/__init__.py",
+              "sha256": "89fd12df8edb71c89a6ebdbcf12bb0803a9e449973a010669e9e8e892c2b5583"
+            },
+            {
+              "bytes": 2938,
+              "module": "openhands.sdk.critic.impl.agent_finished",
+              "origin": "site-packages/openhands/sdk/critic/impl/agent_finished.py",
+              "sha256": "aa73459e6560ef5ac591c616702b7e21b37fd597a95ab186826445ac326814d2"
+            },
+            {
+              "bytes": 375,
+              "module": "openhands.sdk.critic.impl.api",
+              "origin": "site-packages/openhands/sdk/critic/impl/api/__init__.py",
+              "sha256": "720a4ba158689516c4e98c82bb8294b342271ba2c771d05500cd5eab58daf314"
+            },
+            {
+              "bytes": 7564,
+              "module": "openhands.sdk.critic.impl.api.chat_template",
+              "origin": "site-packages/openhands/sdk/critic/impl/api/chat_template.py",
+              "sha256": "aaee6d24c8b536eca7a7816c57f306fec033e15ea1a4769cb5bc681991a40091"
+            },
+            {
+              "bytes": 11687,
+              "module": "openhands.sdk.critic.impl.api.client",
+              "origin": "site-packages/openhands/sdk/critic/impl/api/client.py",
+              "sha256": "4dbc9e755ce6d6ae1e26ffd2034f75f7e7b0cafe88fe9841e2c321661d61752a"
+            },
+            {
+              "bytes": 7447,
+              "module": "openhands.sdk.critic.impl.api.critic",
+              "origin": "site-packages/openhands/sdk/critic/impl/api/critic.py",
+              "sha256": "2b5317127b8d0f6844f65e5453ae965731bce483967b5c86df7d07aa7ca23930"
+            },
+            {
+              "bytes": 6355,
+              "module": "openhands.sdk.critic.impl.api.taxonomy",
+              "origin": "site-packages/openhands/sdk/critic/impl/api/taxonomy.py",
+              "sha256": "87048c0d4bff04212fe7c94ce7cf8e451556b80745a81254c06fdfb7c1ae8867"
+            },
+            {
+              "bytes": 1566,
+              "module": "openhands.sdk.critic.impl.empty_patch",
+              "origin": "site-packages/openhands/sdk/critic/impl/empty_patch.py",
+              "sha256": "fdfbd5abbec31727bd852e6f0287546b5e0b302cc6f15ae136aa36da32c9efb6"
+            },
+            {
+              "bytes": 1239,
+              "module": "openhands.sdk.critic.impl.pass_critic",
+              "origin": "site-packages/openhands/sdk/critic/impl/pass_critic.py",
+              "sha256": "9229135599af7b40c24e4427851bad75449f7f438b6ea1f45aa4711973f5d376"
+            },
+            {
+              "bytes": 5129,
+              "module": "openhands.sdk.critic.result",
+              "origin": "site-packages/openhands/sdk/critic/result.py",
+              "sha256": "a6dc756910e9de4be1aecb134bd6bc4122d046daba4986036f8128547232b678"
+            },
+            {
+              "bytes": 1791,
+              "module": "openhands.sdk.event",
+              "origin": "site-packages/openhands/sdk/event/__init__.py",
+              "sha256": "2fc2a476c7a56ef5fc2872e7f7197ca717ba902436004175c29b017714b0a21c"
+            },
+            {
+              "bytes": 5905,
+              "module": "openhands.sdk.event.acp_tool_call",
+              "origin": "site-packages/openhands/sdk/event/acp_tool_call.py",
+              "sha256": "9fc9b42a57647ea59991a88f1feab6ba5f29b0b1822442e3e98da37efa977190"
+            },
+            {
+              "bytes": 7753,
+              "module": "openhands.sdk.event.base",
+              "origin": "site-packages/openhands/sdk/event/base.py",
+              "sha256": "ab491906408b4618cb686db4db0b49f635c8b1f0270323832d6a229166890150"
+            },
+            {
+              "bytes": 4679,
+              "module": "openhands.sdk.event.condenser",
+              "origin": "site-packages/openhands/sdk/event/condenser.py",
+              "sha256": "1b172330b5270e29c6bf12a8a61818009b9b252fd497c51ad3eac51a3deb5c1e"
+            },
+            {
+              "bytes": 1942,
+              "module": "openhands.sdk.event.conversation_error",
+              "origin": "site-packages/openhands/sdk/event/conversation_error.py",
+              "sha256": "bf24037521f4725f7f3ed08a11b35ccdf346f8e3944852021b6d99e399c61e31"
+            },
+            {
+              "bytes": 3650,
+              "module": "openhands.sdk.event.conversation_state",
+              "origin": "site-packages/openhands/sdk/event/conversation_state.py",
+              "sha256": "57eb62e522cbe522f7df4b04390829cbe53cb44ad5c19606d220b702a8d3530a"
+            },
+            {
+              "bytes": 6599,
+              "module": "openhands.sdk.event.error_classification",
+              "origin": "site-packages/openhands/sdk/event/error_classification.py",
+              "sha256": "89edbb42edb032d3f8f66ca2ba30a94599dbcad5afceb10b046472a57999ad9d"
+            },
+            {
+              "bytes": 4374,
+              "module": "openhands.sdk.event.hook_execution",
+              "origin": "site-packages/openhands/sdk/event/hook_execution.py",
+              "sha256": "a171538ab507489c1150f3ec3761e2280ef767332c9d6bb173015e6059326de5"
+            },
+            {
+              "bytes": 1251,
+              "module": "openhands.sdk.event.llm_completion_log",
+              "origin": "site-packages/openhands/sdk/event/llm_completion_log.py",
+              "sha256": "f2b485783b68cde12c8afa2d652520f48cc08a3f8ac9d49adf7abc7847413bb1"
+            },
+            {
+              "bytes": 597,
+              "module": "openhands.sdk.event.llm_convertible",
+              "origin": "site-packages/openhands/sdk/event/llm_convertible/__init__.py",
+              "sha256": "8ab48b2208da943a2b9d5d82ed7a13485f5bc10335c809bb2e766fa7b4345146"
+            },
+            {
+              "bytes": 7487,
+              "module": "openhands.sdk.event.llm_convertible.action",
+              "origin": "site-packages/openhands/sdk/event/llm_convertible/action.py",
+              "sha256": "7bd55c8eee4e7ed6f042c10f837c06570c3cc1a903aa30d9ece486f199081f22"
+            },
+            {
+              "bytes": 5362,
+              "module": "openhands.sdk.event.llm_convertible.message",
+              "origin": "site-packages/openhands/sdk/event/llm_convertible/message.py",
+              "sha256": "b33f73063a045bb85479a6facaee9980a2c94b7177317d066c2f9c587798cae8"
+            },
+            {
+              "bytes": 7797,
+              "module": "openhands.sdk.event.llm_convertible.observation",
+              "origin": "site-packages/openhands/sdk/event/llm_convertible/observation.py",
+              "sha256": "3d85108461485a0525b3fc271e5b144f86036bb396e766435799839585ac5b8a"
+            },
+            {
+              "bytes": 1357,
+              "module": "openhands.sdk.event.llm_convertible.reasoning_utils",
+              "origin": "site-packages/openhands/sdk/event/llm_convertible/reasoning_utils.py",
+              "sha256": "0afdc057738a13eabf8e98cc6a5b0d4f82ee6ef82ad1782d77f0292897b34764"
+            },
+            {
+              "bytes": 4377,
+              "module": "openhands.sdk.event.llm_convertible.system",
+              "origin": "site-packages/openhands/sdk/event/llm_convertible/system.py",
+              "sha256": "d28a1c618e3e0cd659cb68551e5b593f0d49d40f08e2b8975bce2f3c1b34d44d"
+            },
+            {
+              "bytes": 15769,
+              "module": "openhands.sdk.event.resume_transcript",
+              "origin": "site-packages/openhands/sdk/event/resume_transcript.py",
+              "sha256": "4adf4f2ed7308cf956b8f8902c2534ab5d1622408a631a27a02488a9908e194c"
+            },
+            {
+              "bytes": 1761,
+              "module": "openhands.sdk.event.security",
+              "origin": "site-packages/openhands/sdk/event/security.py",
+              "sha256": "be5bb33d92d9fdc71f5d8db40055ecdc46013588360c6f31e60ceeeea6fc4cc3"
+            },
+            {
+              "bytes": 694,
+              "module": "openhands.sdk.event.streaming_delta",
+              "origin": "site-packages/openhands/sdk/event/streaming_delta.py",
+              "sha256": "e98975d490f7aae148bd409b30ed3089f2b44e148efd3a1c86d32ad4cd59021d"
+            },
+            {
+              "bytes": 497,
+              "module": "openhands.sdk.event.token",
+              "origin": "site-packages/openhands/sdk/event/token.py",
+              "sha256": "42511b06b7d96877bdb69f3e3ade2f4ddd13fbf563ee5a54a8a7d525c54739e2"
+            },
+            {
+              "bytes": 1021,
+              "module": "openhands.sdk.event.types",
+              "origin": "site-packages/openhands/sdk/event/types.py",
+              "sha256": "ec7d5b13afa2f9e877dcb040d870882209a67991176ccc910cac4b6747b07da9"
+            },
+            {
+              "bytes": 1289,
+              "module": "openhands.sdk.event.user_action",
+              "origin": "site-packages/openhands/sdk/event/user_action.py",
+              "sha256": "f7cf98407cebedd81aa9fb07bf51a1365e622f7aaf64ce9a6b009bb35dabcd15"
+            },
+            {
+              "bytes": 0,
+              "module": "openhands.sdk.extensions",
+              "origin": "site-packages/openhands/sdk/extensions/__init__.py",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "bytes": 10738,
+              "module": "openhands.sdk.extensions.fetch",
+              "origin": "site-packages/openhands/sdk/extensions/fetch.py",
+              "sha256": "4f46b0fbd9a2784258f757114eee0076171e08d26a4061bfa26cec3ce951c10c"
+            },
+            {
+              "bytes": 546,
+              "module": "openhands.sdk.extensions.installation",
+              "origin": "site-packages/openhands/sdk/extensions/installation/__init__.py",
+              "sha256": "5a3dfb0ea9a38c86fbfcfabea66db70e4b22811192f001ad810cd156523de068"
+            },
+            {
+              "bytes": 2784,
+              "module": "openhands.sdk.extensions.installation.info",
+              "origin": "site-packages/openhands/sdk/extensions/installation/info.py",
+              "sha256": "088d31609087650b058f2d81e2ae9478d6ce2d248bc58fea2dc30424df11929a"
+            },
+            {
+              "bytes": 851,
+              "module": "openhands.sdk.extensions.installation.interface",
+              "origin": "site-packages/openhands/sdk/extensions/installation/interface.py",
+              "sha256": "b8e0c2835fe7e30937d4d284e4b04c517cc0658a646703faf6256dbf5b583c37"
+            },
+            {
+              "bytes": 13889,
+              "module": "openhands.sdk.extensions.installation.manager",
+              "origin": "site-packages/openhands/sdk/extensions/installation/manager.py",
+              "sha256": "9d58d2b83493aa35ca0f99be9e58ed7613269e41c65dae8e0b8645f6a18e2fea"
+            },
+            {
+              "bytes": 8614,
+              "module": "openhands.sdk.extensions.installation.metadata",
+              "origin": "site-packages/openhands/sdk/extensions/installation/metadata.py",
+              "sha256": "7b20c5146fbd52b2922e87c581d428c7794db94f5e6999fc360203482f85c88c"
+            },
+            {
+              "bytes": 460,
+              "module": "openhands.sdk.extensions.installation.utils",
+              "origin": "site-packages/openhands/sdk/extensions/installation/utils.py",
+              "sha256": "c35b2918e47f46e05612c4d25abab58566262e6eb23a14569d301c2e082581d6"
+            },
+            {
+              "bytes": 38604,
+              "module": "openhands.sdk.git.cached_repo",
+              "origin": "site-packages/openhands/sdk/git/cached_repo.py",
+              "sha256": "c690c7c609747ed77936eaaef31cd91a48967416225ae069c498b6896dcc43c2"
+            },
+            {
+              "bytes": 991,
+              "module": "openhands.sdk.git.exceptions",
+              "origin": "site-packages/openhands/sdk/git/exceptions.py",
+              "sha256": "4f7fe374ece294adfdcb5fe294c4376774529311c965a7d4a194f33a2b868e2d"
+            },
+            {
+              "bytes": 9013,
+              "module": "openhands.sdk.git.git_changes",
+              "origin": "site-packages/openhands/sdk/git/git_changes.py",
+              "sha256": "caa71e5641158cd954fc03ba9bfa2033c86e91bd43382051dbdeda67ee49aa27"
+            },
+            {
+              "bytes": 6059,
+              "module": "openhands.sdk.git.git_diff",
+              "origin": "site-packages/openhands/sdk/git/git_diff.py",
+              "sha256": "62f60d2d44d4659942d139621decae8ed8e600c05b3ebe50affcf31fd6d7bf82"
+            },
+            {
+              "bytes": 1819,
+              "module": "openhands.sdk.git.models",
+              "origin": "site-packages/openhands/sdk/git/models.py",
+              "sha256": "6988a1847cc3ba1986186e342bf1a96b682f2f147d39c6eeebc2f601a4bf8c11"
+            },
+            {
+              "bytes": 24541,
+              "module": "openhands.sdk.git.utils",
+              "origin": "site-packages/openhands/sdk/git/utils.py",
+              "sha256": "80d1b9bab04d919723c2888114e9a620e1cc5a41b46fdd41714561f1067c6f76"
+            },
+            {
+              "bytes": 949,
+              "module": "openhands.sdk.hooks",
+              "origin": "site-packages/openhands/sdk/hooks/__init__.py",
+              "sha256": "790ee707bff98ca826e0eb1b9d1e3e752bf22e8fee0412ab04a6287d0cb47e64"
+            },
+            {
+              "bytes": 15798,
+              "module": "openhands.sdk.hooks.config",
+              "origin": "site-packages/openhands/sdk/hooks/config.py",
+              "sha256": "41f8a59239deb776159f7df161eee154851ad996e78a50adb8382224de411c45"
+            },
+            {
+              "bytes": 19649,
+              "module": "openhands.sdk.hooks.conversation_hooks",
+              "origin": "site-packages/openhands/sdk/hooks/conversation_hooks.py",
+              "sha256": "73014bcccc9cf6ff7c02e34aa268f640ae611b02d0f44ec6419bf0384b0aa6aa"
+            },
+            {
+              "bytes": 25287,
+              "module": "openhands.sdk.hooks.executor",
+              "origin": "site-packages/openhands/sdk/hooks/executor.py",
+              "sha256": "a58e50d1494acc5f251da5b1aec40cf1917961e6437c3ac35b331faba324d5ec"
+            },
+            {
+              "bytes": 7532,
+              "module": "openhands.sdk.hooks.manager",
+              "origin": "site-packages/openhands/sdk/hooks/manager.py",
+              "sha256": "a312c00ef088dfe92a4499a4176b39d6a1fcecbf13f06c883e0da365a09b02ff"
+            },
+            {
+              "bytes": 1066,
+              "module": "openhands.sdk.hooks.types",
+              "origin": "site-packages/openhands/sdk/hooks/types.py",
+              "sha256": "650a76fc756f39623d6103d9227149d10761a4aa385311a6ab860b633f737ce6"
+            },
+            {
+              "bytes": 165,
+              "module": "openhands.sdk.io",
+              "origin": "site-packages/openhands/sdk/io/__init__.py",
+              "sha256": "ea95d358fd375a7e52edbe9f393d20dcf627faa4a810619daebc01a802d8180e"
+            },
+            {
+              "bytes": 2958,
+              "module": "openhands.sdk.io.base",
+              "origin": "site-packages/openhands/sdk/io/base.py",
+              "sha256": "9beb4cab7126e0339dd7b70fd13ebe81cf5cffb144f876a470f2d27061b27151"
+            },
+            {
+              "bytes": 3316,
+              "module": "openhands.sdk.io.cache",
+              "origin": "site-packages/openhands/sdk/io/cache.py",
+              "sha256": "e6443d4fae53e9d0b50764feec4a77f442ba10c66a1e2813c4080390fddcf119"
+            },
+            {
+              "bytes": 5368,
+              "module": "openhands.sdk.io.local",
+              "origin": "site-packages/openhands/sdk/io/local.py",
+              "sha256": "90a3c58faaac7acb04f2bcf010115001ed138a51a80d7e8e14d0cc4b69d94471"
+            },
+            {
+              "bytes": 3605,
+              "module": "openhands.sdk.io.memory",
+              "origin": "site-packages/openhands/sdk/io/memory.py",
+              "sha256": "d4aa20ada5e1b459b49280460794e3d10497d9276d7005cde33820b08f901457"
+            },
+            {
+              "bytes": 993,
+              "module": "openhands.sdk.launch",
+              "origin": "site-packages/openhands/sdk/launch/__init__.py",
+              "sha256": "ed8a070c242a6651e1865c15db9268a89c135f8b74afdc0752ffb35a02f906f1"
+            },
+            {
+              "bytes": 2299,
+              "module": "openhands.sdk.launch.errors",
+              "origin": "site-packages/openhands/sdk/launch/errors.py",
+              "sha256": "b105c3e760bcf9756700e4daea4a1f86222eb1e9136b9aef267ac623e4bf41a7"
+            },
+            {
+              "bytes": 8256,
+              "module": "openhands.sdk.launch.finalize",
+              "origin": "site-packages/openhands/sdk/launch/finalize.py",
+              "sha256": "e6fc67aa0c3d7855071456059f62d1ee5ea6375a80d0b5c68f1482aa0be643be"
+            },
+            {
+              "bytes": 4673,
+              "module": "openhands.sdk.launch.preview",
+              "origin": "site-packages/openhands/sdk/launch/preview.py",
+              "sha256": "284b2a12048a0956101eebbf45bf368993ad113ab83c39d84b24db5120353411"
+            },
+            {
+              "bytes": 10197,
+              "module": "openhands.sdk.launch.resolve",
+              "origin": "site-packages/openhands/sdk/launch/resolve.py",
+              "sha256": "013b054cb88fd67ed053d8712cba335119433170df254fafe7274413e68cdfb0"
+            },
+            {
+              "bytes": 3134,
+              "module": "openhands.sdk.llm",
+              "origin": "site-packages/openhands/sdk/llm/__init__.py",
+              "sha256": "62fc6d4e85f7008e4feee58772dc65859861fc86d26dfbc7b08695e32d4209c5"
+            },
+            {
+              "bytes": 2454,
+              "module": "openhands.sdk.llm._message_normalization",
+              "origin": "site-packages/openhands/sdk/llm/_message_normalization.py",
+              "sha256": "b38e59a4a188b7fc237d84f37adec036031a51df766d56dc8c601c2b97e1f1df"
+            },
+            {
+              "bytes": 2831,
+              "module": "openhands.sdk.llm._response_stream",
+              "origin": "site-packages/openhands/sdk/llm/_response_stream.py",
+              "sha256": "3e8d44104398167fd4bfe0631b37ad4ef1370f92989cb96b4048d5dc949d9dec"
+            },
+            {
+              "bytes": 3308,
+              "module": "openhands.sdk.llm._tokenizer",
+              "origin": "site-packages/openhands/sdk/llm/_tokenizer.py",
+              "sha256": "a29456d11e18844a07d5f87bb40e4ad766fc38b9d6f44b15e443176676170e35"
+            },
+            {
+              "bytes": 782,
+              "module": "openhands.sdk.llm.auth",
+              "origin": "site-packages/openhands/sdk/llm/auth/__init__.py",
+              "sha256": "57ff67c75504e3e1993a88e65cbf2258757a87ef572ee6ef95be2754f7e11a58"
+            },
+            {
+              "bytes": 5520,
+              "module": "openhands.sdk.llm.auth.credentials",
+              "origin": "site-packages/openhands/sdk/llm/auth/credentials.py",
+              "sha256": "92974d9fe904a25c12e473ff8adaf5f0f61e5f5719d512580a977d002710f004"
+            },
+            {
+              "bytes": 36274,
+              "module": "openhands.sdk.llm.auth.openai",
+              "origin": "site-packages/openhands/sdk/llm/auth/openai.py",
+              "sha256": "b97376c195458103dd1dd9bd2d2645e13a7eb80bd7310c6cef913af3cb8cbdd1"
+            },
+            {
+              "bytes": 4159,
+              "module": "openhands.sdk.llm.call_context",
+              "origin": "site-packages/openhands/sdk/llm/call_context.py",
+              "sha256": "d13ae4715b520c884eb0ad041697ccd1bf6563abc3f30214b8b0a6fc253c92f1"
+            },
+            {
+              "bytes": 5986,
+              "module": "openhands.sdk.llm.cleanup_profile",
+              "origin": "site-packages/openhands/sdk/llm/cleanup_profile.py",
+              "sha256": "c62546e75d7fe03efc6f2c12c5cc11a0177029a05b9f6f887f360f78099a619b"
+            },
+            {
+              "bytes": 20415,
+              "module": "openhands.sdk.llm.decision",
+              "origin": "site-packages/openhands/sdk/llm/decision.py",
+              "sha256": "8be44874ebbf5abb5a3497dc71f80df5999fafb46edb6543e7f4f7ef280e1a2c"
+            },
+            {
+              "bytes": 1693,
+              "module": "openhands.sdk.llm.exceptions",
+              "origin": "site-packages/openhands/sdk/llm/exceptions/__init__.py",
+              "sha256": "b3c678084b3dee63de0e878b4fe0685e6e003ec751aa1c7e0541cfd4bacbfffd"
+            },
+            {
+              "bytes": 8037,
+              "module": "openhands.sdk.llm.exceptions.classifier",
+              "origin": "site-packages/openhands/sdk/llm/exceptions/classifier.py",
+              "sha256": "8a4656210235f25cd72a2a7d0d16e856e7a6d6f03c3a3cccf81ef44ce3e13968"
+            },
+            {
+              "bytes": 2804,
+              "module": "openhands.sdk.llm.exceptions.mapping",
+              "origin": "site-packages/openhands/sdk/llm/exceptions/mapping.py",
+              "sha256": "de9a82f0bbe50465828382209a9b2bf56758365b682f3f81da438ca249270233"
+            },
+            {
+              "bytes": 4826,
+              "module": "openhands.sdk.llm.exceptions.types",
+              "origin": "site-packages/openhands/sdk/llm/exceptions/types.py",
+              "sha256": "b544fb4768d8c68fa0ffec5e3b2bedf46baf9f70b2baa45e5d41dc04724d9ac4"
+            },
+            {
+              "bytes": 5927,
+              "module": "openhands.sdk.llm.fallback_strategy",
+              "origin": "site-packages/openhands/sdk/llm/fallback_strategy.py",
+              "sha256": "3252e249cdf0a18432ef4edbc681b18be2dfae11c629ae5458dd80a48db8daac"
+            },
+            {
+              "bytes": 143711,
+              "module": "openhands.sdk.llm.llm",
+              "origin": "site-packages/openhands/sdk/llm/llm.py",
+              "sha256": "70c73e52325504252d95b131bef95b06ab4f1b7fc70125db4a4069725deb6673"
+            },
+            {
+              "bytes": 22630,
+              "module": "openhands.sdk.llm.llm_profile_store",
+              "origin": "site-packages/openhands/sdk/llm/llm_profile_store.py",
+              "sha256": "2c50d552324070391519a10499980f2fd4ab3bc6193add9c42652ee14245e7e2"
+            },
+            {
+              "bytes": 6543,
+              "module": "openhands.sdk.llm.llm_registry",
+              "origin": "site-packages/openhands/sdk/llm/llm_registry.py",
+              "sha256": "ac9b80e4ecf1f1f23a97a485575d9fc5580703140db74d14cadc6c6e810fb770"
+            },
+            {
+              "bytes": 1988,
+              "module": "openhands.sdk.llm.llm_response",
+              "origin": "site-packages/openhands/sdk/llm/llm_response.py",
+              "sha256": "0da0550648a3e12cfe46c62145bdd451cbc9093cc205c39843d221170378ba42"
+            },
+            {
+              "bytes": 24114,
+              "module": "openhands.sdk.llm.message",
+              "origin": "site-packages/openhands/sdk/llm/message.py",
+              "sha256": "1b9f06939e5e265c35dd2fca4921da1276c1e5e262bc5b2cc8bb1dc1674904c6"
+            },
+            {
+              "bytes": 10535,
+              "module": "openhands.sdk.llm.meta_profile_store",
+              "origin": "site-packages/openhands/sdk/llm/meta_profile_store.py",
+              "sha256": "d1fb3ce7283ead2ea3cb6649010d9142db801937332d276ed3868f46db1b6703"
+            },
+            {
+              "bytes": 35939,
+              "module": "openhands.sdk.llm.mixins.fn_call_converter",
+              "origin": "site-packages/openhands/sdk/llm/mixins/fn_call_converter.py",
+              "sha256": "bb975b49f256f3f7995077c54f95194bd158510e4acae2288489563658cc6c46"
+            },
+            {
+              "bytes": 13987,
+              "module": "openhands.sdk.llm.mixins.fn_call_examples",
+              "origin": "site-packages/openhands/sdk/llm/mixins/fn_call_examples.py",
+              "sha256": "080b8176a9923f79b32d57e6655667611126d9bb8fd5ea18aa978e6f37fa5c8f"
+            },
+            {
+              "bytes": 3938,
+              "module": "openhands.sdk.llm.mixins.non_native_fc",
+              "origin": "site-packages/openhands/sdk/llm/mixins/non_native_fc.py",
+              "sha256": "048d1ec32e8c093dfd20202ebf3a660fe304ebf31eedbcf7552d7448efded6b2"
+            },
+            {
+              "bytes": 54,
+              "module": "openhands.sdk.llm.options",
+              "origin": "site-packages/openhands/sdk/llm/options/__init__.py",
+              "sha256": "127b6f3960b99300e84cc5d732462ea16310d77843f18b42f4210c0ad9ca8fba"
+            },
+            {
+              "bytes": 3386,
+              "module": "openhands.sdk.llm.options.chat_options",
+              "origin": "site-packages/openhands/sdk/llm/options/chat_options.py",
+              "sha256": "c14dae01ac64adcc1492930d672a94d00d3b06d88704d818b0f72f0e2ff8961b"
+            },
+            {
+              "bytes": 2323,
+              "module": "openhands.sdk.llm.options.common",
+              "origin": "site-packages/openhands/sdk/llm/options/common.py",
+              "sha256": "477aba00092fe9b0cc3c9c815db8f8552bd81d4fc62d6c525caab5f223c13cca"
+            },
+            {
+              "bytes": 3435,
+              "module": "openhands.sdk.llm.options.responses_options",
+              "origin": "site-packages/openhands/sdk/llm/options/responses_options.py",
+              "sha256": "c365b637a7b3105f4107547aa0dd73e4dbe4c9af3ba6da46bd7f9531a91f55b6"
+            },
+            {
+              "bytes": 12296,
+              "module": "openhands.sdk.llm.provider_connection_store",
+              "origin": "site-packages/openhands/sdk/llm/provider_connection_store.py",
+              "sha256": "d215d73680887f7f945313b3e5b16a54f7e6cc1b2dc03aee64ca8f8dc528c49d"
+            },
+            {
+              "bytes": 261,
+              "module": "openhands.sdk.llm.router",
+              "origin": "site-packages/openhands/sdk/llm/router/__init__.py",
+              "sha256": "37caa576919d2cb0966739f9473db2f0085e4a809340b1a42ce04308534c2510"
+            },
+            {
+              "bytes": 4770,
+              "module": "openhands.sdk.llm.router.base",
+              "origin": "site-packages/openhands/sdk/llm/router/base.py",
+              "sha256": "814b70b0f47872d7fb43a2a1422c9b039af2c618d229fb4169af0295a20de247"
+            },
+            {
+              "bytes": 3076,
+              "module": "openhands.sdk.llm.router.impl.multimodal",
+              "origin": "site-packages/openhands/sdk/llm/router/impl/multimodal.py",
+              "sha256": "ca623b97d6210ca1095a86958a398395e8c7015d05057fe9ce58eedbb65a4136"
+            },
+            {
+              "bytes": 656,
+              "module": "openhands.sdk.llm.router.impl.random",
+              "origin": "site-packages/openhands/sdk/llm/router/impl/random.py",
+              "sha256": "a011e815304c6bd39e0f283ead5e2c88b0a437aaca60bd2e0e564c12c781deba"
+            },
+            {
+              "bytes": 923,
+              "module": "openhands.sdk.llm.streaming",
+              "origin": "site-packages/openhands/sdk/llm/streaming.py",
+              "sha256": "5d96f396448a238842f0de3bd6f165c3830464dd20a4e8ff3fdfbc3824caabbe"
+            },
+            {
+              "bytes": 15948,
+              "module": "openhands.sdk.llm.utils.image_inline",
+              "origin": "site-packages/openhands/sdk/llm/utils/image_inline.py",
+              "sha256": "5de12e41a624307f5e541edda6c47ed650a3192ecf0d396fadacb569b072463b"
+            },
+            {
+              "bytes": 3312,
+              "module": "openhands.sdk.llm.utils.image_resize",
+              "origin": "site-packages/openhands/sdk/llm/utils/image_resize.py",
+              "sha256": "ca182535b513b4870eacfded76f743566cb2c0ddbe7fc9dbdf5683da9aef9d35"
+            },
+            {
+              "bytes": 2840,
+              "module": "openhands.sdk.llm.utils.litellm_provider",
+              "origin": "site-packages/openhands/sdk/llm/utils/litellm_provider.py",
+              "sha256": "cfe2724ff06a9bdbc07fe16a4440926a394d5efaf9cf6f4001fd52e1963ae7b2"
+            },
+            {
+              "bytes": 12393,
+              "module": "openhands.sdk.llm.utils.metrics",
+              "origin": "site-packages/openhands/sdk/llm/utils/metrics.py",
+              "sha256": "5e31d58bfe488f76f9f545daf1838e8b4b11bd466eeda9990925e93083c7787b"
+            },
+            {
+              "bytes": 22834,
+              "module": "openhands.sdk.llm.utils.model_features",
+              "origin": "site-packages/openhands/sdk/llm/utils/model_features.py",
+              "sha256": "1c3ac8aa93b22b19342271aff1d0438e479dea070b7fcd315dff1e8c415c0491"
+            },
+            {
+              "bytes": 7873,
+              "module": "openhands.sdk.llm.utils.model_info",
+              "origin": "site-packages/openhands/sdk/llm/utils/model_info.py",
+              "sha256": "132f3231baadc0d9d0e3bcfa2da89ec787632146a42cada5b89fba4efdec164d"
+            },
+            {
+              "bytes": 2801,
+              "module": "openhands.sdk.llm.utils.model_prompt_spec",
+              "origin": "site-packages/openhands/sdk/llm/utils/model_prompt_spec.py",
+              "sha256": "61ef401f2eafecc0e58acb6d562198945fcd7609acc95e5d8f9cf0b625f6c8e4"
+            },
+            {
+              "bytes": 4328,
+              "module": "openhands.sdk.llm.utils.openhands_provider",
+              "origin": "site-packages/openhands/sdk/llm/utils/openhands_provider.py",
+              "sha256": "52110989e2f6f42cfb2e0d79a62ae15eaae15f034195774e6f6115c0fdc38979"
+            },
+            {
+              "bytes": 2185,
+              "module": "openhands.sdk.llm.utils.retry_after",
+              "origin": "site-packages/openhands/sdk/llm/utils/retry_after.py",
+              "sha256": "c0353b4033cd2f7945ae4feeccb67f557f58f4743aeadabf2fe4a1c241cbf423"
+            },
+            {
+              "bytes": 7061,
+              "module": "openhands.sdk.llm.utils.retry_mixin",
+              "origin": "site-packages/openhands/sdk/llm/utils/retry_mixin.py",
+              "sha256": "c7c1090f774b75822c248c3386c40825ebc57469c135c3997cf217e6ae1d9faa"
+            },
+            {
+              "bytes": 8628,
+              "module": "openhands.sdk.llm.utils.runtime_metadata",
+              "origin": "site-packages/openhands/sdk/llm/utils/runtime_metadata.py",
+              "sha256": "ffe99aa7d144f8e247ed638eb506b60d1c4e531e455906209949860847f8747a"
+            },
+            {
+              "bytes": 22079,
+              "module": "openhands.sdk.llm.utils.telemetry",
+              "origin": "site-packages/openhands/sdk/llm/utils/telemetry.py",
+              "sha256": "027194e3eeed32a8f73b1f836afd36ba440a2195dedb939c59f9e61133c84100"
+            },
+            {
+              "bytes": 6250,
+              "module": "openhands.sdk.llm.utils.unverified_models",
+              "origin": "site-packages/openhands/sdk/llm/utils/unverified_models.py",
+              "sha256": "52af8c57b81999d838787c8a90687be150c9bb07cc453ae668e45a0c25ad53c0"
+            },
+            {
+              "bytes": 6707,
+              "module": "openhands.sdk.llm.utils.verified_models",
+              "origin": "site-packages/openhands/sdk/llm/utils/verified_models.py",
+              "sha256": "c5e0e510d03c9b6dee4c2327b0ab6118c45be04edb57f9ebbb84d2137a639f4e"
+            },
+            {
+              "bytes": 1123,
+              "module": "openhands.sdk.llm.utils.vertex_preflight",
+              "origin": "site-packages/openhands/sdk/llm/utils/vertex_preflight.py",
+              "sha256": "467702748b3dc11cffc4ca456abc173ae6823c7424410260c07b6830aea36a5d"
+            },
+            {
+              "bytes": 330,
+              "module": "openhands.sdk.logger",
+              "origin": "site-packages/openhands/sdk/logger/__init__.py",
+              "sha256": "bd9bc50d87d6d3563c01cb77b6f78cb375f14f2b0996de07793fa7e97fee8d89"
+            },
+            {
+              "bytes": 2301,
+              "module": "openhands.sdk.logger._rich_handler",
+              "origin": "site-packages/openhands/sdk/logger/_rich_handler.py",
+              "sha256": "7181a2bf8499402e978615e6fceb2737a594c905a7c439e97e9e530942203f31"
+            },
+            {
+              "bytes": 6548,
+              "module": "openhands.sdk.logger.logger",
+              "origin": "site-packages/openhands/sdk/logger/logger.py",
+              "sha256": "8f446584ff7fd62a44eb142511c8499b3287a235401a566bb425299d9bcd1a93"
+            },
+            {
+              "bytes": 3440,
+              "module": "openhands.sdk.logger.rolling",
+              "origin": "site-packages/openhands/sdk/logger/rolling.py",
+              "sha256": "13aa32d1ab2098e8591e85a5482c3440ad4f2a74ba92fb718e858b02caa51afb"
+            },
+            {
+              "bytes": 1759,
+              "module": "openhands.sdk.marketplace",
+              "origin": "site-packages/openhands/sdk/marketplace/__init__.py",
+              "sha256": "1d915fa0ee9bc4cca20a7c3b7efa186df3a64a47786702b635924771591fcb3d"
+            },
+            {
+              "bytes": 2190,
+              "module": "openhands.sdk.marketplace.registration",
+              "origin": "site-packages/openhands/sdk/marketplace/registration.py",
+              "sha256": "2d42c7e3aecf34251116a89ed491211209a6e902ceb66829949c6e2bcf2c802c"
+            },
+            {
+              "bytes": 10728,
+              "module": "openhands.sdk.marketplace.registry",
+              "origin": "site-packages/openhands/sdk/marketplace/registry.py",
+              "sha256": "e54eaffc0d1a6af095453b5a2ecdebf319eb141f53aa87d968a364aa8ddaedce"
+            },
+            {
+              "bytes": 13420,
+              "module": "openhands.sdk.marketplace.types",
+              "origin": "site-packages/openhands/sdk/marketplace/types.py",
+              "sha256": "8e0e7a1c1527103b573e98776daa2250156eaa19590cc18e3ced927e3ab7016e"
+            },
+            {
+              "bytes": 1652,
+              "module": "openhands.sdk.mcp",
+              "origin": "site-packages/openhands/sdk/mcp/__init__.py",
+              "sha256": "d3a91f7fe6fb12352dd63171c3d9f10dff8df51dbf6c88964952cb5c9c7ca82c"
+            },
+            {
+              "bytes": 12368,
+              "module": "openhands.sdk.mcp.client",
+              "origin": "site-packages/openhands/sdk/mcp/client.py",
+              "sha256": "2097ef2c5d52f16e7e7d8a78cc71d196db55cd7a17fc3bda2ac29434e18f0f15"
+            },
+            {
+              "bytes": 26896,
+              "module": "openhands.sdk.mcp.config",
+              "origin": "site-packages/openhands/sdk/mcp/config.py",
+              "sha256": "952fc4b5fc77cb8c172666e4d1f3b2538ec539a7dd40f3c84b9d17afa83e5a48"
+            },
+            {
+              "bytes": 3426,
+              "module": "openhands.sdk.mcp.definition",
+              "origin": "site-packages/openhands/sdk/mcp/definition.py",
+              "sha256": "344bc057da3b7673235ae3e2fc3e5c7c4d9c53802efef00543f95da73342befb"
+            },
+            {
+              "bytes": 448,
+              "module": "openhands.sdk.mcp.exceptions",
+              "origin": "site-packages/openhands/sdk/mcp/exceptions.py",
+              "sha256": "37883b5a3bb8db44d027b866724d5ee546e559b0bfed3a2b6fe513163d4637bd"
+            },
+            {
+              "bytes": 8608,
+              "module": "openhands.sdk.mcp.oauth",
+              "origin": "site-packages/openhands/sdk/mcp/oauth.py",
+              "sha256": "a7ddfea3055b70c14c86f965df64a1c366cb3f59b9e6677034e691bb1e36cfe9"
+            },
+            {
+              "bytes": 22530,
+              "module": "openhands.sdk.mcp.tool",
+              "origin": "site-packages/openhands/sdk/mcp/tool.py",
+              "sha256": "cf2c87225d45517e7cf48bd9ceb0d27d28f23937518123d51a2f1287074ebcd1"
+            },
+            {
+              "bytes": 17643,
+              "module": "openhands.sdk.mcp.utils",
+              "origin": "site-packages/openhands/sdk/mcp/utils.py",
+              "sha256": "818e46f0acf329f853c6e27b0978eee0230308cd6033a75ba2dd23aa83972640"
+            },
+            {
+              "bytes": 268,
+              "module": "openhands.sdk.observability",
+              "origin": "site-packages/openhands/sdk/observability/__init__.py",
+              "sha256": "f6a6de1994ec088ac657771ce9a8b1e1e9a0a764f591e1cd2528e2a157cf5c93"
+            },
+            {
+              "bytes": 24358,
+              "module": "openhands.sdk.observability.laminar",
+              "origin": "site-packages/openhands/sdk/observability/laminar.py",
+              "sha256": "af80589e6d851502458bd9d586a7925560a8fb85311710ee63c5ad0f0ad53bad"
+            },
+            {
+              "bytes": 977,
+              "module": "openhands.sdk.observability.utils",
+              "origin": "site-packages/openhands/sdk/observability/utils.py",
+              "sha256": "101eb551ac0d47e229228902ad06a05571736a4d31e6a2c200990be3a73c8796"
+            },
+            {
+              "bytes": 2828,
+              "module": "openhands.sdk.plugin",
+              "origin": "site-packages/openhands/sdk/plugin/__init__.py",
+              "sha256": "bc9ab3eef7525b547288a6f75d1179cfcc2540738d90a4541cee403d5fd854f1"
+            },
+            {
+              "bytes": 7416,
+              "module": "openhands.sdk.plugin.discovery",
+              "origin": "site-packages/openhands/sdk/plugin/discovery.py",
+              "sha256": "7b47f338cd62e744b1eba8d7f2155eb4ba251762a50c303e7b673af7ffb75790"
+            },
+            {
+              "bytes": 5255,
+              "module": "openhands.sdk.plugin.fetch",
+              "origin": "site-packages/openhands/sdk/plugin/fetch.py",
+              "sha256": "2f63406a7541646e356582f5338aaf485031983d761e447ecdb525079cb174f1"
+            },
+            {
+              "bytes": 3801,
+              "module": "openhands.sdk.plugin.format",
+              "origin": "site-packages/openhands/sdk/plugin/format/__init__.py",
+              "sha256": "87d3136fcc09394700b795f153153fba9f78cc3960e214b70320a21d0ab44f49"
+            },
+            {
+              "bytes": 10144,
+              "module": "openhands.sdk.plugin.format.agent_plugins",
+              "origin": "site-packages/openhands/sdk/plugin/format/agent_plugins.py",
+              "sha256": "aca553b0e128e4f0477a4cdbb72fe1ff861afa89b12d0bd7b197befd50934991"
+            },
+            {
+              "bytes": 14387,
+              "module": "openhands.sdk.plugin.format.agent_plugins_mcp",
+              "origin": "site-packages/openhands/sdk/plugin/format/agent_plugins_mcp.py",
+              "sha256": "8e58b23cdfea6d0e5fff50a6a7a43cfbb74dfa28bd57fb16f26213aa9485cb4e"
+            },
+            {
+              "bytes": 12154,
+              "module": "openhands.sdk.plugin.format.base",
+              "origin": "site-packages/openhands/sdk/plugin/format/base.py",
+              "sha256": "0570a74677ae469ef51325193f221440efa8ae97d811fea0af5750f059c49bd0"
+            },
+            {
+              "bytes": 6565,
+              "module": "openhands.sdk.plugin.format.claude_code",
+              "origin": "site-packages/openhands/sdk/plugin/format/claude_code.py",
+              "sha256": "0a5ffe63edad641fd96c772e1cbb7ff3c5d1e05de610f7be655641f224be4358"
+            },
+            {
+              "bytes": 4277,
+              "module": "openhands.sdk.plugin.installed",
+              "origin": "site-packages/openhands/sdk/plugin/installed.py",
+              "sha256": "979109c849e3c4cc01f49f5831890b39b9e4977aff2f09f865350d5b033ff8e0"
+            },
+            {
+              "bytes": 4491,
+              "module": "openhands.sdk.plugin.loader",
+              "origin": "site-packages/openhands/sdk/plugin/loader.py",
+              "sha256": "89252d52b8e381c5e74bcc9623c219559305c243face5b6ead773fe2057b41ad"
+            },
+            {
+              "bytes": 484,
+              "module": "openhands.sdk.plugin.paths",
+              "origin": "site-packages/openhands/sdk/plugin/paths.py",
+              "sha256": "b0c02f2bb647835e8e347408ba1aad11be8ffe76f0d2dd215f77a4eba80ae864"
+            },
+            {
+              "bytes": 11288,
+              "module": "openhands.sdk.plugin.plugin",
+              "origin": "site-packages/openhands/sdk/plugin/plugin.py",
+              "sha256": "ca6d78b6309e0834657d6ec0894f35297782cf306b28dce16c3b32391ba20c4f"
+            },
+            {
+              "bytes": 3891,
+              "module": "openhands.sdk.plugin.source",
+              "origin": "site-packages/openhands/sdk/plugin/source.py",
+              "sha256": "bf72ba8ad1af5c005fb094a6ab592601abd5f94909c5bc4293fe6f2428332bd8"
+            },
+            {
+              "bytes": 17280,
+              "module": "openhands.sdk.plugin.strict_fetch",
+              "origin": "site-packages/openhands/sdk/plugin/strict_fetch.py",
+              "sha256": "7d979028a63e2e929144c5b04d429d00fd44aed397f805fa94e06a3c9f7c525b"
+            },
+            {
+              "bytes": 15053,
+              "module": "openhands.sdk.plugin.types",
+              "origin": "site-packages/openhands/sdk/plugin/types.py",
+              "sha256": "5c7e049a22c374a62ff6bc075d7d61dfe022e5794317e9e83c0ff881b18d60a1"
+            },
+            {
+              "bytes": 1699,
+              "module": "openhands.sdk.profiles",
+              "origin": "site-packages/openhands/sdk/profiles/__init__.py",
+              "sha256": "d3980314c44b6c3d5c226dc74b79787ee90344dad6466799b4fb92b8138bc559"
+            },
+            {
+              "bytes": 22679,
+              "module": "openhands.sdk.profiles.agent_profile",
+              "origin": "site-packages/openhands/sdk/profiles/agent_profile.py",
+              "sha256": "9f801462997f973fb3b21936e5d0653dd2e9800014ab582da4c335ffc7dfd7cb"
+            },
+            {
+              "bytes": 18121,
+              "module": "openhands.sdk.profiles.agent_profile_store",
+              "origin": "site-packages/openhands/sdk/profiles/agent_profile_store.py",
+              "sha256": "48150988ea7865648db54cc980a46b0db97bd0888b7f2c132924f69eb4054c05"
+            },
+            {
+              "bytes": 5866,
+              "module": "openhands.sdk.profiles.profile_refs",
+              "origin": "site-packages/openhands/sdk/profiles/profile_refs.py",
+              "sha256": "094308cc963608f8e04919d99de77ec07ff5150616c5d22c6dfeff012e348817"
+            },
+            {
+              "bytes": 15317,
+              "module": "openhands.sdk.profiles.resolver",
+              "origin": "site-packages/openhands/sdk/profiles/resolver.py",
+              "sha256": "ff37072fd7ef34543f6b9a644219a9354e91bad49e51f65bc98bd2f1476f5a02"
+            },
+            {
+              "bytes": 3117,
+              "module": "openhands.sdk.profiles.seed",
+              "origin": "site-packages/openhands/sdk/profiles/seed.py",
+              "sha256": "cf26fdcb1c752b5861681cef6eab0988c90c1440686de379b8281dac58f7f798"
+            },
+            {
+              "bytes": 552,
+              "module": "openhands.sdk.secret",
+              "origin": "site-packages/openhands/sdk/secret/__init__.py",
+              "sha256": "dcd36e1488b2601c0daf37dcb1c816ea51575ad7877bb963f0da18680c670d48"
+            },
+            {
+              "bytes": 7191,
+              "module": "openhands.sdk.secret.secrets",
+              "origin": "site-packages/openhands/sdk/secret/secrets.py",
+              "sha256": "179d92ac0576619eb1b97678dafd3443316d6693811a484a43f853ad64a0fb2d"
+            },
+            {
+              "bytes": 1509,
+              "module": "openhands.sdk.security",
+              "origin": "site-packages/openhands/sdk/security/__init__.py",
+              "sha256": "c420898b03f1111f61c4782bacbf77ce0be5e8ab77414c9d32d3e1b540db9ce5"
+            },
+            {
+              "bytes": 10122,
+              "module": "openhands.sdk.security._shell_ast",
+              "origin": "site-packages/openhands/sdk/security/_shell_ast.py",
+              "sha256": "012e0fde8c1330aba32d5828ed0012f62803f0ed5b468b8d99eb1118fe89411b"
+            },
+            {
+              "bytes": 6063,
+              "module": "openhands.sdk.security.analyzer",
+              "origin": "site-packages/openhands/sdk/security/analyzer.py",
+              "sha256": "a4dfd0417d4fe6db4712f8854e78664e98f92367baa48f2af244b2963f71d543"
+            },
+            {
+              "bytes": 2145,
+              "module": "openhands.sdk.security.confirmation_policy",
+              "origin": "site-packages/openhands/sdk/security/confirmation_policy.py",
+              "sha256": "6ecac839fa3740e5cdc8aae6515cd0cf4ef4177c5b27bb99a7d593af844c765f"
+            },
+            {
+              "bytes": 752,
+              "module": "openhands.sdk.security.defense_in_depth",
+              "origin": "site-packages/openhands/sdk/security/defense_in_depth/__init__.py",
+              "sha256": "4a192b931caaf41afc89f74b0363e8e91e9b6a9248fe58b219a2301a48284377"
+            },
+            {
+              "bytes": 10838,
+              "module": "openhands.sdk.security.defense_in_depth.pattern",
+              "origin": "site-packages/openhands/sdk/security/defense_in_depth/pattern.py",
+              "sha256": "1e8d11fc919b3b48cf5933e4dd09066bb5f1550a705e839c765b04bd706d7cde"
+            },
+            {
+              "bytes": 31753,
+              "module": "openhands.sdk.security.defense_in_depth.policy_rails",
+              "origin": "site-packages/openhands/sdk/security/defense_in_depth/policy_rails.py",
+              "sha256": "0767c37060a2c50187dca12d7be18459d58d109214d251a6db861f9aaa9111f8"
+            },
+            {
+              "bytes": 54916,
+              "module": "openhands.sdk.security.defense_in_depth.shell_semantics",
+              "origin": "site-packages/openhands/sdk/security/defense_in_depth/shell_semantics.py",
+              "sha256": "35dc54b3f5675503a844bdffec43306b2b31812e1d0ce0489072490d544c2771"
+            },
+            {
+              "bytes": 13107,
+              "module": "openhands.sdk.security.defense_in_depth.utils",
+              "origin": "site-packages/openhands/sdk/security/defense_in_depth/utils.py",
+              "sha256": "a1841b8dc20db3ce3ae377bee3ab9520dbb170ed44f4df807d1f4be1b4f6bd26"
+            },
+            {
+              "bytes": 3678,
+              "module": "openhands.sdk.security.ensemble",
+              "origin": "site-packages/openhands/sdk/security/ensemble.py",
+              "sha256": "5c776dd68bbd6b6ca0ea22a59c7b78d71c4773bc81dff8419ccb387a914c23f9"
+            },
+            {
+              "bytes": 103,
+              "module": "openhands.sdk.security.grayswan",
+              "origin": "site-packages/openhands/sdk/security/grayswan/__init__.py",
+              "sha256": "1fe7dc4187a4ad203d0ba8bacdad365492683943dfb39148c64020dacd1990bb"
+            },
+            {
+              "bytes": 11829,
+              "module": "openhands.sdk.security.grayswan.analyzer",
+              "origin": "site-packages/openhands/sdk/security/grayswan/analyzer.py",
+              "sha256": "04e07ae0dc2d3089883fec3b7df70e9c002f1c1255b794afb1e582297612d49a"
+            },
+            {
+              "bytes": 5270,
+              "module": "openhands.sdk.security.grayswan.utils",
+              "origin": "site-packages/openhands/sdk/security/grayswan/utils.py",
+              "sha256": "bd4f064b27b4785daa31b6df46bee78dc1dc91ddececeac40ed66d42dc43bd5b"
+            },
+            {
+              "bytes": 1108,
+              "module": "openhands.sdk.security.llm_analyzer",
+              "origin": "site-packages/openhands/sdk/security/llm_analyzer.py",
+              "sha256": "c1bed53498f394a9229a1d66476c299fa2d2a81768dc6649aa1590a7cab2932e"
+            },
+            {
+              "bytes": 5323,
+              "module": "openhands.sdk.security.risk",
+              "origin": "site-packages/openhands/sdk/security/risk.py",
+              "sha256": "b9bdec25647e92fb71f4592cb9352d172d75b3da17153ec2073f00d79c96a0fb"
+            },
+            {
+              "bytes": 3079,
+              "module": "openhands.sdk.security.shell_parser",
+              "origin": "site-packages/openhands/sdk/security/shell_parser.py",
+              "sha256": "25d9987a3d4d1b366c681fff75ec6a9dfb8d4827c3a75215dcad43b88759064d"
+            },
+            {
+              "bytes": 20551,
+              "module": "openhands.sdk.security.toolshield_helpers",
+              "origin": "site-packages/openhands/sdk/security/toolshield_helpers.py",
+              "sha256": "b4c917dd1993c6aab1c2a311b9a4637bd3c31f3f5157e773e2225eee6ea9f150"
+            },
+            {
+              "bytes": 22185,
+              "module": "openhands.sdk.security.toolshield_llm_analyzer",
+              "origin": "site-packages/openhands/sdk/security/toolshield_llm_analyzer.py",
+              "sha256": "50b4f48938c55f635843bed9db55109eca9b99ed9a27d0cb03ec9771c3924230"
+            },
+            {
+              "bytes": 3540,
+              "module": "openhands.sdk.settings",
+              "origin": "site-packages/openhands/sdk/settings/__init__.py",
+              "sha256": "213a8f12038578d45745843f71e3683cdb914ad21aab464107e7aef178d85a2a"
+            },
+            {
+              "bytes": 10013,
+              "module": "openhands.sdk.settings.acp_install_catalog",
+              "origin": "site-packages/openhands/sdk/settings/acp_install_catalog.py",
+              "sha256": "fa789d1cf74b6fc0d4d84c3f776d4cf98f4bfd7265211b12bdb9d5001470a7cb"
+            },
+            {
+              "bytes": 32300,
+              "module": "openhands.sdk.settings.acp_providers",
+              "origin": "site-packages/openhands/sdk/settings/acp_providers.py",
+              "sha256": "c950f31f7b464a9288499db1b72aed59610d3b3109f11f4f0f2f63f6b28c6c5c"
+            },
+            {
+              "bytes": 9395,
+              "module": "openhands.sdk.settings.api_models",
+              "origin": "site-packages/openhands/sdk/settings/api_models.py",
+              "sha256": "82c405183b20d2cb9f2edc4f85fc5e54ab31836f0b35dd1cd79b91dcf14375b6"
+            },
+            {
+              "bytes": 1581,
+              "module": "openhands.sdk.settings.metadata",
+              "origin": "site-packages/openhands/sdk/settings/metadata.py",
+              "sha256": "bac957e1ea42fc709833920e8e1b9ef65e3c010c3500445cc524a44e37969c09"
+            },
+            {
+              "bytes": 106899,
+              "module": "openhands.sdk.settings.model",
+              "origin": "site-packages/openhands/sdk/settings/model.py",
+              "sha256": "cf999977334485cc86c07ca5d98157bc019f11c50f61839f2264ff9064070209"
+            },
+            {
+              "bytes": 3808,
+              "module": "openhands.sdk.skills",
+              "origin": "site-packages/openhands/sdk/skills/__init__.py",
+              "sha256": "76793da0393faa31972234da05073efba7311c7d807d01cfe2f74e3b22d8ed3a"
+            },
+            {
+              "bytes": 305,
+              "module": "openhands.sdk.skills.exceptions",
+              "origin": "site-packages/openhands/sdk/skills/exceptions.py",
+              "sha256": "b550526d74d71b7da76f54de6d502ecdb34d1ef9fc19272948cd5b1c29d0cef6"
+            },
+            {
+              "bytes": 4416,
+              "module": "openhands.sdk.skills.execute",
+              "origin": "site-packages/openhands/sdk/skills/execute.py",
+              "sha256": "437b18671126c16d15610412735d37a0b22c94a48920aa096bdaed7c78a32998"
+            },
+            {
+              "bytes": 2985,
+              "module": "openhands.sdk.skills.fetch",
+              "origin": "site-packages/openhands/sdk/skills/fetch.py",
+              "sha256": "ee740cbdb13573a22e404dade2e7001dc8cc7324d046c413b2e513ef94eee767"
+            },
+            {
+              "bytes": 9300,
+              "module": "openhands.sdk.skills.installed",
+              "origin": "site-packages/openhands/sdk/skills/installed.py",
+              "sha256": "77ed88f46bc2725a376e69b9fa1fc088b1b640ec1bb2a9ab1c7246f83f3dfa2e"
+            },
+            {
+              "bytes": 60895,
+              "module": "openhands.sdk.skills.skill",
+              "origin": "site-packages/openhands/sdk/skills/skill.py",
+              "sha256": "362d38917cf77ea45c3ae6173008dd501871b458c44bf6733e85cd8ae356b411"
+            },
+            {
+              "bytes": 1060,
+              "module": "openhands.sdk.skills.trigger",
+              "origin": "site-packages/openhands/sdk/skills/trigger.py",
+              "sha256": "12a6000029768d994e8d896273752568c3cbc33e6ee3041bda8d3f3afba2ce12"
+            },
+            {
+              "bytes": 1813,
+              "module": "openhands.sdk.skills.types",
+              "origin": "site-packages/openhands/sdk/skills/types.py",
+              "sha256": "2efc82bde1c14addbe83d2dba6bfde40cbce77878406325bde2ac058bf8ecc4d"
+            },
+            {
+              "bytes": 25009,
+              "module": "openhands.sdk.skills.utils",
+              "origin": "site-packages/openhands/sdk/skills/utils.py",
+              "sha256": "21c16776eeda2533bf7da399e80bf36f35556147111a041609944cf5f7fb5b40"
+            },
+            {
+              "bytes": 1034,
+              "module": "openhands.sdk.subagent",
+              "origin": "site-packages/openhands/sdk/subagent/__init__.py",
+              "sha256": "d8bed92dd757220ec0f270c5a6b21183462b0e371fa56134b31ef167c646d74d"
+            },
+            {
+              "bytes": 7667,
+              "module": "openhands.sdk.subagent.load",
+              "origin": "site-packages/openhands/sdk/subagent/load.py",
+              "sha256": "f0c36042b281074aabd60c83b985a025ac89a938acb6a4b44b8ae63f2c5ba73c"
+            },
+            {
+              "bytes": 17107,
+              "module": "openhands.sdk.subagent.registry",
+              "origin": "site-packages/openhands/sdk/subagent/registry.py",
+              "sha256": "c83d46eb715d6f13e50ecd539ba4360f049fffb322ca43ebeea5b7fa867a6915"
+            },
+            {
+              "bytes": 14221,
+              "module": "openhands.sdk.subagent.schema",
+              "origin": "site-packages/openhands/sdk/subagent/schema.py",
+              "sha256": "b32b00f3833f18ea2cf8af10468c0ecf788e8c5c70bd006f87cadfff91727a1c"
+            },
+            {
+              "bytes": 4304,
+              "module": "openhands.sdk.subagent.scope",
+              "origin": "site-packages/openhands/sdk/subagent/scope.py",
+              "sha256": "3574ccf2b7975d04b020e3d1ebee6700c80d989db08d12b9bb7a7e5e53120c9e"
+            },
+            {
+              "bytes": 1668,
+              "module": "openhands.sdk.tool",
+              "origin": "site-packages/openhands/sdk/tool/__init__.py",
+              "sha256": "7ff1b2745fc2308e4531c96b395c46066b00356879a0dcb9eb0a4684d1842a79"
+            },
+            {
+              "bytes": 3460,
+              "module": "openhands.sdk.tool.builtins",
+              "origin": "site-packages/openhands/sdk/tool/builtins/__init__.py",
+              "sha256": "216efcc2e12e85913e6d54815acc34233eba9e053b93a452f233b946fdf8b3e1"
+            },
+            {
+              "bytes": 20641,
+              "module": "openhands.sdk.tool.builtins.classify_and_switch_llm",
+              "origin": "site-packages/openhands/sdk/tool/builtins/classify_and_switch_llm.py",
+              "sha256": "3300c2d675fd8d3d326a830bc310888588edc495c46d9cca3ada499fb1021ce7"
+            },
+            {
+              "bytes": 3191,
+              "module": "openhands.sdk.tool.builtins.finish",
+              "origin": "site-packages/openhands/sdk/tool/builtins/finish.py",
+              "sha256": "f943f564e041b20e2bf9f73d672d7ff353bc643dd892bbaead95f0feb2ee3b20"
+            },
+            {
+              "bytes": 6978,
+              "module": "openhands.sdk.tool.builtins.invoke_skill",
+              "origin": "site-packages/openhands/sdk/tool/builtins/invoke_skill.py",
+              "sha256": "1d544352a285e71b358ccdf3793be8870fcc348ea356187495071e8c6c314d99"
+            },
+            {
+              "bytes": 6231,
+              "module": "openhands.sdk.tool.builtins.switch_llm",
+              "origin": "site-packages/openhands/sdk/tool/builtins/switch_llm.py",
+              "sha256": "ecaced0ad8b3a4591266abd8e2e3fcea743a0b5f6108cfd5952868eb764cac7a"
+            },
+            {
+              "bytes": 4105,
+              "module": "openhands.sdk.tool.builtins.think",
+              "origin": "site-packages/openhands/sdk/tool/builtins/think.py",
+              "sha256": "fed00118fc0beebe9d398859032eaabc9f8a4c69e2d10422e6b62b14137ed6af"
+            },
+            {
+              "bytes": 11466,
+              "module": "openhands.sdk.tool.builtins.vision_inspect",
+              "origin": "site-packages/openhands/sdk/tool/builtins/vision_inspect.py",
+              "sha256": "ac7350e3f62a16d75278e662e0a86cc585131cba0b55ade6817a40f6da8b512b"
+            },
+            {
+              "bytes": 15983,
+              "module": "openhands.sdk.tool.client_tool",
+              "origin": "site-packages/openhands/sdk/tool/client_tool.py",
+              "sha256": "fff913c251dbf6042b94658b8eb14d30fc7d78987b6077da7f35a360594ab110"
+            },
+            {
+              "bytes": 6984,
+              "module": "openhands.sdk.tool.defaults",
+              "origin": "site-packages/openhands/sdk/tool/defaults.py",
+              "sha256": "357f005b575289537b6173568dbb12e457886211f9b2dc65ef6d08d823815f0f"
+            },
+            {
+              "bytes": 10747,
+              "module": "openhands.sdk.tool.registry",
+              "origin": "site-packages/openhands/sdk/tool/registry.py",
+              "sha256": "314f2b3d9118f18ae89d15540cc3475561b8af6674d31e5f9c3df9f3c6152319"
+            },
+            {
+              "bytes": 17104,
+              "module": "openhands.sdk.tool.schema",
+              "origin": "site-packages/openhands/sdk/tool/schema.py",
+              "sha256": "f5fc98aba25c0823cad763bbde8be105a89617305d4510c0409dbb0ea595c760"
+            },
+            {
+              "bytes": 1835,
+              "module": "openhands.sdk.tool.spec",
+              "origin": "site-packages/openhands/sdk/tool/spec.py",
+              "sha256": "3e0014f98a5bd694ecbd6760adaba20b85ef1d487a45ab5a7a9ffe0aa80d7b1d"
+            },
+            {
+              "bytes": 36435,
+              "module": "openhands.sdk.tool.tool",
+              "origin": "site-packages/openhands/sdk/tool/tool.py",
+              "sha256": "a64a09f179873de01dea635d315923453c8fe0f90ea7ca2c13404c1334d43c32"
+            },
+            {
+              "bytes": 640,
+              "module": "openhands.sdk.utils",
+              "origin": "site-packages/openhands/sdk/utils/__init__.py",
+              "sha256": "0098e9735d64b63f5b9c3ac5c7deaa058a6fb25fce38b9b232c7d8346cb94bc1"
+            },
+            {
+              "bytes": 9320,
+              "module": "openhands.sdk.utils.async_executor",
+              "origin": "site-packages/openhands/sdk/utils/async_executor.py",
+              "sha256": "99b4f4229b19365ccc538685b347a38437705c207b5e449938efc910771f14ae"
+            },
+            {
+              "bytes": 4969,
+              "module": "openhands.sdk.utils.cipher",
+              "origin": "site-packages/openhands/sdk/utils/cipher.py",
+              "sha256": "211ce28c7fc690f9899edb09b49ea99c7b40b71e67eb1a5f91a2c821c8f89f1d"
+            },
+            {
+              "bytes": 4887,
+              "module": "openhands.sdk.utils.command",
+              "origin": "site-packages/openhands/sdk/utils/command.py",
+              "sha256": "39b37aedff435e346b2a39e7470655c1bedc424a6ca21ecf4d0ccaed0ddb372c"
+            },
+            {
+              "bytes": 515,
+              "module": "openhands.sdk.utils.datetime",
+              "origin": "site-packages/openhands/sdk/utils/datetime.py",
+              "sha256": "cc2740ee4b6274afda130b6888f47f0bea925c2db069308ea7f23ff64fe4b462"
+            },
+            {
+              "bytes": 6578,
+              "module": "openhands.sdk.utils.deprecation",
+              "origin": "site-packages/openhands/sdk/utils/deprecation.py",
+              "sha256": "97396d5e85a916686cff8587e022343ceba3dd2136dc2e071bfd80b7ffca72e6"
+            },
+            {
+              "bytes": 1546,
+              "module": "openhands.sdk.utils.files",
+              "origin": "site-packages/openhands/sdk/utils/files.py",
+              "sha256": "ec66797d031e7d5cecce3f423d21efe970793ee445bace99a7eacbafc801eee9"
+            },
+            {
+              "bytes": 1638,
+              "module": "openhands.sdk.utils.github",
+              "origin": "site-packages/openhands/sdk/utils/github.py",
+              "sha256": "97efcb40ac3cdb4740fd4f0d9837666917803e180c016a9f1f5a11322d6ae4e0"
+            },
+            {
+              "bytes": 2553,
+              "module": "openhands.sdk.utils.masking",
+              "origin": "site-packages/openhands/sdk/utils/masking.py",
+              "sha256": "80ee7e00fc5e992778cf27623e88d6941366859b20dc7d2b0fefc005095c15ed"
+            },
+            {
+              "bytes": 14695,
+              "module": "openhands.sdk.utils.models",
+              "origin": "site-packages/openhands/sdk/utils/models.py",
+              "sha256": "0c86d06ddb49357877531cc01b5f0fe3b29ffbea2a0d980987180e6c243c8236"
+            },
+            {
+              "bytes": 1956,
+              "module": "openhands.sdk.utils.paging",
+              "origin": "site-packages/openhands/sdk/utils/paging.py",
+              "sha256": "9172ef3c5ab961221d99fe8046105316053063e2f2e115736bc8c67cc5e31363"
+            },
+            {
+              "bytes": 4580,
+              "module": "openhands.sdk.utils.path",
+              "origin": "site-packages/openhands/sdk/utils/path.py",
+              "sha256": "d86e03bdfbe559a82e55745132b835d6a5908138158ae753e6b88ebbb4c6f933"
+            },
+            {
+              "bytes": 8982,
+              "module": "openhands.sdk.utils.pydantic_secrets",
+              "origin": "site-packages/openhands/sdk/utils/pydantic_secrets.py",
+              "sha256": "62938c8ac39d60445222b14fd804c4b5c642cdbf3d936045345ca3e13f8a98dc"
+            },
+            {
+              "bytes": 13713,
+              "module": "openhands.sdk.utils.redact",
+              "origin": "site-packages/openhands/sdk/utils/redact.py",
+              "sha256": "c337891daf5b69797bd9af4455c3f50c6b5fb017b05979c9cbb503c61d68f841"
+            },
+            {
+              "bytes": 4459,
+              "module": "openhands.sdk.utils.truncate",
+              "origin": "site-packages/openhands/sdk/utils/truncate.py",
+              "sha256": "f513dfd3c3e004275684dfbe82ccd5d5c8a4ac65db65a4f55d39bab25d8aa3de"
+            },
+            {
+              "bytes": 1820,
+              "module": "openhands.sdk.utils.visualize",
+              "origin": "site-packages/openhands/sdk/utils/visualize.py",
+              "sha256": "8d26b82a590e3a60fd0e12041492be9096a271a2b2df25b409b07caed9ce01d8"
+            },
+            {
+              "bytes": 594,
+              "module": "openhands.sdk.workspace",
+              "origin": "site-packages/openhands/sdk/workspace/__init__.py",
+              "sha256": "7072c487314ac61660fe917a9dff2ad38517142ed10baddbc436a1687488e35a"
+            },
+            {
+              "bytes": 9537,
+              "module": "openhands.sdk.workspace.base",
+              "origin": "site-packages/openhands/sdk/workspace/base.py",
+              "sha256": "0c41c50b4542af180c930c89c451189196993af09fbfdd9c74c3519136291602"
+            },
+            {
+              "bytes": 7385,
+              "module": "openhands.sdk.workspace.local",
+              "origin": "site-packages/openhands/sdk/workspace/local.py",
+              "sha256": "c6c63ee9b2c6b3d59db6877b3202afc84742b19563b16d8d25b4405b92a58cb2"
+            },
+            {
+              "bytes": 1382,
+              "module": "openhands.sdk.workspace.models",
+              "origin": "site-packages/openhands/sdk/workspace/models.py",
+              "sha256": "05463c3468343b85e8cef461defdc694aacdd17b2ebd4c9b40029792098e0d67"
+            },
+            {
+              "bytes": 199,
+              "module": "openhands.sdk.workspace.remote",
+              "origin": "site-packages/openhands/sdk/workspace/remote/__init__.py",
+              "sha256": "0b69512217e84cac99b3db170fcc87e9be13e581cebdd30f9ab88c98f507e6e4"
+            },
+            {
+              "bytes": 7651,
+              "module": "openhands.sdk.workspace.remote.async_remote_workspace",
+              "origin": "site-packages/openhands/sdk/workspace/remote/async_remote_workspace.py",
+              "sha256": "24b127b794636ec363982de94eb85ebfed879405c26a8192b7e7da76824778f9"
+            },
+            {
+              "bytes": 40096,
+              "module": "openhands.sdk.workspace.remote.base",
+              "origin": "site-packages/openhands/sdk/workspace/remote/base.py",
+              "sha256": "a5518a4447dd6e4d3ac0a7575c2a017b7b6c286216bc5bd880bfb431b3763ccd"
+            },
+            {
+              "bytes": 16537,
+              "module": "openhands.sdk.workspace.remote.remote_workspace_mixin",
+              "origin": "site-packages/openhands/sdk/workspace/remote/remote_workspace_mixin.py",
+              "sha256": "0e55f7ab273c4a52df2d7ce17fcec39d88481a521f14f17daaf21a30df1ada8c"
+            },
+            {
+              "bytes": 24404,
+              "module": "openhands.sdk.workspace.repo",
+              "origin": "site-packages/openhands/sdk/workspace/repo.py",
+              "sha256": "94662329f91ed81cfd19479d7a7b155a466fb3d51fd4127c89e9a9b8098e9cc0"
+            },
+            {
+              "bytes": 1296,
+              "module": "openhands.sdk.workspace.workspace",
+              "origin": "site-packages/openhands/sdk/workspace/workspace.py",
+              "sha256": "39fd6bdb3dd6fe95d2815f2ed74b1443cec286d680e64843e8727f3ed273e9a6"
+            }
+          ],
+          "unique_hashed_files": 3838
+        },
+        "source_pins": {
+          "compiled_server_binary_qualified": false,
+          "contract_sha256": "8b93570bc72936d3a7f7373857a5a8aa102075be507c80d934b5191747ebd688",
+          "fresh_pycache_prefix": true,
+          "image_file_policy": "REGULAR_STABLE_IDENTITY_ON_LONGEST_OBSERVED_READONLY_MOUNT",
+          "image_hardlink_roots": [
+            "/usr/local/lib/python3.13"
+          ],
+          "input_and_corpus_single_link_required": true,
+          "matched_bytes": 1417442,
+          "matched_files": 67,
+          "maximum_source_link_count": 2,
+          "observed_manifest_sha256": "214b6e5fb66c82fa8783699c552b31297d15fc5848d9aa83bff1613d9d1d8459",
+          "source_files_with_multiple_links": 67
+        }
+      },
+      "qualifications": {
+        "compiled_canvas_server_qualified": false,
+        "direct_local_conversation_qualified": true,
+        "first_message_ambient_paths_qualified": false,
+        "full_agent_tool_initialization_qualified": false,
+        "installed_agent_construction_qualified": true,
+        "installed_imports_qualified": true,
+        "live_application_admission_qualified": false,
+        "model_or_inference_qualified": false,
+        "normal_site_startup_qualified": false,
+        "request_model_validation_qualified": true,
+        "reviewed_source_pins_matched": true,
+        "server_no_message_creation_qualified": false
+      },
+      "schema_version": 1,
+      "scope": "real_installed_python_packages_fixed_public_fixture",
+      "shutdown": {
+        "explicit_local_close_required_if_constructed": true,
+        "host_exact_container_cleanup_required": true,
+        "interpreter_atexit_callbacks_executed": false,
+        "normal_interpreter_and_sdk_shutdown_qualified": false
+      },
+      "stages": [
+        {
+          "code": "COMPLETED",
+          "name": "input_and_environment",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "kernel_boundary",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "source_pins",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "distribution_inventory",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "installed_imports",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "request_validation",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "launch_source",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "agent_construction",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "direct_local_conversation",
+          "status": "PASS"
+        },
+        {
+          "code": "PINNED_SERVER_START_REQUIRES_FORBIDDEN_GIT",
+          "name": "server_no_message_creation",
+          "status": "NOT_RUN"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "imported_module_inventory",
+          "status": "PASS"
+        }
+      ]
+    },
+    "completed": true,
+    "elapsed_ms": 33966.925,
+    "error_code": null,
+    "schema_version": 1,
+    "scope": "installed_no_message_server_factory_owned_workspace",
+    "server": {
+      "captured_output": {
+        "hashed_prefix_bytes": 0,
+        "observed_bytes": 0,
+        "overflow": false,
+        "raw_content_emitted": false,
+        "scope": "python_stdout_and_stderr_streams",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "contract_sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8",
+      "controls": {
+        "cleanup": {
+          "central_renewal_task_cancelled": true,
+          "credential_map_cleared": true,
+          "event_service_closed": true,
+          "idle_eviction_task_absent": true,
+          "local_conversation_closed": true,
+          "normal_sdk_or_interpreter_shutdown_qualified": false,
+          "record_map_cleared": true,
+          "run_executor_released": true,
+          "service_fully_entered": true,
+          "service_map_cleared": true
+        },
+        "event_loop_cleanup": {
+          "all_sdk_threads_or_normal_shutdown_qualified": false,
+          "async_generators_shutdown_observed": true,
+          "default_executor_thread_count": 1,
+          "default_executor_threads_observed_joined": true,
+          "other_asyncio_tasks_absent": true
+        },
+        "factory": {
+          "agent_not_ready": true,
+          "always_confirm": true,
+          "autotitle_disabled": true,
+          "bash_service_absent": true,
+          "browser_disabled": true,
+          "candidate_llm_retained": true,
+          "central_renewal_task_created": true,
+          "condenser_and_critic_disabled": true,
+          "conversation_id_matches": true,
+          "conversation_lease_lifecycle_qualified": false,
+          "created_new_conversation": true,
+          "event_log_empty": true,
+          "explicit_skills_and_context_secrets_empty": true,
+          "final_materialized_tool_map_qualified": false,
+          "finish_only_default_control": true,
+          "goal_task_absent": true,
+          "hook_processor_not_created": true,
+          "idle_eviction_disabled": true,
+          "initial_state_subscription_activity_expected": true,
+          "lease_disabled_by_explicit_configuration": true,
+          "max_iterations_eight": true,
+          "mcp_empty": true,
+          "no_credentials_or_mcp_provider": true,
+          "one_owned_conversation": true,
+          "one_terminal_spec": true,
+          "plugins_not_loaded": true,
+          "real_conversation_service": true,
+          "real_event_service": true,
+          "real_local_conversation": true,
+          "returned_id_matches": true,
+          "run_task_absent": true,
+          "security_analyzer_none": true,
+          "single_concurrent_run": true,
+          "skill_loading_flags_and_memory_disabled": true,
+          "stuck_detection_enabled": true,
+          "tool_concurrency_one": true,
+          "tools_not_initialized": true,
+          "webhooks_empty": true,
+          "workspace_matches_owned_copy": true
+        },
+        "fresh_state": {
+          "default_memory_disabled": true,
+          "process_telemetry_disabled": true,
+          "settings_file_absent_after": true,
+          "settings_file_absent_before": true,
+          "settings_store_empty": true
+        },
+        "persistence": {
+          "base_state_json_present": true,
+          "contents_emitted": false,
+          "fresh_owned_conversation_only": true,
+          "meta_json_present": true
+        }
+      },
+      "elapsed_ms": 33966.925,
+      "entry_source": {
+        "bytes": 47858,
+        "identity_verified_by_host_not_process": true,
+        "origin": "probe/server_workspace_probe.py",
+        "sha256": "4e596397918b8eca248621340ca9e9e4fd459fbe0b824a9a68a9d95ccf2ce3de"
+      },
+      "error_code": null,
+      "guard": {
+        "all_subprocess_internals_intercepted": false,
+        "application_methods_stubbed_to_success": false,
+        "asyncio_self_pipe": {
+          "closed_or_never_opened": true,
+          "completed": true,
+          "loop_creations": 1,
+          "raw_socketpair_attempts": 1,
+          "socket_creation_attempts": 2,
+          "socket_pair_observed": true,
+          "source_verified": true,
+          "wakeup_bytes_received": 11,
+          "wakeup_bytes_sent": 11,
+          "wakeup_read_attempts": 22,
+          "wakeup_send_attempts": 11,
+          "window_closed": true
+        },
+        "counts": {},
+        "denied_process_attempts": [],
+        "git_validation": {
+          "binary_verified": true,
+          "completed": true,
+          "environment_rechecked": true,
+          "expected_output_observed": true,
+          "process_attempts": 1,
+          "returncode": 0,
+          "source_verified": true,
+          "validation_calls": 1,
+          "window_closed": true
+        },
+        "python_interception_is_os_sandbox": false,
+        "unexpected_denials": 0
+      },
+      "limits": {
+        "overall_cooperative_seconds": 60.0,
+        "python_log_bytes": 262144,
+        "report_bytes": 131072,
+        "separate_host_deadline_and_cleanup_required": true
+      },
+      "provenance": {
+        "extra_source_pins": {
+          "contract_sha256": "0e4ed3cddb8e418ea19ab5b3079df14c71b474c4cb9faf74b326590cb3aa2bd8",
+          "files": [
+            {
+              "bytes": 4712,
+              "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/pub_sub.py",
+              "sha256": "e31445a25784143a524fa797003accb78c170327057b81640261c27b3aee7c37"
+            },
+            {
+              "bytes": 6283,
+              "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/managed_llm_key.py",
+              "sha256": "311942c67257bf2891ddf94340c9b00a7d32c9c8cc6bde40538b1a187f79cba3"
+            },
+            {
+              "bytes": 2688,
+              "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/telemetry/__init__.py",
+              "sha256": "83c8d91a2055afe45ec7f440b18499769e949973491e5e6a15c070c1bb401ef6"
+            },
+            {
+              "bytes": 7939,
+              "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/telemetry/service.py",
+              "sha256": "1245d1bfd8414c4f46267732b5fd5ea5f09258bb1cd935e510f25551a975511e"
+            },
+            {
+              "bytes": 11253,
+              "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/telemetry/sink.py",
+              "sha256": "fd7423b047435c82441e4c160e417979d63083a98efa3855023a3f448eaedee5"
+            },
+            {
+              "bytes": 2394,
+              "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/async_utils.py",
+              "sha256": "d1dfd9f21c7415a3dc524a097d8336aa84e4fdc9da36717a16680aa2fbc48cef"
+            },
+            {
+              "bytes": 48551,
+              "path": "/usr/local/lib/python3.13/asyncio/selector_events.py",
+              "sha256": "1938ac8e095741b3c1237c6d7b72ede732b9dcbbe7452d81c171e2e9e48bb259"
+            },
+            {
+              "bytes": 81336,
+              "path": "/usr/local/lib/python3.13/asyncio/base_events.py",
+              "sha256": "8bde9b41993d4d903675fd6b74593568aa0e0d695c62138ce26fe4a2fa32234e"
+            },
+            {
+              "bytes": 7234,
+              "path": "/usr/local/lib/python3.13/asyncio/runners.py",
+              "sha256": "6b95ce20871b9e39c260c95d51a5f21153bbf8ca8cfe2b53156b6261620652da"
+            },
+            {
+              "bytes": 29810,
+              "path": "/usr/local/lib/python3.13/asyncio/events.py",
+              "sha256": "c017571fec58a3f291da00ad160cd015612f90b1bc76407ed7ac1e36dc7a3110"
+            },
+            {
+              "bytes": 55153,
+              "path": "/usr/local/lib/python3.13/asyncio/unix_events.py",
+              "sha256": "64b1574995db94abc82553b12e271f4de179b1563fd2aa798ee2810755792b2d"
+            },
+            {
+              "bytes": 38218,
+              "path": "/usr/local/lib/python3.13/socket.py",
+              "sha256": "382289c864b6a74abf0f411ec254a1dea596a45463746b05a590f9547db19d03"
+            },
+            {
+              "bytes": 4082768,
+              "path": "/usr/bin/git",
+              "sha256": "356db14e102d68a1a37d8a1ac577dfd678d45d46e92f468bef8b7154e7bfdc60"
+            }
+          ],
+          "full_native_library_closure_qualified": false,
+          "manifest_sha256": "58a4b6b2369e11399a5a569f9c855d85bc16d01fa712e6ce6b8f47f1b8b0172b",
+          "matched_bytes": 4378339,
+          "matched_files": 13
+        },
+        "imported_modules": {
+          "baseline_module_records_retained": true,
+          "file_backed_module_count": 4030,
+          "hashed_bytes": 105464080,
+          "manifest_sha256": "6bf515781152f45c313cab8fbc2b8a9161ddf2bc8b2f612918bdc9e607369340",
+          "native_library_and_frozen_module_closure_qualified": false,
+          "new_sdk_server_tools_modules": [
+            {
+              "bytes": 27249,
+              "module": "openhands.agent_server.bash_service",
+              "origin": "site-packages/openhands/agent_server/bash_service.py",
+              "sha256": "89dbdcfb3cc3dc41b6ada0603003b1702c83b9e1dde70364d13f8bbab62dae87"
+            },
+            {
+              "bytes": 130894,
+              "module": "openhands.agent_server.conversation_service",
+              "origin": "site-packages/openhands/agent_server/conversation_service.py",
+              "sha256": "5b41a9b671c1da4de1790024e82b413cb8bb45b86db2c3cbd3f1c2fc5a304930"
+            },
+            {
+              "bytes": 114277,
+              "module": "openhands.agent_server.event_service",
+              "origin": "site-packages/openhands/agent_server/event_service.py",
+              "sha256": "9a846bdbc87c109696aaf1ed18c1594d8b22aab2dadf925d275b40b429e7b14e"
+            },
+            {
+              "bytes": 2345,
+              "module": "openhands.agent_server.local_storage",
+              "origin": "site-packages/openhands/agent_server/local_storage.py",
+              "sha256": "5caf164ea6eec2d9af29447506de7b2cbf2159ea26919e05b6407cf2b1e4e2b9"
+            },
+            {
+              "bytes": 6283,
+              "module": "openhands.agent_server.managed_llm_key",
+              "origin": "site-packages/openhands/agent_server/managed_llm_key.py",
+              "sha256": "311942c67257bf2891ddf94340c9b00a7d32c9c8cc6bde40538b1a187f79cba3"
+            },
+            {
+              "bytes": 27073,
+              "module": "openhands.agent_server.models",
+              "origin": "site-packages/openhands/agent_server/models.py",
+              "sha256": "10c182a6b87b47a31e37e4a5e859ba9b616ac97478a998d3a6de9f0b8d9e966b"
+            },
+            {
+              "bytes": 4712,
+              "module": "openhands.agent_server.pub_sub",
+              "origin": "site-packages/openhands/agent_server/pub_sub.py",
+              "sha256": "e31445a25784143a524fa797003accb78c170327057b81640261c27b3aee7c37"
+            },
+            {
+              "bytes": 6844,
+              "module": "openhands.agent_server.server_details_router",
+              "origin": "site-packages/openhands/agent_server/server_details_router.py",
+              "sha256": "2878f452207b56f25e37d3332b08658a447e1bc8c36ff2cc57d0aa4fbaa1f34d"
+            },
+            {
+              "bytes": 2688,
+              "module": "openhands.agent_server.telemetry",
+              "origin": "site-packages/openhands/agent_server/telemetry/__init__.py",
+              "sha256": "83c8d91a2055afe45ec7f440b18499769e949973491e5e6a15c070c1bb401ef6"
+            },
+            {
+              "bytes": 5294,
+              "module": "openhands.agent_server.telemetry.factory",
+              "origin": "site-packages/openhands/agent_server/telemetry/factory.py",
+              "sha256": "ab4915a2a08d4e9347bd0fec1836ac8bd514fa18f249cc3135e69178047e65dc"
+            },
+            {
+              "bytes": 10628,
+              "module": "openhands.agent_server.telemetry.models",
+              "origin": "site-packages/openhands/agent_server/telemetry/models.py",
+              "sha256": "9ccaef660be79680aff30e11aebcb0e3aca7f8337789dd9f6d5c739d8c3e4495"
+            },
+            {
+              "bytes": 7129,
+              "module": "openhands.agent_server.telemetry.policy",
+              "origin": "site-packages/openhands/agent_server/telemetry/policy.py",
+              "sha256": "711a64f5e80d2c0f9334bc2208a376f32e1499ad1c5f4a4720fbf16d9447025a"
+            },
+            {
+              "bytes": 12609,
+              "module": "openhands.agent_server.telemetry.sanitizer",
+              "origin": "site-packages/openhands/agent_server/telemetry/sanitizer.py",
+              "sha256": "defe027d52536593fdaa93452f00749f21f537d442a6271e1eb436a7ed9b86ad"
+            },
+            {
+              "bytes": 7939,
+              "module": "openhands.agent_server.telemetry.service",
+              "origin": "site-packages/openhands/agent_server/telemetry/service.py",
+              "sha256": "1245d1bfd8414c4f46267732b5fd5ea5f09258bb1cd935e510f25551a975511e"
+            },
+            {
+              "bytes": 11253,
+              "module": "openhands.agent_server.telemetry.sink",
+              "origin": "site-packages/openhands/agent_server/telemetry/sink.py",
+              "sha256": "fd7423b047435c82441e4c160e417979d63083a98efa3855023a3f448eaedee5"
+            },
+            {
+              "bytes": 13409,
+              "module": "openhands.agent_server.telemetry.subscriber",
+              "origin": "site-packages/openhands/agent_server/telemetry/subscriber.py",
+              "sha256": "75a3f915143063e593ca8a978ae305316e4489c3cb7cb7bbae5f766b62945506"
+            },
+            {
+              "bytes": 1913,
+              "module": "openhands.agent_server.utils",
+              "origin": "site-packages/openhands/agent_server/utils.py",
+              "sha256": "1251eda660482768c3fa4536f65ee39dcccaef9c8914aef85f16bdac0f364a29"
+            },
+            {
+              "bytes": 1183,
+              "module": "openhands.sdk.conversation.goal",
+              "origin": "site-packages/openhands/sdk/conversation/goal/__init__.py",
+              "sha256": "46b3e3c8da090f80a57b8455f51cde4e8a55c2312d6c57bc71545d1c11bb921a"
+            },
+            {
+              "bytes": 4922,
+              "module": "openhands.sdk.conversation.goal.controller",
+              "origin": "site-packages/openhands/sdk/conversation/goal/controller.py",
+              "sha256": "eb6922cd87a46fb78c28a47906fe0e01010bad9bea00d048eadbacaa3f82af43"
+            },
+            {
+              "bytes": 4631,
+              "module": "openhands.sdk.conversation.goal.judge",
+              "origin": "site-packages/openhands/sdk/conversation/goal/judge.py",
+              "sha256": "7b9095dce1bd41f86baa53f5301888a2202f8d7a93bf1ffa19a87b47e49eee9b"
+            },
+            {
+              "bytes": 2285,
+              "module": "openhands.sdk.conversation.goal.prompts",
+              "origin": "site-packages/openhands/sdk/conversation/goal/prompts.py",
+              "sha256": "25e5c3eec40419fda2a1c8053d6d07784ecc6d594c06aab02f395be4fcc750dd"
+            },
+            {
+              "bytes": 2003,
+              "module": "openhands.sdk.conversation.goal.runner",
+              "origin": "site-packages/openhands/sdk/conversation/goal/runner.py",
+              "sha256": "20362715f27015ca9a2bbda88acf148e37aad778e3d9f443f324ac8d7ae7aa0b"
+            },
+            {
+              "bytes": 2394,
+              "module": "openhands.sdk.utils.async_utils",
+              "origin": "site-packages/openhands/sdk/utils/async_utils.py",
+              "sha256": "d1dfd9f21c7415a3dc524a097d8336aa84e4fdc9da36717a16680aa2fbc48cef"
+            },
+            {
+              "bytes": 1862,
+              "module": "openhands.tools",
+              "origin": "site-packages/openhands/tools/__init__.py",
+              "sha256": "1cd83c0ef1ba285794edfc1100e36b49541d235102e7dce081d821aaefe20ed6"
+            },
+            {
+              "bytes": 1001,
+              "module": "openhands.tools.ask_oracle",
+              "origin": "site-packages/openhands/tools/ask_oracle/__init__.py",
+              "sha256": "61159c5d86936f495f89dee3f7743796218c52b28e63e2f1395ecdac82941a23"
+            },
+            {
+              "bytes": 3683,
+              "module": "openhands.tools.ask_oracle.definition",
+              "origin": "site-packages/openhands/tools/ask_oracle/definition.py",
+              "sha256": "8b57ae63d32ad5e7a8cc7a59e7f045ad2182cad8f9986a99b06d00e190e846fa"
+            },
+            {
+              "bytes": 4058,
+              "module": "openhands.tools.ask_oracle.impl",
+              "origin": "site-packages/openhands/tools/ask_oracle/impl.py",
+              "sha256": "3bec2ad943cfb98a821d3bbc7419fbd4ddccf8d1fbffe1f91888261960794de3"
+            },
+            {
+              "bytes": 434,
+              "module": "openhands.tools.delegate",
+              "origin": "site-packages/openhands/tools/delegate/__init__.py",
+              "sha256": "c1f67fa171ca63dea4102de3d0e0c2ed3ca2391e27151b203c452e3a12afa9f2"
+            },
+            {
+              "bytes": 1795,
+              "module": "openhands.tools.delegate.definition",
+              "origin": "site-packages/openhands/tools/delegate/definition.py",
+              "sha256": "833dcc278266c95ecc3085b1df1945d931354cfc109da3d90bab5437f576f7ee"
+            },
+            {
+              "bytes": 17753,
+              "module": "openhands.tools.delegate.impl",
+              "origin": "site-packages/openhands/tools/delegate/impl.py",
+              "sha256": "3e1764599e8a56d8cd1350a20a1d561939ceab8c1273875c60c66acd69a3f4b2"
+            },
+            {
+              "bytes": 166,
+              "module": "openhands.tools.delegate.visualizer",
+              "origin": "site-packages/openhands/tools/delegate/visualizer.py",
+              "sha256": "b40bad58102f9267538197d8c84f6c4508c9ca382e3b5539a34b73bb979fcf2d"
+            },
+            {
+              "bytes": 337,
+              "module": "openhands.tools.file_editor",
+              "origin": "site-packages/openhands/tools/file_editor/__init__.py",
+              "sha256": "97a33dd4249bd6554e5ad7a0fffcbbb7c044d8748e635c79182f1d8eb4c95494"
+            },
+            {
+              "bytes": 10712,
+              "module": "openhands.tools.file_editor.definition",
+              "origin": "site-packages/openhands/tools/file_editor/definition.py",
+              "sha256": "da48687fd40e93c943a1634d6326bcf95e624e3bde7ff8e66be693a6035dbf4a"
+            },
+            {
+              "bytes": 33481,
+              "module": "openhands.tools.file_editor.editor",
+              "origin": "site-packages/openhands/tools/file_editor/editor.py",
+              "sha256": "a1d735d4406ebc9984f4ea002d994b629ecdd85719878df401dfbb18e22cc833"
+            },
+            {
+              "bytes": 1490,
+              "module": "openhands.tools.file_editor.exceptions",
+              "origin": "site-packages/openhands/tools/file_editor/exceptions.py",
+              "sha256": "ca35cad9cc9f2cafe88b568dc3b8c9edbe9a0cf7e5697f3328a6864339d2307f"
+            },
+            {
+              "bytes": 3589,
+              "module": "openhands.tools.file_editor.impl",
+              "origin": "site-packages/openhands/tools/file_editor/impl.py",
+              "sha256": "35353ad394ff6d856dba8201376219059e8d7e4eb57d23970ca4afa41148e4ea"
+            },
+            {
+              "bytes": 0,
+              "module": "openhands.tools.file_editor.utils",
+              "origin": "site-packages/openhands/tools/file_editor/utils/__init__.py",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "bytes": 67,
+              "module": "openhands.tools.file_editor.utils.config",
+              "origin": "site-packages/openhands/tools/file_editor/utils/config.py",
+              "sha256": "8f2420d150037dccb9e36fd316664d0b9d076b07c2f49540b4616b4c9f975d6a"
+            },
+            {
+              "bytes": 1013,
+              "module": "openhands.tools.file_editor.utils.constants",
+              "origin": "site-packages/openhands/tools/file_editor/utils/constants.py",
+              "sha256": "a5b3f2bfd5bde9d792be138735c8fad8bf6461219135ce98c06f7e20c7507f33"
+            },
+            {
+              "bytes": 4637,
+              "module": "openhands.tools.file_editor.utils.diff",
+              "origin": "site-packages/openhands/tools/file_editor/utils/diff.py",
+              "sha256": "c7b47e5340a655ed98b287c05838f90db44ac52fe4f33635c0d4ad1dd965b802"
+            },
+            {
+              "bytes": 8451,
+              "module": "openhands.tools.file_editor.utils.encoding",
+              "origin": "site-packages/openhands/tools/file_editor/utils/encoding.py",
+              "sha256": "6fe560f95e7450e216879c2e2633b490380f713d1ff00d526f9f646bb078b0a8"
+            },
+            {
+              "bytes": 5624,
+              "module": "openhands.tools.file_editor.utils.file_cache",
+              "origin": "site-packages/openhands/tools/file_editor/utils/file_cache.py",
+              "sha256": "9adecacd489bff549ebdbbeac8e743d92e991f49fe9c9d754e32173d66ca4d90"
+            },
+            {
+              "bytes": 4626,
+              "module": "openhands.tools.file_editor.utils.history",
+              "origin": "site-packages/openhands/tools/file_editor/utils/history.py",
+              "sha256": "77448b6375241be3b93bf91a5f30bb1cf4fb98202d0ce1422265595216c2fd19"
+            },
+            {
+              "bytes": 1158,
+              "module": "openhands.tools.preset",
+              "origin": "site-packages/openhands/tools/preset/__init__.py",
+              "sha256": "3afd00a6d1d37dbb705cd54a1a2241ff0d04c2e41697efa5ab7adf6b2cd48214"
+            },
+            {
+              "bytes": 5996,
+              "module": "openhands.tools.preset.default",
+              "origin": "site-packages/openhands/tools/preset/default.py",
+              "sha256": "514fc343d371cc21287dc2a5fcc19e2bf173514618a25d3601c3b7adc93a1a1f"
+            },
+            {
+              "bytes": 3136,
+              "module": "openhands.tools.preset.gemini",
+              "origin": "site-packages/openhands/tools/preset/gemini.py",
+              "sha256": "146dc17098e79bab432c88e0e8488315392cc7995554122787f269cdad261e95"
+            },
+            {
+              "bytes": 2615,
+              "module": "openhands.tools.preset.gpt5",
+              "origin": "site-packages/openhands/tools/preset/gpt5.py",
+              "sha256": "e382cebfa32770ff57f5053ba67d547dd8d897c79cf33294f63514eed5184792"
+            },
+            {
+              "bytes": 5682,
+              "module": "openhands.tools.preset.planning",
+              "origin": "site-packages/openhands/tools/preset/planning.py",
+              "sha256": "48e7b603936bfa3920400a2e08a182ca8dd47d129a501f316c0140e7d9baf710"
+            },
+            {
+              "bytes": 892,
+              "module": "openhands.tools.preset.task_outcome",
+              "origin": "site-packages/openhands/tools/preset/task_outcome.py",
+              "sha256": "91cac1017b18a9fb7742ca5757ac65da6811cdbbda78ba5f3c54786c80f3e0a0"
+            },
+            {
+              "bytes": 771,
+              "module": "openhands.tools.task",
+              "origin": "site-packages/openhands/tools/task/__init__.py",
+              "sha256": "3861e69bdf460932480442a4245536404b542d8f0b9cab77fd2ae1610c2a2e89"
+            },
+            {
+              "bytes": 10543,
+              "module": "openhands.tools.task.definition",
+              "origin": "site-packages/openhands/tools/task/definition.py",
+              "sha256": "27074986b7f0e3891225a06c3ee5a81600c8884267a95f800698f38cc8a5a981"
+            },
+            {
+              "bytes": 2527,
+              "module": "openhands.tools.task.impl",
+              "origin": "site-packages/openhands/tools/task/impl.py",
+              "sha256": "3c388f2e0fe39ca7daf05806ad0a66401822e4122b95dab464feda432251203c"
+            },
+            {
+              "bytes": 20021,
+              "module": "openhands.tools.task.manager",
+              "origin": "site-packages/openhands/tools/task/manager.py",
+              "sha256": "5266483a9f9ba4eef6e31eddcee2b744935476e3a031045b431d30943fa9770a"
+            },
+            {
+              "bytes": 9847,
+              "module": "openhands.tools.task.visualizer",
+              "origin": "site-packages/openhands/tools/task/visualizer.py",
+              "sha256": "e4c91cf435b92ffa788e7958d05d69c404c244f63eeb86962f6c84b1cc96fd59"
+            },
+            {
+              "bytes": 302,
+              "module": "openhands.tools.task_tracker",
+              "origin": "site-packages/openhands/tools/task_tracker/__init__.py",
+              "sha256": "3559b7084fc29080144a315ec61ec72d732989b27f0e1f09f0e3a8c364a51352"
+            },
+            {
+              "bytes": 12507,
+              "module": "openhands.tools.task_tracker.definition",
+              "origin": "site-packages/openhands/tools/task_tracker/definition.py",
+              "sha256": "eec7a8c9b70a2d4b4302854745be4c00951700b00c534664aae217d5779b32ca"
+            },
+            {
+              "bytes": 657,
+              "module": "openhands.tools.terminal",
+              "origin": "site-packages/openhands/tools/terminal/__init__.py",
+              "sha256": "2f989030c56141b07fa760c44b118aa3aec3f64be35345c8551f0b06e43b1e26"
+            },
+            {
+              "bytes": 2740,
+              "module": "openhands.tools.terminal.constants",
+              "origin": "site-packages/openhands/tools/terminal/constants.py",
+              "sha256": "3406178c1b4ec373721a5901a307542b3102f38c3e70b49b5d724bb59e598ec5"
+            },
+            {
+              "bytes": 14969,
+              "module": "openhands.tools.terminal.definition",
+              "origin": "site-packages/openhands/tools/terminal/definition.py",
+              "sha256": "a978161b8512762607288fe1e3459dfd9b9d3ed79f46b6495cda9d5d2da6e3a3"
+            },
+            {
+              "bytes": 4745,
+              "module": "openhands.tools.terminal.descriptions",
+              "origin": "site-packages/openhands/tools/terminal/descriptions.py",
+              "sha256": "cd5c835f19f62d6fa94dfff2c38e9e5517a404951b859c65e2279afc5cf76cf5"
+            },
+            {
+              "bytes": 3009,
+              "module": "openhands.tools.terminal.env",
+              "origin": "site-packages/openhands/tools/terminal/env.py",
+              "sha256": "6b152263c31f2ca660f6c70498ebbb64035775a19898e6d1020a56d937f071bd"
+            },
+            {
+              "bytes": 24261,
+              "module": "openhands.tools.terminal.impl",
+              "origin": "site-packages/openhands/tools/terminal/impl.py",
+              "sha256": "e2a9aa8414e2f604bf9b6f06d463df7233ed68e7225d1958920badb885dec599"
+            },
+            {
+              "bytes": 3672,
+              "module": "openhands.tools.terminal.metadata",
+              "origin": "site-packages/openhands/tools/terminal/metadata.py",
+              "sha256": "de4898e63f61c4cd9745d25a71e08946f1552f668aefa08a616debbd613975a8"
+            },
+            {
+              "bytes": 1232,
+              "module": "openhands.tools.terminal.terminal",
+              "origin": "site-packages/openhands/tools/terminal/terminal/__init__.py",
+              "sha256": "5e0a1c57d3bff1ff88a0c721b93274a0a52d55454dfe816901c1d00fd9c63244"
+            },
+            {
+              "bytes": 6400,
+              "module": "openhands.tools.terminal.terminal.factory",
+              "origin": "site-packages/openhands/tools/terminal/terminal/factory.py",
+              "sha256": "7597ce1549fe19ea95b497b153d2d1caed28d66a2a074e888aca9b0b357e6a55"
+            },
+            {
+              "bytes": 8381,
+              "module": "openhands.tools.terminal.terminal.interface",
+              "origin": "site-packages/openhands/tools/terminal/terminal/interface.py",
+              "sha256": "f1e89e56ff32135c525dcba19c3847f09ed4857bd3f0c7989818b0ed817e2d7b"
+            },
+            {
+              "bytes": 1475,
+              "module": "openhands.tools.terminal.terminal.process_priority",
+              "origin": "site-packages/openhands/tools/terminal/terminal/process_priority.py",
+              "sha256": "4d2789da5c47cf4729396c0db18a3bb7e522cbfccc51c810d1da7846280e687c"
+            },
+            {
+              "bytes": 19897,
+              "module": "openhands.tools.terminal.terminal.subprocess_terminal",
+              "origin": "site-packages/openhands/tools/terminal/terminal/subprocess_terminal.py",
+              "sha256": "ca67ff05fed0a0bcd992a91e05e7abdb8b89419b97c28a5a607674b385a71461"
+            },
+            {
+              "bytes": 32279,
+              "module": "openhands.tools.terminal.terminal.terminal_session",
+              "origin": "site-packages/openhands/tools/terminal/terminal/terminal_session.py",
+              "sha256": "72504a4d34aa571ded0e56ff2c765cc09acab23df789d0fa9237a86ae5d8e1e0"
+            },
+            {
+              "bytes": 11817,
+              "module": "openhands.tools.terminal.terminal.tmux_pane_pool",
+              "origin": "site-packages/openhands/tools/terminal/terminal/tmux_pane_pool.py",
+              "sha256": "69d8886a27477a1712d45ed7e0f2c41e775243f64c7832e1524ca2fd5642b794"
+            },
+            {
+              "bytes": 14322,
+              "module": "openhands.tools.terminal.terminal.tmux_terminal",
+              "origin": "site-packages/openhands/tools/terminal/terminal/tmux_terminal.py",
+              "sha256": "5329e37a03c985d50b95f76b80b343ae1fea540fd15c41f8e5257efc729ad133"
+            },
+            {
+              "bytes": 3272,
+              "module": "openhands.tools.terminal.timeout_policy",
+              "origin": "site-packages/openhands/tools/terminal/timeout_policy.py",
+              "sha256": "6dc79814a63cfb3a117e7970fe31aa6096cf51058776b88299427540953c7250"
+            },
+            {
+              "bytes": 392,
+              "module": "openhands.tools.terminal.utils",
+              "origin": "site-packages/openhands/tools/terminal/utils/__init__.py",
+              "sha256": "4587dfb2fe45f1bf52194d1f1ddce7a7b5da1743b71321ff7feb41c4cc001541"
+            },
+            {
+              "bytes": 6707,
+              "module": "openhands.tools.terminal.utils.command",
+              "origin": "site-packages/openhands/tools/terminal/utils/command.py",
+              "sha256": "7b0ca9a1fc2effed2a12a7894c0cc9a17b0e9db91c7aecca298c4816836b264c"
+            },
+            {
+              "bytes": 7709,
+              "module": "openhands.tools.terminal.utils.escape_filter",
+              "origin": "site-packages/openhands/tools/terminal/utils/escape_filter.py",
+              "sha256": "8ba5e11bfdb879af03efe7c7f8b5319c7a6b6fefa740c20ca389ac4313d0742f"
+            },
+            {
+              "bytes": 490,
+              "module": "openhands.tools.workflow",
+              "origin": "site-packages/openhands/tools/workflow/__init__.py",
+              "sha256": "ed41388325ffa11ed0cc210844a9408f735642b839146abd118b0b6901aeaf77"
+            },
+            {
+              "bytes": 7004,
+              "module": "openhands.tools.workflow.definition",
+              "origin": "site-packages/openhands/tools/workflow/definition.py",
+              "sha256": "8e9c6d310a390eaf512dd143c13b29a343b9e4eaa4fb16e71cc4f1eb042833c6"
+            },
+            {
+              "bytes": 19454,
+              "module": "openhands.tools.workflow.impl",
+              "origin": "site-packages/openhands/tools/workflow/impl.py",
+              "sha256": "82b14e07364a06a3a0cf58fdb3fbb59311f44386f93fae9b4b241dc6d7068b99"
+            }
+          ],
+          "normal_site_and_pth_startup_executed": false,
+          "other_module_records_emitted": false,
+          "unique_hashed_files": 3974
+        },
+        "request": {
+          "base_candidate_sha256": "0de9932bec1d5a1d726348272e60840e9f8c04140be5b136b622e472b7c2dd26",
+          "changed_fields": [
+            "workspace.working_dir"
+          ],
+          "conversation_id_preserved": true,
+          "derived_request_sha256": "509709c194acc642018e0b67ef7b02d58e9910d3882854b0a19e74cd740837f5"
+        },
+        "workspace": {
+          "directories": [
+            ".git",
+            ".git/objects",
+            ".git/refs",
+            ".git/refs/heads",
+            "docs"
+          ],
+          "files": [
+            {
+              "bytes": 22,
+              "path": ".git/HEAD",
+              "sha256": "2362c787ce59983d07046f8ceb04d708313e73db3483fda145cc8f0af7bfd727"
+            },
+            {
+              "bytes": 50,
+              "path": ".git/config",
+              "sha256": "850b95ebbbb9dc7827cb07d1099222cebf6e0d98f7294879fbdbb49c1fc6de64"
+            },
+            {
+              "bytes": 5783,
+              "path": "AGENTS.md",
+              "sha256": "90c21b15d0aaebb27003b6196d642eb6f40d30505c33abf28f8a193ed535f226"
+            },
+            {
+              "bytes": 17123,
+              "path": "README.md",
+              "sha256": "85828daafc970b269e0d8194fdd582115b79a780a6f83dcef3a771dcf13a81bd"
+            },
+            {
+              "bytes": 4331,
+              "path": "docs/OWNER_AUTHORIZATION.md",
+              "sha256": "dc9af35a0eb2cd4933721d9cc4b4a1aeeca2ba8bf71ec32381df95064c2e003a"
+            },
+            {
+              "bytes": 27167,
+              "path": "docs/TESTING.md",
+              "sha256": "8213709309891922c45c595d8a1e98000fdbab35365f46ca2cffe31a0a04a40c"
+            }
+          ],
+          "git_commits_or_remotes_created": false,
+          "git_metadata_files": 2,
+          "manifest_sha256": "a429c17ba25d0b8292f2eaa4f20b5d8bbdceef19f04f17133a579fde709d9447",
+          "public_corpus_files": 4,
+          "source_checkout_or_private_state_copied": false
+        }
+      },
+      "qualifications": {
+        "compiled_canvas_server_qualified": false,
+        "conversation_lease_lifecycle_qualified": false,
+        "derived_request_validated": true,
+        "event_loop_cleanup_qualified": true,
+        "extra_source_pins_matched": true,
+        "first_message_ambient_paths_qualified": false,
+        "full_agent_tool_initialization_qualified": false,
+        "full_fastapi_application_qualified": false,
+        "http_authentication_qualified": false,
+        "live_application_admission_qualified": false,
+        "model_or_inference_qualified": false,
+        "no_message_service_factory_qualified": true,
+        "normal_interpreter_and_sdk_shutdown_qualified": false,
+        "owned_workspace_verified": true,
+        "service_cleanup_qualified": true
+      },
+      "stages": [
+        {
+          "code": "COMPLETED",
+          "name": "extra_source_pins",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "owned_workspace",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "server_imports",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "derived_request",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "event_loop_creation",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "server_factory",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "server_cleanup",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "event_loop_cleanup",
+          "status": "PASS"
+        },
+        {
+          "code": "COMPLETED",
+          "name": "imported_module_inventory",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "probe_stdout_bytes": 95014,
+  "probe_stdout_sha256": "4e69e501f841374b5e59d23a4f4ab7d9f339db6f03c14dc25af1b519affa30d0",
+  "qualification_result": "SERVER_FACTORY_NO_MESSAGE_QUALIFIED",
+  "run_id": "ced2f42ca82b4212b4c5075300bf6666",
+  "schema_version": 1,
+  "scope": "installed_server_factory_cpu_only",
+  "sdk_tool_execution": false,
+  "seconds": 35.781
+}

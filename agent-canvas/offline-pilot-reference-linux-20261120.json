@@ -1,0 +1,771 @@
+{
+  "admission": "BLOCKED",
+  "bootstrap_manifest": [
+    {
+      "basename": "python3.12",
+      "bytes": 30894944,
+      "module_id": "python",
+      "role": "interpreter",
+      "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+    },
+    {
+      "basename": "__future__.py",
+      "bytes": 5218,
+      "module_id": "__future__",
+      "role": "python_bootstrap_module",
+      "sha256": "981d4c398849f9ebcab72300d9c1fe288fd6d7f28957b3b3fa3a493a5836d95c"
+    },
+    {
+      "basename": "offline_pilot_harness.py",
+      "bytes": 49433,
+      "module_id": "__main__",
+      "role": "python_bootstrap_module",
+      "sha256": "9a73413bd676fd21b01af0d77a98af67e0e71fe50dbfae5453b14a366fb6879c"
+    },
+    {
+      "basename": "_collections_abc.py",
+      "bytes": 32089,
+      "module_id": "_collections_abc",
+      "role": "python_bootstrap_module",
+      "sha256": "d4945c8410c4bab351741b04bca3de066f7c27ed7e38df89e206a96617102ffb"
+    },
+    {
+      "basename": "_compression.py",
+      "bytes": 5681,
+      "module_id": "_compression",
+      "role": "python_bootstrap_module",
+      "sha256": "3ad5d60627477a60939ee44fc1bb3a05dbe8fb52f0f75039b8f5d8f1a278b981"
+    },
+    {
+      "basename": "_bootstrap_external.py",
+      "bytes": 69428,
+      "module_id": "_frozen_importlib_external",
+      "role": "python_bootstrap_module",
+      "sha256": "e6ad72f3f0f9b65c99ab52598cd02ab748511dcdce1dd51f18dace9be9a680c6"
+    },
+    {
+      "basename": "_weakrefset.py",
+      "bytes": 5893,
+      "module_id": "_weakrefset",
+      "role": "python_bootstrap_module",
+      "sha256": "91895a451d06e9f521a1171b31b9b19bc9740f35af00d4fa106338ab7167c9ac"
+    },
+    {
+      "basename": "abc.py",
+      "bytes": 6538,
+      "module_id": "abc",
+      "role": "python_bootstrap_module",
+      "sha256": "e558702a95cdce3febd289da021715d2b92bc43995b8a1bc58dfa1c3d8010287"
+    },
+    {
+      "basename": "argparse.py",
+      "bytes": 101155,
+      "module_id": "argparse",
+      "role": "python_bootstrap_module",
+      "sha256": "7cc582dcb3b76e2c957f78a3f74e9809d6c311d6aab7bcaa2c9954d0cbff5f30"
+    },
+    {
+      "basename": "ast.py",
+      "bytes": 64452,
+      "module_id": "ast",
+      "role": "python_bootstrap_module",
+      "sha256": "b515c23dbbc459329d3b802a3aac742cc456d7472e66f7ed6e9dc97e40596d7d"
+    },
+    {
+      "basename": "bisect.py",
+      "bytes": 3423,
+      "module_id": "bisect",
+      "role": "python_bootstrap_module",
+      "sha256": "f1cf7b85fc36b5da249813fc5ab97d9464f8cc1bc817f7146206fa2713e35999"
+    },
+    {
+      "basename": "bz2.py",
+      "bytes": 11847,
+      "module_id": "bz2",
+      "role": "python_bootstrap_module",
+      "sha256": "76ab3252924e71e859d7d90e8d3db13b6554975cfcac0fdadced4de7f8779330"
+    },
+    {
+      "basename": "codecs.py",
+      "bytes": 36870,
+      "module_id": "codecs",
+      "role": "python_bootstrap_module",
+      "sha256": "7b7839e53a77961153240aecfe11edc8054d05b1dedd83894450dae21ec05785"
+    },
+    {
+      "basename": "__init__.py",
+      "bytes": 52378,
+      "module_id": "collections",
+      "role": "python_bootstrap_module",
+      "sha256": "7fdb04dd248ab37909f46d2085bfee56b32d7e91e49ad3a2fad99c453295659b"
+    },
+    {
+      "basename": "abc.py",
+      "bytes": 119,
+      "module_id": "collections.abc",
+      "role": "python_bootstrap_module",
+      "sha256": "9cb4208f99128a0489b6c8e6c61637617dd7d4250c59e065491957eda084dd10"
+    },
+    {
+      "basename": "contextlib.py",
+      "bytes": 27637,
+      "module_id": "contextlib",
+      "role": "python_bootstrap_module",
+      "sha256": "8b7a477f978a8532852fd81e241c78182516bc4975d672d580a5848a76e11eb6"
+    },
+    {
+      "basename": "copy.py",
+      "bytes": 8412,
+      "module_id": "copy",
+      "role": "python_bootstrap_module",
+      "sha256": "cbd25547933176fcf6bb05c2adc9f4796d15ac20b9b82dcf890daea7203daeab"
+    },
+    {
+      "basename": "copyreg.py",
+      "bytes": 7614,
+      "module_id": "copyreg",
+      "role": "python_bootstrap_module",
+      "sha256": "c8eda41f05c6bf95a4da4726a530409d2485ae060b8d019b3a8034389a15d3e9"
+    },
+    {
+      "basename": "datetime.py",
+      "bytes": 268,
+      "module_id": "datetime",
+      "role": "python_bootstrap_module",
+      "sha256": "ef20dc6b3554cd585dddffdc573f1f9a7a54c522f2a3fb4576c44edbb1e14238"
+    },
+    {
+      "basename": "__init__.py",
+      "bytes": 5884,
+      "module_id": "encodings",
+      "role": "python_bootstrap_module",
+      "sha256": "78c4744d407690f321565488710b5aaf6486b5afa8d185637aa1e7633ab59cd8"
+    },
+    {
+      "basename": "aliases.py",
+      "bytes": 15677,
+      "module_id": "encodings.aliases",
+      "role": "python_bootstrap_module",
+      "sha256": "6fdcc49ba23a0203ae6cf28e608f8e6297d7c4d77d52e651db3cb49b9564c6d2"
+    },
+    {
+      "basename": "utf_8.py",
+      "bytes": 1005,
+      "module_id": "encodings.utf_8",
+      "role": "python_bootstrap_module",
+      "sha256": "ba0cac060269583523ca9506473a755203037c57d466a11aa89a30a5f6756f3d"
+    },
+    {
+      "basename": "enum.py",
+      "bytes": 81540,
+      "module_id": "enum",
+      "role": "python_bootstrap_module",
+      "sha256": "f35e542d8c4c1d2b5e910138d726fa48774925f3c4dc5462793ebcb66aa55501"
+    },
+    {
+      "basename": "fnmatch.py",
+      "bytes": 5999,
+      "module_id": "fnmatch",
+      "role": "python_bootstrap_module",
+      "sha256": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc"
+    },
+    {
+      "basename": "functools.py",
+      "bytes": 37940,
+      "module_id": "functools",
+      "role": "python_bootstrap_module",
+      "sha256": "de4a1d37c795e2a065124b5c49357893433bc6bb111b41277ccc9930ef08d4c9"
+    },
+    {
+      "basename": "genericpath.py",
+      "bytes": 5572,
+      "module_id": "genericpath",
+      "role": "python_bootstrap_module",
+      "sha256": "2b0b35d2206778af4081cf81dd9b513876e72c35a55bec941402e1fa62b1f1aa"
+    },
+    {
+      "basename": "gettext.py",
+      "bytes": 21320,
+      "module_id": "gettext",
+      "role": "python_bootstrap_module",
+      "sha256": "a5c249a522b6b8e3aa6f1b12a8bcc09508b99ad612b58d2fc973db27ea3b7cc3"
+    },
+    {
+      "basename": "hashlib.py",
+      "bytes": 9349,
+      "module_id": "hashlib",
+      "role": "python_bootstrap_module",
+      "sha256": "6dbdebf270868b391080e21dc9687eddfaf321c965ad979f68d3f5c423c613ab"
+    },
+    {
+      "basename": "io.py",
+      "bytes": 3582,
+      "module_id": "io",
+      "role": "python_bootstrap_module",
+      "sha256": "7cec3cb8ac004058dd0a5af246e6d950fb59c7ddd0058fda48bcb3fcb98d8822"
+    },
+    {
+      "basename": "ipaddress.py",
+      "bytes": 81414,
+      "module_id": "ipaddress",
+      "role": "python_bootstrap_module",
+      "sha256": "ba8d3389ff084fcb232b48204ec04f2b3ea4bd0eadf7b18c814947d185de2c64"
+    },
+    {
+      "basename": "__init__.py",
+      "bytes": 14020,
+      "module_id": "json",
+      "role": "python_bootstrap_module",
+      "sha256": "d5d41e2c29049515d295d81a6d40b4890fbec8d8482cfb401630f8ef2f77e4d5"
+    },
+    {
+      "basename": "decoder.py",
+      "bytes": 12525,
+      "module_id": "json.decoder",
+      "role": "python_bootstrap_module",
+      "sha256": "382cd02af6f7efede5a6d4abbcda1015e5c7a75794b0016022878f9cf32a24f6"
+    },
+    {
+      "basename": "encoder.py",
+      "bytes": 16075,
+      "module_id": "json.encoder",
+      "role": "python_bootstrap_module",
+      "sha256": "52bfb1b66029cc70fa3bd7fe11df9f2e03922d413407a341b387a22c987f24f8"
+    },
+    {
+      "basename": "scanner.py",
+      "bytes": 2434,
+      "module_id": "json.scanner",
+      "role": "python_bootstrap_module",
+      "sha256": "572958017eae8842eeddd0e3d18d3c56cc0a197348224915e1d87ce937841764"
+    },
+    {
+      "basename": "keyword.py",
+      "bytes": 1073,
+      "module_id": "keyword",
+      "role": "python_bootstrap_module",
+      "sha256": "18c2be738c04ad20ad375f6a71db34b3823c7f40b0340f5294d0e89f3c9b093b"
+    },
+    {
+      "basename": "locale.py",
+      "bytes": 78599,
+      "module_id": "locale",
+      "role": "python_bootstrap_module",
+      "sha256": "3988c5419552d5b9f0bef3695102376f79357f0f440e9cd1f32c501f966e6ef3"
+    },
+    {
+      "basename": "lzma.py",
+      "bytes": 13277,
+      "module_id": "lzma",
+      "role": "python_bootstrap_module",
+      "sha256": "58fb9d2fdc8a8af7b25e218f17ea3b51bdfa53bdf40f440ab33c605974ca5c2e"
+    },
+    {
+      "basename": "ntpath.py",
+      "bytes": 30404,
+      "module_id": "ntpath",
+      "role": "python_bootstrap_module",
+      "sha256": "6c0d55ee892f98ef87b1ed3c50c9dfc7e267a98d2db47e08d3dc67529af56725"
+    },
+    {
+      "basename": "offline_pilot_builder.py",
+      "bytes": 17696,
+      "module_id": "offline_pilot_builder",
+      "role": "python_bootstrap_module",
+      "sha256": "52d562014c0956ec200aad0560d79847d62fd46efad2e9be3e5417700a6846a3"
+    },
+    {
+      "basename": "operator.py",
+      "bytes": 10965,
+      "module_id": "operator",
+      "role": "python_bootstrap_module",
+      "sha256": "b2af20f67667203c1730e686cc5d0427becc94db4c97f1d3efe3ed2158473f6a"
+    },
+    {
+      "basename": "os.py",
+      "bytes": 40821,
+      "module_id": "os",
+      "role": "python_bootstrap_module",
+      "sha256": "54c43a1fc69c979c70d8f7d097174cee163bfe59937723ee353043dd4a0211e1"
+    },
+    {
+      "basename": "posixpath.py",
+      "bytes": 17356,
+      "module_id": "os.path",
+      "role": "python_bootstrap_module",
+      "sha256": "03825681086638649a43480954f7f6a16b4da3bd41ece956864ae96e4f795cd9"
+    },
+    {
+      "basename": "pathlib.py",
+      "bytes": 51052,
+      "module_id": "pathlib",
+      "role": "python_bootstrap_module",
+      "sha256": "10ba48ae8063cfe7589436041d0d4628c05f427c7709cf8e75e486f8930cc32c"
+    },
+    {
+      "basename": "random.py",
+      "bytes": 34689,
+      "module_id": "random",
+      "role": "python_bootstrap_module",
+      "sha256": "de48263a837339c7e01cf9f3c4d756696e0e0775f7778eb9cf81ad5b00134569"
+    },
+    {
+      "basename": "__init__.py",
+      "bytes": 16315,
+      "module_id": "re",
+      "role": "python_bootstrap_module",
+      "sha256": "8ff3c37c63b917fcf8dc8d50993a502292a3dc159e41de4f4018c72a53d1c07b"
+    },
+    {
+      "basename": "_casefix.py",
+      "bytes": 5444,
+      "module_id": "re._casefix",
+      "role": "python_bootstrap_module",
+      "sha256": "1b12d9136f23db6c3f6f26053fefc15ca964b886838c7b9c1fabf8d2efc1e5c8"
+    },
+    {
+      "basename": "_compiler.py",
+      "bytes": 26399,
+      "module_id": "re._compiler",
+      "role": "python_bootstrap_module",
+      "sha256": "c75620761098a70ed75b9accef63ef2881d8abb6d4e5cbfd10074bd165eefe4d"
+    },
+    {
+      "basename": "_constants.py",
+      "bytes": 5930,
+      "module_id": "re._constants",
+      "role": "python_bootstrap_module",
+      "sha256": "fa4fdb200f238f9e7817b63892b0d69833d8165134801e775e10cc113348a375"
+    },
+    {
+      "basename": "_parser.py",
+      "bytes": 41201,
+      "module_id": "re._parser",
+      "role": "python_bootstrap_module",
+      "sha256": "a51a85b37cf3f44ba7ff25754da5f31306e4ccfa6eb3c017f9d37bdf4e770840"
+    },
+    {
+      "basename": "reprlib.py",
+      "bytes": 7148,
+      "module_id": "reprlib",
+      "role": "python_bootstrap_module",
+      "sha256": "e177bc70da83a7fbcde6fd261dc15da34e8a20873b1cccd4f9a1f8f27cca3779"
+    },
+    {
+      "basename": "selectors.py",
+      "bytes": 19671,
+      "module_id": "selectors",
+      "role": "python_bootstrap_module",
+      "sha256": "1eeb102373e18c96311203f30c516e785bd8642275aa0bd66e43a284c9692385"
+    },
+    {
+      "basename": "shutil.py",
+      "bytes": 56198,
+      "module_id": "shutil",
+      "role": "python_bootstrap_module",
+      "sha256": "53496e06742fe008fee2bccc8caeac77473e69923bec05358bd43eea467db1f8"
+    },
+    {
+      "basename": "signal.py",
+      "bytes": 2495,
+      "module_id": "signal",
+      "role": "python_bootstrap_module",
+      "sha256": "0363c964c90ac0b3e515de5749205e6e6454051a1211058375d84d91eab6071a"
+    },
+    {
+      "basename": "socket.py",
+      "bytes": 37815,
+      "module_id": "socket",
+      "role": "python_bootstrap_module",
+      "sha256": "7d4d4c66e6f4bcc961ab462c4f08002ca97def8713a4be1c7373bdbd970a5274"
+    },
+    {
+      "basename": "stat.py",
+      "bytes": 5485,
+      "module_id": "stat",
+      "role": "python_bootstrap_module",
+      "sha256": "052af0327eae6941b69b05c088b3e748f79995635f80ac4cc7125eb333eb4c77"
+    },
+    {
+      "basename": "subprocess.py",
+      "bytes": 88747,
+      "module_id": "subprocess",
+      "role": "python_bootstrap_module",
+      "sha256": "85d29b2bf0249f5436838298c9a60ee93508b1102e9ac43b001f8a7e7ae8f375"
+    },
+    {
+      "basename": "tempfile.py",
+      "bytes": 32386,
+      "module_id": "tempfile",
+      "role": "python_bootstrap_module",
+      "sha256": "2eea4401f4f29d0d3647ed6fc8bcf6aa1daf879c8aa407a8ea310edac9dfc317"
+    },
+    {
+      "basename": "threading.py",
+      "bytes": 60200,
+      "module_id": "threading",
+      "role": "python_bootstrap_module",
+      "sha256": "846f450ae794e4aab823a163f8c71d27751148af33e91dd3de886686a4e8ebfb"
+    },
+    {
+      "basename": "types.py",
+      "bytes": 10993,
+      "module_id": "types",
+      "role": "python_bootstrap_module",
+      "sha256": "345474ef027a1273f353da9bdc1f7c18f65335e72e681bcc0376774cc51f2405"
+    },
+    {
+      "basename": "__init__.py",
+      "bytes": 0,
+      "module_id": "urllib",
+      "role": "python_bootstrap_module",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "basename": "parse.py",
+      "bytes": 45676,
+      "module_id": "urllib.parse",
+      "role": "python_bootstrap_module",
+      "sha256": "e6af7f475262f1de335bb2e41e26adb94d6103977cf5fe1ddc430dc6a3b1623f"
+    },
+    {
+      "basename": "warnings.py",
+      "bytes": 21909,
+      "module_id": "warnings",
+      "role": "python_bootstrap_module",
+      "sha256": "6405e281882932205eae641b2d31fba7776f94517a206d289465a1caffbf310e"
+    },
+    {
+      "basename": "weakref.py",
+      "bytes": 21513,
+      "module_id": "weakref",
+      "role": "python_bootstrap_module",
+      "sha256": "56f8d313fb74019e53eb9287400702fbce788b7fe30e097b0b6e06296f3f080c"
+    },
+    {
+      "basename": "zipimport.py",
+      "bytes": 27840,
+      "module_id": "zipimport",
+      "role": "python_bootstrap_module",
+      "sha256": "a96f1d7a7b6aaf421a3cf382b94b1422f4f0ad452fdd0bb61d635b560d7a4e91"
+    }
+  ],
+  "branches": {
+    "ambient_plugin_attempt_detected": true,
+    "api_key_auth_short_circuit": true,
+    "caught_denial_not_accepted": true,
+    "disabled_condenser": true,
+    "disabled_critic": true,
+    "file_agent_attempt_detected": true,
+    "file_agents": true,
+    "finalize_constructor": true,
+    "hook_attempt_detected": true,
+    "inline_launch": true,
+    "lazy_plugins": true,
+    "memory_overlay_detected": true
+  },
+  "compile_transformations": [
+    "method_definition_dedented_in_bundle",
+    "future_annotations_compile_flag"
+  ],
+  "controls": {
+    "always_confirm_source_returns_true": true,
+    "ambient_plugin_scan_executed": true,
+    "candidate_llm_fields_preserved": true,
+    "classifier_absent": true,
+    "context_memory_off": true,
+    "context_payloads_empty": true,
+    "context_skill_flags_off": true,
+    "finish_control_retained": true,
+    "inline_store_lookup_skipped": true,
+    "no_condenser": true,
+    "no_critic": true,
+    "no_file_agents_registered": true,
+    "no_hook_processor": true,
+    "no_inference_or_tool_execution": true,
+    "no_mcp": true,
+    "one_tool_at_a_time": true,
+    "owned_corpus_read_only": true,
+    "terminal_spec_only": true
+  },
+  "executable": false,
+  "full_sdk_validation_qualified": false,
+  "guard": {
+    "bootstrap_file_count": 64,
+    "bootstrap_manifest_sha256": "6b941caa484a4830d8d4441399f9fa54cf1664c09b9e770e821b4d30ba14637c",
+    "events": {
+      "AGENT_CONTENT_DENIED": 1,
+      "CORPUS_WRITE": 1,
+      "HOOK_DENIED": 1,
+      "IMPORT_DENIED": 1,
+      "METADATA_OUTSIDE_FIXTURE": 1,
+      "NETWORK_DENIED": 1,
+      "PLUGIN_CONTENT_DENIED": 1,
+      "PROCESS_DENIED": 1,
+      "PROFILE_STORE_DENIED": 1,
+      "READ_OUTSIDE_FIXTURE": 1,
+      "WRITE_OUTSIDE_FIXTURE": 1
+    },
+    "expected_denials": 11,
+    "self_tests": {
+      "ambient_plugin": true,
+      "corpus_write": true,
+      "file_agent": true,
+      "hook_setup": true,
+      "outside_metadata": true,
+      "outside_read": true,
+      "outside_write": true,
+      "profile_store": true,
+      "socket_creation": true,
+      "subprocess_creation": true,
+      "unapproved_import": true
+    },
+    "unexpected_denials": 0
+  },
+  "installed_factory_qualified": false,
+  "kind": "isolated_pilot_factory_qualification",
+  "limitations": [
+    "FULL_SDK_IMPORT_AND_SCHEMA_VALIDATION_UNQUALIFIED",
+    "INSTALLED_BINARY_AND_RUNTIME_UNQUALIFIED",
+    "REAL_TOOL_INITIALIZATION_AND_INFERENCE_NOT_EXECUTED",
+    "CONVERSATION_SERVICE_CREATION_AND_AGENT_INITIALIZE_NOT_EXECUTED",
+    "FINAL_MATERIALIZED_TOOL_SET_UNQUALIFIED",
+    "PYTHON_INTERCEPTION_IS_NOT_OS_ISOLATION",
+    "SOURCE_BRANCHES_OUTSIDE_FIXED_FIXTURES_UNQUALIFIED",
+    "RUNTIME_APPROVALS_BUDGETS_CLEANUP_AND_RECOVERY_UNQUALIFIED"
+  ],
+  "platform_isolation_qualified": false,
+  "python_runtime": {
+    "implementation": "cpython",
+    "version": [
+      3,
+      12,
+      14
+    ]
+  },
+  "qualification": "complete",
+  "schema_version": 1,
+  "scope": "reference_function_execution_with_synthetic_dependencies",
+  "source_bundle_sha256": "acbd33ec409e5e3a8a1225c070215e81796fb28ed7003cd1d77696f9b4e824b0",
+  "source_functions": [
+    {
+      "executed": true,
+      "id": "server.launch_source",
+      "sha256": "77fe3bc588d1577cacd9a8c4e95e0c3baa36ee2840a1c657300391742675327d"
+    },
+    {
+      "executed": true,
+      "id": "server._decryption_context",
+      "sha256": "c39fbcf8b165444d59c72229d8c04420187a14c503bf071007367bfc73dae140"
+    },
+    {
+      "executed": true,
+      "id": "launch.finalize",
+      "sha256": "0dcc3bf6a56d7865a399a06f2ee5ec38f2c585acebc3957fa6ff28f57601330a"
+    },
+    {
+      "executed": true,
+      "id": "launch._settings_for_runtime",
+      "sha256": "8a99bfd210129c8b745e3930269897030bd5f44bed315360eabb42521fd17f83"
+    },
+    {
+      "executed": true,
+      "id": "launch._with_current_datetime",
+      "sha256": "008480e4382417bb65b96b19c116a7e3e03058b809002d59d62ed319c905674e"
+    },
+    {
+      "executed": false,
+      "id": "launch._now_in_timezone_of",
+      "sha256": "acd683d798f7e5062459d03a577f3da12167fbb4b590167b26291314fd15d96f"
+    },
+    {
+      "executed": true,
+      "id": "launch._context_of",
+      "sha256": "86c21721d3f0143d89da7cfb4e5df8bf76a489d204f52173995f5d8fe11e6aa8"
+    },
+    {
+      "executed": true,
+      "id": "launch._with_load_memory",
+      "sha256": "b226cb6cb00d333666c0cccb10b863c41392384fda3ec6c6e14d5369b88fe2d3"
+    },
+    {
+      "executed": true,
+      "id": "launch._apply_acp_skill_sourcing",
+      "sha256": "fdb01c37b79a93842ed297f97ae00ce1ed941bbc2af1abe514bb54d288eeb119"
+    },
+    {
+      "executed": false,
+      "id": "launch._append_system_message_suffix",
+      "sha256": "38c43a161b5b1cb95f9d8ce2744c6712bf589bf5e2870e18653471b92af1766b"
+    },
+    {
+      "executed": false,
+      "id": "launch._with_launch_skills",
+      "sha256": "266dfb5d4c7035a1a4a781ddca58b5b24ed5f7c392bfebaa506b39938eaca1cd"
+    },
+    {
+      "executed": false,
+      "id": "launch._without_context_secrets",
+      "sha256": "9e04f6ffdf8d2720c18e8f99038a6fb352bd4155dae95821860297bcdeaed617"
+    },
+    {
+      "executed": false,
+      "id": "launch._with_client_tools",
+      "sha256": "cf8c3758f5989836ba3209aee050b52a416c993c932c3edeaf459685623aa3d0"
+    },
+    {
+      "executed": true,
+      "id": "settings.create_agent",
+      "sha256": "a505912acdce19bf7d243a83e4b7eb54c3182273068e3336593ba20c11a759b4"
+    },
+    {
+      "executed": true,
+      "id": "settings.build_condenser",
+      "sha256": "ca17a6af40ca5f3adac91fdd4de6d1b7eee7318c92ba27848c0668608f1314b3"
+    },
+    {
+      "executed": true,
+      "id": "settings.build_critic",
+      "sha256": "570fdd123b2f90652d98f744e8a9e95217e4cbdb77172e6618003951629cae71"
+    },
+    {
+      "executed": true,
+      "id": "settings.noop_build_condenser",
+      "sha256": "71c777630be13bed034b2c1c4b20f4bd12bd6701a9ae3cfa7cf9da4548e6ab03"
+    },
+    {
+      "executed": true,
+      "id": "auth.create_subscription_llm_from_config",
+      "sha256": "20389815ba6d0dd0092590c5d5db2d35b18cd9687ba0a43f28194755760fd64c"
+    },
+    {
+      "executed": true,
+      "id": "conversation.ensure_plugins_loaded",
+      "sha256": "950591627953a400eef9903f66a5d5d1c877cb9464655038d34b951e8c4fa3df"
+    },
+    {
+      "executed": true,
+      "id": "conversation.register_file_based_agents",
+      "sha256": "fcef811aaa618f4119816e486549e1386dbabc4cf7e2ac7d651465abf0c634af"
+    },
+    {
+      "executed": true,
+      "id": "tools.resolve_tool_specs",
+      "sha256": "b592784158a7559e387773c5cbf896f9268067ec5b588dd91d90b0ad9151eeee"
+    },
+    {
+      "executed": true,
+      "id": "tools.launch_tool_specs",
+      "sha256": "8fd22c85f76d58bd5f4164506c71794752e68aa8a69b5328a41f6a5d147e00e2"
+    },
+    {
+      "executed": true,
+      "id": "tools.effective_builtin_class",
+      "sha256": "862a138519ad9e84d596314498cd8130d814d02cde5f7494bbc5c3c3627ab9df"
+    },
+    {
+      "executed": true,
+      "id": "tools.canonical_tool_name",
+      "sha256": "ca233d5f18e1dd6bfe9d7d9106c832d154f59a734d0422cdc8ec550e36cbe263"
+    },
+    {
+      "executed": true,
+      "id": "tools.merge_duplicate_tools",
+      "sha256": "2887ac0c1ce00fe16c00e1dab80eef4c1623d5a78d9f19d65972924270aa8599"
+    },
+    {
+      "executed": false,
+      "id": "tools._preset_specs",
+      "sha256": "1aec9a1c547d3d955c85fcbd93dad543b874c5c118241152a0895de1e10e49c2"
+    },
+    {
+      "executed": true,
+      "id": "builtins.builtin_tool_class",
+      "sha256": "f828113112022daf2bd18c72f376d1c5ed30a006456b25668c2fd8bcf5144742"
+    },
+    {
+      "executed": true,
+      "id": "context.resolve_auto_skills",
+      "sha256": "7687f852103a4000662a93bd4162eb0c4fe47f3e8a78b1f9245ba4bcf3a4ac97"
+    },
+    {
+      "executed": true,
+      "id": "confirmation.should_confirm",
+      "sha256": "d05ebbb6ca8e4f330b7bbc88926979e02c9aaeeaf0d5c3a937a41b1df1925ecc"
+    },
+    {
+      "executed": true,
+      "id": "plugins._load_plugins_from_dir",
+      "sha256": "b2779bc6458eefed89d700808f55e5b4e293c566d325bc0a6489f4e2550344a3"
+    },
+    {
+      "executed": true,
+      "id": "plugins._merge_plugins_by_name",
+      "sha256": "7f3db34f7c3c525ed86aa8674f32327efeabcf79d99318a5b183a4deceaa32c4"
+    },
+    {
+      "executed": true,
+      "id": "plugins.load_user_plugins",
+      "sha256": "76508547bf5579b250726e5342f393fda76907d8af06435f6dc9ffe0fe10f958"
+    },
+    {
+      "executed": true,
+      "id": "plugins.load_project_plugins",
+      "sha256": "e4d3fdfb7a4837ef876921779647f3700c750cc8b6578c7c278f186e84b00c88"
+    },
+    {
+      "executed": true,
+      "id": "plugins.load_available_plugins",
+      "sha256": "cafd11a5ce2c1cd4a7cc9bbe5f29fea3d91955ae7f391e0f77d455abb6560341"
+    },
+    {
+      "executed": true,
+      "id": "skills._find_git_repo_root",
+      "sha256": "d9d9a43b10b8f9d262ad51f6e7d34b97d8c9089241e56cf5c6b3f2ac3eb2b359"
+    },
+    {
+      "executed": true,
+      "id": "subagent.load_project_agents",
+      "sha256": "ae6e80c9468930f417259a07d7e7c76ece7764ae3d608a5e77012e536286cea6"
+    },
+    {
+      "executed": true,
+      "id": "subagent.load_user_agents",
+      "sha256": "a14d02ccb2e01c9ae08d4491c6b4391ee1f1e3184eb167022e72fd1ed3e46fb2"
+    },
+    {
+      "executed": true,
+      "id": "subagent._user_agents_dir",
+      "sha256": "3b7dffbf75f90ca428b12970e2b6cac4387a5c35ae41b92d1e4657471de5da93"
+    },
+    {
+      "executed": true,
+      "id": "subagent._load_agents_from_dirs",
+      "sha256": "304cff4c868c577f49fba58a2e27cb0c6a70267f9d7af1e974dbb93ed2e9342d"
+    },
+    {
+      "executed": false,
+      "id": "subagent.discover_agents",
+      "sha256": "450a025e50af218ed840772ea03d357ed8dc042088ed712bcfa2756b356004c9"
+    },
+    {
+      "executed": true,
+      "id": "subagent.load_agents_from_dir",
+      "sha256": "236abfffe58bb5468281d4662fe099406ae74b95786e0927d48111209eec6f21"
+    },
+    {
+      "executed": true,
+      "id": "subagent.register_file_agents",
+      "sha256": "2296f293cf5e763048bfcbe03df9c6c145405ebc2774956da0e663c74e38b6af"
+    }
+  ],
+  "synthetic_boundaries": [
+    "pydantic_and_complete_schema_validation",
+    "agent_llm_context_and_settings_objects",
+    "registered_tool_classes_and_tool_implementations",
+    "owned_root_path_view",
+    "plugin_and_file_agent_content_parsers",
+    "installed_plugin_store",
+    "skill_memory_hook_and_secret_services"
+  ]
+}
