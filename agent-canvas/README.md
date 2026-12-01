@@ -2,7 +2,24 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current server no-run persistence qualification - SAT-B01m2e (November 20, 2026)
+## Current started EventService / lease qualification - SAT-B01m2f-a (November 20, 2026)
+
+The [started-service test](STARTED-EVENT-SERVICE-QUALIFICATION.md)
+executed actual EventService.start() with a synthetic, owned lease;
+verified claim, guarded write and release; then delivered one no-run user
+message and independently reloaded it from disk. The owned tool map was
+finish and terminal, with zero SDK tool actions, agent runs or model
+requests. The [public result](started-event-service-qualification-20261120.json)
+and [checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-STARTED-SERVICE.md)
+record the source pins, five blocked attempts and final Linux/Windows
+offline verification (607 passed Linux, 584 passed/23 skips Windows).
+
+The started service was **not** accessed through authenticated HTTP.
+Competing lease owners, nonempty user plugins, normal SDK cleanup,
+authorization, inference, browser and autonomous readiness remain
+BLOCKED.
+
+## Previous server no-run persistence qualification - SAT-B01m2e (November 20, 2026)
 
 The [server-method fixture](SERVER-NO-RUN-QUALIFICATION.md) ran the real
 installed EventService.send_message with run=False on a genuine

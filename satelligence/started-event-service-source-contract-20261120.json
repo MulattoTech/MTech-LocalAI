@@ -1,0 +1,59 @@
+{
+  "agent_runs_allowed": false,
+  "application_admission": "BLOCKED",
+  "files": [
+    {
+      "bytes": 10213,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_lease.py",
+      "sha256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43"
+    },
+    {
+      "bytes": 24541,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/git/utils.py",
+      "sha256": "80d1b9bab04d919723c2888114e9a620e1cc5a41b46fdd41714561f1067c6f76"
+    },
+    {
+      "bytes": 114277,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/event_service.py",
+      "sha256": "9a846bdbc87c109696aaf1ed18c1594d8b22aab2dadf925d275b40b429e7b14e"
+    },
+    {
+      "bytes": 27073,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/models.py",
+      "sha256": "10c182a6b87b47a31e37e4a5e859ba9b616ac97478a998d3a6de9f0b8d9e966b"
+    },
+    {
+      "bytes": 2394,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/sdk/utils/async_utils.py",
+      "sha256": "d1dfd9f21c7415a3dc524a097d8336aa84e4fdc9da36717a16680aa2fbc48cef"
+    }
+  ],
+  "git_binary": {
+    "bytes": 4082768,
+    "path": "/usr/bin/git",
+    "sha256": "356db14e102d68a1a37d8a1ac577dfd678d45d46e92f468bef8b7154e7bfdc60"
+  },
+  "git_repo_precondition": {
+    "only_git_command_allowed": [
+      "git",
+      "rev-parse",
+      "--git-dir"
+    ],
+    "synthetic_git_files": {
+      ".git/HEAD": "ref: refs/heads/pilot\\n",
+      ".git/config": "[core]\\n\\trepositoryformatversion = 0\\n\\tbare = false\\n"
+    }
+  },
+  "http_endpoint_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "inherited_server_message_contract": "satelligence/server-message-source-contract-20261120.json",
+  "inherited_server_message_contract_sha256": "fb9aebed2ce6cdebce4e75a60c7ff8b0de7f79029d4b88b07bffcda004738e61",
+  "lease_ttl_seconds": 60,
+  "milestone": "SAT-B01m2f-a",
+  "model_requests_allowed": false,
+  "parent_commit": "f6d0137ed561ff7c0c164b3c0c29ed1100f4f5c2",
+  "ready_for_unattended_coding": false,
+  "schema_version": 1,
+  "scope": "real_started_EventService_lease_no_run_message_bounded_Git_precondition",
+  "tool_execution_allowed": false
+}
