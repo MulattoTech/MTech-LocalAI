@@ -12,7 +12,6 @@
 
 .plugins-dialog::backdrop { background: #0b1c2d9c; }
 .plugins-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 21px 25px 17px; border-bottom: 1px solid var(--line, #dce1de); }
-.plugins-kicker { margin: 0 0 4px; color: var(--sea, #236d70); font-size: 12px; }
 .plugins-header h2 { margin: 0; font: 400 29px Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
 .plugins-close { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 25px; }
 .plugins-close:hover { background: #e4eae8; }
@@ -27,6 +26,7 @@
 .plugin-description { margin: 0; color: #56636c; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
 .plugin-meta { margin: 7px 0 0; color: #728087; font-size: 11px; }
 .plugin-card-actions, .plugin-result-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.plugin-run-form { grid-column: 1 / -1; display: grid; gap: 10px; padding: 12px; border: 1px solid #d6dcd9; border-radius: 9px; background: #fbfaf7; }
 .plugin-button { min-height: 34px; padding: 7px 11px; border: 1px solid #cbd6d4; border-radius: 8px; background: #fff; color: #31444c; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer; }
 .plugin-button:hover:not(:disabled) { background: #edf5f2; border-color: #82aaa7; }
 .plugin-button:disabled { opacity: .56; cursor: wait; }
@@ -38,6 +38,7 @@
 .plugin-create-form { display: grid; gap: 11px; padding: 15px; border: 1px solid #d6dcd9; border-radius: 11px; background: #fff; }
 .plugin-field { display: grid; gap: 5px; color: #3e5058; font-size: 12px; font-weight: 650; }
 .plugin-field input, .plugin-field textarea { width: 100%; box-sizing: border-box; border: 1px solid #cbd6d4; border-radius: 8px; padding: 9px 10px; background: #fffdfa; color: var(--ink, #26343d); font: inherit; font-size: 13px; font-weight: 400; }
+.plugin-field select { width: 100%; box-sizing: border-box; border: 1px solid #cbd6d4; border-radius: 8px; padding: 9px 10px; background: #fffdfa; color: var(--ink, #26343d); font: inherit; font-size: 13px; }
 .plugin-field textarea { resize: vertical; line-height: 1.45; }
 .plugin-field input:focus, .plugin-field textarea:focus { outline: 3px solid #6fa5a42a; border-color: #6fa5a4; }
 .plugin-help-inline { margin: -4px 0 0; color: #718087; font-size: 11px; line-height: 1.45; }

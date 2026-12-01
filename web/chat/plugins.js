@@ -55,7 +55,6 @@
 
     const header = node("header", "plugins-header");
     const headingGroup = node("div", "");
-    headingGroup.append(node("p", "plugins-kicker", "Extend your workspace"));
     const heading = node("h2", "", "Plugins");
     heading.id = "plugins-title";
     headingGroup.append(heading);
@@ -196,6 +195,10 @@
       }
       if (plugin.custom) addAction(actions, "Delete", () => mutate("delete", plugin), "plugin-button plugin-button-danger");
       card.append(copy, actions);
+      if (plugin.kind === "mterm" && plugin.enabled) {
+        const help = node("p", "plugin-help-inline plugin-mterm-help", "Connection status checks MTerm availability. Read Satelligence overview returns the first 25 lines of the deployment README, not Git status. Calculator evaluates a math expression.");
+        card.append(help);
+      }
       list.append(card);
     }
   }
@@ -222,23 +225,71 @@
     }
     dialog.querySelectorAll(".plugin-run-form").forEach((form) => form.remove());
     const form = node("form", "plugin-run-form");
-    const inputField = field(
-      plugin.kind === "mterm" ? "Math expression (optional)" : "Plugin input",
-      `plugin-run-${plugin.id.replace(/[^a-z0-9_-]/gi, "-")}`,
-      { multiline: true, rows: 3, maxLength: 12000, placeholder: plugin.kind === "mterm" ? "Leave blank to check MTerm status" : "Enter text for this plugin" }
-    );
-    const actions = node("div", "plugin-result-actions");
-    const submit = node("button", "plugin-button plugin-button-primary", plugin.kind === "mterm" ? "Check / evaluate" : "Run plugin");
-    submit.type = "submit";
-    const cancel = button("Cancel", () => form.remove(), "plugin-button");
-    actions.append(submit, cancel);
-    form.append(inputField.label, actions);
+    const runId = `plugin-run-${plugin.id.replace(/[^a-z0-9_-]/gi, "-")}`;
+    let inputControl;
+    let getRunInput;
+    let initialFocus;
+    if (plugin.kind === "mterm") {
+      const actionLabel = node("label", "plugin-field");
+      actionLabel.htmlFor = `${runId}-action`;
+      actionLabel.append(node("span", "plugin-field-label", "MTerm action"));
+      const actionSelect = document.createElement("select");
+      actionSelect.id = `${runId}-action`;
+      actionSelect.name = `${runId}-action`;
+      for (const optionData of [
+        { value: "status", label: "Connection status" },
+        { value: "project", label: "Read Satelligence overview" },
+        { value: "calculator", label: "Calculator" }
+      ]) {
+        const option = document.createElement("option");
+        option.value = optionData.value;
+        option.textContent = optionData.label;
+        actionSelect.append(option);
+      }
+      actionLabel.append(actionSelect);
+      const inputField = field("Math expression", runId, { multiline: true, rows: 2, maxLength: 1000, placeholder: "For example, (18 + 6) / 3" });
+      inputField.label.hidden = true;
+      inputField.control.required = false;
+      inputControl = inputField.control;
+      initialFocus = actionSelect;
+      getRunInput = () => actionSelect.value === "calculator"
+        ? inputControl.value
+        : actionSelect.value === "project" ? "project" : "";
+      const submit = node("button", "plugin-button plugin-button-primary", "Check connection");
+      submit.type = "submit";
+      actionSelect.addEventListener("change", () => {
+        const calculator = actionSelect.value === "calculator";
+        inputField.label.hidden = !calculator;
+        inputField.control.required = calculator;
+        if (!calculator) inputField.control.value = "";
+        submit.textContent = calculator
+          ? "Evaluate expression"
+          : actionSelect.value === "project" ? "Read overview" : "Check connection";
+      });
+      form.append(actionLabel, inputField.label);
+      const actions = node("div", "plugin-result-actions");
+      const cancel = button("Cancel", () => form.remove(), "plugin-button");
+      actions.append(submit, cancel);
+      form.append(actions);
+    } else {
+      const inputField = field("Plugin input", runId, { multiline: true, rows: 3, maxLength: 12000, placeholder: "Enter text for this plugin" });
+      inputControl = inputField.control;
+      initialFocus = inputControl;
+      getRunInput = () => inputControl.value;
+      form.append(inputField.label);
+      const actions = node("div", "plugin-result-actions");
+      const submit = node("button", "plugin-button plugin-button-primary", "Run plugin");
+      submit.type = "submit";
+      const cancel = button("Cancel", () => form.remove(), "plugin-button");
+      actions.append(submit, cancel);
+      form.append(actions);
+    }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      runPlugin(plugin, inputField.control.value);
+      runPlugin(plugin, getRunInput());
     });
     card.append(form);
-    inputField.control.focus();
+    initialFocus.focus();
   }
 
   async function runPlugin(plugin, input) {
