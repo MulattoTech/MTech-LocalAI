@@ -3,8 +3,10 @@ from __future__ import annotations
 
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
+import os
 from pathlib import Path
 import sqlite3
+import stat
 from uuid import uuid4
 
 SCHEMA_VERSION = 1
@@ -62,19 +64,71 @@ _BUILTINS = {
         "Identify missing evidence, the highest-impact risk, and one concrete revision. "
         "Use the supplied text as review material.\n\n{input}",
     ),
+    "acceptance-criteria": Plugin(
+        "acceptance-criteria", "Acceptance Criteria",
+        "Turn a change proposal into testable criteria.", "template",
+        "Draft observable acceptance criteria for the proposed change. Include the intended "
+        "user outcome, prerequisites, the normal flow, and relevant failure cases. Specify "
+        "the evidence needed to verify each criterion and flag unresolved assumptions.\n\n{input}",
+    ),
     "mterm-cli": Plugin(
         "mterm-cli", "MTerm-CLI",
-        "Check connection status or run a bounded calculator expression manually.", "mterm",
+        "Enter 'project' for Satelligence project context, leave the input blank to check "
+        "the connection, or enter a math expression.", "mterm",
     ),
 }
+
+
+def _check_storage_object(path: Path, *, directory: bool = False) -> None:
+    info = path.lstat()
+    reparse_point = getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+    if directory:
+        if not stat.S_ISDIR(info.st_mode) or reparse_point:
+            raise PluginError("The plugin catalogue directory must be a real directory.")
+    elif not stat.S_ISREG(info.st_mode) or reparse_point or info.st_nlink != 1:
+        raise PluginError("The plugin database or journal is linked or invalid.")
+
+    if os.name != "nt" and (info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077):
+        raise PluginError("Plugin catalogue storage must be private to the current user.")
+
+
+def _database_path(data_dir: Path) -> Path:
+    if not data_dir.is_absolute() or data_dir == Path(data_dir.anchor):
+        raise PluginError("The plugin catalogue requires an absolute state directory.")
+    try:
+        resolved = data_dir.resolve()
+    except RuntimeError:
+        raise PluginError("The plugin catalogue directory contains an invalid link.") from None
+    if os.path.normcase(resolved) != os.path.normcase(data_dir):
+        raise PluginError("The plugin catalogue directory must use a canonical path without links.")
+
+    data_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+    _check_storage_object(data_dir, directory=True)
+    database = data_dir / "web-plugins.sqlite3"
+    if not os.path.lexists(database):
+        try:
+            descriptor = os.open(database, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError:
+            pass  # Another request created the file first.
+        else:
+            os.close(descriptor)
+    _check_storage_object(database)
+    for suffix in ("-journal", "-wal", "-shm"):
+        sidecar = database.with_name(database.name + suffix)
+        try:
+            _check_storage_object(sidecar)
+        except FileNotFoundError:
+            continue  # A finished transaction may have removed the journal.
+    return database
 
 
 @contextmanager
 def _database(data_dir: Path):
     try:
-        data_dir.mkdir(parents=True, exist_ok=True)
-        with closing(sqlite3.connect(data_dir / "web-plugins.sqlite3")) as connection:
+        path = _database_path(data_dir)
+        with closing(sqlite3.connect(path.as_uri() + "?mode=rw", uri=True)) as connection:
             connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA trusted_schema = OFF")
             connection.execute("PRAGMA secure_delete = ON")
             with connection:
                 # Serialize schema creation and state checks with the corresponding writes.
