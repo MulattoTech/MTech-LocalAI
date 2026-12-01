@@ -28,6 +28,10 @@ Double-click **M-TechLabs Local AI** on the desktop. It opens LM Studio and load
 
 Before gaming, double-click **Local AI - Release GPU**. It unloads only this deployment's model and stops the local API if no other models remain. It does not close coding tools, stop Docker, or touch tunnels. Closing the LM Studio window alone is not a reliable way to unload a model. There is **no idle unload timer**; use the Release GPU shortcut to reclaim VRAM.
 
+### Browser chat
+
+For a local browser interface, start the managed Qwen model with `python -B scripts/local_ai.py start --console`, then in a second PowerShell window run `python -B scripts/satelligence_web.py --port 8765`. Open [http://127.0.0.1:8765](http://127.0.0.1:8765). The browser server stays on loopback and does not start or stop the model. Press **Ctrl+C** in its window to stop it; stop the model separately with `python -B scripts/local_ai.py stop --console`. See [docs/web-chat.md](docs/web-chat.md) for conversation storage, provider settings, and optional Access-gateway setup.
+
 **Balanced** enables thinking with a 1,024-token thinking budget and a 3,072-token overall output cap. **M-TechLabs - Quick (No Thinking)** is an optional faster mode with a 2,048-token output cap. Quick mode passed one smoke run but failed a decimal comparison on a repeat run, so it was rejected as the default. For numerical and logical work, use Balanced and verify important results. Neither profile guarantees correctness or GPT-5.6 parity.
 
 ## Installed baseline
