@@ -2,7 +2,27 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current concurrent controller/tool UID isolation qualification - SAT-B01m2f-f-e (November 20, 2026)
+## Current real TerminalTool initialization UID finding - SAT-B01m2f-f-f (November 20, 2026)
+
+The [real terminal initialization qualification](ACTUAL-TERMINAL-UID-QUALIFICATION.md)
+used the installed OpenHands TerminalTool.create, TerminalExecutor,
+and TmuxPanePool with a synthetic state interface and an owned
+no-network Linux fixture. The actual tmux process was verified to
+have **UID/GID 10001 and the same mount namespace as the controller**.
+No user terminal command, SDK tool action or model request ran.
+The owned server was absent after close in this limited fixture.
+
+The [public result](actual-terminal-uid-qualification-20261120.json)
+and [engineering checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-ACTUAL-TERMINAL-UID.md)
+pin ten installed source files and exact native receipts.
+Linux **852/852 tests passed**; Windows **813 passed + 39 skips**.
+
+The separate-UID Docker worker from the preceding milestone was
+synthetic and does not prove real OpenHands backend isolation.
+Full two-AppServer, production tool separation, source lease security
+and normal full-app teardown remain BLOCKED.
+
+## Previous concurrent controller/tool UID isolation qualification - SAT-B01m2f-f-e (November 20, 2026)
 
 The [owned concurrent UID/mount qualifier](CONTROLLER-TOOL-UID-ISOLATION.md)
 launches a real strict-native lease controller at UID 10001 and a

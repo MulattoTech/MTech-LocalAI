@@ -1,0 +1,102 @@
+{
+  "application_admission": "BLOCKED",
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "milestone": "SAT-B01m2f-f-f",
+  "native": {
+    "actual_tmux_server_process_count": 1,
+    "actual_tool_execute_calls": 0,
+    "agent_runs": 0,
+    "controller_process_uid": 10001,
+    "model_requests": 0,
+    "native_container_removed": true,
+    "normal_full_app_SDK_only_tmux_teardown_qualified": false,
+    "observed_tmux_server_uid": 10001,
+    "owned_tmux_server_absent_after_close_in_fixture": true,
+    "passing_attempt": 3,
+    "passing_native_probe_sha256": "b0cf1dd716c3ff9ad5eeb3b3529ed4e594bc2c93c844db1bba9089803b257cc7",
+    "passing_native_raw_log_sha256": "8ec379df5d145147852881471a061a35dd8792268de0c59b5d2b29e46008940a",
+    "passing_native_receipt_sha256": "35ae0ed4dd9a11d147d16fdd04bd4c35f76f5957229ade41a045187792272400",
+    "real_installed_TerminalExecutor_created": true,
+    "real_installed_TerminalTool_create_called": true,
+    "real_installed_TmuxPanePool_initialized": true,
+    "requested_username": null,
+    "same_mount_namespace_observed": true,
+    "sdk_tool_actions": 0,
+    "separate_mount_namespace_achieved": false,
+    "separate_tool_backend_UID_achieved": false,
+    "source_pinned_real_executor_close_called": true,
+    "synthetic_ConversationState_interface_only": true,
+    "terminal_type": "tmux",
+    "tmux_pool_created_command_panes": 0,
+    "user_submitted_shell_commands": 0
+  },
+  "next": "SAT-B01m2f-f-g: design/source-review an actual SDK terminal backend isolation boundary with dedicated untrusted UID and private mount namespace, then test under a real initialized tool without a TerminalAction. Two genuine AgentServerApp processes remain gated until that boundary and lease repair qualify.",
+  "parent_commit": "23ee53107d2f52c1288ae1071c6d2ea4bc857c66",
+  "readiness": {
+    "Gate_3_qualified": false,
+    "all_attempt_inference_accounting_qualified": false,
+    "compiled_canvas_qualified": false,
+    "exact_model_instance_release_qualified": false,
+    "hostile_same_UID_or_cross_host_fencing_qualified": false,
+    "live_controller_tool_UID_separation_deployed": false,
+    "normal_full_app_SDK_only_terminal_shutdown_qualified": false,
+    "normal_interpreter_shutdown_qualified": false,
+    "per_action_tool_approval_gate_qualified": false,
+    "production_lease_parser_and_temp_write_vulnerabilities_fixed": false,
+    "real_installed_terminal_initialization_same_UID_and_mount_observed": true,
+    "real_terminal_backend_separate_UID_or_mount_qualified": false,
+    "real_user_ambient_plugin_hook_behavior_qualified": false,
+    "retained_session_key_revocation_qualified": false,
+    "two_real_AgentServerApp_instances_qualified": false
+  },
+  "ready_for_unattended_coding": false,
+  "refused_attempts": {
+    "attempt_1": {
+      "container_removed": true,
+      "receipt_sha256": "e0d95f5b6499ce55586eb1a110254a1be6e8f64eda665e7438b901991940f047",
+      "runtime_timeout_bounded": true,
+      "status": "TIMEOUT_NOT_QUALIFIED"
+    },
+    "attempt_2": {
+      "container_removed": true,
+      "receipt_sha256": "f40ac514e008d771014730d419ac22a447ae10e310e380feb6ce124a38c745ae",
+      "status": "DEPRECATED_LIBRARY_CLEANUP_METHOD_REFUSED",
+      "terminal_initialization_was_reached_but_result_refused": true
+    },
+    "negative_results_preserved_and_not_reclassified": true
+  },
+  "schema_version": 1,
+  "scope": "actual_installed_TerminalTool_create_TerminalExecutor_TmuxPanePool_idle_initialization_in_owned_network_none_container",
+  "source_review": {
+    "default_username_None_in_native_test": true,
+    "executor_created_inside_calling_process": true,
+    "installed_terminal_sources_AST_parsed": 10,
+    "new_exact_ten_file_source_manifest_sha256": "8c69e3a7a79996db638701fea7910673a607e95a4f656ecd2f51ca3e18fda6b2",
+    "original_terminal_source_contract_sha256": "1dc1d9dd972b25f13a3719e80871d448459c361d53c586803d1ac8d2f17664f9",
+    "terminal_create_uses_conv_state_workspace_compatible_synthetic_interface": true,
+    "tmux_server_created_under_calling_process_environment": true,
+    "username_root_or_openhands_explicit_su_branch_present_but_not_exercised": true
+  },
+  "validation": {
+    "final_test_container_removed": true,
+    "ignored_final_validator_receipt_sha256": "ddec5cd89ca807cb115d8ead2454cc821db38ca64d03f88d6e2be44ebe898e40",
+    "linux": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 852,
+      "skipped": 0,
+      "total": 852
+    },
+    "new_focused_terminal_UID_regression_tests": 27,
+    "prior_synthetic_fixture_directories_hash_verified": 39,
+    "prior_synthetic_fixture_files_hash_verified": 302,
+    "python_AST_files": 112,
+    "windows": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 813,
+      "skipped": 39,
+      "total": 852
+    }
+  }
+}
