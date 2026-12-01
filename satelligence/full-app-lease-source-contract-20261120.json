@@ -1,0 +1,53 @@
+{
+  "agent_runs_allowed": false,
+  "application_admission": "BLOCKED",
+  "files": [
+    {
+      "bytes": 10213,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_lease.py",
+      "sha256": "df62403589068dee7d1a13a5cb8ea6fed9b41d13fc212aac14d48ed2783fcb43"
+    },
+    {
+      "bytes": 130894,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/conversation_service.py",
+      "sha256": "5b41a9b671c1da4de1790024e82b413cb8bb45b86db2c3cbd3f1c2fc5a304930"
+    },
+    {
+      "bytes": 114277,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/event_service.py",
+      "sha256": "9a846bdbc87c109696aaf1ed18c1594d8b22aab2dadf925d275b40b429e7b14e"
+    },
+    {
+      "bytes": 38412,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/api.py",
+      "sha256": "8b8647463a2c85f52d63681d7f46bb8995a775e9135a110f50d71d4815ff3901"
+    },
+    {
+      "bytes": 26035,
+      "path": "/usr/local/lib/python3.13/site-packages/openhands/agent_server/config.py",
+      "sha256": "0b064821b213e6da12a0e8e81bb7bee614bd072b960ccd9c5c377b3d6249caaf"
+    }
+  ],
+  "full_browser_tls_qualified": false,
+  "image_id": "sha256:ee59708177e8daa2702c88bf85107e738768a0ea72d37e0232ff71661ded07d1",
+  "lease_owner_scoped_to_fixture": true,
+  "milestone": "SAT-B01m2f-d",
+  "model_requests_allowed": false,
+  "parent_commit": "b490e0612cc9794299d60514a806be0af536f480",
+  "purpose": "Additional exact installed source identity for genuine full application lease claim, competing-owner refusal, guarded writes and release; no run or inference approval",
+  "ready_for_unattended_coding": false,
+  "required_checks": [
+    "original_claim_generation_one",
+    "second_owner_claim_refused",
+    "original_bytes_unchanged",
+    "wrong_owner_write_refused",
+    "authorized_no_run_event_persisted",
+    "current_owner_guarded_write",
+    "original_release",
+    "second_owner_claim_and_release",
+    "no_remaining_lease_file"
+  ],
+  "schema_version": 1,
+  "sdk_tool_actions_allowed": false,
+  "target_full_app_lease_ttl_seconds": 60
+}

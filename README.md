@@ -1,6 +1,33 @@
 # M-TechLabs Local AI
 
-## Latest bounded runtime evidence - SAT-B01m2f-c (November 20, 2026)
+## Latest bounded runtime evidence - SAT-B01m2f-d (November 20, 2026)
+
+The [full-app lease qualifier](agent-canvas/FULL-APP-LEASE-QUALIFICATION.md)
+now proves a **real 60-second conversation lease inside the installed
+AgentServerApp**, with the genuine ConversationService managing renewal.
+The generation-one owner rejected a second synthetic claimant, rejected
+that claimant's guarded write, and ignored its attempted wrong-owner
+release. The original owner retained its guarded-write capability before
+and after one authenticated, durable run=false HTTP message.
+
+When the isolated full application shut down, its lease and renewal
+task were released; only then could the competitor claim and release
+the same synthetic conversation. The initialized tools remained
+finish and terminal. No agent run, SDK tool action or model request occurred.
+
+The [sanitized result](agent-canvas/full-app-lease-qualification-20261120.json)
+and [checkpoint](satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FULL-APP-LEASE.md)
+record exact source pins and the first refused attempt. Linux offline:
+**671/671 passed**; Windows: **648 passes + 23 platform skips**.
+
+**Application admission remains BLOCKED.** This is single-container,
+same-process lease competition with synthetic credentials, not
+cross-process fencing, crash/takeover recovery, public TLS/browser,
+session-key revocation, or approval for live inference. SDK-only
+terminal cleanup, action approvals, budget accounting and unattended
+coding also remain unqualified. Nothing was deployed.
+
+## Previous bounded runtime evidence - SAT-B01m2f-c (November 20, 2026)
 
 The [full application HTTP qualifier](agent-canvas/FULL-APP-HTTP-NO-RUN.md)
 now verifies the **actual installed AgentServerApp ASGI lifespan**, real

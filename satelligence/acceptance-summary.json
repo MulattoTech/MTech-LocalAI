@@ -6373,5 +6373,87 @@
       "ready_for_unattended_coding": false
     },
     "next": "SAT-B01m2f-d nonzero full-app lease policy and competing-owner refusal in isolated no-inference app, then separate session-key revocation and approvals/accounting."
+  },
+  "full_app_nonzero_lease_competing_owner_20261120": {
+    "schema_version": 1,
+    "slice": "SAT-B01m2f-d",
+    "status": "FULL_APP_60_SECOND_LEASE_AND_SAME_PROCESS_COMPETING_OWNER_QUALIFIED_SYNTHETIC_NO_INFERENCE",
+    "parent_commit": "b490e0612cc9794299d60514a806be0af536f480",
+    "branch": "satelligence/full-app-lease-20261120",
+    "checkpoint": "satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FULL-APP-LEASE.md",
+    "operator_guide": "agent-canvas/FULL-APP-LEASE-QUALIFICATION.md",
+    "public_result": "agent-canvas/full-app-lease-qualification-20261120.json",
+    "public_result_sha256": "ebdce6ce45ffda2cdcdcd450a28b03e172771ceb7b672dc5d99bd594a506a872",
+    "source_contract": "satelligence/full-app-lease-source-contract-20261120.json",
+    "source_contract_sha256": "68fb4c5d743369a942fabca4c6797a3c7052f46a9509c01f60633cd4d328e423",
+    "native": {
+      "qualifying_attempt": 2,
+      "qualifying_native_receipt_sha256": "09773a9e6294da35d2e7412c41687cff5d8b1e6d3891dbfa6138513d7d7fae82",
+      "native_probe_sha256": "4bbb5ae32de2edfbc30935a627dfa0dc8af68185218c16ddac934a74c36d11e4",
+      "blocked_attempt_1_retained": true,
+      "real_full_app_lease_ttl_seconds": 60,
+      "real_full_app_lease_generation": 1,
+      "central_renewal_task_alive": true,
+      "same_process_competing_claim_refused": true,
+      "wrong_owner_write_refused": true,
+      "wrong_owner_release_no_op": true,
+      "original_lease_payload_unchanged": true,
+      "original_owner_guarded_writes_before_and_after_http": true,
+      "shutdown_released_original_lease": true,
+      "central_renewal_task_cancelled": true,
+      "competitor_claimed_and_released_after_original_close": true,
+      "final_lease_file_absent": true,
+      "real_full_AgentServerApp_ASGI_http_run_false": true,
+      "real_ConversationService": true,
+      "synthetic_user_events_written": 1,
+      "independent_event_file_readback": true,
+      "effective_tool_names": [
+        "finish",
+        "terminal"
+      ],
+      "model_requests": 0,
+      "agent_runs": 0,
+      "sdk_tool_actions": 0,
+      "unexpected_audited_effect_denials": 0,
+      "source_bound_local_gethostname_calls": 3,
+      "owned_native_containers_removed": true
+    },
+    "validation": {
+      "linux": {
+        "total": 671,
+        "passed": 671,
+        "skipped": 0,
+        "failures": 0
+      },
+      "windows": {
+        "total": 671,
+        "passed": 648,
+        "skipped": 23,
+        "failures": 0
+      },
+      "new_focused_tests_passed": 26,
+      "python_AST_parsed": 92,
+      "ignored_final_receipt_sha256": "ba50dd0e4172f585f0a258452fdeef400939ea712efa8d33642e91f8376a8674",
+      "additional_lease_source_pins": 5,
+      "original_app_source_manifest_unchanged": true
+    },
+    "readiness": {
+      "full_app_single_process_nonzero_lease_and_competing_owner": true,
+      "cross_process_or_cross_host_fencing_and_crash_recovery": false,
+      "real_user_profiles_and_nonempty_plugins_hooks": false,
+      "public_listener_tls_browser_proxy": false,
+      "session_key_revocation": false,
+      "normal_SDK_only_tmux_cleanup": false,
+      "live_owned_cleanup_deployed": false,
+      "per_action_tool_approvals": false,
+      "all_attempt_inference_accounting": false,
+      "exact_model_instance_release": false,
+      "normal_interpreter_shutdown": false,
+      "compiled_canvas": false,
+      "application_admission": false,
+      "gate_3": false,
+      "ready_for_unattended_coding": false
+    },
+    "next": "SAT-B01m2f-e source-bound independent-process lease-owner-loss, renew/takeover and crash failure path tests; then session revocation, approvals and inference/accounting gates."
   }
 }

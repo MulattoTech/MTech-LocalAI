@@ -2,7 +2,28 @@
 
 This is a small, **on-demand, locally hosted** engineering agent for isolated MTerm-CLI development. The agent uses OpenHands Agent Canvas 1.40.0 in Docker and your existing LM Studio Qwen model. This does **not** retrain Qwen's neural weights.
 
-## Current full AgentServerApp authenticated no-run HTTP qualification - SAT-B01m2f-c (November 20, 2026)
+## Current full-app nonzero lease qualification - SAT-B01m2f-d (November 20, 2026)
+
+The [owned full-app lease qualification](FULL-APP-LEASE-QUALIFICATION.md)
+now tests the real installed AgentServerApp with a synthetic 60-second
+conversation lease. The original owner held a generation-one lease;
+another owner was denied claim and guarded-write access and could not
+release the original lease. Following actual application shutdown, the
+competitor successfully claimed and released its own lease. The same
+isolated run preserved full-app header-authenticated run=false message
+delivery and durable EventLog readback, with zero model requests,
+agent runs or SDK tool actions.
+
+The [public result](full-app-lease-qualification-20261120.json)
+and [engineering checkpoint](../satelligence/ENGINEERING-CHECKPOINT-2026-11-20-FULL-APP-LEASE.md)
+capture the exact source/native evidence. Linux 671/671 passed;
+Windows 648 passed with 23 explicit platform-specific skips.
+
+Cross-process or cross-host lease loss, crash/renewal takeover,
+production credentials, normal SDK-only terminal cleanup,
+browser/TLS, and unattended coding remain BLOCKED.
+
+## Previous full AgentServerApp authenticated no-run HTTP qualification - SAT-B01m2f-c (November 20, 2026)
 
 The [full-app qualification](FULL-APP-HTTP-NO-RUN.md) used the **real**
 AgentServerApp ASGI lifespan, ConversationService lookup and event router.
